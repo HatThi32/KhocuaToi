@@ -166,4 +166,21 @@ def web_cmds(c,B,deck):
          [('@media','khối quy tắc chỉ áp dụng khi điều kiện đúng.'),('max-width: 600px','áp dụng khi chiều rộng màn hình ≤ 600px (điện thoại).'),('min-width','áp dụng khi chiều rộng ≥ giá trị.')],
          '.menu { display: flex; }\n@media (max-width: 600px) {\n  .menu { display: block; }\n}',
          '','Màn rộng: menu <b>ngang</b>; màn ≤ 600px: menu chuyển <b>dọc</b>.',kind='css'))
+    if deck=='w3b':
+        L.append(CMD(c,tg(),'Lệnh: bộ chọn CSS','Các loại bộ chọn',
+         '[t:p] { … }   [t:.lớp] { … }   [t:#id] { … }\n[t:A B] { … }   [t:A > B] { … }   [t:A, B] { … }   [t:*] { … }',
+         [('p','chọn theo TÊN THẺ: mọi thẻ p.'),('.lớp','chọn theo class (dấu chấm).'),('#id','chọn theo id (dấu #), duy nhất.'),('A B','hậu duệ: B nằm trong A ở bất kì cấp nào.'),('A > B','con trực tiếp: B là con ngay của A.'),('A, B','nhóm: áp dụng cho cả A lẫn B.'),('*','chọn mọi phần tử.')],
+         'div p { color: blue; }\ndiv > p { font-weight: bold; }\nh1, h2 { color: red; }',
+         BROWSER('<div><p style="margin:2px;color:blue;font-weight:bold">p con trực tiếp</p><section><p style="margin:2px;color:blue">p cháu</p></section></div><h1 style="color:red;font-size:20px;margin:2px">h1 đỏ</h1>','',h=130),kind='css'))
+        L.append(CMD(c,tg(),'Lệnh: lớp giả và phần tử giả','Trạng thái và phần tử đặc biệt',
+         '[t:bộ_chọn]:[a:hover] { … }   [t:li]:[a:first-child] { … }\n[t:p]::[a:first-line] { … }   [t:p]::[a:before] { [a:content]: [v:"…"]; }',
+         [(':hover','khi rê chuột lên.'),(':first-child / :last-child','phần tử con đầu / cuối.'),(':nth-child(n)','con thứ n (odd, even, 2n…).'),('::first-line','dòng đầu của đoạn.'),('::before / ::after','chèn nội dung trước / sau (cần content).'),('Phân biệt','lớp giả dùng MỘT dấu hai chấm; phần tử giả dùng HAI.')],
+         'a:hover { color: red; }\nli:first-child { font-weight: bold; }\np::before { content: "» "; }',
+         BROWSER('<ul style="margin:2px"><li style="font-weight:bold">đầu</li><li>sau</li></ul><p style="margin:2px">» đoạn có phần tử giả</p>','',h=120),kind='css'))
+    if deck=='w4':
+        L.append(CMD(c,tg(),'Lệnh: trọng số và !important','Quy tắc nào thắng khi xung đột',
+         '[t:selector] { [a:thuộc_tính]: [v:giá_trị] [t:!important]; }\n[t:Trọng số] = [a:id]×100 + [a:class]×10 + [a:thẻ]×1',
+         [('Trọng số','id = 100, class / lớp giả / thuộc tính = 10, thẻ / phần tử giả = 1.'),('Lớn hơn thắng','so sánh tổng trọng số; bằng nhau thì quy tắc viết SAU thắng.'),('style="…"','inline thắng mọi bộ chọn thường.'),('!important','đè mọi thứ (trừ !important khác trọng số cao hơn); nên hạn chế dùng.')],
+         '#a { color: red; }        /* 100 */\n.b { color: blue; }       /* 10  */\np  { color: green !important; }',
+         '','Chữ ra màu <b>xanh lá</b> nhờ !important, dù #a có trọng số cao hơn.',kind='css'))
     return L

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
+exec(open('cmd_web.py',encoding='utf-8').read())
 c='q_w4';B='CSS 4'
 def col(html,css,sel='.t'):
     r=WCHECK(html,css,styles=[(sel,'color')])['styles'][0]
@@ -86,6 +87,7 @@ S.append(LT(c,B+' · 3','Thứ bậc ưu tiên và quy trình giải bài',
  ['<b>Quy trình 5 bước</b> giải một bài “màu chữ cuối cùng là gì?”: (1) liệt kê mọi quy tắc khớp với phần tử, nhớ cả trạng thái như hover; (2) loại bỏ quy tắc không khớp; (3) kiểm tra <b>!important</b>; (4) kiểm tra <b>style trong thẻ</b>; (5) tính <b>trọng số</b> các bộ chọn còn lại, so sánh, nếu hoà thì chọn quy tắc <b>viết sau</b>.','Chỉ khi <b>không có bất kỳ quy tắc nào</b> chọn trực tiếp phần tử thì mới xét giá trị <b>kế thừa</b> từ phần tử cha.'],
  T(tr('Bậc','Nội dung','Ví dụ',h=True)+tr('1','khai báo có <b>!important</b>','color: red !important')+tr('2','<b>style</b> trong thẻ','style="color:purple"')+tr('3','<b>trọng số</b> lớn hơn','#b (100) &gt; .a (10) &gt; p (1)')+tr('4','hoà → <b>viết sau</b> thắng','h1{…} h1{…}')+tr('5','không có quy tắc → <b>kế thừa</b>','body{color:blue}')),'Thứ bậc từ cao xuống thấp','',
  'Ghi nhớ: <b>!important &gt; style trong thẻ &gt; trọng số &gt; thứ tự &gt; kế thừa</b>.',fs=21))
+S+=web_cmds(c,B,'w4')
 S.append(SELF(c,B+' · 4','Tự kiểm tra 1: tính trọng số',"Phần tử p có id=\"b\", class=\"a\". Màu chữ cuối cùng?",C1.replace('}','}\n'),P('p = 1; .a = 10; #b = 100.','<b>#b lớn nhất</b> → chữ <b>%s</b>.'%r1),22))
 S.append(SELF(c,B+' · 4','Tự kiểm tra 2: lớp giả',"Khi trỏ chuột lên liên kết (a trong nav trong .menu), màu chữ?",C2.replace('}','}\n'),P('a:hover = 11; .menu a = 11; nav a:hover = 12.','<b>Đỏ</b> thắng (12).'),20))
 S.append(SELF(c,B+' · 4','Tự kiểm tra 3: cùng trọng số','Hai quy tắc <code>h1{color:red}</code> rồi <code>h1{color:blue}</code>. Màu h1?','h1{color:red}\nh1{color:blue}',P('Cùng trọng số (1) → quy tắc <b>sau</b> thắng: <b>xanh dương</b>.'),22))
