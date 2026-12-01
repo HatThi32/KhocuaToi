@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p11';B='CSS 5A'
+c='q_w5a';B='CSS 5A'
 BX='<div class="a">Hộp A</div><div class="b">Hộp B</div>'
 CX='.a{background:#BBDEFB;margin-bottom:30px}.b{background:#C8E6C9;margin-top:20px}'
 r=WCHECK(BX,CX,rects=['.a','.b']);

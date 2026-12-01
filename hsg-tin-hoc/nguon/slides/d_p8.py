@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p7';B='PYTHON 8'
+c='q_p8';B='PYTHON 8'
 def R(code,inp='',fs=22,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 def V(code,inp=''): return RUN(code,inp)
 CB='def can_bang(s):\n    st = []\n    cap = {")": "(", "]": "[", "}": "{"}\n    for c in s:\n        if c in "([{":\n            st.append(c)\n        elif c in cap:\n            if not st or st.pop() != cap[c]:\n                return False\n    return not st'

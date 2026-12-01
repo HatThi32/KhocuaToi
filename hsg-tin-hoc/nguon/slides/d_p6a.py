@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p4';B='PYTHON 6A'
+c='q_p6a';B='PYTHON 6A'
 def R(code,inp='',fs=22,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 def V(code,inp=''): return RUN(code,inp)
 A='a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91, 95, 99, 104, 110, 120]'

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p6';B='PYTHON 7'
+c='q_p7';B='PYTHON 7'
 def R(code,inp='',fs=22,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 def V(code,inp=''): return RUN(code,inp)
 S=[]

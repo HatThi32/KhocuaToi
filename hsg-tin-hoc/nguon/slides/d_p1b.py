@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p7';B='PYTHON 1B'
+c='q_p1b';B='PYTHON 1B'
 R=lambda code,fs=24:RES(OUT(RUN(code),fs),'Kết quả chạy')
 S=[]
 S.append(TITLE('TIN HỌC · PYTHON 1B','TOÁN TỬ VÀ BIỂU THỨC','Toán tử số học, chia nguyên và chia dư (kể cả số âm), luỹ thừa, thứ tự ưu tiên, hàm toán học, so sánh, logic, đoản mạch, phép toán bit.',['//  %','**','ưu tiên','and  or  not','bit']))

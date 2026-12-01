@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p4';B='PYTHON 1C'
+c='q_p1c';B='PYTHON 1C'
 def R(code,inp='',fs=24,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 S=[]
 S.append(TITLE('TIN HỌC · PYTHON 1C','NHẬP, XUẤT DỮ LIỆU<br>VÀ GIẢI BÀI TOÁN ĐƠN GIẢN','input, ép kiểu khi nhập, nhập nhiều giá trị, print nâng cao, f-string, quy trình giải bài, ba loại lỗi và cách đọc thông báo lỗi.',['input','split','f-string','giải bài','gỡ lỗi']))

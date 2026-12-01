@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p3';B='MẠNG 3'
+c='q_m3';B='MẠNG 3'
 def PR(tag,title,code,desc,note='',fs=21,ofs=24):
     o=RUN(code)
     return S2(c,B+' · '+tag,title,card('Ý chính',desc)+CODE(code,fs),RES(OUT(o,ofs),'Kết quả chạy Python thật')+(KEY(note) if note else ''))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p6';B='CSS 3A'
+c='q_w3a';B='CSS 3A'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 3A','CSS CƠ BẢN:<br>NHÚNG, CÚ PHÁP, VĂN BẢN, MÀU','Vai trò của CSS, ba cách nhúng, cú pháp quy tắc, kế thừa và thứ tự cuối cùng, định dạng văn bản, hệ màu và đơn vị.',['CSS','nhúng','kế thừa','văn bản','màu sắc']))
 S.append(goals(c,B,['Nêu <b>vai trò</b> của CSS: tách nội dung và trình bày.','Phân biệt <b>ba cách nhúng</b> CSS; biết cách nào dùng chung nhiều trang.','Viết đúng <b>cú pháp</b> quy tắc CSS.','Giải thích <b>kế thừa</b> và <b>thứ tự cuối cùng</b>.','Dùng thuộc tính <b>văn bản</b> và <b>màu</b> (tên, #RRGGBB, rgb, hsl).'],['Vai trò, nhúng','Cú pháp','Kế thừa, thứ tự','Văn bản','Màu sắc']))

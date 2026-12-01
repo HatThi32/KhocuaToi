@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p3';B='PYTHON 1A'
+c='q_p1a';B='PYTHON 1A'
 S=[]
 S.append(TITLE('TIN HỌC · PYTHON 1A','CHƯƠNG TRÌNH, BIẾN<br>VÀ KIỂU DỮ LIỆU','Chương trình là gì, lệnh print, biến và phép gán, bảng theo dõi giá trị, kiểu dữ liệu int – float – str – bool, ép kiểu, đổi cơ số.',['print','biến','phép gán','kiểu dữ liệu','ép kiểu']))
 S.append(goals(c,B,['Giải thích <b>chương trình</b> chạy từ trên xuống, từng lệnh một.','Dùng <b>print</b> đúng cách; phân biệt <b>chuỗi</b> và <b>số</b>.','Hiểu <b>biến</b> là gì; dùng <b>bảng theo dõi</b> để tính kết quả phép gán.','Phân biệt <b>int, float, str, bool</b> và nói được <b>kiểu của kết quả</b>.','<b>Ép kiểu</b> đúng; biết <b>khi nào gây lỗi</b>.','Đổi số giữa các <b>hệ cơ số</b> bằng bin, hex, int.'],['Chương trình và print','Biến và phép gán','Kiểu dữ liệu','Ép kiểu, bool','Hệ cơ số, bài tập HSG']))

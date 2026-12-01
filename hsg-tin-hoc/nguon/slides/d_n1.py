@@ -2,7 +2,7 @@
 exec(open('lib5.py',encoding='utf-8').read())
 _card=card
 def card(t,*a): return _card(t,''.join(a))
-c='p10';B='NGHỀ 1'
+c='q_n1';B='NGHỀ 1'
 S=[]
 S.append(TITLE('TIN HỌC · NGHỀ 1','NGHỀ NGHIỆP TRONG<br>NGÀNH CNTT','Các nhóm nghề: quản trị mạng, quản trị CSDL, phát triển phần mềm, front-end – back-end, tester, phân tích dữ liệu, kĩ sư AI, an toàn thông tin, sửa chữa – bảo trì, thiết kế đa phương tiện; cách chọn nghề.',['nhóm nghề','quản trị','phát triển','dữ liệu','chọn nghề']))
 S.append(goals(c,B,['Nối <b>công việc ↔ nhóm nghề</b> đúng.','Phân biệt <b>quản trị mạng, quản trị CSDL, quản trị hệ thống, sửa chữa bảo trì</b>.','Phân biệt các vai trong dự án phần mềm: <b>phân tích nghiệp vụ, UI/UX, front-end, back-end, tester</b>.','Nhận biết nghề <b>dữ liệu, AI, an toàn thông tin</b> và nền tảng cần có.','Biết cách <b>chọn nghề</b> và vai trò của chứng chỉ, học tập suốt đời.'],['Nhóm quản trị','Nhóm phát triển','Nhóm dữ liệu – AI – an toàn','Chọn nghề','Tự kiểm tra']))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p4';B='WEB 6A'
+c='q_w6a';B='WEB 6A'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 6A','QUY TRÌNH THIẾT KẾ<br>VÀ XUẤT BẢN WEBSITE','Các bước làm website, cấu trúc thư mục, dùng chung một tệp CSS, kiểm thử, xuất bản và công cụ tạo trang như Google Sites.',['quy trình','thư mục','CSS chung','kiểm thử','xuất bản']))
 S.append(goals(c,B,['Sắp xếp đúng <b>quy trình</b> xây dựng website.','Tổ chức <b>thư mục</b> và dùng <b>một CSS chung</b> cho nhiều trang.','Biết <b>kiểm thử</b> trên nhiều trình duyệt và thiết bị.','Nêu cách <b>xuất bản</b> và công cụ tạo trang (Google Sites).'],['Quy trình','Thư mục, CSS chung','Kiểm thử','Xuất bản']))

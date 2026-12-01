@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p9';B='PYTHON 2B'
+c='q_p2b';B='PYTHON 2B'
 def R(code,inp='',fs=24,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 S=[]
 S.append(TITLE('TIN HỌC · PYTHON 2B','VÒNG LẶP FOR<br>VÀ HÀM RANGE','range với ba tham số, duyệt xâu và danh sách, tích luỹ tổng – đếm – lớn nhất, vòng lặp lồng nhau, break, continue, for-else, bảng theo dõi từng vòng.',['for','range','tích luỹ','lồng nhau','break']))

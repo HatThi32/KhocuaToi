@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p5';B='WEB 2'
+c='q_w2';B='WEB 2'
 FC='form{font-family:sans-serif}label{display:inline-block;min-width:70px}input,select,textarea{margin:3px}'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 2','BIỂU MẪU TRONG HTML','form, action, method GET/POST, input và các kiểu, label for, name – id – value, radio và checkbox, select, textarea, required – readonly – disabled.',['form','input','label','radio','select']))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p3';B='WEB 1C'
+c='q_w1c';B='WEB 1C'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 1C','LIÊN KẾT, HÌNH ẢNH<br>ÂM THANH, VIDEO, IFRAME','Thẻ a và href, đường dẫn tương đối – tuyệt đối, liên kết nội trang #id, target, ảnh với alt, audio, video, source, iframe.',['a href','đường dẫn','img alt','video','iframe']))
 S.append(goals(c,B,['Tạo <b>liên kết</b> bằng thẻ a; chọn đúng <b>đường dẫn tương đối / tuyệt đối</b>.','Dùng <b>#id</b>, <b>target="_blank"</b>, liên kết trên <b>hình ảnh</b>.','Chèn <b>ảnh</b> đúng src, alt, width, height.','Dùng <b>audio, video, source, controls, poster, autoplay</b>.','Nhúng trang khác bằng <b>iframe</b>.'],['Thẻ a','Đường dẫn','Ảnh','Audio, video','iframe, tự kiểm tra']))

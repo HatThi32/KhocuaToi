@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
-c='p4';B='CSDL 2'
+c='q_c2';B='CSDL 2'
 FK="PRAGMA foreign_keys=ON;\n"+DBSETUP('mymusic_hsg').replace('CREATE TABLE nhacsi(idNhacsi INT, tenNhacsi TEXT);','CREATE TABLE nhacsi(idNhacsi INT PRIMARY KEY, tenNhacsi TEXT);').replace('CREATE TABLE bannhac(idBannhac INT, tenBannhac TEXT, idNhacsi INT);','CREATE TABLE bannhac(idBannhac INT PRIMARY KEY, tenBannhac TEXT, idNhacsi INT REFERENCES nhacsi(idNhacsi));')
 def FKR(q):
     return SQLRUN(FK,q)

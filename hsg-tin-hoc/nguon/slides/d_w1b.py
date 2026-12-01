@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p8';B='WEB 1B'
+c='q_w1b';B='WEB 1B'
 TCSS='table{border-collapse:collapse}td,th{border:2px solid #1565C0;padding:5px 12px}th{background:#BBDEFB}'
 T1='<table border="1">\n  <tr><th rowspan="2">Môn</th><th colspan="2">Điểm</th></tr>\n  <tr><th>GK</th><th>CK</th></tr>\n  <tr><td>Tin</td><td>9</td><td>8</td></tr>\n  <tr><td>Toán</td><td>7</td><td>8</td></tr>\n</table>'
 S=[]

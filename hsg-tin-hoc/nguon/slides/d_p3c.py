@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p13';B='PYTHON 3C'
+c='q_p3c';B='PYTHON 3C'
 def R(code,inp='',fs=22,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 def V(code,inp=''): return RUN(code,inp)
 M='m = [[1, 2, 3],\n     [4, 5, 6],\n     [7, 8, 9]]'

@@ -2,7 +2,7 @@
 exec(open('lib5.py',encoding='utf-8').read())
 _card=card
 def card(t,*a): return _card(t,''.join(a))
-c='p7';B='AI 2'
+c='q_a2';B='AI 2'
 def PR(tag,title,code,desc,note='',fs=19,ofs=22):
     o=RUN(code)
     return S2(c,B+' · '+tag,title,card('Ý chính',desc)+CODE(code,fs),RES(OUT(o,ofs),'Kết quả chạy Python thật')+(KEY(note) if note else ''))

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p10';B='CSS 4'
+c='q_w4';B='CSS 4'
 def col(html,css,sel='.t'):
     r=WCHECK(html,css,styles=[(sel,'color')])['styles'][0]
     return {'rgb(255, 0, 0)':'ĐỎ','rgb(0, 0, 255)':'XANH DƯƠNG','rgb(0, 128, 0)':'XANH LÁ','rgb(128, 0, 128)':'TÍM','rgb(255, 165, 0)':'CAM'}.get(r,r)

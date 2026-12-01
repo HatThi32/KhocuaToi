@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
-c='p6';B='CSDL 5'
+c='q_c5';B='CSDL 5'
 S=[]
 S.append(TITLE('TIN HỌC · CƠ SỞ DỮ LIỆU 5','AN TOÀN, BẢO MẬT<br>VÀ PHÂN QUYỀN CSDL','Bảo mật và an toàn dữ liệu, nguyên tắc quyền tối thiểu, nhóm người dùng, GRANT và REVOKE, sao lưu – phục hồi, các mối nguy và cách phòng tránh.',['bảo mật','an toàn','GRANT','REVOKE','sao lưu']))
 S.append(goals(c,B,['Phân biệt <b>bảo mật</b> và <b>đảm bảo an toàn</b> dữ liệu.','Áp dụng <b>nguyên tắc quyền tối thiểu</b> để thiết kế phân quyền.','Viết đúng <b>GRANT</b> và <b>REVOKE</b> (nhóm lệnh DCL).','Nêu các biện pháp: <b>xác thực, phân quyền, mã hoá, sao lưu, ghi nhật kí</b>.','Nhận biết các <b>mối nguy</b> và biện pháp phòng tránh.'],['Bảo mật và an toàn','Phân quyền','GRANT, REVOKE','Thiết kế quyền','Biện pháp bảo vệ']))

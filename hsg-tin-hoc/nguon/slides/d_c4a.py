@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
-c='p9';B='SQL 4A'
+c='q_c4a';B='SQL 4A'
 def Q(tag,title,q,desc,note,db='thuexe',fs=20,ofs=20,ch='Ý chính'):
     o=SQLRUN(DBSETUP(db),q)
     return S2(c,B+' · '+tag,title,card(ch,P(*desc.split('<br>')))+CODE(PRETTY(q),fs),RES(OUT(o,ofs),'Kết quả chạy SQL')+(KEY(note) if note else ''))

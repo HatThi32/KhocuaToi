@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p12';B='CSS 5B'
+c='q_w5b';B='CSS 5B'
 IT='<div class="f"><div class="i">1</div><div class="i">2</div><div class="i">3</div></div>'
 IC='.f{border:2px dashed #1565C0;padding:4px;height:110px}.i{background:#BBDEFB;border:2px solid #1565C0;padding:6px 14px;font-weight:bold}'
 def FX(extra,h=140): return BROWSER(IT,IC+'.f{'+extra+'}',h=h)

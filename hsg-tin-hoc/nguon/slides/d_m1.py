@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p11';B='MẠNG 1'
+c='q_m1';B='MẠNG 1'
 def NET(items,h=250,w=520):
     # items: list of (x,y,w,h,text,fill,stroke); lines: ('L',x1,y1,x2,y2)
     out=''

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p12';B='MẠNG 2'
+c='q_m2';B='MẠNG 2'
 S=[]
 S.append(TITLE('TIN HỌC · MẠNG 2','GIAO THỨC VÀ<br>DỊCH VỤ MẠNG','Giao thức là gì, mô hình gói tin, IP – TCP – UDP, DNS, HTTP/HTTPS, thư điện tử SMTP – POP3 – IMAP, FTP, ping – ICMP, thứ tự các bước khi truy cập một trang web.',['IP – TCP','DNS','HTTP','SMTP – POP3','ICMP']))
 S.append(goals(c,B,['Hiểu <b>giao thức</b> là gì và vì sao cần chuẩn chung.','Giải thích <b>gói tin</b>, vai trò <b>IP</b> và <b>TCP</b>.','Nêu chức năng của <b>DNS, HTTP/HTTPS, SMTP, POP3/IMAP, FTP, ICMP (ping)</b>.','Xếp đúng <b>thứ tự các bước</b> khi gõ URL.','Phân biệt <b>địa chỉ MAC</b> và <b>địa chỉ IP</b>; địa chỉ thư điện tử.'],['Giao thức, gói tin','IP, TCP','Dịch vụ: DNS, HTTP, thư','ping, ICMP','Thứ tự các bước']))

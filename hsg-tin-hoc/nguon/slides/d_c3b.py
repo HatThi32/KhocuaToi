@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
-c='p8';B='SQL 3B'
+c='q_c3b';B='SQL 3B'
 DB='thuexe'
 def Q(tag,title,q,desc,note,db=DB,fs=22,ofs=22,ch='Ý chính'):
     o=SQLRUN(DBSETUP(db),q)

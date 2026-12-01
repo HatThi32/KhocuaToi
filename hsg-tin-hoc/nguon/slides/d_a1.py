@@ -2,7 +2,7 @@
 exec(open('lib5.py',encoding='utf-8').read())
 _card=card
 def card(t,*a): return _card(t,''.join(a))
-c='p6';B='AI 1'
+c='q_a1';B='AI 1'
 S=[]
 S.append(TITLE('TIN HỌC · AI 1','TRÍ TUỆ NHÂN TẠO:<br>KHÁI NIỆM, ỨNG DỤNG, ĐẠO ĐỨC','AI là gì và không là gì; bốn khả năng đặc trưng; AI hẹp – AI tổng quát; AI tạo sinh; ứng dụng theo lĩnh vực; thiên lệch dữ liệu, ảo giác, quyền riêng tư và trách nhiệm.',['AI','4 khả năng','AI hẹp','AI tạo sinh','đạo đức']))
 S.append(goals(c,B,['Phân biệt <b>AI</b> với <b>tự động hoá</b> thông thường.','Nhận ra <b>4 khả năng</b>: học, suy luận, nhận thức, hiểu ngôn ngữ (và giải quyết vấn đề).','Phân biệt <b>AI hẹp</b>, <b>AI tổng quát</b>, <b>AI tạo sinh</b>.','Nêu ứng dụng AI theo lĩnh vực: y tế, giáo dục, tài chính, giao thông…','Nhận diện rủi ro: <b>thiên lệch, ảo giác, quyền riêng tư, việc làm</b>.'],['AI và tự động hoá','Đặc trưng của AI','Các loại AI','Ứng dụng','Đạo đức và cảnh báo']))

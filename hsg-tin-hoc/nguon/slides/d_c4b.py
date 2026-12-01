@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
-c='p10';B='SQL 4B'
+c='q_c4b';B='SQL 4B'
 def Q(tag,title,q,desc,note,db='quanly_diem',fs=20,ofs=20,ch='Ý chính'):
     o=SQLRUN(DBSETUP(db),q)
     return S2(c,B+' · '+tag,title,card(ch,P(*desc.split('<br>')))+CODE(PRETTY(q),fs),RES(OUT(o,ofs),'Kết quả chạy SQL')+(KEY(note) if note else ''))

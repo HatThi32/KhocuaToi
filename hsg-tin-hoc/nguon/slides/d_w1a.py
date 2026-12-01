@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p7';B='WEB 1A'
+c='q_w1a';B='WEB 1A'
 def svgbox(h,b,lab=None,w=520):
     s='<svg viewBox="0 0 %d %d" style="width:100%%"><g font-family="sans-serif" font-weight="800">%s</g></svg>'%(w,h,b)
     return RES(s,lab) if lab else s

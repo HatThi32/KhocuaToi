@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib5.py',encoding='utf-8').read())
-c='p8';B='PYTHON 2A'
+c='q_p2a';B='PYTHON 2A'
 def R(code,inp='',fs=24,lab='Kết quả chạy'): return RES(OUT(RUN(code,inp),fs),lab)
 def rect(x,y,w,h,t,f='#BBDEFB',s='#1565C0',fs=20): return '<rect x="%d" y="%d" width="%d" height="%d" rx="8" fill="%s" stroke="%s" stroke-width="3"/><text x="%d" y="%d" text-anchor="middle" font-size="%d" font-weight="800" fill="#0B2545" font-family="sans-serif">%s</text>'%(x,y,w,h,f,s,x+w//2,y+h//2+7,fs,t)
 def dia(x,y,w,h,t,fs=20): return '<polygon points="%d,%d %d,%d %d,%d %d,%d" fill="#FFF9C4" stroke="#F9A825" stroke-width="3"/><text x="%d" y="%d" text-anchor="middle" font-size="%d" font-weight="800" fill="#0B2545" font-family="sans-serif">%s</text>'%(x+w//2,y,x+w,y+h//2,x+w//2,y+h,x,y+h//2,x+w//2,y+h//2+7,fs,t)

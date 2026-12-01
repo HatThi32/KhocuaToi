@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
-c='p9';B='CSS 3B'
+c='q_w3b';B='CSS 3B'
 DOC='<div id="menu" class="box">\n <h2>Tin tức</h2>\n <p class="note">Ghi chú 1</p>\n <p>Đoạn 2 <em>nhấn</em></p>\n <ul>\n  <li><a href="a.html">A</a></li>\n  <li class="note"><a href="b.html">B</a></li>\n </ul>\n</div>\n<p>Đoạn ngoài</p>'
 DOCH='<div id="menu" class="box"><h2>Tin tức</h2><p class="note">Ghi chú 1</p><p>Đoạn 2 <em>nhấn</em></p><ul><li><a href="a.html">A</a></li><li class="note"><a href="b.html">B</a></li></ul></div><p>Đoạn ngoài</p>'
 SELS=['p','.note','#menu','div p','div > p','li a','p em','h2 + p','h2 ~ p','p, h2','li:nth-child(2)','a[href]']
