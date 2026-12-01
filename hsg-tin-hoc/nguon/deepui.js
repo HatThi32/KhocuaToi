@@ -9,8 +9,8 @@ function noteAfter(q,ok){if(QUIZMODE)return;const seen={};q.tags.forEach(t=>{con
 function examGroups(){const m={};EX.qs.forEach(q=>{const ok=q.type==='mcq'?mcqOk(q,EX.st[q.id]):tfCount(q,EX.st[q.id])>=3;new Set(q.tags.map(gidOf)).forEach(g=>{const x=m[g]=m[g]||{g,n:0,w:0};x.n++;if(!ok)x.w++})});return Object.values(m).filter(x=>x.w>0&&hasLesson(x.g)).sort((a,b)=>b.w-a.w||(b.w/b.n)-(a.w/a.n))}
 function groupAcc(g){let n=0,c=0;gtags(g).forEach(t=>{const s=tagStat(t);if(s.n){n+=s.n;c+=s.c}});return n?Math.round(100*c/n):null}
 function drillGroup(g){const tg=gtags(g);const own=Q.filter(q=>q.tags.some(t=>tg.indexOf(t)>=0)&&!q.ext&&q.type!=='open');const w=own.filter(q=>STAT.wrong.indexOf(q.id)>=0);const r=own.filter(q=>STAT.wrong.indexOf(q.id)<0).sort((a,b)=>a.level-b.level);return shuffle(w,Math.random).concat(shuffle(r.slice(0,12),Math.random)).slice(0,5).map(q=>q.id)}
-function openLesson(g,from,ex){LSN={g,from:from||'review',page:0,quiz:null,saved:false,ex:ex||null};draw();window.scrollTo(0,0)}
-function closeLesson(){LSN=null;draw();window.scrollTo(0,0)}
+function openLesson(g,from,ex){if(!LSN)keepY();LSN={g,from:from||'review',page:0,quiz:null,saved:false,ex:ex||null};draw();window.scrollTo(0,0)}
+function closeLesson(){LSN=null;draw();restY()}
 function levelOf(c,n){const r=n?c/n:0;return r>=.75?{k:'good',t:'Đã hiểu'}:r>=.5?{k:'mid',t:'Hiểu một phần'}:{k:'weak',t:'Chưa vững'}}
 function figEl(k){const d=h('div',{class:'figbox'});d.innerHTML=FIGS[k]||(typeof UFIGS!=='undefined'&&UFIGS[k])||'';return d}
 function lessonPages(g){const D=DEEP[g],p=[];if(D){p.push({k:'intro'});D.steps.forEach(s=>p.push({k:'step',s}));p.push({k:'traps'})}else p.push({k:'compact'});p.push({k:'quiz'});p.push({k:'done'});return p}

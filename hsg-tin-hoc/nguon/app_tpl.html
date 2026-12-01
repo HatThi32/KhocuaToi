@@ -166,8 +166,8 @@ function explainBlock(q,st,o){
   const tg=q.tags.find(t=>LESSONS[t]);
   if(tg)box.append(h('details',null,h('summary',{text:'Ôn nhanh kiến thức: '+tagName(tg)}),lessonBody(tg)));
   const uid=unitOfQ(q);const row=h('div',{class:'row',style:'margin-top:8px;gap:8px'});
-  if(uid)row.append(h('button',{class:'btn sec sm',type:'button',text:'Ôn lại Bài '+NO(uid)+'. '+UNITS.u[uid].t,onclick:()=>openUnit(uid)}));
-  const g=q.tags[0];row.append(h('button',{class:'btn sm',type:'button',text:'Luyện 5 câu cùng dạng',onclick:()=>{startPractice(drillIds(g),view);go('prac')}}));
+  if(uid)row.append(h('button',{class:'btn sec sm',type:'button',text:'Ôn lại Bài '+NO(uid)+'. '+UNITS.u[uid].t,onclick:()=>{keepY();openUnit(uid)}}));
+  const g=q.tags[0];row.append(h('button',{class:'btn sm',type:'button',text:'Luyện 5 câu cùng dạng',onclick:()=>{keepY();const b=view;startPractice(drillIds(g),b);go('prac')}}));
   box.append(row)}
  return box}
 /* Vẽ một câu. st: trạng thái người làm; reveal: hiện đáp án; onChange: gọi khi chọn */
@@ -212,6 +212,7 @@ const app=document.getElementById('app');
 let view=LS.get('hsg.view','exam');if(['exam','learn','prac','stat','review','bank'].indexOf(view)<0)view='exam';
 const NAV=[['exam','Đề thi thử'],['learn','Học theo chủ đề'],['prac','Luyện theo chủ đề'],['stat','Sổ lỗi & tiến độ'],['review','Ôn tập theo lỗi sai'],['bank','Ngân hàng']];
 let EX=null,PR=null,BK={topic:'all',type:'all',level:'all',s:''};
+let RETY=null;const keepY=()=>{RETY=window.scrollY};const restY=()=>{if(RETY!=null){const y=RETY;RETY=null;[0,120,400].forEach(d=>setTimeout(()=>window.scrollTo(0,y),d))}else window.scrollTo(0,0)};
 function go(v){LSN=null;UNI=null;view=v;LS.set('hsg.view',v);draw();window.scrollTo(0,0)}
 function draw(){
  const y=window.scrollY;
@@ -381,7 +382,7 @@ function examResult(){
  return res}
 /* ---------- LUYỆN THEO CHỦ ĐỀ ---------- */
 let PF=LS.get('hsg.pf',{topics:['web','python'],level:'all',type:'all'});
-function endPr(){const b=PR&&PR.back;PR=null;if(b){view=b;LS.set('hsg.view',b)}draw();window.scrollTo(0,0)}
+function endPr(){const b=PR&&PR.back;PR=null;if(b){view=b;LS.set('hsg.view',b)}draw();restY()}
 function startPractice(ids,back){CURF=FMT.dn;const list=ids?ids.map(i=>BYID[i]).filter(Boolean):shuffle(Q.filter(q=>PF.topics.indexOf(q.topic)>=0&&(PF.level==='all'||q.level===+PF.level)&&(PF.type==='all'||q.type===PF.type)),Math.random);PR={qs:list,i:0,st:{},ok:0,n:0,counted:{},back:back||null}}
 function vPrac(){
  if(!PR)return pracHome();
