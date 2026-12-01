@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -201,6 +207,17 @@ UPDATE LuotThue SET SoGio = SoGio + 1
 WHERE MaLuot = 1;</pre><div class="res"><span class="lab">Tổng giờ sau khi quên WHERE (trước: 42)</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">tong_sau
 --------
 54      </pre></div><div class="key">Quên WHERE là lỗi nguy hiểm nhất khi sửa dữ liệu: dễ <b>hỏng toàn bộ bảng</b>.</div></div></div></section>
+
+<section class="s q_c2"><div class="hd"><span class="k">CSDL 2 · Lệnh 1</span><h1>Lệnh: INSERT, UPDATE, DELETE</h1></div>
+<div class="bd g2"><div class="col"><div class="cmdb">Thêm, sửa, xóa dữ liệu</div><div class="syn" style="font-size:calc(25px*var(--z,1))"><span class="sx-t">INSERT INTO</span> <span class="sx-a">bảng</span> <span class="sx-t">VALUES</span> (<span class="sx-a">v1</span>, <span class="sx-a">v2</span>);
+<span class="sx-t">UPDATE</span> <span class="sx-a">bảng</span> <span class="sx-t">SET</span> <span class="sx-a">cột</span> = <span class="sx-a">giá_trị</span> <span class="sx-t">WHERE</span> <span class="sx-a">đk</span>;
+<span class="sx-t">DELETE FROM</span> <span class="sx-a">bảng</span> <span class="sx-t">WHERE</span> <span class="sx-a">đk</span>;</div><div class="atl"><p class="atn" style="font-size:calc(20px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">INSERT INTO</b>: thêm một dòng; giá trị đúng thứ tự cột.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">UPDATE … SET</b>: sửa giá trị cột của các dòng thỏa WHERE.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">DELETE FROM</b>: xóa các dòng thỏa WHERE.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">QUAN TRỌNG</b>: thiếu WHERE thì UPDATE/DELETE tác động LÊN MỌI DÒNG!</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(19px*var(--z,1))">UPDATE MonHoc SET TenMon = 'Tin học'
+WHERE MaMon = 'TIN';
+SELECT * FROM MonHoc;</pre></div><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaMon | TenMon 
+------+--------
+TIN   | Tin học
+TOA   | Toán   
+VAN   | Văn    </pre></div><div class="key">Luôn có <b>WHERE</b> khi UPDATE / DELETE.</div></div></div></section>
 
 <section class="s q_c2"><div class="hd"><span class="k">CSDL 2 · 6</span><h1>Tự kiểm tra: khoá chính, khoá ngoài</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Bảng LuotThue(MaLuot, MaKT, MaPT, Tram, SoGio, NgayThue) tham chiếu KhachThue, PhuongTien. Chỉ ra khoá chính, khoá ngoài.</p></div></div><div class="col"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px">Khoá chính: <b>MaLuot</b>.</p><p style="margin:0 0 8px">Khoá ngoài: <b>MaKT</b> (→ KhachThue) và <b>MaPT</b> (→ PhuongTien).</p></div></div></div></section>

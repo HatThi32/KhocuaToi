@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
+exec(open('cmd_sql.py',encoding='utf-8').read())
 c='q_c3b';B='SQL 3B'
 DB='thuexe'
 def Q(tag,title,q,desc,note,db=DB,fs=22,ofs=22,ch='Ý chính'):
@@ -24,6 +25,7 @@ S.append(Q('4','Mẫu: lớp có từ 2 học sinh sinh năm 2008',"SELECT Lop, 
 S.append(Q('4','Mẫu: điểm trung bình môn Tin theo lớp (JOIN)',"SELECT h.Lop, AVG(k.Diem) AS DiemTB FROM KetQua k JOIN HocSinh h ON k.MaHS = h.MaHS WHERE k.MaMon = 'TIN' AND k.NamHoc = '2024-2025' GROUP BY h.Lop HAVING AVG(k.Diem) >= 8",'“Các lớp có điểm trung bình môn Tin năm học 2024-2025 từ 8,0 trở lên”.<br>Điểm ở KetQua, lớp ở HocSinh → <b>JOIN</b>.','Gồm cả ba tầng: JOIN, WHERE, GROUP BY + HAVING.',db='quanly_diem',fs=16,ch='Mẫu nâng cao'))
 S.append(Q('4','Mẫu: sách được ít nhất 2 độc giả KHÁC NHAU mượn',"SELECT MaSach, COUNT(DISTINCT MaDG) AS SoDG FROM MuonSach GROUP BY MaSach HAVING COUNT(DISTINCT MaDG) >= 2",'“<b>khác nhau</b>” → <b>COUNT(DISTINCT MaDG)</b>; S002 được mượn 5 lần nhưng bởi mấy người? Xem kết quả.','COUNT(*) đếm lượt mượn, COUNT(DISTINCT) đếm người.',db='thuvien',fs=17,ch='Đếm khác nhau theo nhóm'))
 S.append(Q('4','Mẫu: tổng số ngày mượn từ 10 trở lên',"SELECT MaDG, SUM(SoNgay) AS TongNgay FROM MuonSach GROUP BY MaDG HAVING SUM(SoNgay) >= 10 ORDER BY TongNgay DESC",'“Các độc giả có TỔNG số ngày mượn từ 10 ngày trở lên, sắp giảm dần theo TongNgay”.','Mẫu “tổng từ … trở lên” = <b>SUM … HAVING … &gt;=</b>.',db='thuvien',fs=17,ch='Tổng theo nhóm'))
+S+=sql_cmds(c,B,'c3b')
 S.append(SELF(c,B+' · 5','Tự kiểm tra 1: WHERE hay HAVING?','Mỗi điều kiện đặt ở WHERE hay HAVING? (a) trạm = DN01; (b) tổng giờ ≥ 6; (c) năm 2026; (d) số lượt ≥ 3.','',P('(a) <b>WHERE</b>: điều kiện của từng lượt.','(b) <b>HAVING</b>: trên SUM.','(c) <b>WHERE</b>: điều kiện của từng lượt.','(d) <b>HAVING</b>: trên COUNT.'),22))
 S.append(SELF(c,B+' · 5','Tự kiểm tra 2: dự đoán kết quả','Không chạy máy, dự đoán kết quả rồi đối chiếu.',"SELECT MaKT, COUNT(*) AS n\nFROM LuotThue\nGROUP BY MaKT\nHAVING COUNT(*) >= 2\nORDER BY n DESC, MaKT;",P('Số lượt: K001 = 4; K002 = 3; K003 = 2; K004 = 2; K005 = 1 (loại).','Chạy thật:'+OUT(RESQ(DB,'SELECT MaKT, COUNT(*) AS n FROM LuotThue GROUP BY MaKT HAVING COUNT(*) >= 2 ORDER BY n DESC, MaKT'),20)),20))
 S.append(SELF(c,B+' · 5','Tự kiểm tra (HSG): đúng hay sai?','(a) WHERE dùng được SUM. (b) HAVING chạy sau GROUP BY. (c) Cột trong SELECT có thể là cột bất kì khi GROUP BY. (d) ORDER BY dùng được bí danh. (e) “từ 3 trở lên” là &gt; 3.','',P('(a) <b>Sai</b>: dùng HAVING.','(b) <b>Đúng</b>.','(c) <b>Sai</b>: phải thuộc GROUP BY hoặc nằm trong hàm tổng hợp.','(d) <b>Đúng</b>.','(e) <b>Sai</b>: là <b>&gt;= 3</b>.'),20))

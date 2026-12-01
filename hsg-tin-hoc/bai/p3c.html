@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -325,6 +331,16 @@ for r in f:
     print(*r)</pre><div class="res"><span class="lab">Bảng f và đáp án</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">1 4 5
 2 9 10
 6 11 12</pre></div><div class="key">Đường đi tốt nhất: 1 → 3 → 5 → 2 → 1 = <b>12</b>.</div></div></div></section>
+
+<section class="s q_p3c"><div class="hd"><span class="k">PYTHON 3C · Lệnh 1</span><h1>Lệnh: ma trận (list lồng)</h1></div>
+<div class="bd g2"><div class="col"><div class="cmdb">Danh sách hai chiều</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-a">m</span> = [[<span class="sx-v">1</span>, <span class="sx-v">2</span>], [<span class="sx-v">3</span>, <span class="sx-v">4</span>]]   <span class="sx-a">m</span>[<span class="sx-a">i</span>][<span class="sx-a">j</span>]
+[<span class="sx-t">0</span> <span class="sx-t">for</span> _ <span class="sx-t">in</span> <span class="sx-t">range</span>(<span class="sx-a">cột</span>)] <span class="sx-t">for</span> _ <span class="sx-t">in</span> <span class="sx-t">range</span>(<span class="sx-a">hàng</span>)</div><div class="atl"><p class="atn" style="font-size:calc(21px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">m[i][j]</b>: phần tử hàng i, cột j (đều bắt đầu từ 0).</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">len(m)</b>: số hàng; len(m[0]) là số cột.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">Khởi tạo</b>: dùng list comprehension; KHÔNG dùng <code>[[0]*3]*3</code> (các hàng trỏ cùng một list).</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[0] * 3 for _ in range(2)]
+m[1][2] = 5
+print(m, len(m), len(m[0]))
+for row in m:
+    print(row)</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[[0, 0, 0], [0, 0, 5]] 2 3
+[0, 0, 0]
+[0, 0, 5]</pre></div><div class="key"><b>[[0]*3]*3</b> làm 3 hàng <b>dùng chung</b> một list.</div></div></div></section>
 
 <section class="s q_p3c"><div class="hd"><span class="k">PYTHON 3C · 5</span><h1>Tự kiểm tra: bẫy khởi tạo</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Chương trình in ra gì?</p><pre class="code" style="font-size:calc(21px*var(--z,1))">a = [[0] * 3] * 3

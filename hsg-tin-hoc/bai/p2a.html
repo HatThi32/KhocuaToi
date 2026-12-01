@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -351,6 +357,20 @@ print(lon, max(a, b, c))</pre><div class="res"><span class="lab">Kết quả (4 
 
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · 4</span><h1>Lỗi thường gặp với rẽ nhánh</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lỗi</th><th>Ví dụ sai</th><th>Cách sửa</th></tr><tr><td>Dùng <b>=</b> thay <b>==</b></td><td><code>if x = 5:</code> (SyntaxError)</td><td><code>if x == 5:</code></td></tr><tr><td>Thiếu dấu <b>:</b></td><td><code>if x &gt; 0</code></td><td><code>if x &gt; 0:</code></td></tr><tr><td>Sai thụt lề</td><td>lệnh của if không thụt vào</td><td>thụt 4 dấu cách</td></tr><tr><td>So sánh xâu với số</td><td><code>x = input(); if x &gt; 5</code> (TypeError)</td><td><code>if int(x) &gt; 5</code></td></tr><tr><td><code>x == 3 or 5</code></td><td>luôn đúng</td><td><code>x == 3 or x == 5</code> hoặc <code>x in (3, 5)</code></td></tr><tr><td>Sai thứ tự elif</td><td>điều kiện rộng đặt trước</td><td>đặt điều kiện hẹp trước</td></tr></table><div class="key">Chạy thử <b>mọi nhánh</b>: mỗi nhánh một bộ dữ liệu, kể cả các giá trị <b>biên</b> (bằng đúng mốc).</div></div></div></section>
+
+<section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · Lệnh 1</span><h1>Lệnh: if – elif – else</h1></div>
+<div class="bd g2"><div class="col"><div class="cmdb">Rẽ nhánh theo điều kiện</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-t">if</span> <span class="sx-a">điều_kiện_1</span>:
+    <span class="sx-v">khối lệnh 1</span>
+<span class="sx-t">elif</span> <span class="sx-a">điều_kiện_2</span>:
+    <span class="sx-v">khối lệnh 2</span>
+<span class="sx-t">else</span>:
+    <span class="sx-v">khối lệnh còn lại</span></div><div class="atl"><p class="atn" style="font-size:calc(21px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">if</b>: kiểm tra đầu tiên; dòng kết thúc bằng dấu hai chấm <b>:</b>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">elif</b>: kiểm tra tiếp nếu các điều kiện trước SAI; có thể có nhiều elif.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">else</b>: chạy khi mọi điều kiện đều sai; không có điều kiện.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">Thụt lề</b>: khối lệnh phải thụt vào cùng số khoảng trắng (thường 4).</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">Chỉ một nhánh</b>: chỉ MỘT khối trong chuỗi if/elif/else được chạy.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(20px*var(--z,1))">d = 7.5
+if d &gt;= 8:
+    print("Giỏi")
+elif d &gt;= 6.5:
+    print("Khá")
+else:
+    print("Cần cố gắng")</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Khá</pre></div><div class="key">Thiếu dấu <b>:</b> hoặc thụt lề sai → <b>lỗi cú pháp</b>.</div></div></div></section>
 
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · 4</span><h1>Tự kiểm tra: if – if và if – elif</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Chương trình in ra gì với x = 6? Với x = 12?</p><pre class="code" style="font-size:calc(19px*var(--z,1))">x = int(input())

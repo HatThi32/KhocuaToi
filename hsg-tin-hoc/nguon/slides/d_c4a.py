@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib7.py',encoding='utf-8').read())
+exec(open('cmd_sql.py',encoding='utf-8').read())
 c='q_c4a';B='SQL 4A'
 def Q(tag,title,q,desc,note,db='thuexe',fs=20,ofs=20,ch='Ý chính'):
     o=SQLRUN(DBSETUP(db),q)
@@ -21,6 +22,7 @@ S.append(Q('2','JOIN trên thuexe: ba bảng, nhiều điều kiện',"SELECT k.
 S.append(TB(c,B+' · 3','INNER JOIN và LEFT JOIN',['','INNER JOIN','LEFT JOIN'],[['<b>Giữ dòng nào?</b>','chỉ dòng có <b>cặp khớp</b> ở cả hai bảng','<b>mọi dòng bảng trái</b>; không khớp thì cột bên phải là <b>NULL</b>'],['<b>Dùng khi</b>','chỉ quan tâm dữ liệu có liên kết','cần liệt kê cả đối tượng <b>chưa có</b> liên kết (khách chưa thuê)'],['<b>Ví dụ</b>','khách đã có lượt thuê','khách chưa từng thuê']],note=KEY('Tìm đối tượng “<b>chưa từng</b> …” → <b>LEFT JOIN … WHERE cột_bên_phải IS NULL</b>.')))
 S.append(Q('3','LEFT JOIN: khách chưa từng thuê','SELECT k.MaKT, k.TenKT FROM KhachThue k LEFT JOIN LuotThue l ON k.MaKT = l.MaKT WHERE l.MaLuot IS NULL','K006 (Khoa) không có lượt thuê nào: LEFT JOIN giữ lại dòng của Khoa, các cột của LuotThue là NULL, rồi lọc <b>IS NULL</b>.','INNER JOIN sẽ <b>làm mất</b> khách này.',fs=18,ch='Mẫu “chưa từng”'))
 S.append(LT(c,B+' · 3','Lỗi kinh điển: JOIN thiếu điều kiện ON','Thiếu <b>ON</b> (hoặc nối sai cột) → mỗi dòng bảng 1 ghép <b>với mọi dòng</b> bảng 2.',['KhachThue 6 dòng × LuotThue 12 dòng = <b>72</b> dòng vô nghĩa.'],None,'',(RES(OUT(SQLRUN(DBSETUP('thuexe'),'SELECT COUNT(*) AS so_dong FROM KhachThue CROSS JOIN LuotThue'),26),'Số dòng khi không có điều kiện nối')+CODE('SELECT COUNT(*) FROM KhachThue\nCROSS JOIN LuotThue;       -- 72\n\nSELECT COUNT(*) FROM KhachThue k\nJOIN LuotThue l ON k.MaKT = l.MaKT; -- 12',19)+KEY('Số dòng sau JOIN <b>vượt xa</b> dự kiến → kiểm tra lại <b>ON</b>.')),None,fs=20,dnt='Tích Descartes'))
+S+=sql_cmds(c,B,'c4a')
 S.append(SELF(c,B+' · 4','Tự kiểm tra 1: viết điều kiện nối','Viết câu liệt kê tên bản nhạc và tên nhạc sĩ của bản nhạc đó.','',P('<code>SELECT b.tenBannhac, n.tenNhacsi FROM bannhac b JOIN nhacsi n ON b.idNhacsi = n.idNhacsi;</code>','Điều kiện nối: <b>khoá ngoài = khoá chính</b>.'),20))
 S.append(SELF(c,B+' · 4','Tự kiểm tra 2: dự đoán kết quả',"Không chạy máy, dự đoán số dòng kết quả.","SELECT k.TenKT, l.SoGio\nFROM KhachThue k\nJOIN LuotThue l ON k.MaKT = l.MaKT;",P('Mỗi lượt thuê khớp đúng một khách → <b>12</b> dòng (bằng số lượt thuê). Khách K006 không có lượt nên không xuất hiện.','Chạy thật: <b>%s</b> dòng.'%SQL1('SELECT COUNT(*) FROM KhachThue k JOIN LuotThue l ON k.MaKT=l.MaKT',DBSETUP('thuexe'))),20))
 S.append(SELF(c,B+' · 4','Tự kiểm tra (HSG): đúng hay sai?','(a) INNER JOIN giữ dòng không khớp. (b) LEFT JOIN giữ mọi dòng bảng trái. (c) Nối 3 bảng cần 2 điều kiện ON. (d) Thiếu ON cho tích Descartes. (e) Khi có JOIN, cột trùng tên phải viết kèm bí danh.','',P('(a) <b>Sai</b>: chỉ giữ dòng khớp.','(b) <b>Đúng</b>.','(c) <b>Đúng</b>.','(d) <b>Đúng</b>.','(e) <b>Đúng</b>.'),20))

@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -196,6 +202,11 @@ WHERE ten='' OR '1'='1' -- ' AND mk='x'
 -- phần sau dấu -- bị bỏ qua!</pre><div class="res"><span class="lab">Không cần mật khẩu vẫn lấy được dòng admin</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">ten   | mk 
 ------+----
 admin | sec</pre></div><div class="key">Không bao giờ ghép trực tiếp chuỗi người dùng vào SQL.</div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">CSDL 5 · Lệnh 1</span><h1>Lệnh: GRANT và REVOKE</h1></div>
+<div class="bd g2"><div class="col"><div class="cmdb">Phân quyền người dùng</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-t">GRANT</span> <span class="sx-a">quyền</span> <span class="sx-t">ON</span> <span class="sx-a">bảng</span> <span class="sx-t">TO</span> <span class="sx-a">người_dùng</span>;
+<span class="sx-t">REVOKE</span> <span class="sx-a">quyền</span> <span class="sx-t">ON</span> <span class="sx-a">bảng</span> <span class="sx-t">FROM</span> <span class="sx-a">người_dùng</span>;</div><div class="atl"><p class="atn" style="font-size:calc(21px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">GRANT</b>: CẤP quyền (SELECT, INSERT, UPDATE, DELETE, ALL…).</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">REVOKE</b>: THU HỒI quyền đã cấp.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">ON bảng</b>: đối tượng được phân quyền.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">TO / FROM</b>: người dùng nhận / bị thu quyền.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">Nguyên tắc</b>: cấp quyền tối thiểu cần thiết.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(20px*var(--z,1))">GRANT SELECT ON HocSinh TO giaovien;
+REVOKE SELECT ON HocSinh FROM giaovien;</pre></div><div class="key">Nhớ: GRANT … <b>TO</b>; REVOKE … <b>FROM</b>.</div></div></div></section>
 
 <section class="s q_c5"><div class="hd"><span class="k">CSDL 5 · 5</span><h1>Tự kiểm tra 1: bảo mật hay an toàn?</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Xếp mỗi việc vào “bảo mật” hoặc “an toàn dữ liệu”: (a) đặt mật khẩu; (b) sao lưu hằng ngày; (c) GRANT SELECT cho khách; (d) phục hồi sau khi hỏng đĩa.</p></div></div><div class="col"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px">(a) <b>Bảo mật</b>.</p><p style="margin:0 0 8px">(b) <b>An toàn dữ liệu</b>.</p><p style="margin:0 0 8px">(c) <b>Bảo mật</b> (phân quyền).</p><p style="margin:0 0 8px">(d) <b>An toàn dữ liệu</b>.</p></div></div></div></section>

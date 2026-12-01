@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -196,6 +202,22 @@ print(-7 % 3, -8 % 3, -9 % 3)</pre><div class="res"><span class="lab">Kết qu�
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 2</span><h1>Bảng so sánh: chia nguyên của Python và cắt cụt</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Phép tính</th><th>Thương thực</th><th>// (làm tròn xuống)</th><th>int() (cắt cụt)</th><th>%</th></tr><tr><td>7 và 2</td><td>3,5</td><td>3</td><td>3</td><td>1</td></tr><tr><td>−7 và 2</td><td>−3,5</td><td><b>−4</b></td><td>−3</td><td><b>1</b></td></tr><tr><td>7 và −2</td><td>−3,5</td><td><b>−4</b></td><td>−3</td><td><b>−1</b></td></tr><tr><td>−7 và −2</td><td>3,5</td><td>3</td><td>3</td><td>−1</td></tr><tr><td>−7 và 3</td><td>−2,33…</td><td><b>−3</b></td><td>−2</td><td><b>2</b></td></tr></table><div class="warn">Nhiều ngôn ngữ khác (C, Java) cho <code>-7 / 2 = -3</code>, dư <code>-1</code>. <b>Python khác</b>: -7 // 2 = -4, dư 1. Đề thi hay kiểm tra điểm này.</div></div></div></section>
+
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Lệnh 1</span><h1>Lệnh: toán tử số học</h1></div>
+<div class="bd g2"><div class="col"><div class="cmdb">Phép toán với số</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-a">a</span> <span class="sx-t">+</span> <span class="sx-a">b</span>   <span class="sx-t">-</span>   <span class="sx-t">*</span>   <span class="sx-t">/</span>   <span class="sx-t">//</span>   <span class="sx-t">%</span>   <span class="sx-t">**</span></div><div class="atl"><p class="atn" style="font-size:calc(21px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">/</b>: chia, luôn cho số thực: <code>7 / 2 = 3.5</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">//</b>: chia lấy phần NGUYÊN (làm tròn xuống): <code>7 // 2 = 3</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">%</b>: chia lấy phần DƯ: <code>7 % 2 = 1</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">**</b>: lũy thừa: <code>2 ** 3 = 8</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">Thứ tự</b>: ** trước; rồi * / // %; rồi + -; ngoặc ( ) ưu tiên nhất.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(20px*var(--z,1))">print(7 / 2, 7 // 2, 7 % 2)
+print(2 ** 10, -7 // 2, -7 % 3)
+print(2 + 3 * 4, (2 + 3) * 4)</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">3.5 3 1
+1024 -4 2
+14 20</pre></div><div class="key"><b>//</b> làm tròn <b>xuống</b> (−7 // 2 = −4); dấu của <b>%</b> theo số chia.</div></div></div></section>
+
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Lệnh 2</span><h1>Lệnh: so sánh và logic</h1></div>
+<div class="bd g2"><div class="col"><div class="cmdb">So sánh và kết hợp điều kiện</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-a">a</span> <span class="sx-t">==</span> <span class="sx-a">b</span>   <span class="sx-t">!=</span>   <span class="sx-t">&lt;</span>   <span class="sx-t">&lt;=</span>   <span class="sx-t">&gt;</span>   <span class="sx-t">&gt;=</span>
+<span class="sx-t">and</span>   <span class="sx-t">or</span>   <span class="sx-t">not</span></div><div class="atl"><p class="atn" style="font-size:calc(21px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">==, !=</b>: bằng, khác nhau (== so sánh, còn = là gán!).</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">&lt;, &lt;=, &gt;, &gt;=</b>: so sánh thứ tự; xâu so sánh theo mã kí tự.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">and</b>: đúng khi CẢ HAI đúng.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">or</b>: đúng khi ÍT NHẤT MỘT đúng.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">not</b>: đảo đúng ↔ sai.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(20px*var(--z,1))">x = 7
+print(x &gt; 5 and x &lt; 10)
+print(x % 2 == 0 or x == 7)
+print(not (x == 7), 1 &lt; x &lt; 10)</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True
+True
+False True</pre></div><div class="key">Python cho phép viết <b>1 &lt; x &lt; 10</b> như toán học.</div></div></div></section>
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 2</span><h1>Tự kiểm tra: tính tay // và %</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Tính không chạy máy: <code>-17 // 5</code>, <code>-17 % 5</code>, <code>17 // -5</code>, <code>17 % -5</code>. Kiểm tra bằng đẳng thức.</p></div></div><div class="col"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px"><b>-17 // 5</b>: -17/5 = -3,4 → làm tròn xuống <b>-4</b>. <b>-17 % 5</b> = -17 − (−4)×5 = <b>3</b>.</p><p style="margin:0 0 8px"><b>17 // -5</b>: 17/(-5) = -3,4 → <b>-4</b>. <b>17 % -5</b> = 17 − (−4)(−5) = 17 − 20 = <b>-3</b>.</p><p style="margin:0 0 8px">Kiểm chứng: (−4)×5 + 3 = −17 ✓.</p><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:24px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">-4 3 -4 -3</pre></div></div></div></div></section>

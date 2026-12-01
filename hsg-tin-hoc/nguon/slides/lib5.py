@@ -60,7 +60,7 @@ def SX(s,kind='html'):
     s=_re.sub(r'\[a:(.*?)\]',r'<span class="sx-a">\1</span>',s)
     s=_re.sub(r'\[v:(.*?)\]',r'<span class="sx-v">\1</span>',s)
     return s
-def CMD(c,tag,title,banner,syntax,attrs,code,view='',key='',kind='html',fs=21,note=''):
+def CMD(c,tag,title,banner,syntax,attrs,code,view='',key='',kind='html',fs=21,note='',lab='Kết quả hiển thị'):
     """Slide một lệnh: banner · khung cú pháp · Thuộc tính (tên: ý nghĩa, ví dụ con) · Ví dụ + kết quả · Cần nhớ."""
     f='font-size:calc(%dpx*var(--z,1))'%fs
     li=''
@@ -73,6 +73,6 @@ def CMD(c,tag,title,banner,syntax,attrs,code,view='',key='',kind='html',fs=21,no
     left+='<div class="atl"><p class="atn" style="%s">Thuộc tính:</p><ul class="atu">%s</ul></div>'%(f,li)
     if note: left+=note
     right=card('Ví dụ',CODE(code,fs-1))
-    if view: right+=RES(view)
+    if view: right+=RES(view,lab)
     if key: right+=KEY(key)
     return S2(c,tag,title,left,right)
