@@ -180,7 +180,7 @@ function renderQ(q,st,o){o=o||{};const reveal=!!o.reveal;const box=h('div');
   const wrap=h('div',{class:'opts'});
   q.options.forEach((t,i)=>{let cls='opt'+((q.mono||q.codeOpts)?' mono':'');
    if(reveal){if(i===q.key)cls+=' ok';else if(st.sel===i)cls+=' bad'}
-   const b=h('button',{class:cls,type:'button','aria-pressed':!reveal&&st.sel===i?'true':'false',disabled:reveal,onclick:()=>{st.sel=i;o.onChange&&o.onChange()}},h('span',{class:'k',text:'ABCD'[i]}),h('span',{class:'t',text:t}));wrap.append(b)});
+   const b=h('button',{class:cls,type:'button','aria-pressed':!reveal&&st.sel===i?'true':'false',disabled:reveal,onclick:()=>{st.sel=i;if(o.instant){st.reveal=true;o.onInstant&&o.onInstant(q,st)}o.onChange&&o.onChange()}},h('span',{class:'k',text:'ABCD'[i]}),h('span',{class:'t',text:t}));wrap.append(b)});
   box.append(wrap);
   if(reveal){const ex=h('div',{class:'expl'});
    ex.append(h('b',{text:st.sel===q.key?'Đúng. ':(st.sel==null?'Chưa chọn. Đáp án đúng là '+'ABCD'[q.key]+'. ':'Chưa đúng. Đáp án là '+'ABCD'[q.key]+'. ')}));
@@ -188,10 +188,10 @@ function renderQ(q,st,o){o=o||{};const reveal=!!o.reveal;const box=h('div');
    if(st.sel!=null&&st.sel!==q.key&&q.optWhy&&q.optWhy[st.sel])ex.append(h('div',null,h('b',{text:'Phương án bạn chọn: '}),q.optWhy[st.sel]));
    box.append(ex)}
  } else if(q.type==='tf'){
-  q.items.forEach((it,i)=>{const v=st.tf&&st.tf[i];let cls='tfi';if(reveal)cls+=(v===it.v?' ok':' bad');
-   const seg=h('div',{class:'seg'},[true,false].map(val=>h('button',{type:'button',disabled:reveal,'aria-pressed':v===val?'true':'false',text:val?'Đúng':'Sai',onclick:()=>{st.tf=st.tf||[];st.tf[i]=val;o.onChange&&o.onChange()}})));
+  q.items.forEach((it,i)=>{const v=st.tf&&st.tf[i];const rv=reveal||(o.instant&&v!=null);let cls='tfi';if(rv)cls+=(v===it.v?' ok':' bad');
+   const seg=h('div',{class:'seg'},[true,false].map(val=>h('button',{type:'button',disabled:rv,'aria-pressed':v===val?'true':'false',text:val?'Đúng':'Sai',onclick:()=>{st.tf=st.tf||[];st.tf[i]=val;if(o.instant&&st.tf.filter(x=>x!=null).length===q.items.length){st.reveal=true;o.onInstant&&o.onInstant(q,st)}o.onChange&&o.onChange()}})));
    const d=h('div',{class:cls},h('div',{class:'tt'},h('b',{text:'abcd'[i]+') '}),it.t),seg);
-   if(reveal)d.append(h('div',{class:'expl'},h('b',{text:(v==null?'Bạn chưa chọn. ':v===it.v?'':'Bạn chọn '+(v?'Đúng':'Sai')+' — chưa đúng. ')+'Đáp án: '+(it.v?'Đúng':'Sai')+'. '}),it.why||''));box.append(d)});
+   if(rv)d.append(h('div',{class:'expl'},h('b',{text:(v==null?'Bạn chưa chọn. ':v===it.v?'':'Bạn chọn '+(v?'Đúng':'Sai')+' — chưa đúng. ')+'Đáp án: '+(it.v?'Đúng':'Sai')+'. '}),it.why||''));box.append(d)});
   if(reveal){const c=tfCount(q,st);box.append(h('div',{class:'note',text:'Đúng '+c+'/'+q.items.length+' ý'+(q.items.length===4?' · theo thang điểm đề: '+dsPoints(c)+' điểm':'')}))}
  } else {
   const a=q.answer;
@@ -304,17 +304,23 @@ function examFor(s,hd,fk){const key=s+'|'+(hd?1:0)+'|'+fk;STAT.exSave=STAT.exSav
 function buildExam(seed,hard,fk){
  const QUOTA=FMT[fk||'dn'].quota;
  const FAM={};const rnd=mulberry(seed*7919+(hard?13:5));const used=new Set();const mc=[];
+ const myKey=seed+'|'+(hard?1:0)+'|'+(fk||'dn');const PREV=[];
+ (STAT.exams||[]).slice(-12).forEach(x=>{if(x.ids)PREV.push(new Set(x.ids))});
+ Object.keys(STAT.exSave||{}).forEach(k=>{if(k!==myKey)PREV.push(new Set(STAT.exSave[k]))});
+ const OV=PREV.map(()=>0);
+ const blocked=q=>PREV.some((p,j)=>p.has(q.id)&&OV[j]>=2);
+ const commit=q=>PREV.forEach((p,j)=>{if(p.has(q.id))OV[j]++});
  const lvKey=q=>hard?-q.level:(q.level===3?1:0);
  QUOTA.forEach(([tp,n])=>{
   const base=Q.filter(q=>q.topic===tp&&q.type==='mcq'&&!q.ext);
   const take=(arr,k)=>{const pool=shuffle(arr,rnd);const out=[];const nh=hard?k:Math.ceil(k*0.3);let hp=0;
    while(out.length<k&&pool.length){const wantHi=hard||hp<nh;let bi=-1,bs=1e9;
-    pool.forEach((q,x)=>{const s=seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
-    const q=pool.splice(bi,1)[0];out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;if(q.level===3)hp++}
+    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
+    const q=pool.splice(bi,1)[0];commit(q);out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;if(q.level===3)hp++}
    return out};
   take(base,n).forEach(q=>{mc.push(q);used.add(q.id)})});
 const tfT=FMT[fk||'dn'].tfT;const tf=[];
- tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);const q=pool[0];if(q){tf.push(q);used.add(q.id)}});
+ tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);pool.sort((x,y)=>(blocked(x)?1:0)-(blocked(y)?1:0));const q=pool[0];if(q){commit(q);tf.push(q);used.add(q.id)}});
  return mc.concat(tf)}
 function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 let tick=null;
@@ -387,13 +393,13 @@ function vPrac(){
  if(q.type!=='open'&&!st.reveal)check.append(h('button',{class:'btn',type:'button',disabled:!canCheck,text:'Kiểm tra',onclick:()=>{st.reveal=true;const ok=q.type==='mcq'?mcqOk(q,st):tfCount(q,st)===q.items.length;if(!PR.counted[q.id]){PR.counted[q.id]=1;PR.n++;if(ok)PR.ok++;record(q,ok)}draw()}}));
  const last=PR.i>=total-1;
  check.append(h('button',{class:'btn sec',type:'button',disabled:PR.i===0,text:'Câu trước',onclick:()=>{PR.i--;draw()}}),h('button',{class:'btn sec',type:'button',text:last?'Kết thúc':'Câu tiếp',onclick:()=>{if(last){endPr();return}PR.i++;draw();window.scrollTo(0,0)}}));
- const card=h('div',{class:'card'},renderQ(q,st,{n:PR.i+1,reveal:st.reveal,selfRate:true,detail:true,onChange:draw}),check);
+ const card=h('div',{class:'card'},renderQ(q,st,{n:PR.i+1,reveal:st.reveal,selfRate:true,detail:true,instant:true,onInstant:(qq,ss)=>{const ok=qq.type==='mcq'?mcqOk(qq,ss):tfCount(qq,ss)===qq.items.length;if(!PR.counted[qq.id]){PR.counted[qq.id]=1;PR.n++;if(ok)PR.ok++;record(qq,ok)}},onChange:draw}),check);
  return h('div',null,h('div',{class:'row',style:'justify-content:space-between;margin-bottom:10px'},h('h2',{text:'Luyện tập: câu '+(PR.i+1)+'/'+total}),h('div',{class:'note',text:'Đúng '+PR.ok+'/'+PR.n+' câu đã kiểm tra'}),h('button',{class:'btn sec sm',type:'button',text:'Dừng luyện tập',onclick:endPr})),card)}
 function pracHome(){
  const cnt=()=>Q.filter(q=>PF.topics.indexOf(q.topic)>=0&&(PF.level==='all'||q.level===+PF.level)&&(PF.type==='all'||q.type===PF.type)).length;
  const info=h('span',{class:'note',text:cnt()+' câu khớp'});
  const upd=()=>{LS.set('hsg.pf',PF);draw()};
- return h('div',null,h('h2',{text:'Luyện theo chủ đề'}),h('p',{class:'lead',text:'Chọn chủ đề, mức độ và dạng câu. Làm xong mỗi câu có lời giải ngay. Câu tự luận SQL có đáp án mẫu kèm kết quả chạy thật để bạn tự đối chiếu.'}),
+ return h('div',null,h('h2',{text:'Luyện theo chủ đề'}),h('p',{class:'lead',text:'Chọn chủ đề, mức độ và dạng câu. Chọn đáp án là có đáp án và lời giải ngay. Câu tự luận SQL có đáp án mẫu kèm kết quả chạy thật để bạn tự đối chiếu.'}),
   h('div',{class:'card'},h('p',{class:'lab',text:'Chủ đề'}),h('div',{class:'row',style:'margin-bottom:12px'},Object.keys(TOPIC).map(k=>h('button',{class:'chip',type:'button','aria-pressed':PF.topics.indexOf(k)>=0?'true':'false',text:TOPIC[k]+' ('+Q.filter(q=>q.topic===k).length+')',onclick:()=>{const i=PF.topics.indexOf(k);if(i>=0)PF.topics.splice(i,1);else PF.topics.push(k);upd()}}))),
    h('p',{class:'lab',text:'Mức độ'}),h('div',{class:'row',style:'margin-bottom:12px'},[['all','Tất cả'],['1','Cơ bản'],['2','Vận dụng'],['3','Khó']].map(([v,t])=>h('button',{class:'chip',type:'button','aria-pressed':PF.level===v?'true':'false',text:t,onclick:()=>{PF.level=v;upd()}}))),
    h('p',{class:'lab',text:'Dạng câu'}),h('div',{class:'row',style:'margin-bottom:14px'},[['all','Tất cả'],['mcq','Trắc nghiệm'],['tf','Đúng/Sai'],['open','Tự luận']].map(([v,t])=>h('button',{class:'chip',type:'button','aria-pressed':PF.type===v?'true':'false',text:t,onclick:()=>{PF.type=v;upd()}}))),

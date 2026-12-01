@@ -46,3 +46,9 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 - Hàm `LT(c,tag,title,dn,gt,ct,ctt,vd,core,fs,dnt,corepos)` trong `slides/lib5.py`; mẫu: `d_w4.py`, `d_w3a.py`. Slide dày: fs=21; nếu cột phải cao hơn thì `corepos='left'`.
 - Mỗi bộ slide có bảng màu riêng `.q_<mã bài>` trong `slides/head.html` (khối /*PALETTE*/); biến `c='q_<mã>'` ở đầu mỗi `d_*.py`.
 - Đã viết lại theo LT: w4 (CSS 4), w3a (CSS 3A). Còn lại làm theo đợt, mỗi đợt gửi giáo viên duyệt.
+
+## Cập nhật ngân hàng v3 (đề luyện)
+- `gen/v3/`: py_gen.py (mẫu Python chạy thật + biến thể sai làm đáp án nhiễu), sql_gen.py (sqlite), con_*.py (lý thuyết Mạng/AI/Nghề/Web), tf_v3.py (đúng/sai), `v3_build.py` gộp idempotent vào bank.json (id `v3-`). Chạy: `cd gen/v3 && python3 v3_build.py && cd ../.. && python3 build.py`.
+- Luyện tập/quiz bài học: đáp án + giải thích hiện NGAY sau khi chọn (renderQ `instant:true`).
+- buildExam chặn trùng: hai đề bất kỳ không chung quá 2 câu (PREV/OV/blocked); kiểm tra bằng `tests/tbank.js`.
+- Canva: pipeline HTML-import (build.js → canva-src → import-design-from-url) vẫn đang dùng; xóa `hsg-tin-hoc/canva-src` khi xong.

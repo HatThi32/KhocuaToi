@@ -49,7 +49,7 @@ function vLesson(){
   const Z=LSN.quiz;
   if(!Z.qs.length){card.append(h('p',{text:'Chủ đề này chưa có câu kiểm tra riêng. Hãy làm đề thi tiếp theo để kiểm chứng.'}))}
   else{const q=Z.qs[Z.i];const st=Z.st[q.id]=Z.st[q.id]||{};
-   card.append(h('p',{class:'lab',text:'Kiểm tra hiểu bài: câu '+(Z.i+1)+'/'+Z.qs.length}),renderQ(q,st,{n:Z.i+1,reveal:st.reveal,onChange:draw}));
+   card.append(h('p',{class:'lab',text:'Kiểm tra hiểu bài: câu '+(Z.i+1)+'/'+Z.qs.length}),renderQ(q,st,{n:Z.i+1,reveal:st.reveal,instant:true,onInstant:(qq,ss)=>{const ok=mcqOk(qq,ss);if(!Z.counted[qq.id]){Z.counted[qq.id]=1;Z.n++;if(ok)Z.ok++;QUIZMODE=true;try{record(qq,ok)}finally{QUIZMODE=false}}},onChange:draw}));
    const row=h('div',{class:'row',style:'margin-top:8px'});
    if(!st.reveal)row.append(h('button',{class:'btn',type:'button',disabled:st.sel==null,text:'Kiểm tra',onclick:()=>{st.reveal=true;const ok=mcqOk(q,st);if(!Z.counted[q.id]){Z.counted[q.id]=1;Z.n++;if(ok)Z.ok++;QUIZMODE=true;try{record(q,ok)}finally{QUIZMODE=false}}draw()}}));
    else row.append(h('button',{class:'btn',type:'button',text:Z.i<Z.qs.length-1?'Câu tiếp':'Xem kết quả',onclick:()=>{if(Z.i<Z.qs.length-1)Z.i++;else LSN.page++;draw();window.scrollTo(0,0)}}));
