@@ -186,7 +186,7 @@ Xe đạp  | 2
 Xe máy  | 1     </pre></div><div class="key">Cột trong SELECT hoặc nằm trong <b>GROUP BY</b>, hoặc nằm trong <b>hàm tổng hợp</b>.</div></div></div></section>
 
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 1</span><h1>Quy tắc vàng của SELECT khi có GROUP BY</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Cột nào được chọn?</h3><p style="margin:0 0 8px">Mỗi cột trong SELECT phải thuộc một trong hai loại:</p><p style="margin:0 0 8px">1. <b>Có trong GROUP BY</b>.</p><p style="margin:0 0 8px">2. <b>Nằm trong hàm tổng hợp</b> (SUM, COUNT…).</p><p style="margin:0 0 8px">Cột khác không xác định được giá trị đại diện cho nhóm → <b>sai</b> (nhiều hệ quản trị báo lỗi).</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">-- ĐÚNG
+<div class="bd g2"><div class="col"><div class="card"><h3>Cột nào được chọn?</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mỗi cột trong SELECT phải thuộc một trong hai loại:</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">1. <b>Có trong GROUP BY</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">2. <b>Nằm trong hàm tổng hợp</b> (SUM, COUNT…).</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Cột khác không xác định được giá trị đại diện cho nhóm → <b>sai</b> (nhiều hệ quản trị báo lỗi).</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">-- ĐÚNG
 SELECT MaKT, SUM(SoGio)
 FROM LuotThue GROUP BY MaKT;
 

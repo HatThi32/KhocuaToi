@@ -4,12 +4,47 @@ c='q_w6a';B='WEB 6A'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 6A','QUY TRÌNH THIẾT KẾ<br>VÀ XUẤT BẢN WEBSITE','Các bước làm website, cấu trúc thư mục, dùng chung một tệp CSS, kiểm thử, xuất bản và công cụ tạo trang như Google Sites.',['quy trình','thư mục','CSS chung','kiểm thử','xuất bản']))
 S.append(goals(c,B,['Sắp xếp đúng <b>quy trình</b> xây dựng website.','Tổ chức <b>thư mục</b> và dùng <b>một CSS chung</b> cho nhiều trang.','Biết <b>kiểm thử</b> trên nhiều trình duyệt và thiết bị.','Nêu cách <b>xuất bản</b> và công cụ tạo trang (Google Sites).'],['Quy trình','Thư mục, CSS chung','Kiểm thử','Xuất bản']))
-S.append(S2(c,B+' · 1','Quy trình xây dựng website',card('Các bước',STEPS(['<b>Xác định mục tiêu</b>, đối tượng người dùng, nội dung.','<b>Thiết kế</b>: sơ đồ trang, bố cục, màu sắc, phông chữ.','<b>Xây dựng</b>: viết HTML, CSS (và JavaScript).','<b>Kiểm thử</b>: lỗi, liên kết, hiển thị trên nhiều thiết bị.','<b>Xuất bản</b>: đưa lên máy chủ web, có địa chỉ truy cập.','<b>Bảo trì</b>: cập nhật nội dung, sửa lỗi.'])),FLOW([('Mục tiêu','phân tích'),('Thiết kế','bố cục'),('Xây dựng','HTML, CSS'),('Kiểm thử','sửa lỗi'),('Xuất bản','lên máy chủ')],520,'#1565C0',18)+KEY('Thứ tự: <b>phân tích → thiết kế → xây dựng → kiểm thử → xuất bản → bảo trì</b>.')))
-S.append(S2(c,B+' · 1','Sơ đồ website và tổ chức thư mục',card('Cấu trúc gọn gàng',P('Lập <b>sơ đồ trang</b>: trang chủ liên kết tới các trang con.','Gom tệp theo loại: <b>css/</b>, <b>anh/</b>, <b>js/</b>; trang <b>index.html</b> là trang chủ.','Dùng <b>đường dẫn tương đối</b> để chuyển thư mục không hỏng liên kết.')),CODE('website/\n├── index.html\n├── gioithieu.html\n├── lienhe.html\n├── css/\n│   └── style.css\n└── anh/\n    └── logo.png',20)+KEY('Từ <b>gioithieu.html</b> nối CSS: <b>href="css/style.css"</b>.')))
-S.append(S2(c,B+' · 2','Một tệp CSS dùng chung',card('Vì sao nên dùng chung?',P('Mọi trang cùng nối <b>một tệp style.css</b> bằng thẻ <b>link</b> trong head.','<b>Sửa một nơi, đổi cả website</b>: màu, phông, bố cục thống nhất.','Dễ bảo trì hơn viết CSS riêng trong từng trang.')),CODE('<!-- trong head của mọi trang -->\n<link rel="stylesheet"\n      href="css/style.css">',22)+KEY('Muốn giao diện giống nhau nhiều trang: <b>một tệp CSS ngoài</b> + thẻ <b>link</b>.')))
-S.append(S2(c,B+' · 2','Bố cục trang phổ biến',card('Dùng thẻ ngữ nghĩa',P('<b>header</b> (đầu trang, logo), <b>nav</b> (menu), <b>main</b> (nội dung), <b>aside</b> (thanh bên), <b>footer</b> (chân trang).','Dùng <b>Flexbox</b> để chia cột; <b>@media</b> để đáp ứng điện thoại.')),BROWSER('<header>Logo – Tên website</header><nav>Trang chủ | Giới thiệu | Liên hệ</nav><div class="w"><main>Nội dung chính</main><aside>Thanh bên</aside></div><footer>Bản quyền © 2026</footer>','header{background:#1565C0;color:#fff;padding:8px}nav{background:#BBDEFB;padding:6px}.w{display:flex;gap:8px;margin:8px 0}main{flex:3;background:#C8E6C9;padding:10px}aside{flex:1;background:#FFE0B2;padding:10px}footer{background:#37474F;color:#fff;padding:6px;text-align:center}',h=210)))
-S.append(S2(c,B+' · 3','Kiểm thử website',card('Cần kiểm tra gì?',ul(['<b>Liên kết</b>: không có liên kết hỏng (404).','<b>Hiển thị</b> trên nhiều trình duyệt (Chrome, Firefox, Edge…).','<b>Thiết bị</b>: máy tính, máy tính bảng, điện thoại.','<b>Chính tả</b>, ảnh tải được, <b>alt</b> đầy đủ.','<b>Tốc độ tải</b> và dung lượng ảnh.'],7)),KEY('Công cụ F12 (<b>DevTools</b>) của trình duyệt giúp xem phần tử, CSS áp dụng, lỗi và mô phỏng điện thoại.')))
-S.append(S2(c,B+' · 4','Xuất bản website',card('Đưa lên Internet',P('Cần <b>tên miền</b> và <b>dịch vụ lưu trữ (hosting)</b>: thuê máy chủ hoặc dùng dịch vụ miễn phí.','Tải tệp của website lên máy chủ; người dùng truy cập bằng <b>URL</b>.','Kiểm tra lại sau khi xuất bản: <b>địa chỉ đúng, liên kết, ảnh</b>.')),T(tr('Cách','Ví dụ',h=True)+tr('viết mã thủ công','HTML, CSS, JS')+tr('<b>công cụ tạo trang trực tuyến</b>','Google Sites, Wix')+tr('hệ quản trị nội dung (CMS)','WordPress')+tr('lưu trữ miễn phí','GitHub Pages'))+KEY('Không cần viết mã: dùng <b>công cụ tạo trang như Google Sites</b>, kéo thả và xuất bản trực tuyến.')))
+S.append(LT(c,B+' · 1','Quy trình xây dựng website',
+ '<b>Quy trình xây dựng website</b> gồm các bước nối tiếp: <b>xác định mục tiêu → thiết kế → xây dựng → kiểm thử → xuất bản → bảo trì</b>.',
+ None,
+ STEPS(['<b>Xác định mục tiêu</b>, đối tượng người dùng, nội dung.','<b>Thiết kế</b>: sơ đồ trang, bố cục, màu sắc, phông chữ.','<b>Xây dựng</b>: viết HTML, CSS (và JavaScript).','<b>Kiểm thử</b>: lỗi, liên kết, thiết bị.','<b>Xuất bản</b> lên Internet và <b>bảo trì</b>, cập nhật.']),'Các bước',
+ '',
+ 'Thứ tự: <b>mục tiêu → thiết kế → xây dựng → kiểm thử → xuất bản</b>.',fs=21))
+S.append(LT(c,B+' · 1','Sơ đồ website và tổ chức thư mục',
+ '<b>Sơ đồ website</b> là bản vẽ các trang và liên kết giữa chúng, thường bắt đầu từ trang chủ <b>index.html</b> tới các trang con.',
+ ['Nên tổ chức tệp theo loại: thư mục <code>css/</code> chứa tệp định dạng, <code>anh/</code> chứa hình, <code>js/</code> chứa mã script; các trang HTML đặt ở thư mục gốc hoặc thư mục con theo chủ đề.',
+  'Dùng <b>đường dẫn tương đối</b> để toàn bộ website chuyển sang máy chủ khác vẫn hoạt động. Đặt tên tệp <b>không dấu, không khoảng trắng</b> và nhất quán chữ thường để tránh lỗi trên máy chủ.'],
+ None,'',
+ CODE('web/\n├── index.html\n├── gioithieu.html\n├── css/\n│   └── style.css\n└── anh/\n    └── logo.png',19),
+ 'Trang chủ <b>index.html</b>; tệp chia theo <b>css/, anh/, js/</b>; dùng đường dẫn <b>tương đối</b>.',fs=20))
+S.append(LT(c,B+' · 2','Một tệp CSS dùng chung',
+ 'Mọi trang cùng nối <b>một tệp CSS ngoài</b> (style.css) bằng thẻ <b>link</b> đặt trong <b>head</b>, để toàn website có giao diện thống nhất.',
+ ['Khi cần đổi màu hay phông chữ, ta <b>sửa một nơi, cả website đổi theo</b>. Cách này giảm lặp mã, tiết kiệm công bảo trì so với viết CSS riêng trong từng trang.',
+  'Thứ tự ưu tiên nếu có nhiều nguồn: style trong thẻ mạnh hơn CSS nội bộ, CSS nội bộ và CSS ngoài ngang nhau nên rule viết sau sẽ thắng.'],
+ None,'',
+ CODE('<head>\n  <link rel="stylesheet" href="css/style.css">\n</head>',20),
+ 'Thẻ <b>link</b> nằm trong <b>head</b>; <b>sửa một tệp</b> đổi cả website.',fs=20))
+S.append(LT(c,B+' · 2','Bố cục trang phổ biến',
+ 'Bố cục trang phổ biến chia thành các vùng bằng <b>thẻ ngữ nghĩa</b>: <b>header</b> (đầu trang), <b>nav</b> (menu), <b>main</b> (nội dung), <b>aside</b> (thanh bên), <b>footer</b> (chân trang).',
+ ['Muốn chia nội dung thành hai cột (main và aside) dùng <b>Flexbox</b> với <code>display: flex</code> trên phần tử bao. Để trang dùng tốt trên điện thoại, dùng <b>@media</b> chuyển các cột thành xếp dọc khi màn hình hẹp.',
+  'Việc dùng thẻ ngữ nghĩa giúp mã dễ đọc, hỗ trợ tìm kiếm và người dùng trình đọc màn hình.'],
+ None,'',
+ CODE('<header>…</header>\n<nav>…</nav>\n<div class="khung">\n  <main>…</main>\n  <aside>…</aside>\n</div>\n<footer>…</footer>',18),
+ 'Chia cột bằng <b>Flexbox</b>; đáp ứng điện thoại bằng <b>@media</b>.',fs=20))
+S.append(LT(c,B+' · 3','Kiểm thử website',
+ '<b>Kiểm thử</b> là bước rà soát website để phát hiện và sửa lỗi trước khi xuất bản.',
+ ['Các nội dung cần kiểm tra: <b>liên kết</b> không hỏng (không có lỗi 404); <b>hiển thị</b> đúng trên nhiều trình duyệt (Chrome, Firefox, Edge); đúng trên nhiều <b>thiết bị</b> (máy tính, máy tính bảng, điện thoại); <b>chính tả</b>; ảnh tải được; tốc độ tải trang.',
+  'Công cụ dành cho nhà phát triển (DevTools, mở bằng phím <b>F12</b>) cho phép xem cấu trúc HTML, CSS, thông báo lỗi và mô phỏng màn hình điện thoại.'],
+ T(tr('Nội dung','Kiểm tra gì',h=True)+tr('Liên kết','không bị 404')+tr('Trình duyệt','hiển thị đúng')+tr('Thiết bị','đáp ứng màn hình')+tr('Tốc độ','ảnh nhẹ, tải nhanh')),'Danh sách kiểm tra',
+ '',
+ 'DevTools mở bằng <b>F12</b>; kiểm thử trên <b>nhiều trình duyệt và thiết bị</b>.',fs=20,corepos='left'))
+S.append(LT(c,B+' · 4','Xuất bản website',
+ '<b>Xuất bản</b> là đưa website lên <b>máy chủ</b> để mọi người truy cập qua Internet bằng URL.',
+ ['Cần có <b>tên miền</b> và <b>dịch vụ lưu trữ</b> (hosting): thuê máy chủ hoặc dùng dịch vụ miễn phí. Sau khi tải các tệp lên máy chủ, người dùng gõ URL và trình duyệt tải trang.',
+  'Người không rành lập trình có thể dùng công cụ tạo trang như <b>Google Sites</b>: kéo thả, không cần viết mã, nhưng ít tuỳ biến hơn tự viết HTML, CSS. Sau xuất bản vẫn phải kiểm tra lại và bảo trì.'],
+ None,'',
+ '',
+ 'Xuất bản cần <b>tên miền + hosting</b>; Google Sites tạo trang <b>không cần mã</b>.',fs=21))
 S.append(SELF(c,B+' · 5','Tự kiểm tra: sắp xếp bước','Sắp xếp theo thứ tự: (1) xuất bản; (2) xác định mục tiêu; (3) kiểm thử; (4) xây dựng bằng HTML, CSS; (5) thiết kế bố cục.','',P('<b>Đúng thứ tự: (2) → (5) → (4) → (3) → (1)</b>: mục tiêu → thiết kế → xây dựng → kiểm thử → xuất bản.'),20))
 S.append(SELF(c,B+' · 5','Tự kiểm tra (HSG): đúng hay sai?','(a) Nhiều trang nối chung một tệp CSS ngoài. (b) Thẻ link đặt trong body. (c) Cần kiểm thử trên nhiều trình duyệt. (d) Google Sites cần viết mã HTML. (e) Dùng đường dẫn tương đối giúp chuyển thư mục không hỏng.','',P('(a) <b>Đúng</b>.','(b) <b>Sai</b>: link đặt trong <b>head</b>.','(c) <b>Đúng</b>.','(d) <b>Sai</b>: kéo thả, không cần viết mã.','(e) <b>Đúng</b>.'),20))
 S+=END(c,B,['Quy trình: <b>mục tiêu → thiết kế → xây dựng → kiểm thử → xuất bản → bảo trì</b>.','Tổ chức thư mục: css/, anh/, index.html; dùng <b>đường dẫn tương đối</b>.','<b>Một CSS chung</b> nối bằng link trong head.','Kiểm thử: liên kết, trình duyệt, thiết bị.','Xuất bản: hosting + tên miền; hoặc <b>Google Sites</b>.'],[('Giao diện thống nhất','CSS chung'),('Không cần mã','Google Sites'),('Gỡ lỗi','F12 DevTools'),('Trang chủ','index.html')],'Đặt link trong body; để liên kết hỏng; không thử trên điện thoại.',['<b>Favicon</b> biểu tượng tab.','<b>SEO</b> cơ bản: title, mô tả.','Sao lưu trước khi cập nhật.'],['<b>Git và GitHub Pages</b>.','<b>HTTPS</b> bắt buộc cho trang đăng nhập.','Hiệu năng: nén ảnh.'],

@@ -155,7 +155,7 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 <div class="bd g2"><div class="col"><div class="card"><h3>Sau bài học, em có thể</h3><ul style="gap:6px"><li>Hiểu <b>vì sao dùng hàm</b>: tái sử dụng, chia nhỏ bài toán.</li><li>Viết hàm với <b>tham số, giá trị trả về, giá trị mặc định</b>.</li><li>Phân biệt <b>print</b> và <b>return</b>; hàm không return trả <b>None</b>.</li><li>Xác định <b>phạm vi biến</b> (cục bộ, toàn cục, global, nonlocal).</li><li>Tránh bẫy <b>tham số mặc định là list</b>; dùng <b>lambda</b>.</li></ul></div></div><div class="col"><div class="card"><h3>Nội dung bộ slide</h3><ul style="gap:5px"><li>Định nghĩa hàm</li><li>Tham số, return</li><li>Phạm vi biến</li><li>Bẫy và nâng cao</li><li>Tự kiểm tra, HSG</li></ul></div><div class="key">Học theo thứ tự: <b>kiến thức</b> → <b>trọng tâm</b> → <b>bài tập củng cố</b> → <b>bài khó HSG</b>.</div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 1</span><h1>Vì sao dùng hàm?</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Chương trình con</h3><p style="margin:0 0 8px"><b>Hàm</b> là đoạn lệnh có tên, làm một việc cụ thể, <b>gọi lại nhiều lần</b>.</p><p style="margin:0 0 8px">Lợi ích: <b>tránh lặp mã</b>; <b>chia nhỏ</b> bài toán lớn; <b>dễ kiểm thử, dễ sửa</b>; nhiều người cùng làm.</p><p style="margin:0 0 8px">Hàm có sẵn: <code>len, max, print</code>… Hàm do ta viết: dùng <code>def</code>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(24px*var(--z,1))">def chao(ten):
+<div class="bd g2"><div class="col"><div class="card"><h3>Chương trình con</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>Hàm</b> là đoạn lệnh có tên, làm một việc cụ thể, <b>gọi lại nhiều lần</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Lợi ích: <b>tránh lặp mã</b>; <b>chia nhỏ</b> bài toán lớn; <b>dễ kiểm thử, dễ sửa</b>; nhiều người cùng làm.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Hàm có sẵn: <code>len, max, print</code>… Hàm do ta viết: dùng <code>def</code>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(24px*var(--z,1))">def chao(ten):
     print("Xin chao", ten)
 
 chao("An")
@@ -192,7 +192,7 @@ None 6
 7</pre></div><div class="res"><span class="lab">Dòng cuối gây lỗi</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre></div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 1</span><h1>Trả về nhiều giá trị; return sớm</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tuple và thoát sớm</h3><p style="margin:0 0 8px"><code>return a, b</code> thực chất trả về <b>một tuple</b>; nhận bằng <code>x, y = f()</code>.</p><p style="margin:0 0 8px"><b>return</b> kết thúc hàm ngay, nên dùng để <b>thoát sớm</b> khi đã biết kết quả.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def min_max(a):
+<div class="bd g2"><div class="col"><div class="card"><h3>Tuple và thoát sớm</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><code>return a, b</code> thực chất trả về <b>một tuple</b>; nhận bằng <code>x, y = f()</code>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>return</b> kết thúc hàm ngay, nên dùng để <b>thoát sớm</b> khi đã biết kết quả.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def min_max(a):
     return min(a), max(a)
 
 lo, hi = min_max([4, 9, 2])
@@ -207,7 +207,7 @@ print(co_chan([1, 3, 4, 5]), co_chan([1, 3]))</pre><div class="res"><span class=
 True False</pre></div><div class="key"><b>return False</b> phải nằm <b>ngoài vòng for</b> (sau khi duyệt hết). Đặt trong vòng lặp là lỗi phổ biến.</div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 2</span><h1>Tham số: vị trí, tên, mặc định</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Ba cách truyền</h3><p style="margin:0 0 8px"><b>Theo vị trí</b>: <code>f(2, 3)</code>.</p><p style="margin:0 0 8px"><b>Theo tên</b>: <code>f(b=3, a=2)</code> — thứ tự tuỳ ý.</p><p style="margin:0 0 8px"><b>Giá trị mặc định</b>: <code>def f(a, b=10)</code>; tham số có mặc định phải <b>đứng sau</b> tham số không mặc định.</p><p style="margin:0 0 8px"><code>*args</code> nhận <b>số lượng tuỳ ý</b> đối số (thành tuple).</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def luy_thua(a, n=2):
+<div class="bd g2"><div class="col"><div class="card"><h3>Ba cách truyền</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>Theo vị trí</b>: <code>f(2, 3)</code>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>Theo tên</b>: <code>f(b=3, a=2)</code> — thứ tự tuỳ ý.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>Giá trị mặc định</b>: <code>def f(a, b=10)</code>; tham số có mặc định phải <b>đứng sau</b> tham số không mặc định.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><code>*args</code> nhận <b>số lượng tuỳ ý</b> đối số (thành tuple).</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def luy_thua(a, n=2):
     return a ** n
 
 print(luy_thua(5))
@@ -255,7 +255,7 @@ print(dung(1), dung(2))</pre><div class="res"><span class="lab">Kết quả</spa
 [1] [2]</pre></div><div class="key">a và b là <b>cùng một danh sách</b> [1, 2]; c dùng danh sách riêng [3].</div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 2</span><h1>Hàm gọi hàm, hàm trả về hàm</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tổ hợp hàm</h3><p style="margin:0 0 8px">Hàm có thể <b>gọi hàm khác</b>: chia nhỏ bài toán.</p><p style="margin:0 0 8px">Hàm cũng là <b>giá trị</b>: truyền làm đối số, hoặc trả về.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def nt(n):
+<div class="bd g2"><div class="col"><div class="card"><h3>Tổ hợp hàm</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Hàm có thể <b>gọi hàm khác</b>: chia nhỏ bài toán.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Hàm cũng là <b>giá trị</b>: truyền làm đối số, hoặc trả về.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def nt(n):
     return n &gt; 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
 
 def dem_nt(a, b):
@@ -269,7 +269,7 @@ print(ap_dung(abs, [-3, 4, -5]))</pre><div class="res"><span class="lab">Kết q
 [3, 4, 5]</pre></div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 2</span><h1>Hàm lambda</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Hàm ẩn danh một dòng</h3><p style="margin:0 0 8px"><code>lambda tham_số: biểu_thức</code> — trả về giá trị biểu thức.</p><p style="margin:0 0 8px">Hay dùng làm <b>key</b> khi sắp xếp, hoặc với <code>map</code>, <code>filter</code>.</p><p style="margin:0 0 8px">Chỉ chứa <b>một biểu thức</b>, không có lệnh.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">b = lambda x: x * x
+<div class="bd g2"><div class="col"><div class="card"><h3>Hàm ẩn danh một dòng</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><code>lambda tham_số: biểu_thức</code> — trả về giá trị biểu thức.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Hay dùng làm <b>key</b> khi sắp xếp, hoặc với <code>map</code>, <code>filter</code>.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Chỉ chứa <b>một biểu thức</b>, không có lệnh.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">b = lambda x: x * x
 print(b(7))
 t = ["lan", "an", "binh"]
 print(sorted(t, key=lambda w: len(w)))
@@ -311,7 +311,7 @@ tang()
 print(dem)</pre><div class="res"><span class="lab">Sau khi thêm global</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:24px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">2</pre></div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 3</span><h1>global và nonlocal</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Khai báo phạm vi</h3><p style="margin:0 0 8px"><b>global x</b>: trong hàm, <b>x là biến toàn cục</b> (cho phép gán).</p><p style="margin:0 0 8px"><b>nonlocal x</b>: trong hàm lồng, <b>x là biến của hàm bao ngoài</b> (không phải toàn cục).</p><p style="margin:0 0 8px">Chỉ cần khai báo khi <b>gán</b>; chỉ đọc thì không cần.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">x = 10
+<div class="bd g2"><div class="col"><div class="card"><h3>Khai báo phạm vi</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>global x</b>: trong hàm, <b>x là biến toàn cục</b> (cho phép gán).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>nonlocal x</b>: trong hàm lồng, <b>x là biến của hàm bao ngoài</b> (không phải toàn cục).</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Chỉ cần khai báo khi <b>gán</b>; chỉ đọc thì không cần.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">x = 10
 def f():
     x = 20
     def g():
@@ -329,7 +329,7 @@ print(f(), x, h(), x)</pre><div class="res"><span class="lab">Kết quả</span>
 <div class="bd g1"><div class="col"><table><tr><th>Lệnh</th><th>x toàn cục</th><th>x của f</th><th>Ghi chú</th></tr><tr><td><code>x = 10</code></td><td>10</td><td>—</td><td>tạo biến toàn cục</td></tr><tr><td><code>f()</code> gán x = 20</td><td>10</td><td>20</td><td>x cục bộ của f, che x toàn cục</td></tr><tr><td><code>g()</code>: nonlocal x += 1</td><td>10</td><td><b>21</b></td><td>g đổi x của f; trả 21</td></tr><tr><td><code>h()</code>: global x += 5</td><td><b>15</b></td><td>—</td><td>đổi biến toàn cục</td></tr><tr><td><code>print(…, x)</code> sau cùng</td><td>15</td><td>—</td><td>in 21, 10, 15, 15</td></tr></table><div class="key">Python tính các đối số của print <b>từ trái sang phải</b>: giá trị x thứ hai được lấy <b>trước khi h() chạy</b>, nên là 10.</div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 3</span><h1>Nên tránh biến toàn cục</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Nguyên tắc lập trình tốt</h3><p style="margin:0 0 8px">Hàm tốt chỉ phụ thuộc vào <b>tham số</b> và cho kết quả qua <b>return</b> (hàm “thuần”).</p><p style="margin:0 0 8px">Dùng biến toàn cục làm hàm khó kiểm thử, dễ lỗi khi nhiều hàm cùng sửa.</p><p style="margin:0 0 8px">Ngoại lệ hợp lí: <b>hằng số</b> (viết hoa: <code>MAX = 100</code>).</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))"># xấu
+<div class="bd g2"><div class="col"><div class="card"><h3>Nguyên tắc lập trình tốt</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Hàm tốt chỉ phụ thuộc vào <b>tham số</b> và cho kết quả qua <b>return</b> (hàm “thuần”).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Dùng biến toàn cục làm hàm khó kiểm thử, dễ lỗi khi nhiều hàm cùng sửa.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Ngoại lệ hợp lí: <b>hằng số</b> (viết hoa: <code>MAX = 100</code>).</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))"># xấu
 tong = 0
 def cong(a):
     global tong
@@ -360,7 +360,7 @@ print(f"{tb(a):.2f}", dem_tren_tb(a))</pre><div class="res"><span class="lab">K�
 18.00 2</pre></div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 4</span><h1>Docstring và kiểu gợi ý</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tài liệu hoá hàm</h3><p style="margin:0 0 8px"><b>Docstring</b>: xâu ba nháy ngay dưới dòng def, mô tả hàm; xem bằng <code>help(f)</code>.</p><p style="margin:0 0 8px"><b>Gợi ý kiểu</b> (type hint): <code>def f(a: int) -&gt; int:</code> — chỉ để đọc hiểu, Python <b>không bắt buộc</b>.</p><p style="margin:0 0 8px">Đặt tên tham số rõ nghĩa tốt hơn chú thích dài.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def uoc_chung(a: int, b: int) -&gt; int:
+<div class="bd g2"><div class="col"><div class="card"><h3>Tài liệu hoá hàm</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>Docstring</b>: xâu ba nháy ngay dưới dòng def, mô tả hàm; xem bằng <code>help(f)</code>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))"><b>Gợi ý kiểu</b> (type hint): <code>def f(a: int) -&gt; int:</code> — chỉ để đọc hiểu, Python <b>không bắt buộc</b>.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Đặt tên tham số rõ nghĩa tốt hơn chú thích dài.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def uoc_chung(a: int, b: int) -&gt; int:
     """Tra ve UCLN cua a va b (Euclid)."""
     while b:
         a, b = b, a % b

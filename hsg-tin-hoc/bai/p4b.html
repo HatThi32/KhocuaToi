@@ -183,7 +183,7 @@ chia cho 0</pre></div></div></div></section>
 print(chia(7, 2), chia(1, 0), chia(9, 3))</pre><div class="res"><span class="lab">Kết quả</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">xong xong xong 3 loi 3</pre></div><div class="key"><b>finally</b> chạy 3 lần (in “xong” trước khi print trả giá trị); print ngoài in <b>3 loi 3</b>.</div></div></div></section>
 
 <section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · 2</span><h1>Thứ tự các except và sự lan truyền</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Khớp từ trên xuống, chỉ một nhánh</h3><p style="margin:0 0 8px">Python kiểm tra các <b>except</b> lần lượt; <b>nhánh khớp đầu tiên</b> chạy, các nhánh sau bỏ qua.</p><p style="margin:0 0 8px">Lỗi không khớp except nào → <b>lan ra ngoài</b> (chương trình dừng).</p><p style="margin:0 0 8px"><code>except Exception as e</code> bắt hầu hết lỗi; <b>e</b> chứa thông báo.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">try:
+<div class="bd g2"><div class="col"><div class="card"><h3>Khớp từ trên xuống, chỉ một nhánh</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Python kiểm tra các <b>except</b> lần lượt; <b>nhánh khớp đầu tiên</b> chạy, các nhánh sau bỏ qua.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Lỗi không khớp except nào → <b>lan ra ngoài</b> (chương trình dừng).</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>except Exception as e</code> bắt hầu hết lỗi; <b>e</b> chứa thông báo.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">try:
     a = [1, 2, 3]
     x = int("7")
     y = a[x]
@@ -197,7 +197,7 @@ finally:
 D</pre></div><div class="key">int("7") thành công (x = 7); <b>a[7]</b> gây IndexError → in C; finally in D. A và B <b>không in</b>.</div></div></div></section>
 
 <section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · 2</span><h1>Nhập đến khi đúng: vòng lặp + try</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Kiểm tra dữ liệu người dùng</h3><p style="margin:0 0 8px"><b>while True</b> + <b>try</b> đọc số; thành công thì <b>break</b>; lỗi thì nhắc nhập lại.</p><p style="margin:0 0 8px"><b>raise</b> tự phát sinh ngoại lệ để vào nhánh except.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">while True:
+<div class="bd g2"><div class="col"><div class="card"><h3>Kiểm tra dữ liệu người dùng</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>while True</b> + <b>try</b> đọc số; thành công thì <b>break</b>; lỗi thì nhắc nhập lại.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>raise</b> tự phát sinh ngoại lệ để vào nhánh except.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">while True:
     try:
         n = int(input())
         if n &lt;= 0:
@@ -213,7 +213,7 @@ nhap lai
 n = 12</pre></div></div></div></section>
 
 <section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · 2</span><h1>raise: tự báo lỗi trong hàm</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Khi nào cần?</h3><p style="margin:0 0 8px">Hàm phát hiện <b>đầu vào không hợp lệ</b> thì nên <b>raise</b> thay vì trả giá trị vô nghĩa.</p><p style="margin:0 0 8px">Cú pháp: <code>raise TênLỗi("thông báo")</code>.</p><p style="margin:0 0 8px">Nơi gọi dùng try – except để xử lí.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">def can(x):
+<div class="bd g2"><div class="col"><div class="card"><h3>Khi nào cần?</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Hàm phát hiện <b>đầu vào không hợp lệ</b> thì nên <b>raise</b> thay vì trả giá trị vô nghĩa.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Cú pháp: <code>raise TênLỗi("thông báo")</code>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Nơi gọi dùng try – except để xử lí.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">def can(x):
     if x &lt; 0:
         raise ValueError("am")
     return x ** 0.5
@@ -226,7 +226,7 @@ for v in (9, -4):
 loi: am</pre></div></div></div></section>
 
 <section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · 3</span><h1>assert: khẳng định điều kiện</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Cú pháp</h3><p style="margin:0 0 8px"><code>assert điều_kiện, "thông báo"</code>: nếu điều kiện <b>sai</b> thì phát sinh <b>AssertionError</b>.</p><p style="margin:0 0 8px">Dùng để <b>kiểm thử</b> hàm: khẳng định kết quả mong đợi.</p><p style="margin:0 0 8px">Khi test <b>đạt</b> thì chương trình chạy bình thường, <b>không in gì</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def tb(a):
+<div class="bd g2"><div class="col"><div class="card"><h3>Cú pháp</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>assert điều_kiện, "thông báo"</code>: nếu điều kiện <b>sai</b> thì phát sinh <b>AssertionError</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Dùng để <b>kiểm thử</b> hàm: khẳng định kết quả mong đợi.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Khi test <b>đạt</b> thì chương trình chạy bình thường, <b>không in gì</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def tb(a):
     return sum(a) / len(a)
 kq = []
 for t in ([2, 4], [], [5]):
