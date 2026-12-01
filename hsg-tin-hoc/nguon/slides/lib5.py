@@ -40,3 +40,39 @@ def LT(c,tag,title,dn,gt,ct=None,ctt='Công thức · Quy tắc',vd='',core=None
         if corepos=='left': left+=KEY(core)
         else: right+=KEY(core)
     return S2(c,tag,title,left,right)
+
+# ===== Slide LỆNH: cú pháp tô màu + thuộc tính giải thích + ví dụ (theo mẫu giáo viên) =====
+import re as _re
+def SX(s,kind='html'):
+    """Tô màu cú pháp: thẻ (đỏ), thuộc tính (xanh lá), giá trị (xanh dương)."""
+    out=''
+    if kind=='html':
+        pat=_re.compile(r'(</?)([A-Za-z0-9]+)|([A-Za-z-]+)(?=\s*=)|("[^"]*"|“[^”]*”)|([\s\S])')
+        for m in pat.finditer(s):
+            if m.group(2): out+=esc(m.group(1))+'<span class="sx-t">'+m.group(2)+'</span>'
+            elif m.group(3): out+='<span class="sx-a">'+m.group(3)+'</span>'
+            elif m.group(4): out+='<span class="sx-v">'+esc(m.group(4))+'</span>'
+            else: out+=esc(m.group(5))
+        return out
+    # kind 'css'/'py'/'sql': dùng [t:..] [a:..] [v:..] thủ công
+    s=esc(s)
+    s=_re.sub(r'\[t:(.*?)\]',r'<span class="sx-t">\1</span>',s)
+    s=_re.sub(r'\[a:(.*?)\]',r'<span class="sx-a">\1</span>',s)
+    s=_re.sub(r'\[v:(.*?)\]',r'<span class="sx-v">\1</span>',s)
+    return s
+def CMD(c,tag,title,banner,syntax,attrs,code,view='',key='',kind='html',fs=21,note=''):
+    """Slide một lệnh: banner · khung cú pháp · Thuộc tính (tên: ý nghĩa, ví dụ con) · Ví dụ + kết quả · Cần nhớ."""
+    f='font-size:calc(%dpx*var(--z,1))'%fs
+    li=''
+    for a in attrs:
+        nm,mean=a[0],a[1];subs=a[2] if len(a)>2 else []
+        li+='<li style="%s"><b class="sx-a">%s</b>: %s'%(f,esc(nm) if nm.startswith('<') else nm,mean)
+        if subs: li+='<ul class="sub">'+''.join('<li style="%s">%s</li>'%(f,x) for x in subs)+'</ul>'
+        li+='</li>'
+    left='<div class="cmdb">%s</div><div class="syn" style="font-size:calc(%dpx*var(--z,1))">%s</div>'%(banner,fs+5,SX(syntax,kind))
+    left+='<div class="atl"><p class="atn" style="%s">Thuộc tính:</p><ul class="atu">%s</ul></div>'%(f,li)
+    if note: left+=note
+    right=card('Ví dụ',CODE(code,fs-1))
+    if view: right+=RES(view)
+    if key: right+=KEY(key)
+    return S2(c,tag,title,left,right)

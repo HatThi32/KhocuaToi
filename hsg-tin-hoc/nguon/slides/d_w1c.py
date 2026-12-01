@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
+exec(open('cmd_web.py',encoding='utf-8').read())
 c='q_w1c';B='WEB 1C'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 1C','LIÊN KẾT, HÌNH ẢNH<br>ÂM THANH, VIDEO, IFRAME','Thẻ a và href, đường dẫn tương đối – tuyệt đối, liên kết nội trang #id, target, ảnh với alt, audio, video, source, iframe.',['a href','đường dẫn','img alt','video','iframe']))
@@ -72,6 +73,7 @@ S.append(LT(c,B+' · 4','Nhúng trang khác với iframe',
  None,'',
  CODE('<iframe src="https://example.com"\n        width="400" height="300">\n</iframe>',19),
  '<b>iframe</b> hiển thị <b>trang khác</b> trong khung; địa chỉ ở <b>src</b>.',fs=20))
+S+=web_cmds(c,B,'w1c')
 S.append(SELF(c,B+' · 5','Tự kiểm tra: đường dẫn tương đối','Trang index.html nằm cùng thư mục với thư mục con BT; trong BT có bai1.html. Giá trị href tương đối đúng từ index.html tới bai1.html?','web/\n├── index.html\n└── BT/\n    └── bai1.html',P('Từ index.html đi <b>vào thư mục BT</b> rồi tới tệp: <b>href="BT/bai1.html"</b>.','Dấu chấm (BT.bai1.html) không phải phân cách thư mục; <b>/bai1.html</b> tính từ gốc website; <b>https://BT/…</b> là tên miền sai.'),21))
 S.append(SELF(c,B+' · 5','Tự kiểm tra: thẻ video và audio','Thuộc tính nào chỉ có ở video mà audio không có? Thẻ nào cho phép khai báo nhiều định dạng?','<video controls poster="bia.jpg">\n  <source src="v.mp4">\n  <source src="v.webm">\n</video>',P('<b>poster</b> (ảnh bìa) và <b>width, height</b> chỉ có ở video.','<b>&lt;source&gt;</b> khai báo nhiều định dạng, trình duyệt chọn định dạng phù hợp.'),20))
 S.append(SELF(c,B+' · 5','Tự kiểm tra (HSG): đúng hay sai?','(a) alt là văn bản thay thế khi ảnh lỗi. (b) audio có poster. (c) iframe dùng để phát nhạc mp3. (d) Đặt img trong a tạo được liên kết trên ảnh. (e) Liên kết ra website khác bắt buộc dùng đường dẫn tương đối.','',P('(a) <b>Đúng</b>.','(b) <b>Sai</b>: poster chỉ ở video.','(c) <b>Sai</b>: iframe nhúng trang web; nhạc dùng audio.','(d) <b>Đúng</b>.','(e) <b>Sai</b>: dùng đường dẫn tuyệt đối.'),20))

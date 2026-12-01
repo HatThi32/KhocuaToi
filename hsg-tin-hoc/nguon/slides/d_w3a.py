@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
+exec(open('cmd_web.py',encoding='utf-8').read())
 c='q_w3a';B='CSS 3A'
 S=[]
 S.append(TITLE('TIN HỌC · WEB 3A','CSS CƠ BẢN:<br>NHÚNG, CÚ PHÁP, VĂN BẢN, MÀU','Vai trò của CSS, ba cách nhúng, cú pháp quy tắc, kế thừa và thứ tự cuối cùng, định dạng văn bản, hệ màu và đơn vị.',['CSS','nhúng','kế thừa','văn bản','màu sắc']))
@@ -75,6 +76,7 @@ S.append(LT(c,B+' · 4','Màu chữ và màu nền',
  None,'',
  CODE('h2 {\n  color: #FFFFFF;\n  background-color: #1565C0;\n  padding: 8px;\n}',20)+BROWSER('<h2>Tiêu đề có nền</h2><p style="color:#222;background:#FFF9C4;padding:6px">Đoạn nền vàng nhạt</p>','h2{color:#fff;background-color:#1565C0;padding:8px}',h=150),
  'Chọn màu chữ và màu nền <b>tương phản</b> để dễ đọc.'))
+S+=web_cmds(c,B,'w3a')
 S.append(SELF(c,B+' · 5','Tự kiểm tra: kế thừa','Với CSS dưới đây, thẻ h2 và p trong body có màu chữ gì? Vì sao?','body { color: blue; }\nh1 { color: red; }',P('h2 và p <b>không có quy tắc riêng</b> nên <b>kế thừa</b> màu <b>xanh</b> từ body.','Chỉ <b>h1</b> được chọn trực tiếp nên màu <b>đỏ</b>.'),22))
 S.append(SELF(c,B+' · 5','Tự kiểm tra: thứ tự cuối cùng','Kết quả hiển thị của h1 (màu, căn lề)?','h1 { color: red; text-align: center; }\nh1 { text-align: left; }',P('Cùng bộ chọn → quy tắc <b>sau</b> thắng với thuộc tính trùng: <b>text-align: left</b>.','<b>color: red</b> không bị ghi đè nên giữ nguyên: <b>chữ đỏ, căn trái</b>.'),22))
 S.append(SELF(c,B+' · 5','Tự kiểm tra (HSG): đúng hay sai?','(a) Tệp CSS ngoài dùng chung cho nhiều trang. (b) <code>p ( color = red )</code> là cú pháp đúng. (c) rgb(255,0,0) là đỏ. (d) text-indent: 2em thụt dòng đầu của đoạn. (e) margin được kế thừa từ phần tử cha.','',P('(a) <b>Đúng</b>.','(b) <b>Sai</b>: phải là <b>p { color: red; }</b>.','(c) <b>Đúng</b>.','(d) <b>Đúng</b>.','(e) <b>Sai</b>: margin không kế thừa.'),20))

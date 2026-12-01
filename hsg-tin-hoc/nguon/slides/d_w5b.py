@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
+exec(open('cmd_web.py',encoding='utf-8').read())
 c='q_w5b';B='CSS 5B'
 IT='<div class="f"><div class="i">1</div><div class="i">2</div><div class="i">3</div></div>'
 IC='.f{border:2px dashed #1565C0;padding:4px;height:110px}.i{background:#BBDEFB;border:2px solid #1565C0;padding:6px 14px;font-weight:bold}'
@@ -73,6 +74,7 @@ S.append(LT(c,B+' · 4','@media: giao diện đáp ứng',
  '<b>@media (max-width: 600px)</b>: có tác dụng khi màn hình <b>≤ 600px</b>.',fs=20))
 
 S.append(S2(c,B+' · 4','Ví dụ đáp ứng thật',card('Chạy ở hai chiều rộng',P('Cùng mã: màn rộng xếp ngang; khi <b>≤ 400px</b> chuyển sang xếp dọc.')),BROWSER(IT,IC+'.f{display:flex;gap:6px;height:auto}@media (max-width:400px){.f{flex-direction:column}}',h=90,lab='Khung rộng ~600px: xếp ngang')+'<div style="width:320px;margin-top:8px">'+BROWSER(IT,IC+'.f{display:flex;gap:6px;height:auto}@media (max-width:400px){.f{flex-direction:column}}',h=150,lab='Khung hẹp 320px: xếp dọc')+'</div>'))
+S+=web_cmds(c,B,'w5b')
 S.append(SELF(c,B+' · 5','Tự kiểm tra: trục chính','Trong Flexbox, thuộc tính nào căn theo trục chính? Thuộc tính nào căn theo trục phụ? Khi flex-direction: column thì sao?','.f { display:flex;\n     justify-content:center;\n     align-items:center; }',P('Trục chính: <b>justify-content</b>; trục phụ: <b>align-items</b>.','Khi <b>column</b>, hai trục <b>đổi vai</b>: justify-content căn dọc, align-items căn ngang.'),22))
 S.append(SELF(c,B+' · 5','Tự kiểm tra: absolute','Con có position:absolute định vị tương đối theo phần tử nào?','.cha { position: relative; }\n.con { position: absolute;\n       top:0; right:0; }',P('Theo <b>tổ tiên gần nhất đã được định vị</b> (relative, absolute, fixed, sticky); không có thì theo trang.','Vì vậy hay đặt <b>relative</b> cho cha.'),22))
 S.append(SELF(c,B+' · 5','Tự kiểm tra (HSG): đúng hay sai?','(a) fixed lấy khung nhìn làm mốc. (b) display:none vẫn chiếm chỗ. (c) @media (max-width:600px) áp dụng khi màn ≤ 600px. (d) rem tính theo cỡ chữ của html. (e) sticky ra khỏi luồng như absolute.','',P('(a) <b>Đúng</b>.','(b) <b>Sai</b>: none loại hẳn khỏi bố cục.','(c) <b>Đúng</b>.','(d) <b>Đúng</b>.','(e) <b>Sai</b>: sticky <b>vẫn nằm trong luồng</b>.'),20))

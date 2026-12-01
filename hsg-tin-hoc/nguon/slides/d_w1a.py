@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
+exec(open('cmd_web.py',encoding='utf-8').read())
 c='q_w1a';B='WEB 1A'
 def svgbox(h,b,lab=None,w=520):
     s='<svg viewBox="0 0 %d %d" style="width:100%%"><g font-family="sans-serif" font-weight="800">%s</g></svg>'%(w,h,b)
@@ -108,6 +109,7 @@ S.append(LT(c,B+' · 5','Thuộc tính id và class',
  None,'',
  CODE('<h2 id="gt">Giới thiệu</h2>\n<p class="note big">Ghi chú</p>\n<a href="#gt">Tới mục Giới thiệu</a>',19),
  '<b>id</b> duy nhất; <b>class</b> dùng nhiều lần; <code>href="#gt"</code> nhảy tới <b>id="gt"</b>.',fs=20))
+S+=web_cmds(c,B,'w1a')
 S.append(SELF(c,B+' · 6','Tự kiểm tra: vị trí các thẻ','Dòng nào của đoạn mã dưới đây đặt sai vị trí?','<html>\n<head>\n  <title>Trang chủ</title>\n  <h1>CLB Tin học</h1>\n  <link rel="stylesheet" href="s.css">\n</head>\n<body>\n  <p>Chào mừng</p>\n</body>\n</html>',P('<b>title</b> và <b>link</b> đúng chỗ ở <b>head</b>; <b>p</b> đúng chỗ ở <b>body</b>.','<b>&lt;h1&gt; nằm trong &lt;head&gt;</b> là sai: head chứa <b>thông tin về tài liệu</b>, còn nội dung hiển thị như h1, p phải ở <b>body</b>.'),19))
 S.append(SELF(c,B+' · 6','Tự kiểm tra: thẻ cho chỉ số trên, dưới và xuống dòng','Viết HTML hiển thị “H₂O”, “x²” và một đoạn có hai dòng không tạo đoạn mới.','<p>H<sub>2</sub>O và x<sup>2</sup></p>\n<p>Dòng 1<br>Dòng 2</p>',P('Chỉ số dưới: <b>sub</b>; chỉ số trên: <b>sup</b>; xuống dòng trong cùng đoạn: <b>br</b> (thẻ rỗng).')+BROWSER('<p>H<sub>2</sub>O và x<sup>2</sup></p><p>Dòng 1<br>Dòng 2</p>',h=140,lab='Kết quả dựng thật'),21))
 S.append(SELF(c,B+' · 6','Tự kiểm tra (HSG): đúng hay sai?','Xét các phát biểu: (a) &lt;a href="#gt"&gt; nhảy tới phần tử có id="gt" trong cùng trang. (b) Hai phần tử trong cùng trang nên có id khác nhau. (c) Liên kết ra website khác chỉ được dùng đường dẫn tương đối. (d) HTML là ngôn ngữ lập trình có vòng lặp và rẽ nhánh.','<a href="#gt">Tới mục</a>\n<h2 id="gt">Giới thiệu</h2>',P('(a) <b>Đúng</b>: <b>#id</b> là liên kết nội trang.','(b) <b>Đúng</b>: id phải duy nhất.','(c) <b>Sai</b>: liên kết ra website khác dùng <b>đường dẫn tuyệt đối</b> (có https://).','(d) <b>Sai</b>: HTML là ngôn ngữ <b>đánh dấu</b> siêu văn bản, không có vòng lặp, rẽ nhánh.'),20))

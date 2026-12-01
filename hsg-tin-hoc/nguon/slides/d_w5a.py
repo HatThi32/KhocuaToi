@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 exec(open('lib6.py',encoding='utf-8').read())
+exec(open('cmd_web.py',encoding='utf-8').read())
 c='q_w5a';B='CSS 5A'
 BX='<div class="a">Hộp A</div><div class="b">Hộp B</div>'
 CX='.a{background:#BBDEFB;margin-bottom:30px}.b{background:#C8E6C9;margin-top:20px}'
@@ -64,6 +65,7 @@ S.append(LT(c,B+' · 5','Kiểu hiển thị: block, inline, inline-block, none'
  '<b>none</b> không chiếm chỗ; <b>visibility:hidden</b> vẫn chiếm chỗ.',fs=20,corepos='left'))
 
 S.append(TB(c,B+' · 5','Thẻ khối và thẻ nội tuyến mặc định',['Khối (block)','Nội tuyến (inline)'],[['div, p, h1–h6, ul, ol, li, table, form, header, nav, section, footer','span, a, b, i, em, strong, img (inline-block), input, label']],note=KEY('Đổi kiểu bằng <b>display</b>: ví dụ <code>li { display: inline-block; }</code> xếp menu ngang.')))
+S+=web_cmds(c,B,'w5a')
 S.append(SELF(c,B+' · 6','Tự kiểm tra: gộp lề','Hai div liền nhau, div trên margin-bottom 30px, div dưới margin-top 20px. Khoảng cách giữa chúng?',CX.replace('}','}\n'),P('Gộp lề dọc → giá trị lớn nhất: <b>%s px</b>.'%GAP.replace('.0','')),22))
 S.append(SELF(c,B+' · 6','Tự kiểm tra: tổng kích thước','width 200px, padding 20px, border 5px, content-box. Tổng chiều rộng? Nếu border-box?','div { width:200px; padding:20px;\n      border:5px solid red; }',P('content-box: 200 + 2×20 + 2×5 = <b>%d px</b>.'%WID[0],'border-box: <b>%d px</b>.'%WID[1]),22))
 S.append(SELF(c,B+' · 6','Tự kiểm tra (HSG): đúng hay sai?','(a) Thứ tự từ trong ra: content, padding, border, margin. (b) <code>margin: 10px 20px</code> là trên-dưới 10, trái-phải 20. (c) visibility:hidden không chiếm chỗ. (d) inline-block đặt được width. (e) Lề dọc liền kề cộng dồn.','',P('(a) <b>Đúng</b>.','(b) <b>Đúng</b>.','(c) <b>Sai</b>: vẫn chiếm chỗ; <b>display:none</b> mới không.','(d) <b>Đúng</b>.','(e) <b>Sai</b>: gộp lại lấy giá trị lớn nhất.'),20))
