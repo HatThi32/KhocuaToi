@@ -1,0 +1,225 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Python 4B · Ngoại lệ, kiểm thử và sửa lỗi</title><style>*{box-sizing:border-box}body{margin:0;background:#fff;font-family:'Be Vietnam Pro',Arial,sans-serif;color:#2F3B4A}
+.cp{width:1280px;height:720px;background:#f1f4f8;padding:34px 56px 30px;display:flex;flex-direction:column;gap:18px;overflow:hidden;position:relative;margin:0;font-size:calc(30px*var(--k,1));line-height:1.45}
+.cp .tt{display:flex;align-items:center;gap:18px;border-bottom:4px solid #b3c5db;padding-bottom:12px}
+.cp .tg{background:#cddaea;color:#243f60;font-weight:700;font-size:24px;padding:4px 14px;border-radius:14px;white-space:nowrap}
+.cp h1{margin:0;font-size:40px;line-height:1.25;color:#274468;font-weight:800;text-transform:none}
+.cp>.bk{flex:1;justify-content:center}.cp .bk{display:flex;flex-direction:column;gap:calc(16px*var(--k,1))}
+.cp p,.cp li{font-size:calc(30px*var(--k,1));line-height:1.45;margin:0 0 8px}.cp ul,.cp ol{margin:0;padding-left:34px}
+.cp b,.cp strong{color:#866a27;font-weight:700;background:none}
+.cp .ic{color:#1e3f67;font-weight:700}.cp .kh{margin:0 0 6px;font-size:calc(27px*var(--k,1));letter-spacing:.04em;color:#8A5A12}.cp .warn .kh{color:#A3511F}.cp code{font-family:Consolas,'Courier New',monospace;color:#24446b;font-weight:700;font-size:.95em}
+.cp .card{background:#fff;border:3px solid #c1cfe1;border-radius:12px;padding:14px 20px;box-shadow:none}
+.cp .card>h3,.cp h3{margin:-14px -20px 12px;padding:8px 20px;background:#dbe4f0;color:#243f60;font-size:calc(30px*var(--k,1));font-weight:800;border-radius:9px 9px 0 0;text-transform:none;letter-spacing:0}
+.cp .cb{background:#2E3A4D;border-left:8px solid #F2A900;border-radius:10px;padding:16px 22px}.cp .cb pre,.cp pre{background:none;color:#E8EEF5;border:0;padding:0;font-family:Consolas,'Courier New',monospace;font-size:calc(30px*var(--k,1));line-height:1.45;white-space:pre-wrap;margin:0}
+.cp .res{background:#E9F5EE;border:3px solid #BFDDC9;border-radius:10px;padding:12px 20px}.cp .res pre{background:none;color:#24513A;border:0;padding:0;font-size:calc(30px*var(--k,1))}.cp .kl{display:inline;font-weight:800;color:#8A5A12;font-size:calc(27px*var(--k,1));letter-spacing:.04em;background:none}.cp .key,.cp .warn,.cp .ok,.cp .card{text-align:left}
+.cp .res .lab,.cp .lab{display:inline-block;background:#BFDDC9;color:#1F4B34;font-size:calc(20px*var(--k,1));font-weight:700;padding:1px 12px;border-radius:12px;margin-bottom:6px}
+.cp .key{background:#fbf4e4;border:3px solid #e3cfa0;border-left:12px solid #cfab59;border-radius:10px;padding:12px 20px;font-size:calc(30px*var(--k,1))}
+.cp .warn{background:#FDEFE2;border:3px solid #F1C29B;border-left:12px solid #E08A4E;border-radius:10px;padding:12px 20px}
+.cp .ok{background:#E9F5EE;border:3px solid #BFDDC9;border-radius:10px;padding:10px 20px}
+.cp table{border-collapse:collapse;width:100%;font-size:calc(30px*var(--k,1))}.cp th{background:#d4dfed;color:#223a59;padding:9px 14px;border:2px solid #afc0d4;text-align:left;font-weight:800}
+.cp td{padding:9px 14px;border:2px solid #cad5e2;background:#fff;vertical-align:top}.cp tr:nth-child(even) td{background:#f8fafb}
+.cp.two p,.cp.two li{font-size:calc(27px*var(--k,1))}.cp.two table{font-size:calc(27px*var(--k,1))}.cp.two th{font-size:calc(27px*var(--k,1));padding:7px 10px}.cp.two td{padding:7px 10px}.cp.two pre{font-size:calc(27px*var(--k,1))}.cp.two .cb{padding:12px 16px}.cp.two .res pre{font-size:calc(27px*var(--k,1))}.cp.two .key,.cp.two .warn{font-size:calc(27px*var(--k,1))}.cp.two .card>h3,.cp.two h3{font-size:calc(27px*var(--k,1))}.cp.two .cols{display:flex;gap:24px;align-items:flex-start}.cp.two .cols>.bk{flex:1;min-width:0;width:50%}.cp img{max-width:100%;display:block;margin:0 auto;border-radius:8px}
+.cp.cv{justify-content:center;gap:26px;padding:60px 90px}.cp.cv h1{font-size:72px;line-height:1.2}.cp.cv p{font-size:calc(36px*var(--k,1))}
+.cp .chip{display:inline-block;background:#d4dfed;color:#243f60;padding:3px 14px;border-radius:14px;font-size:calc(27px*var(--k,1));margin:0 8px 6px 0}</style></head><body><section data-document-role="page" data-label="Trang 1" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp cv"><div class="tg" style="align-self:flex-start">TIN HỌC · PYTHON 4B</div><h1>NGOẠI LỆ, KIỂM THỬ<br>VÀ SỬA LỖI</h1><p>try – except – else – finally, assert, thiết kế bộ test, giá trị biên, tìm và sửa lỗi logic trong hàm (đề HSG).</p><p style="color:#5B6B7C">try  ·  except  ·  assert  ·  test  ·  sửa lỗi</p></div></section>
+<section data-document-role="page" data-label="Trang 2" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp two" style="--k:1.04"><div class="tt"><span class="tg">PYTHON 4B</span><h1>Mục tiêu và nội dung bài</h1></div><div class="cols"><div class="bk"><div class="card"><h3>Sau bài học, em có thể</h3><ul style="gap:6px"><li>Nhận biết <b>các loại lỗi chạy</b> (ngoại lệ) qua tên.</li><li>Dùng <b>try – except – else – finally</b> đúng thứ tự thực hiện.</li><li>Dùng <b>assert</b> và <b>raise</b>.</li><li>Thiết kế <b>bộ test</b>: bình thường, biên, đặc biệt.</li><li><b>Tìm và sửa lỗi logic</b> thường gặp: lệch một, biên, vòng lặp vô hạn.</li></ul></div></div><div class="bk"><div class="card"><h3>Nội dung bộ slide</h3><ul style="gap:5px"><li>Ngoại lệ</li><li>try – except</li><li>assert, test</li><li>Sửa lỗi</li><li>Tự kiểm tra, HSG</li></ul></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Học theo thứ tự: <b>kiến thức</b> → <b>trọng tâm</b> → <b>bài tập củng cố</b> → <b>bài khó HSG</b>.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 3" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.17"><div class="tt"><span class="tg">PYTHON 4B · 1</span><h1>Các ngoại lệ thường gặp (1/2)</h1></div><div class="bk"><table><tbody><tr><th>Mã nguồn</th><th>Ngoại lệ</th><th>Nguyên nhân</th></tr><tr><td><b class="ic">a=[1,2,3]; a[3]</b></td><td><b>IndexError</b></td><td>chỉ số ngoài phạm vi</td></tr><tr><td><b class="ic">d={"a":1}; d["b"]</b></td><td><b>KeyError</b></td><td>khoá không có trong dict</td></tr><tr><td><b class="ic">int("12a")</b></td><td><b>ValueError</b></td><td>giá trị không đổi được</td></tr><tr><td><b class="ic">10 // (5 - 5)</b></td><td><b>ZeroDivisionError</b></td><td>chia cho 0</td></tr><tr><td><b class="ic">"abc" + 5</b></td><td><b>TypeError</b></td><td>sai kiểu dữ liệu</td></tr><tr><td><b class="ic">print(y + 1)</b> (y chưa gán)</td><td><b>NameError</b></td><td>dùng tên chưa tồn tại</td></tr></tbody></table></div></div></section>
+<section data-document-role="page" data-label="Trang 4" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 1</span><h1>Các ngoại lệ thường gặp (2/2)</h1></div><div class="bk"><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Dòng cuối của <b>traceback</b> luôn có dạng <b>TênLỗi: mô tả</b>. Đọc dòng này trước tiên!</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 5" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp two" style="--k:1.15"><div class="tt"><span class="tg">PYTHON 4B · 1</span><h1>Nhắc lại: ba loại lỗi</h1></div><div class="cols"><div class="bk"><div class="card"><h3>Phân loại</h3><table><tbody><tr><th>Loại</th><th>Khi nào phát hiện</th><th>Ví dụ</th></tr><tr><td><b>Cú pháp</b></td><td>trước khi chạy</td><td>thiếu <b>:</b>, ngoặc</td></tr><tr><td><b>Ngoại lệ</b> (chạy)</td><td>trong khi chạy</td><td>chia 0, IndexError</td></tr><tr><td><b>Logic</b></td><td><b>không báo</b>, kết quả sai</td><td>dùng &gt; thay &gt;=</td></tr></tbody></table></div></div><div class="bk"><div class="cb"><pre>print(10 / 0)</pre></div><div class="res"><span class="lab">ZeroDivisionError</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">ZeroDivisionError: division by zero</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Lỗi logic là nguy hiểm nhất vì máy <b>không báo</b>: phải <b>kiểm thử</b> mới phát hiện.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 6" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp two" style="--k:1.23"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>try – except: bắt ngoại lệ</h1></div><div class="cols"><div class="bk"><div class="card"><h3>Cách hoạt động</h3><ol style="gap:6px"><li>Chạy khối <b>try</b>.</li><li>Không lỗi: <b>bỏ qua</b> mọi except.</li><li>Có lỗi: <b>dừng ngay</b> tại dòng lỗi, nhảy tới <b>except</b> khớp loại lỗi.</li></ol><div class="warn">Các dòng trong try <b>sau dòng gây lỗi không chạy</b>.</div></div></div><div class="bk"><div class="cb"><pre>try:
+    x = int(input())
+    print(10 // x)
+except ValueError:
+    print("khong phai so")
+except ZeroDivisionError:
+    print("chia cho 0")</pre></div><div class="res"><span class="lab">Kết quả (nhập 0)</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">0
+chia cho 0</pre></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 7" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>else và finally (1/3)</h1></div><div class="bk"><div class="card"><h3>Thứ tự đầy đủ</h3><ul style="gap:7px"><li><b>try</b>: đoạn có thể lỗi.</li><li><b>except</b>: chạy khi có lỗi khớp.</li><li><b>else</b>: chạy khi <b>không có lỗi</b>.</li><li><b>finally</b>: <b>luôn chạy</b>, kể cả khi có return hoặc lỗi.</li></ul></div></div></div></section>
+<section data-document-role="page" data-label="Trang 8" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.22"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>else và finally (2/3)</h1></div><div class="bk"><div class="cb"><pre>def chia(a, b):
+    try:
+        r = a // b
+    except ZeroDivisionError:
+        return "loi"
+    else:
+        return r
+    finally:
+        print("xong", end=" ")
+print(chia(7, 2), chia(1, 0), chia(9, 3))</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 9" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>else và finally (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Kết quả</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">xong xong xong 3 loi 3</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p><b>finally</b> chạy 3 lần (in “xong” trước khi print trả giá trị); print ngoài in <b>3 loi 3</b>.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 10" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>Thứ tự các except và sự lan truyền (1/3)</h1></div><div class="bk"><div class="card"><h3>Khớp từ trên xuống, chỉ một nhánh</h3><p style="margin:0 0 8px">Python kiểm tra các <b>except</b> lần lượt; <b>nhánh khớp đầu tiên</b> chạy, các nhánh sau bỏ qua.</p><p style="margin:0 0 8px">Lỗi không khớp except nào → <b>lan ra ngoài</b> (chương trình dừng).</p><p style="margin:0 0 8px"><b class="ic">except Exception as e</b> bắt hầu hết lỗi; <b>e</b> chứa thông báo.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 11" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.11"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>Thứ tự các except và sự lan truyền (2/3)</h1></div><div class="bk"><div class="cb"><pre>try:
+    a = [1, 2, 3]
+    x = int("7")
+    y = a[x]
+    print("A")
+except ValueError:
+    print("B")
+except IndexError:
+    print("C")
+finally:
+    print("D")</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 12" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>Thứ tự các except và sự lan truyền (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Kết quả</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">C
+D</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>int("7") thành công (x = 7); <b>a[7]</b> gây IndexError → in C; finally in D. A và B <b>không in</b>.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 13" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>Nhập đến khi đúng: vòng lặp + try (1/3)</h1></div><div class="bk"><div class="card"><h3>Kiểm tra dữ liệu người dùng</h3><p style="margin:0 0 8px"><b>while True</b> + <b>try</b> đọc số; thành công thì <b>break</b>; lỗi thì nhắc nhập lại.</p><p style="margin:0 0 8px"><b>raise</b> tự phát sinh ngoại lệ để vào nhánh except.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 14" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.36"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>Nhập đến khi đúng: vòng lặp + try (2/3)</h1></div><div class="bk"><div class="cb"><pre>while True:
+    try:
+        n = int(input())
+        if n &lt;= 0:
+            raise ValueError
+        break
+    except ValueError:
+        print("nhap lai")
+print("n =", n)</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 15" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>Nhập đến khi đúng: vòng lặp + try (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Nhập “abc”, “−5”, “12”</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">abc
+nhap lai
+-5
+nhap lai
+12
+n = 12</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 16" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>raise: tự báo lỗi trong hàm (1/3)</h1></div><div class="bk"><div class="card"><h3>Khi nào cần?</h3><p style="margin:0 0 8px">Hàm phát hiện <b>đầu vào không hợp lệ</b> thì nên <b>raise</b> thay vì trả giá trị vô nghĩa.</p><p style="margin:0 0 8px">Cú pháp: <b class="ic">raise TênLỗi("thông báo")</b>.</p><p style="margin:0 0 8px">Nơi gọi dùng try – except để xử lí.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 17" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.22"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>raise: tự báo lỗi trong hàm (2/3)</h1></div><div class="bk"><div class="cb"><pre>def can(x):
+    if x &lt; 0:
+        raise ValueError("am")
+    return x ** 0.5
+
+for v in (9, -4):
+    try:
+        print(can(v))
+    except ValueError as e:
+        print("loi:", e)</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 18" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 2</span><h1>raise: tự báo lỗi trong hàm (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Kết quả</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">3.0
+loi: am</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 19" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>assert: khẳng định điều kiện (1/3)</h1></div><div class="bk"><div class="card"><h3>Cú pháp</h3><p style="margin:0 0 8px"><b class="ic">assert điều_kiện, "thông báo"</b>: nếu điều kiện <b>sai</b> thì phát sinh <b>AssertionError</b>.</p><p style="margin:0 0 8px">Dùng để <b>kiểm thử</b> hàm: khẳng định kết quả mong đợi.</p><p style="margin:0 0 8px">Khi test <b>đạt</b> thì chương trình chạy bình thường, <b>không in gì</b>.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 20" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.22"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>assert: khẳng định điều kiện (2/3)</h1></div><div class="bk"><div class="cb"><pre>def tb(a):
+    return sum(a) / len(a)
+kq = []
+for t in ([2, 4], [], [5]):
+    try:
+        assert len(t) &gt; 0, "rong"
+        kq.append(tb(t))
+    except AssertionError as e:
+        kq.append(str(e))
+print(kq)</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 21" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>assert: khẳng định điều kiện (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Kết quả</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">[3.0, 'rong', 5.0]</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Danh sách rỗng bị chặn bởi assert nên tránh được ZeroDivisionError.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 22" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.3"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Các loại test case (1/3)</h1></div><div class="bk"><div class="card"><h3>Cần chuẩn bị đủ loại</h3><ul style="gap:7px"><li><b>Bình thường</b>: dữ liệu điển hình.</li><li><b>Biên</b>: nhỏ nhất, lớn nhất, đúng mốc (0, 1, n, giá trị bằng ngưỡng).</li><li><b>Đặc biệt</b>: rỗng, một phần tử, trùng nhau, toàn âm, đã sắp xếp, ngược.</li><li><b>Lỗi</b>: dữ liệu sai kiểu, chia 0.</li></ul><div class="key">Một bộ test tốt <b>khiến mọi phiên bản sai đều lộ ra</b>.</div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 23" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:0.81"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Các loại test case (2/3)</h1></div><div class="bk"><div class="cb"><pre>def xep_loai(d):
+    if d &gt;= 8:
+        return "Gioi"
+    if d &gt;= 6.5:
+        return "Kha"
+    if d &gt;= 5:
+        return "TB"
+    return "Yeu"
+
+assert xep_loai(8) == "Gioi"
+assert xep_loai(7.9) == "Kha"
+assert xep_loai(6.5) == "Kha"
+assert xep_loai(5) == "TB"
+assert xep_loai(4.99) == "Yeu"
+print("dat")</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 24" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Các loại test case (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Kết quả</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">dat</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 25" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Bộ test bắt lỗi của find_max (1/3)</h1></div><div class="bk"><div class="card"><h3>Các lỗi có thể mắc</h3><ul style="gap:7px"><li>(1) Khởi tạo <b>m = 0</b> → sai khi mọi số âm.</li><li>(2) <b>Bỏ sót phần tử cuối</b> (range(len−1)).</li><li>(3) Nhầm dấu so sánh (&lt; thay &gt;).</li></ul><p style="margin:0 0 8px">Cần <b>ít nhất</b> các test: <b>toàn số âm</b>, <b>max ở cuối</b>, <b>max ở đầu</b>, một phần tử.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 26" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.11"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Bộ test bắt lỗi của find_max (2/3)</h1></div><div class="bk"><div class="cb"><pre>def find_max(a):
+    m = a[0]
+    for x in a:
+        if x &gt; m:
+            m = x
+    return m
+
+tests = [([-5, -2, -9], -2), ([1, 9], 9),
+         ([9, 1], 9), ([7], 7)]
+for a, kq in tests:
+    print(find_max(a) == kq, end=" ")</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 27" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Bộ test bắt lỗi của find_max (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Hàm đúng: mọi test đạt</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">True True True True </pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Thử với phiên bản sai <b>m = 0</b>: test toàn âm trả 0 ≠ −2 → <b>bị phát hiện</b>.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 28" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.37"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Bộ test bắt lỗi của index_of (1/3)</h1></div><div class="bk"><div class="card"><h3>Hàm tìm vị trí</h3><div class="cb"><pre style="">def index_of(a, k):
+    for i in range(len(a)):
+        if a[i] == k:
+            return i
+    return -1</pre></div><p style="margin:0 0 8px">Các lỗi có thể: bỏ sót <b>phần tử cuối</b>; bỏ sót <b>phần tử đầu</b>; trả về <b>vị trí cuối</b> thay vì vị trí đầu khi có trùng; không trả −1.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 29" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.11"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Bộ test bắt lỗi của index_of (2/3)</h1></div><div class="bk"><div class="cb"><pre>tests = [([5, 6, 7], 5),   # đầu
+         ([5, 6, 7], 7),   # cuối
+         ([5, 6, 5], 5),   # trùng: kỳ vọng 0
+         ([5, 6, 7], 9),   # không có: -1
+         ([], 1)]          # rỗng
+def index_of(a, k):
+    for i in range(len(a)):
+        if a[i] == k:
+            return i
+    return -1
+print([index_of(a, k) for a, k in tests])</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 30" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 3</span><h1>Bộ test bắt lỗi của index_of (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Kết quả: mong đợi [0, 2, 0, −1, −1]</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">[0, 2, 0, -1, -1]</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 31" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp two" style="--k:1.01"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Lỗi “lệch một” (off-by-one)</h1></div><div class="cols"><div class="bk"><div class="card"><h3>Hàm đếm số chẵn bị sai</h3><div class="cb"><pre style="">def dem_chan(a):
+    dem = 0
+    for i in range(len(a) - 1):
+        if a[i] % 2 == 0:
+            dem += 1
+    return dem</pre></div><p style="margin:0 0 8px"><b>Lỗi</b>: <b class="ic">range(len(a) − 1)</b> chỉ chạy i = 0 … n−2, <b>bỏ sót phần tử cuối</b>.</p><p style="margin:0 0 8px"><b>Sửa</b>: <b class="ic">range(len(a))</b>, hoặc duyệt trực tiếp <b class="ic">for x in a</b>.</p></div></div><div class="bk"><div class="res"><span class="lab">Hàm sai: mong đợi 3 và 1</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">2 0</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Test lộ lỗi: số chẵn <b>nằm ở cuối</b> dãy. Luôn có test mà đáp án phụ thuộc vào phần tử cuối.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 32" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:0.98"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Lỗi biên trong kiểm tra nguyên tố (1/2)</h1></div><div class="bk"><div class="card"><h3>Hàm sai với vài số đầu</h3><div class="cb"><pre style="">def nt(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, int(n ** 0.5)):
+        if n % i == 0:
+            return False
+    return True</pre></div><p style="margin:0 0 8px"><b>Lỗi</b>: <b class="ic">range(2, int(√n))</b> <b>không lấy</b> int(√n). Với n = 4, 9, 25… (bình phương số nguyên tố) bỏ sót ước √n → <b>kết luận sai là nguyên tố</b>.</p><p style="margin:0 0 8px"><b>Sửa</b>: <b class="ic">range(2, int(n ** 0.5) + 1)</b>.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 33" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Lỗi biên trong kiểm tra nguyên tố (2/2)</h1></div><div class="bk"><div class="res"><span class="lab">Danh sách bị lẫn hợp số 4, 9, 25</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">[2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 17, 19, 23, 25, 29]</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Bộ test cần các <b>số chính phương</b> (4, 9, 25) và các số bé (1, 2, 3).</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 34" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.07"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Lỗi chỉ số và logic trong xâu đối xứng (1/2)</h1></div><div class="bk"><div class="card"><h3>Hàm sai hai chỗ</h3><div class="cb"><pre style="">def la_palindrome(s):
+    t = s.replace(" ", "")
+    for i in range(len(t) // 2):
+        if t[i] == t[len(t) - i]:
+            return False
+    return True</pre></div><p style="margin:0 0 8px"><b>Lỗi 1</b>: <b class="ic">t[len(t) − i]</b> với i = 0 → <b>t[len(t)]</b>: <b>IndexError</b>. Phải là <b class="ic">t[len(t) − 1 − i]</b>.</p><p style="margin:0 0 8px"><b>Lỗi 2</b>: điều kiện <b>ngược</b>: hai kí tự đối xứng <b>bằng nhau</b> là tốt, phải return False khi <b>khác nhau</b>.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 35" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Lỗi chỉ số và logic trong xâu đối xứng (2/2)</h1></div><div class="bk"><div class="res"><span class="lab">Hàm đã sửa</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">True False True</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 36" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:0.74"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Vòng lặp vô hạn trong tìm kiếm nhị phân (1/2)</h1></div><div class="bk"><div class="card"><h3>Hàm sai: có lúc không dừng</h3><div class="cb"><pre style="">def tim(a, k):
+    l, r = 0, len(a) - 1
+    while l &lt;= r:
+        m = (l + r) // 2
+        if a[m] == k:
+            return m
+        elif a[m] &lt; k:
+            l = m
+        else:
+            r = m - 1
+    return -1</pre></div><p style="margin:0 0 8px"><b>Lỗi</b>: <b class="ic">l = m</b> không loại m khỏi khoảng tìm. Với a = [1, 3], k = 3... khi l = m thì khoảng <b>không thu hẹp</b> → lặp vô hạn.</p><p style="margin:0 0 8px"><b>Sửa</b>: <b class="ic">l = m + 1</b> (m đã xét, bỏ đi).</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 37" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Vòng lặp vô hạn trong tìm kiếm nhị phân (2/2)</h1></div><div class="bk"><div class="res"><span class="lab">Hàm đã sửa</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">3 -1</pre></div><div class="key"><h3 class="kh">CỐT LÕI</h3><p>Quy tắc: mỗi vòng lặp phải <b>thu hẹp</b> miền tìm; luôn <b>±1</b> sau khi đã xét m.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 38" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Quy trình gỡ lỗi (1/3)</h1></div><div class="bk"><div class="card"><h3>Năm bước</h3><ol style="gap:6px"><li><b>Đọc thông báo lỗi</b>, xác định dòng và loại lỗi.</li><li><b>Tái hiện</b> lỗi bằng dữ liệu nhỏ nhất.</li><li><b>Theo dõi</b>: in giá trị biến hoặc lập bảng trace bằng tay.</li><li><b>Giả thuyết</b> chỗ sai, sửa <b>một chỗ</b> mỗi lần.</li><li><b>Chạy lại toàn bộ test</b> để chắc không phát sinh lỗi mới.</li></ol></div></div></div></section>
+<section data-document-role="page" data-label="Trang 39" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Quy trình gỡ lỗi (2/3)</h1></div><div class="bk"><div class="cb"><pre>def tong_chan(a):
+    s = 0
+    for x in a:
+        if x % 2 == 0:
+            s += x
+        print("DEBUG x =", x, "s =", s)
+    return s
+print(tong_chan([3, 4, 6]))</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 40" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · 4</span><h1>Quy trình gỡ lỗi (3/3)</h1></div><div class="bk"><div class="res"><span class="lab">Dùng print để theo dõi</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">DEBUG x = 3 s = 0
+DEBUG x = 4 s = 4
+DEBUG x = 6 s = 10
+10</pre></div></div></div></section>
+<section data-document-role="page" data-label="Trang 41" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:0.84"><div class="tt"><span class="tg">PYTHON 4B · 5</span><h1>Tự kiểm tra: thứ tự try – except – finally (1/2)</h1></div><div class="bk"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Chương trình in ra gì? Nếu thay <b class="ic">int("7")</b> bằng <b class="ic">int("x")</b> thì sao?</p><div class="cb"><pre style="">try:
+    a = [1, 2, 3]
+    x = int("7")
+    y = a[x]
+    print("A")
+except ValueError:
+    print("B")
+except IndexError:
+    print("C")
+finally:
+    print("D")</pre></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 42" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.34"><div class="tt"><span class="tg">PYTHON 4B · 5</span><h1>Tự kiểm tra: thứ tự try – except – finally (2/2)</h1></div><div class="bk"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px"><b>Ban đầu</b>: x = 7; <b class="ic">a[7]</b> gây <b>IndexError</b> → nhánh C, rồi finally D. In: <b>C D</b>.</p><p style="margin:0 0 8px"><b>Nếu int("x")</b>: gây <b>ValueError</b> ngay → nhánh B, rồi finally D. In: <b>B D</b>. Dòng “A” không bao giờ in vì luôn có lỗi trước.</p><div class="res"><span class="lab">Kết quả thật với int("x")</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">B
+D</pre></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 43" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.21"><div class="tt"><span class="tg">PYTHON 4B · 5</span><h1>Tự kiểm tra (HSG): chọn bộ test (1/2)</h1></div><div class="bk"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Hàm đếm số lần xuất hiện lớn nhất của một giá trị liên tiếp trong dãy. Hãy nêu 5 test để phát hiện nhiều lỗi nhất.</p><div class="cb"><pre style="">def dai_nhat(a):
+    best = cur = 1
+    for i in range(1, len(a)):
+        cur = cur + 1 if a[i] == a[i - 1] else 1
+        best = max(best, cur)
+    return best</pre></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 44" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.08"><div class="tt"><span class="tg">PYTHON 4B · 5</span><h1>Tự kiểm tra (HSG): chọn bộ test (2/2)</h1></div><div class="bk"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px"><b>Test 1</b> [5]: một phần tử → 1 (hàm cho 1, nhưng dãy <b>rỗng</b> sẽ lỗi IndexError ở chỗ khác).</p><p style="margin:0 0 8px"><b>Test 2</b> [2,2,2,2]: toàn bằng nhau → 4 (dãy dài nhất ở cuối).</p><p style="margin:0 0 8px"><b>Test 3</b> [1,2,3]: không có cặp bằng nhau → 1.</p><p style="margin:0 0 8px"><b>Test 4</b> [3,3,1,1,1,2]: dãy dài nhất ở giữa → 3.</p><p style="margin:0 0 8px"><b>Test 5</b> [1,1,1,2,2]: dài nhất ở đầu → 3. Thêm <b>[]</b> (rỗng): cần quy ước kết quả 0.</p><div class="res"><span class="lab">Kết quả thật</span><pre style="font-family: &quot;JetBrains Mono&quot;, Consolas, monospace; line-height: 1.45; margin: 0px; white-space: pre-wrap; color: rgb(11, 37, 69); font-weight: 600;">1 4 1 3 3 </pre></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 45" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.07"><div class="tt"><span class="tg">TRỌNG TÂM</span><h1>Những điều phải nhớ (1/2)</h1></div><div class="bk"><div class="card"><h3>Ghi nhớ</h3><ul style="gap:6px"><li><b>Ngoại lệ</b>: IndexError, KeyError, ValueError, ZeroDivisionError, TypeError, NameError.</li><li><b>try</b> chạy; có lỗi → <b>except</b> khớp đầu tiên; không lỗi → <b>else</b>; <b>finally</b> luôn chạy.</li><li><b>raise</b> tự phát sinh lỗi; <b>assert</b> khẳng định điều kiện.</li><li>Bộ test: <b>bình thường, biên, đặc biệt</b>.</li><li>Lỗi hay gặp: <b>lệch một</b>, thiếu <b>+1</b> ở range, biên &gt; và &gt;=, vòng lặp không thu hẹp.</li><li>Gỡ lỗi: đọc lỗi → tái hiện → theo dõi → sửa một chỗ → test lại.</li></ul></div></div></div></section>
+<section data-document-role="page" data-label="Trang 46" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.15"><div class="tt"><span class="tg">TRỌNG TÂM</span><h1>Những điều phải nhớ (2/2)</h1></div><div class="bk"><table><tbody><tr><th>Cần…</th><th>Dùng</th></tr><tr><td class="m">Chia 0</td><td>ZeroDivisionError</td></tr><tr><td class="m">Luôn chạy</td><td>finally</td></tr><tr><td class="m">Khẳng định</td><td>assert</td></tr><tr><td class="m">Tự báo lỗi</td><td>raise</td></tr></tbody></table><div class="warn"><h3 class="kh">LỖI THƯỜNG GẶP</h3><p>Bắt lỗi quá rộng che mất lỗi thật; sửa nhiều chỗ cùng lúc; thiếu test biên.</p></div></div></div></section>
+<section data-document-role="page" data-label="Trang 47" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp two" style="--k:1.43"><div class="tt"><span class="tg">NÂNG CAO</span><h1>Điều dễ nhầm và mở rộng</h1></div><div class="cols"><div class="bk"><div class="card"><h3>Bẫy thường gặp</h3><ul style="gap:6px"><li>Dòng sau chỗ lỗi trong try <b>không chạy</b>.</li><li><b>finally</b> chạy cả khi có return.</li><li>Test phải có <b>phần tử cuối, phần tử đầu, rỗng</b>.</li><li>Với số chính phương, <b class="ic">range(2, int(√n)+1)</b>.</li></ul></div></div><div class="bk"><div class="card"><h3>Mở rộng</h3><ul style="gap:6px"><li><b>Ngoại lệ tự định nghĩa</b> (class).</li><li><b>unittest, pytest</b>.</li><li><b>Logging</b> thay print khi gỡ lỗi.</li></ul></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 48" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.05"><div class="tt"><span class="tg">PYTHON 4B · TẬP</span><h1>Bài tập củng cố</h1></div><div class="bk"><div class="q"><div class="n">1</div><div style="flex:1;min-width:0"><p>Lỗi gì: <b class="ic">int("3.5")</b>?</p></div></div><div class="q"><div class="n">2</div><div style="flex:1;min-width:0"><p>Lỗi gì: <b class="ic">[1,2][2]</b>?</p></div></div><div class="q"><div class="n">3</div><div style="flex:1;min-width:0"><p>Nhánh nào luôn chạy: try, except, else hay finally?</p></div></div><div class="q"><div class="n">4</div><div style="flex:1;min-width:0"><p><b class="ic">assert 2 + 2 == 5</b> gây lỗi gì?</p></div></div><div class="q"><div class="n">5</div><div style="flex:1;min-width:0"><p><b class="ic">except Exception as e</b>: e dùng để làm gì?</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 49" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.05"><div class="tt"><span class="tg">PYTHON 4B · ĐÁP ÁN</span><h1>Đáp án chi tiết</h1></div><div class="bk"><div class="q a"><div class="n">1</div><div style="flex:1;min-width:0"><p><b>ValueError</b>.</p></div></div><div class="q a"><div class="n">2</div><div style="flex:1;min-width:0"><p><b>IndexError</b>.</p></div></div><div class="q a"><div class="n">3</div><div style="flex:1;min-width:0"><p><b>finally</b>.</p></div></div><div class="q a"><div class="n">4</div><div style="flex:1;min-width:0"><p><b>AssertionError</b>.</p></div></div><div class="q a"><div class="n">5</div><div style="flex:1;min-width:0"><p>Lấy thông báo lỗi (in ra, ghi lại).</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 50" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · HSG</span><h1>Bài tập luyện HSG (1)</h1></div><div class="bk"><div class="q"><div class="n">1</div><div style="flex:1;min-width:0"><p>Mức 1. Đọc một số nguyên, nếu nhập sai thì in “Loi” và dừng. Thử “12”, “abc”.</p></div></div><div class="q"><div class="n">2</div><div style="flex:1;min-width:0"><p>Mức 1. Hàm <b class="ic">chia_an_toan(a, b)</b> trả None nếu b = 0.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 51" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · HSG</span><h1>Bài tập luyện HSG (2)</h1></div><div class="bk"><div class="q"><div class="n">3</div><div style="flex:1;min-width:0"><p>Mức 2. Viết bộ <b class="ic">assert</b> kiểm thử hàm <b class="ic">la_nt(n)</b> với các biên 0, 1, 2, 4, 9, 97.</p></div></div><div class="q"><div class="n">4</div><div style="flex:1;min-width:0"><p>Mức 2. Hàm sau có lỗi, hãy tìm và sửa: tính tổng các số từ 1 đến n bằng <b class="ic">for i in range(1, n)</b>.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 52" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · HSG</span><h1>Bài tập luyện HSG (3)</h1></div><div class="bk"><div class="q"><div class="n">5</div><div style="flex:1;min-width:0"><p>Mức 3 (HSG). Hàm <b class="ic">vi_tri_dau(a, k)</b> tìm vị trí <b>đầu tiên</b> của k trong mảng tăng có giá trị trùng bằng nhị phân; hãy sửa để không trả về vị trí giữa chừng.</p></div></div><div class="q"><div class="n">6</div><div style="flex:1;min-width:0"><p>Mức 3 (HSG). Hàm đọc dãy số có thể chứa chữ: bỏ qua phần tử không phải số, trả tổng và <b>số phần tử lỗi</b>. Thử “3 x 4 5.5 y 6”.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 53" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · HSG · ĐÁP ÁN</span><h1>Đáp án chi tiết (1)</h1></div><div class="bk"><div class="q a"><div class="n">1</div><div style="flex:1;min-width:0"><p><b class="ic">try: n = int(input()); print(n)\nexcept ValueError: print("Loi")</b>.</p></div></div><div class="q a"><div class="n">2</div><div style="flex:1;min-width:0"><p><b class="ic">return None if b == 0 else a / b</b>.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 54" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · HSG · ĐÁP ÁN</span><h1>Đáp án chi tiết (2)</h1></div><div class="bk"><div class="q a"><div class="n">3</div><div style="flex:1;min-width:0"><p><b class="ic">assert not nt(0) and not nt(1) and nt(2) and not nt(4) and not nt(9) and nt(97)</b>.</p></div></div><div class="q a"><div class="n">4</div><div style="flex:1;min-width:0"><p>Lỗi lệch một: phải là <b class="ic">range(1, n + 1)</b>.</p></div></div></div></div></section>
+<section data-document-role="page" data-label="Trang 55" style="width:1280px;height:720px;margin:0;padding:0;overflow:hidden"><div class="cp" style="--k:1.49"><div class="tt"><span class="tg">PYTHON 4B · HSG · ĐÁP ÁN</span><h1>Đáp án chi tiết (3)</h1></div><div class="bk"><div class="q a"><div class="n">5</div><div style="flex:1;min-width:0"><p>Khi a[m] == k, <b>không return</b> mà đặt <b class="ic">kq = m; r = m − 1</b> để tiếp tục tìm bên trái → 1 -1.</p></div></div><div class="q a"><div class="n">6</div><div style="flex:1;min-width:0"><p>Dùng try – except ValueError cho từng phần tử → 18.5 2.</p></div></div></div></div></section></body></html>
