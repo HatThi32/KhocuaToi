@@ -6,17 +6,65 @@ T1='<table border="1">\n  <tr><th rowspan="2">Môn</th><th colspan="2">Điểm</
 S=[]
 S.append(TITLE('TIN HỌC · WEB 1B','DANH SÁCH VÀ BẢNG<br>TRONG HTML','ul – ol – li, danh sách lồng nhau, table – tr – th – td, caption, colspan và rowspan, cách đếm thẻ td, trình bày bảng bằng CSS.',['ul','ol','table','colspan','rowspan']))
 S.append(goals(c,B,['Viết <b>danh sách không thứ tự, có thứ tự, danh sách lồng nhau</b>.','Viết bảng đủ <b>table, tr, th, td, caption</b>.','Dùng <b>colspan</b> (gộp cột) và <b>rowspan</b> (gộp hàng).','<b>Vẽ lưới</b> để đếm đúng số thẻ td mỗi hàng và kích thước bảng.','Định dạng bảng bằng <b>CSS</b> (viền, border-collapse, đệm).'],['Danh sách','Bảng cơ bản','Ô gộp','Đếm thẻ td','Tự kiểm tra']))
-S.append(S2(c,B+' · 1','Danh sách không thứ tự: ul – li',card('Dấu chấm đầu dòng',P('<b>&lt;ul&gt;</b> (unordered list) chứa các mục <b>&lt;li&gt;</b> (list item).','Dùng khi các mục <b>không cần xếp thứ tự</b> (danh sách đồ dùng, menu…).','Mỗi mục là một <b>li</b>; <b>chỉ li</b> mới là con trực tiếp của ul.')),CODE('<ul>\n  <li>Bàn phím</li>\n  <li>Chuột</li>\n  <li>Màn hình</li>\n</ul>',24)+BROWSER('<ul><li>Bàn phím</li><li>Chuột</li><li>Màn hình</li></ul>',h=140)))
-S.append(S2(c,B+' · 1','Danh sách có thứ tự: ol – li',card('Đánh số tự động',P('<b>&lt;ol&gt;</b> (ordered list): các mục đánh số <b>1, 2, 3…</b> tự động.','Thuộc tính <b>type</b>: <code>1</code>, <code>a</code>, <code>A</code>, <code>i</code>, <code>I</code> đổi kiểu đánh số; <b>start</b> chọn số bắt đầu.','Dùng khi <b>thứ tự quan trọng</b>; muốn chấm tròn dùng <b>ul</b>.')),CODE('<ol>\n  <li>Mở trình duyệt</li>\n  <li>Nhập địa chỉ</li>\n  <li>Nhấn Enter</li>\n</ol>\n<ol type="a" start="3">\n  <li>mục c</li><li>mục d</li>\n</ol>',20)+BROWSER('<ol><li>Mở trình duyệt</li><li>Nhập địa chỉ</li><li>Nhấn Enter</li></ol><ol type="a" start="3"><li>mục c</li><li>mục d</li></ol>',h=190)))
-S.append(S2(c,B+' · 1','Danh sách lồng nhau',card('Đặt danh sách con TRONG thẻ li',P('Muốn mục con, đặt <b>một ul/ol bên trong thẻ li</b> của mục cha (không đặt trực tiếp trong ul).','Trình duyệt tự <b>thụt vào</b> và đổi kiểu dấu đầu dòng theo cấp.')),CODE('<ul>\n  <li>Phần cứng\n    <ul>\n      <li>CPU</li>\n      <li>RAM</li>\n    </ul>\n  </li>\n  <li>Phần mềm</li>\n</ul>',20)+BROWSER('<ul><li>Phần cứng<ul><li>CPU</li><li>RAM</li></ul></li><li>Phần mềm</li></ul>',h=150)+WARN('Đặt <code>&lt;ul&gt;</code> con <b>ngoài</b> thẻ li là sai cấu trúc.')))
-S.append(S2(c,B+' · 1','Danh sách làm menu điều hướng',card('Ứng dụng quan trọng',P('Menu website thường là <b>ul chứa các liên kết</b> bên trong li, rồi dùng CSS bỏ dấu chấm và xếp ngang.','Cách làm này đúng ngữ nghĩa: menu là danh sách các liên kết.')),CODE('<nav>\n  <ul>\n    <li><a href="a.html">Trang chủ</a></li>\n    <li><a href="b.html">Giới thiệu</a></li>\n  </ul>\n</nav>',21)+BROWSER('<nav><ul style="list-style:none;display:flex;gap:18px;padding:0;margin:0;background:#BBDEFB;padding:8px 14px"><li><a href="#">Trang chủ</a></li><li><a href="#">Giới thiệu</a></li><li><a href="#">Liên hệ</a></li></ul></nav>',h=80,lab='Sau khi dùng CSS (bài sau)')))
+S.append(LT(c,B+' · 1','Danh sách không thứ tự: ul – li',
+ '<b>&lt;ul&gt;</b> (unordered list) là danh sách <b>không có thứ tự</b>, mỗi mục là một thẻ <b>&lt;li&gt;</b> (list item); trình duyệt hiển thị <b>dấu chấm đầu dòng</b>.',
+ ['Dùng ul khi các mục <b>ngang hàng, thứ tự không quan trọng</b> như danh sách đồ dùng. Thẻ li <b>chỉ nằm trong</b> ul hoặc ol, không đặt li đứng riêng.',
+  'Kiểu dấu đầu dòng đổi bằng CSS <code>list-style-type</code> (disc, circle, square, none). Giá trị <code>none</code> bỏ dấu, thường dùng khi làm menu.'],
+ None,'',
+ CODE('<ul>\n  <li>Bút</li>\n  <li>Thước</li>\n  <li>Vở</li>\n</ul>',20)+BROWSER('<ul><li>Bút</li><li>Thước</li><li>Vở</li></ul>','',h=110),
+ 'Thứ tự <b>không</b> quan trọng → <b>ul</b>; mỗi mục là <b>li</b>.',fs=20))
+S.append(LT(c,B+' · 1','Danh sách có thứ tự: ol – li',
+ '<b>&lt;ol&gt;</b> (ordered list) là danh sách <b>có thứ tự</b>: các mục li được <b>đánh số tự động</b> 1, 2, 3…',
+ ['Thuộc tính <code>type</code> đổi kiểu đánh số: <code>1</code> (số), <code>a</code>, <code>A</code> (chữ cái), <code>i</code>, <code>I</code> (số La Mã). Thuộc tính <code>start</code> chọn số bắt đầu, ví dụ <code>start="5"</code> bắt đầu từ 5.',
+  'Dùng ol khi <b>thứ tự quan trọng</b>: các bước thực hiện, bảng xếp hạng. Muốn chấm tròn thì dùng ul.'],
+ T(tr('Thuộc tính','Tác dụng',h=True)+tr('type="1"','1, 2, 3 (mặc định)')+tr('type="a"','a, b, c')+tr('type="I"','I, II, III')+tr('start="5"','bắt đầu từ 5')),'Thuộc tính của ol',
+ BROWSER('<ol type="a" start="3"><li>Mục c</li><li>Mục d</li></ol>','',h=100),
+ '<b>ol</b> khi thứ tự quan trọng; <b>type</b> đổi kiểu số, <b>start</b> chọn số bắt đầu.',fs=20,corepos='left'))
+S.append(LT(c,B+' · 1','Danh sách lồng nhau',
+ '<b>Danh sách lồng nhau</b> là danh sách có mục con: đặt <b>một ul hoặc ol bên trong thẻ li</b> của mục cha.',
+ ['Quy tắc quan trọng: danh sách con nằm <b>trong li</b> của mục cha, <b>không</b> đặt trực tiếp trong ul cha. Viết sai sẽ làm cây HTML không hợp lệ dù trình duyệt vẫn hiển thị.',
+  'Mỗi cấp thụt vào và đổi kiểu dấu đầu dòng tự động. Có thể lồng nhiều cấp và trộn ul với ol.'],
+ None,'',
+ CODE('<ul>\n  <li>Web\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n  <li>Python</li>\n</ul>',17),
+ 'Danh sách con đặt <b>trong thẻ li</b> của mục cha, không đặt thẳng trong ul cha.',fs=20))
+S.append(LT(c,B+' · 1','Danh sách làm menu điều hướng',
+ 'Menu của website thường được viết dưới dạng <b>ul</b>, mỗi <b>li</b> chứa một <b>liên kết a</b>, đặt trong thẻ ngữ nghĩa <b>nav</b>.',
+ ['Cách làm này đúng ngữ nghĩa: menu thực chất là một danh sách các liên kết. Sau đó CSS bỏ dấu chấm bằng <code>list-style: none</code> và xếp ngang bằng <code>display: flex</code> hoặc <code>inline-block</code>.',
+  'Lợi ích: mã HTML rõ ràng, trình đọc màn hình đọc đúng là “danh sách 3 mục”, và đổi giao diện chỉ cần sửa CSS.'],
+ None,'',
+ CODE('<nav>\n  <ul>\n    <li><a href="a.html">Trang chủ</a></li>\n    <li><a href="b.html">Giới thiệu</a></li>\n  </ul>\n</nav>',17),
+ 'Menu = <b>nav &gt; ul &gt; li &gt; a</b>; CSS biến thành thanh ngang.',fs=20))
 # bảng
-S.append(S2(c,B+' · 2','Bảng: table, tr, th, td',card('Cấu trúc theo từng hàng',P('<b>table</b> bao toàn bộ; mỗi <b>hàng</b> là <b>tr</b> (table row).','Trong hàng: <b>th</b> (ô <b>tiêu đề</b>, mặc định đậm, căn giữa) hoặc <b>td</b> (ô <b>dữ liệu</b>).','<b>caption</b>: tiêu đề của bảng. Không có thẻ “cột”: cột là các ô cùng vị trí của các hàng.','Số cột của bảng bằng số ô lưới của hàng nhiều nhất.')),CODE('<table border="1">\n  <caption>Điểm kiểm tra</caption>\n  <tr><th>Môn</th><th>Điểm</th></tr>\n  <tr><td>Toán</td><td>9</td></tr>\n  <tr><td>Tin</td><td>10</td></tr>\n</table>',19)+BROWSER('<table border="1" style="border-collapse:collapse"><caption>Điểm kiểm tra</caption><tr><th>Môn</th><th>Điểm</th></tr><tr><td>Toán</td><td>9</td></tr><tr><td>Tin</td><td>10</td></tr></table>',h=170)))
+S.append(LT(c,B+' · 2','Bảng: table, tr, th, td',
+ '<b>Bảng</b> trong HTML được dựng theo <b>từng hàng</b>: <b>table</b> bao toàn bộ, mỗi hàng là <b>tr</b> (table row), trong hàng có các ô <b>th</b> (ô tiêu đề) hoặc <b>td</b> (ô dữ liệu).',
+ ['Thẻ <b>th</b> mặc định in đậm và căn giữa, dùng cho tiêu đề cột hoặc hàng. Thẻ <b>td</b> chứa dữ liệu. HTML <b>không có thẻ cột</b>: số cột được suy ra từ số ô trong hàng.',
+  'Bảng chỉ dùng để trình bày <b>dữ liệu dạng bảng</b>, không dùng để dàn trang. Có thể thêm <code>caption</code> để đặt tên bảng, <code>thead</code>, <code>tbody</code> để nhóm các hàng.'],
+ None,'',
+ CODE('<table>\n  <tr><th>Môn</th><th>Điểm</th></tr>\n  <tr><td>Tin</td><td>9</td></tr>\n  <tr><td>Toán</td><td>8</td></tr>\n</table>',19)+BROWSER('<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Môn</th><th>Điểm</th></tr><tr><td>Tin</td><td>9</td></tr><tr><td>Toán</td><td>8</td></tr></table>','',h=110),
+ 'Bảng dựng <b>theo hàng</b>: <b>tr</b> chứa <b>th</b>/<b>td</b>; số cột = số ô trong hàng.',fs=20))
 S.append(TB(c,B+' · 2','Các thẻ của bảng',['Thẻ','Ý nghĩa','Ghi chú'],[['<code>&lt;table&gt;</code>','bảng','thuộc tính border chỉ để minh hoạ'],['<code>&lt;caption&gt;</code>','tiêu đề của bảng','đặt ngay sau table'],['<code>&lt;tr&gt;</code>','một <b>hàng</b>','chứa các th, td'],['<code>&lt;th&gt;</code>','ô <b>tiêu đề</b>','đậm, căn giữa mặc định'],['<code>&lt;td&gt;</code>','ô <b>dữ liệu</b>','nội dung của bảng'],['<code>&lt;thead&gt; &lt;tbody&gt; &lt;tfoot&gt;</code>','nhóm hàng đầu, thân, cuối','giúp cấu trúc rõ ràng']],note=KEY('Ô <b>tiêu đề</b> dùng <b>th</b>; ô <b>dữ liệu</b> dùng <b>td</b>; <b>hàng</b> là <b>tr</b>; <b>tiêu đề bảng</b> là <b>caption</b>.')))
-S.append(S2(c,B+' · 2','Định dạng bảng bằng CSS',card('Viền gọn và đệm',P('<code>border: 1px solid #888</code> cho <b>td, th</b>; <code>border-collapse: collapse</code> gộp viền kép thành một viền.','<code>padding</code>: khoảng cách trong ô. <code>text-align</code>: căn lề chữ.','Nên dùng CSS thay thuộc tính <b>border</b> của thẻ table (thuộc tính cũ).')),CODE('table { border-collapse: collapse; }\nth, td {\n  border: 1px solid #1565C0;\n  padding: 6px 12px;\n}\nth { background: #BBDEFB; }',20)+BROWSER('<table><tr><th>Môn</th><th>Điểm</th></tr><tr><td>Toán</td><td>9</td></tr><tr><td>Tin</td><td>10</td></tr></table>',TCSS,h=140)))
+S.append(LT(c,B+' · 2','Định dạng bảng bằng CSS',
+ 'Bảng HTML mặc định không có viền. Ta dùng CSS để đặt <b>viền</b>, <b>khoảng đệm</b> và <b>gộp viền</b> cho gọn.',
+ ['Đặt <code>border: 1px solid #888</code> cho <b>td, th</b> để mỗi ô có viền; nhưng viền của các ô kề nhau tạo thành <b>viền đôi</b>. Thuộc tính <code>border-collapse: collapse</code> đặt cho <b>table</b> sẽ gộp hai viền thành một.',
+  '<code>padding</code> tạo khoảng đệm trong ô cho dễ đọc; <code>text-align</code> căn chữ trong ô; <code>background-color</code> tô nền hàng tiêu đề.'],
+ None,'',
+ CODE('table { border-collapse: collapse; }\nth, td {\n  border: 1px solid #888;\n  padding: 8px;\n}',19),
+ '<b>border-collapse: collapse</b> gộp viền ô thành <b>một đường</b>; viền đặt cho <b>td, th</b>.',fs=20))
 # ô gộp
-S.append(S2(c,B+' · 3','colspan: gộp ô theo chiều ngang',card('Một ô chiếm nhiều cột',P('<b>colspan="2"</b>: ô chiếm <b>2 cột</b> liên tiếp trên cùng hàng.','Khi một ô chiếm 2 cột thì <b>hàng đó chỉ cần viết ít thẻ hơn</b> tương ứng.','Ví dụ bảng 2 cột: hàng đầu chỉ cần <b>1</b> thẻ th với colspan="2".')),CODE('<table>\n  <tr><th colspan="2">Điểm</th></tr>\n  <tr><td>Toán</td><td>9</td></tr>\n  <tr><td>Tin</td><td>10</td></tr>\n</table>',21)+BROWSER('<table><tr><th colspan="2">Điểm</th></tr><tr><td>Toán</td><td>9</td></tr><tr><td>Tin</td><td>10</td></tr></table>',TCSS,h=150)+KEY('Bảng này có <b>3 hàng, 2 cột</b>; ô tiêu đề “Điểm” chiếm cả 2 cột nên <b>không cần thêm td</b>.')))
-S.append(S2(c,B+' · 3','rowspan: gộp ô theo chiều dọc',card('Một ô chiếm nhiều hàng',P('<b>rowspan="2"</b>: ô chiếm <b>2 hàng</b> liên tiếp.','Ô đã chiếm chỗ ở hàng dưới, nên <b>hàng dưới viết ít thẻ hơn</b> (bỏ vị trí đã bị chiếm).','Viết ô rowspan ở hàng <b>đầu tiên</b> mà nó xuất hiện.')),CODE('<table>\n  <tr><td rowspan="2">A</td><td>B1</td></tr>\n  <tr><td>B2</td></tr>\n</table>',23)+BROWSER('<table><tr><td rowspan="2">A</td><td>B1</td></tr><tr><td>B2</td></tr></table>',TCSS,h=130)+KEY('Hàng 2 chỉ có <b>1</b> thẻ td (B2) vì cột 1 đã bị ô “A” chiếm.')))
+S.append(LT(c,B+' · 3','colspan: gộp ô theo chiều ngang',
+ '<b>colspan="n"</b> làm một ô <b>chiếm n cột</b> liên tiếp trên cùng hàng.',
+ ['Khi một ô dùng colspan="2" thì <b>hàng đó phải viết ít thẻ hơn</b>: ô gộp tính là một thẻ nhưng chiếm hai cột, nên tổng (số ô + phần gộp thêm) bằng số cột của bảng.',
+  'Ví dụ hàng tiêu đề chung cho cả bảng 3 cột chỉ cần <b>một</b> thẻ th với <code>colspan="3"</code>.'],
+ None,'',
+ CODE('<tr><th colspan="3">BẢNG ĐIỂM</th></tr>\n<tr><td>A</td><td>B</td><td>C</td></tr>',19)+BROWSER('<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th colspan="3">BẢNG ĐIỂM</th></tr><tr><td>A</td><td>B</td><td>C</td></tr></table>','',h=100),
+ '<b>colspan="2"</b> chiếm <b>2 cột</b>; hàng đó cần <b>ít thẻ hơn</b> số cột.',fs=20))
+S.append(LT(c,B+' · 3','rowspan: gộp ô theo chiều dọc',
+ '<b>rowspan="n"</b> làm một ô <b>chiếm n hàng</b> liên tiếp trong cùng cột.',
+ ['Ô dùng rowspan <b>chiếm chỗ ở hàng dưới</b>, vì vậy ở các hàng bị chiếm ta <b>không viết thẻ cho vị trí đó</b>. Quên điều này làm các ô bị đẩy sang phải và bảng lệch cột.',
+  'Mẹo: <b>vẽ lưới</b> số hàng × số cột, tô các ô bị gộp rồi mới đếm số thẻ cần viết ở mỗi hàng.'],
+ None,'',
+ CODE('<tr><td rowspan="2">A</td><td>B</td><td>C</td></tr>\n<tr><td>D</td><td>E</td></tr>',19)+BROWSER('<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><td rowspan="2">A</td><td>B</td><td>C</td></tr><tr><td>D</td><td>E</td></tr></table>','',h=100),
+ 'Ô <b>rowspan</b> chiếm chỗ hàng dưới → hàng dưới <b>viết ít thẻ hơn</b>.',fs=20))
 S.append(S2(c,B+' · 3','Bảng kết hợp rowspan và colspan',card('Đọc đoạn mã',CODE(T1,17)),BROWSER(T1,TCSS,h=250)+KEY('Ô <b>“Môn”</b> gộp <b>2 hàng</b>; ô <b>“Điểm”</b> gộp <b>2 cột</b>.')))
 S.append(TB(c,B+' · 3','Vẽ lưới để đếm: bảng trên là 3 cột × 4 hàng',['','cột 1','cột 2','cột 3'],[['<b>hàng 1</b>','<b>Môn</b> (rowspan 2)','<b>Điểm</b> (colspan 2)','← (thuộc Điểm)'],['<b>hàng 2</b>','↑ (thuộc Môn)','GK','CK'],['<b>hàng 3</b>','Tin','9','8'],['<b>hàng 4</b>','Toán','7','8']],note=KEY('Hàng 1 có <b>2</b> thẻ (Môn, Điểm); hàng 2 có <b>2</b> thẻ (GK, CK); hàng 3 và 4 có <b>3</b> thẻ td. Tổng diện tích = <b>12 ô lưới</b> = 3 × 4.')))
 S.append(S2(c,B+' · 3','Cách đếm số thẻ td: ba bước',card('Quy trình chắc chắn',STEPS(['<b>Xác định số cột</b>: hàng có tổng (số ô + phần colspan) lớn nhất.','<b>Vẽ lưới</b> hàng × cột, tô các ô bị <b>colspan / rowspan</b> chiếm.','Với <b>mỗi hàng</b>, số thẻ cần viết = số ô lưới <b>chưa bị chiếm</b> từ trái sang phải, trừ các ô gộp tính một thẻ.'])+WARN('Đừng đếm số thẻ theo “số ô nhìn thấy”: ô gộp tính <b>một thẻ</b> nhưng chiếm nhiều ô lưới.')),CODE('<!-- Bảng 3 cột, 3 hàng -->\n<tr><th colspan="3">Tiêu đề</th></tr>      <!-- 1 thẻ -->\n<tr><td rowspan="2">A</td><td>B</td><td>C</td></tr> <!-- 3 thẻ -->\n<tr><td>D</td><td>E</td></tr>              <!-- 2 thẻ -->',17)+KEY('Hàng 3 chỉ cần <b>2</b> thẻ td vì cột 1 đã bị ô “A” (rowspan) chiếm.')))
