@@ -40,3 +40,9 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 - Giải thích từng phương án viết tay: gen/oh_*.py (dict id -> 4 lí do) + gen/apply_oh.py oh_web1 oh_web2 ... (chạy lại được); gen/expl_web_auto.py tự sinh cho selector/độ đặc hiệu/hộp.
 
 - Python "Giải từng bước": gen/walk.py (chạy thật + diễn giải), walk_apply.py, walk_hand.py (demo/ghi chú tay) -> field walk.sections trong bank; UI walkBlock + PYHOW trong app_tpl.html; test tests/t10.js. Điều kiện có gọi hàm không được eval (tránh tác dụng phụ).
+
+## CHUẨN SLIDE LÍ THUYẾT DÀY (LT) và bảng màu riêng (12/2026)
+- Giáo viên yêu cầu: mỗi slide dày nội dung (định nghĩa, giải thích chi tiết, công thức/quy tắc, ví dụ, khung CỐT LÕI), viết theo ngôn ngữ khoa học giáo dục, KHÔNG cụt ngủn; KHÔNG vẽ hình trang trí/hoạt hình, chỉ vẽ sơ đồ khi cần giải thích mô hình khó. Đã thử Canva (tự chèn hình hoạt hình, rút gọn chữ, ~5 phút/bài): bỏ, giữ bài giảng trong app.
+- Hàm `LT(c,tag,title,dn,gt,ct,ctt,vd,core,fs,dnt,corepos)` trong `slides/lib5.py`; mẫu: `d_w4.py`, `d_w3a.py`. Slide dày: fs=21; nếu cột phải cao hơn thì `corepos='left'`.
+- Mỗi bộ slide có bảng màu riêng `.q_<mã bài>` trong `slides/head.html` (khối /*PALETTE*/); biến `c='q_<mã>'` ở đầu mỗi `d_*.py`.
+- Đã viết lại theo LT: w4 (CSS 4), w3a (CSS 3A). Còn lại làm theo đợt, mỗi đợt gửi giáo viên duyệt.
