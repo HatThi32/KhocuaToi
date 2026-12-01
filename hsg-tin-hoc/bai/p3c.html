@@ -145,7 +145,7 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
-.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
 .syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
 .cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
 .atn{font-weight:800;margin:6px 0 4px}
@@ -341,6 +341,17 @@ for row in m:
     print(row)</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[[0, 0, 0], [0, 0, 5]] 2 3
 [0, 0, 0]
 [0, 0, 5]</pre></div><div class="key"><b>[[0]*3]*3</b> làm 3 hàng <b>dùng chung</b> một list.</div></div></div></section>
+
+<section class="s q_p3c"><div class="hd"><span class="k">PYTHON 3C · Ví dụ</span><h1>Ví dụ minh hoạ: ma trận (list lồng)</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> khởi tạo và gán phần tử</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">m = [[0] * 3 for _ in range(2)]
+m[0][1] = 7
+print(m)</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[[0, 7, 0], [0, 0, 0]]</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> tổng từng hàng</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6]]
+for row in m:
+    print(sum(row))</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">6
+15</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> đường chéo chính</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(sum(m[i][i] for i in range(3)))
+print([m[i][2 - i] for i in range(3)])</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">15
+[3, 5, 7]</pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> <code>[[0]*3]*2</code> tạo hai hàng <b>cùng một list</b>; sửa m[0][0] làm đổi cả hai hàng.</div></div></div></section>
 
 <section class="s q_p3c"><div class="hd"><span class="k">PYTHON 3C · 5</span><h1>Tự kiểm tra: bẫy khởi tạo</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Chương trình in ra gì?</p><pre class="code" style="font-size:calc(21px*var(--z,1))">a = [[0] * 3] * 3

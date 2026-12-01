@@ -145,7 +145,7 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
-.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
 .syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
 .cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
 .atn{font-weight:800;margin:6px 0 4px}
@@ -371,6 +371,22 @@ elif d &gt;= 6.5:
     print("Khá")
 else:
     print("Cần cố gắng")</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Khá</pre></div><div class="key">Thiếu dấu <b>:</b> hoặc thụt lề sai → <b>lỗi cú pháp</b>.</div></div></div></section>
+
+<section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · Ví dụ</span><h1>Ví dụ minh hoạ: if – elif – else</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> số dương, âm hay không</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">x = -3
+if x &gt; 0: print("dương")
+elif x &lt; 0: print("âm")
+else: print("bằng 0")</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">âm</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> xếp loại theo điểm</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">d = 6.8
+if d &gt;= 8: xl = "Giỏi"
+elif d &gt;= 6.5: xl = "Khá"
+elif d &gt;= 5: xl = "TB"
+else: xl = "Yếu"
+print(xl)</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Khá</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> if lồng và biểu thức điều kiện</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">a, b = 4, 9
+if a % 2 == 0:
+    if b % 2 == 0: print("cả hai chẵn")
+    else: print("a chẵn")
+print("chẵn" if b % 2 == 0 else "lẻ")</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">a chẵn
+lẻ</pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> thứ tự elif sai, ví dụ kiểm tra <code>d &gt;= 5</code> trước <code>d &gt;= 8</code> thì điểm 9 cũng bị xếp “TB”.</div></div></div></section>
 
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · 4</span><h1>Tự kiểm tra: if – if và if – elif</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Chương trình in ra gì với x = 6? Với x = 12?</p><pre class="code" style="font-size:calc(19px*var(--z,1))">x = int(input())

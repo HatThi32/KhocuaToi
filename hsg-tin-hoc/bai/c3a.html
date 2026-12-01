@@ -145,7 +145,7 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
-.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
 .syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
 .cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
 .atn{font-weight:800;margin:6px 0 4px}
@@ -326,6 +326,23 @@ DN01 | 10
 DN03 | 16    
 DN01 | 2     </pre></div><div class="key">SELECT chỉ <b>đọc</b>, không làm thay đổi dữ liệu trong bảng.</div></div></div></section>
 
+<section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Ví dụ</span><h1>Ví dụ minh hoạ: SELECT … FROM</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> chọn vài cột</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT TenKT, SDT FROM KhachThue;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">TenKT | SDT       
+------+-----------
+An    | 0905111222
+Bình  | 0935333444
+Chi   | 0987555666
+…</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> cột tính toán và bí danh</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MaLuot, SoGio * 15000 AS TienThue FROM LuotThue LIMIT 4;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaLuot | TienThue
+-------+---------
+1      | 45000   
+2      | 45000   
+3      | 60000   
+…</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> DISTINCT loại trùng</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT DISTINCT LoaiPT FROM PhuongTien;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">LoaiPT 
+-------
+Xe điện
+Xe đạp 
+Xe máy </pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> viết <code>SELECT DISTINCT a, b</code> loại trùng theo <b>cả cặp</b> (a, b), không phải riêng a.</div></div></div></section>
+
 <section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Lệnh 2</span><h1>Lệnh: WHERE và toán tử điều kiện</h1></div>
 <div class="bd g2"><div class="col"><div class="cmdb">Lọc các dòng theo điều kiện</div><div class="syn" style="font-size:calc(25px*var(--z,1))"><span class="sx-t">SELECT</span> … <span class="sx-t">FROM</span> <span class="sx-a">bảng</span>
 <span class="sx-t">WHERE</span> <span class="sx-a">điều_kiện</span>;</div><div class="atl"><p class="atn" style="font-size:calc(20px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">So sánh</b>: =  <>  <  <=  >  >=  (khác nhau là <>).</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">AND / OR / NOT</b>: kết hợp điều kiện (AND trước OR; dùng ngoặc).</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">BETWEEN a AND b</b>: từ a đến b, GỒM cả hai đầu.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">IN (…)</b>: thuộc một danh sách.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">LIKE 'mẫu'</b>: % là chuỗi bất kì; _ là một kí tự.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">IS NULL</b>: kiểm tra giá trị thiếu (không dùng = NULL).</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(19px*var(--z,1))">SELECT MaKT, SoGio FROM LuotThue
@@ -341,6 +358,24 @@ K003 | 2
 K004 | 2    
 K004 | 2    </pre></div><div class="key"><b>BETWEEN</b> lấy cả hai đầu mút.</div></div></div></section>
 
+<section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Ví dụ</span><h1>Ví dụ minh hoạ: WHERE và toán tử điều kiện</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> lọc theo khoảng và danh sách</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MaLuot, Tram, SoGio FROM LuotThue WHERE SoGio BETWEEN 3 AND 5 AND Tram = 'DN01';</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaLuot | Tram | SoGio
+-------+------+------
+1      | DN01 | 3    
+2      | DN01 | 3    
+3      | DN01 | 4    
+…</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> LIKE tìm theo mẫu</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT TenKT FROM KhachThue WHERE TenKT LIKE '%h%';</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">TenKT
+-----
+Bình 
+Chi  
+Hà   
+…</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> OR cần ngoặc khi kết hợp AND</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MaLuot FROM LuotThue WHERE (SoGio = 2 OR SoGio = 8) AND Tram = 'DN01';</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaLuot
+------
+4     
+8     
+9     
+…</pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> <code>WHERE x = NULL</code> luôn không đúng; phải viết <code>x IS NULL</code>.</div></div></div></section>
+
 <section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Lệnh 3</span><h1>Lệnh: ORDER BY và LIMIT</h1></div>
 <div class="bd g2"><div class="col"><div class="cmdb">Sắp xếp và giới hạn số dòng</div><div class="syn" style="font-size:calc(25px*var(--z,1))"><span class="sx-t">ORDER BY</span> <span class="sx-a">cột_1</span> <span class="sx-t">ASC|DESC</span>, <span class="sx-a">cột_2</span>
 <span class="sx-t">LIMIT</span> <span class="sx-a">n</span>;</div><div class="atl"><p class="atn" style="font-size:calc(20px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">ASC</b>: tăng dần (mặc định).</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">DESC</b>: giảm dần.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">Nhiều khóa</b>: sắp theo cột đầu; bằng nhau thì xét cột sau.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">LIMIT n</b>: chỉ lấy n dòng đầu của kết quả đã sắp.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(19px*var(--z,1))">SELECT MaLuot, SoGio FROM LuotThue
@@ -351,12 +386,35 @@ LIMIT 3;</pre></div><div class="res"><span class="lab">Kết quả truy vấn</s
 5      | 6    
 7      | 5    </pre></div><div class="key"><b>ORDER BY</b> viết gần cuối; <b>LIMIT</b> viết sau cùng.</div></div></div></section>
 
+<section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Ví dụ</span><h1>Ví dụ minh hoạ: ORDER BY và LIMIT</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> 3 lượt thuê dài nhất</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MaLuot, SoGio FROM LuotThue ORDER BY SoGio DESC, MaLuot LIMIT 3;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaLuot | SoGio
+-------+------
+11     | 8    
+5      | 6    
+7      | 5    </pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> sắp xếp theo ngày tăng dần</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MaLuot, NgayThue FROM LuotThue ORDER BY NgayThue LIMIT 4;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaLuot | NgayThue  
+-------+-----------
+7      | 2025-12-20
+1      | 2026-01-05
+2      | 2026-02-10
+…</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> lấy dòng nhỏ nhất</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MaLuot, SoGio FROM LuotThue ORDER BY SoGio LIMIT 1;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaLuot | SoGio
+-------+------
+12     | 1    </pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> ORDER BY mặc định là <b>ASC</b> (tăng dần); muốn lớn nhất trước phải thêm <b>DESC</b>.</div></div></div></section>
+
 <section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Lệnh 4</span><h1>Lệnh: hàm tổng hợp</h1></div>
 <div class="bd g2"><div class="col"><div class="cmdb">Gom nhiều dòng thành một giá trị</div><div class="syn" style="font-size:calc(25px*var(--z,1))"><span class="sx-t">COUNT</span>(<span class="sx-a">*</span>)   <span class="sx-t">COUNT</span>(<span class="sx-t">DISTINCT</span> <span class="sx-a">cột</span>)   <span class="sx-t">SUM</span>(<span class="sx-a">cột</span>)   <span class="sx-t">AVG</span>(<span class="sx-a">cột</span>)   <span class="sx-t">MIN</span>   <span class="sx-t">MAX</span></div><div class="atl"><p class="atn" style="font-size:calc(20px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">COUNT(*)</b>: đếm số dòng (kể cả NULL).</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">COUNT(cột)</b>: đếm giá trị khác NULL.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">COUNT(DISTINCT cột)</b>: đếm giá trị KHÁC NHAU.</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">SUM / AVG</b>: tổng / trung bình (bỏ qua NULL).</li><li style="font-size:calc(20px*var(--z,1))"><b class="sx-a">MIN / MAX</b>: nhỏ nhất / lớn nhất.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(19px*var(--z,1))">SELECT COUNT(*), COUNT(DISTINCT MaKT),
        SUM(SoGio), MAX(SoGio)
 FROM LuotThue;</pre></div><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">COUNT(*) | COUNT(DISTINCT MaKT) | SUM(SoGio) | MAX(SoGio)
 ---------+----------------------+------------+-----------
 12       | 5                    | 42         | 8         </pre></div><div class="key">Hàm tổng hợp cho <b>một dòng</b> kết quả (khi chưa GROUP BY).</div></div></div></section>
+
+<section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Ví dụ</span><h1>Ví dụ minh hoạ: hàm tổng hợp</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> đếm, tổng, trung bình</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT COUNT(*), SUM(SoGio), AVG(SoGio) FROM LuotThue;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">COUNT(*) | SUM(SoGio) | AVG(SoGio)
+---------+------------+-----------
+12       | 42         | 3.5       </pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> COUNT(*) khác COUNT(DISTINCT)</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT COUNT(MaKT), COUNT(DISTINCT MaKT) FROM LuotThue;</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">COUNT(MaKT) | COUNT(DISTINCT MaKT)
+------------+---------------------
+12          | 5                   </pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> kết hợp với WHERE</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">SELECT MAX(SoGio), MIN(SoGio) FROM LuotThue WHERE Tram = 'DN01';</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả truy vấn</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:15px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MAX(SoGio) | MIN(SoGio)
+-----------+-----------
+5          | 1         </pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> <code>SELECT MaKT, COUNT(*)</code> không có GROUP BY là sai; hàm tổng hợp cần nhóm nếu kèm cột thường.</div></div></div></section>
 
 <section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · 5</span><h1>Tự kiểm tra 1: từ … trở lên</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Viết điều kiện cho “lượt thuê có số giờ từ 4 trở lên”. Có bao nhiêu lượt thoả?</p><pre class="code" style="font-size:calc(22px*var(--z,1))">SELECT COUNT(*) FROM LuotThue

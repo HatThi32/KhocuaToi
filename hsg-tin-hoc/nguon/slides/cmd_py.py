@@ -1,3 +1,4 @@
+exec(open('ex_py.py',encoding='utf-8').read())
 # -*- coding: utf-8 -*-
 # Slide "LỆNH" Python: cú pháp tô màu + giải thích từng thành phần + ví dụ + kết quả chạy thật.
 def py_cmds(c,B,deck):
@@ -88,4 +89,4 @@ def py_cmds(c,B,deck):
          '[a:a].[t:sort]([a:key]=[v:hàm], [a:reverse]=[v:True])\n[t:sorted]([a:iterable], [a:key]=[v:hàm], [a:reverse]=[v:True])',
          [('sort()','sắp xếp TẠI CHỖ list a, trả về None.'),('sorted(x)','trả về list MỚI đã sắp, giữ nguyên x.'),('reverse=True','sắp giảm dần.'),('key','hàm chọn khóa so sánh: <code>key=len</code>, <code>key=lambda p: p[1]</code>.'),('Ổn định','các phần tử bằng khóa giữ thứ tự ban đầu.')],
          'a = ["bb", "a", "ccc", "dd"]\nprint(sorted(a))\nprint(sorted(a, key=len, reverse=True))\na.sort(); print(a)',key='<b>sorted</b> không đổi bản gốc; <b>sort</b> đổi và trả về None.'))
-    return L
+    return with_ex(c,B,L,XM_PY)

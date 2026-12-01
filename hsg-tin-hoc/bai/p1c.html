@@ -145,7 +145,7 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
-.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
 .syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
 .cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
 .atn{font-weight:800;margin:6px 0 4px}
@@ -363,6 +363,17 @@ print(f"Tổng: {3 + 4}")
 print(f"[{42:5d}]")</pre></div><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">An được 8.5 điểm
 Tổng: 7
 [   42]</pre></div><div class="key"><b>.2f</b> làm tròn 2 số lẻ khi in; không đổi giá trị biến.</div></div></div></section>
+
+<section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · Ví dụ</span><h1>Ví dụ minh hoạ: f-string</h1></div>
+<div class="bd g1"><div class="col"><div class="xb"><div class="xc"><span class="xn">1</span> làm tròn và căn lề</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">d = 8.4567
+print(f"Điểm: {d:.2f}")
+print(f"[{d:8.1f}]", f"[{42:&lt;6d}]")</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Điểm: 8.46
+[     8.5] [42    ]</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">2</span> phép tính trong dấu { }</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">a, b = 7, 3
+print(f"{a} + {b} = {a + b}")
+print(f"{a} / {b} = {a / b:.3f}")</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">7 + 3 = 10
+7 / 3 = 2.333</pre></div></div></div></div><div class="xb"><div class="xc"><span class="xn">3</span> in bảng nhỏ</div><div class="xr"><div class="xl"><pre class="code" style="font-size:calc(15px*var(--z,1))">for ten, d in [("An", 9.0), ("Bình", 7.5)]:
+    print(f"{ten:&lt;6}{d:&gt;5.1f}")</pre></div><div class="xv"><div class="res"><span class="lab">Kết quả chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">An      9.0
+Bình    7.5</pre></div></div></div></div><div class="warn"><b>Lỗi hay gặp:</b> quên chữ <b>f</b> trước dấu nháy thì in nguyên <code>{a}</code> thay vì giá trị.</div></div></div></section>
 
 <section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · 4</span><h1>Tự kiểm tra: tìm lỗi trong chương trình</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Chương trình tính tổng hai số nhập vào nhưng in 57 khi nhập 5 và 7. Tìm lỗi và sửa.</p><pre class="code" style="font-size:calc(22px*var(--z,1))">a = input()

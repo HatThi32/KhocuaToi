@@ -1,3 +1,4 @@
+exec(open('ex_sql.py',encoding='utf-8').read())
 # -*- coding: utf-8 -*-
 # Slide "LỆNH" SQL: cú pháp tô màu + giải thích từng mệnh đề + ví dụ chạy thật trên CSDL.
 def sql_cmds(c,B,deck):
@@ -58,4 +59,4 @@ def sql_cmds(c,B,deck):
          [('GRANT','CẤP quyền (SELECT, INSERT, UPDATE, DELETE, ALL…).'),('REVOKE','THU HỒI quyền đã cấp.'),('ON bảng','đối tượng được phân quyền.'),('TO / FROM','người dùng nhận / bị thu quyền.'),('Nguyên tắc','cấp quyền tối thiểu cần thiết.')],
          "GRANT SELECT ON HocSinh TO giaovien;\nREVOKE SELECT ON HocSinh FROM giaovien;",'',
          'Nhớ: GRANT … <b>TO</b>; REVOKE … <b>FROM</b>.',kind='sql'))
-    return L
+    return with_ex(c,B,L,XM_SQL)

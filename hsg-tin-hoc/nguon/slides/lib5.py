@@ -76,3 +76,22 @@ def CMD(c,tag,title,banner,syntax,attrs,code,view='',key='',kind='html',fs=21,no
     if view: right+=RES(view,lab)
     if key: right+=KEY(key)
     return S2(c,tag,title,left,right)
+
+def XMP(c,tag,title,blocks,warn=''):
+    """Slide VÍ DỤ MINH HOẠ: 3 ví dụ (mã | kết quả cạnh nhau) + lỗi hay gặp, một cột đầy đủ chiều ngang."""
+    out=''
+    for i,(cap,code,view,lab) in enumerate(blocks):
+        out+='<div class="xb"><div class="xc"><span class="xn">%d</span> %s</div><div class="xr"><div class="xl">%s</div><div class="xv">%s</div></div></div>'%(i+1,cap,CODE(code,15),(RES(view,lab) if view else ''))
+    if warn: out+=WARN(warn)
+    return '<section class="s %s"><div class="hd"><span class="k">%s</span><h1>%s</h1></div>\n<div class="bd g1"><div class="col">%s</div></div></section>'%(c,tag,title,out)
+def with_ex(c,B,L,XM):
+    """Chèn slide ví dụ sau mỗi slide Lệnh có trong XM (khớp theo tiêu đề)."""
+    out=[]
+    for s in L:
+        out.append(s)
+        m=_re.search(r'<h1>(.*?)</h1>',s)
+        t=m.group(1) if m else ''
+        key=t.replace('&lt;','<').replace('&gt;','>')
+        if key in XM:
+            x=XM[key];out.append(XMP(c,B+' · Ví dụ',t.replace('Lệnh:','Ví dụ minh hoạ:'),x['blocks'],x.get('warn','')))
+    return out

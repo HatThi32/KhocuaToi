@@ -1,3 +1,4 @@
+exec(open('ex_web.py',encoding='utf-8').read())
 # -*- coding: utf-8 -*-
 # Slide "LỆNH" cho các bài Web: cú pháp tô màu + thuộc tính + ví dụ + kết quả dựng thật.
 def web_cmds(c,B,deck):
@@ -183,4 +184,4 @@ def web_cmds(c,B,deck):
          [('Trọng số','id = 100, class / lớp giả / thuộc tính = 10, thẻ / phần tử giả = 1.'),('Lớn hơn thắng','so sánh tổng trọng số; bằng nhau thì quy tắc viết SAU thắng.'),('style="…"','inline thắng mọi bộ chọn thường.'),('!important','đè mọi thứ (trừ !important khác trọng số cao hơn); nên hạn chế dùng.')],
          '#a { color: red; }        /* 100 */\n.b { color: blue; }       /* 10  */\np  { color: green !important; }',
          '','Chữ ra màu <b>xanh lá</b> nhờ !important, dù #a có trọng số cao hơn.',kind='css'))
-    return L
+    return with_ex(c,B,L,XM_WEB)
