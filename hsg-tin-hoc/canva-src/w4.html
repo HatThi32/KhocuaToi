@@ -1,0 +1,228 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>w4</title></head><body>
+<section data-document-role="page" data-label="MỨC ƯU TIÊN CỦA BỘ CHỌN CSS" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>TIN HỌC · WEB 4</p><h1>MỨC ƯU TIÊN CỦA BỘ CHỌN CSS</h1>
+<ul><li>Khi nhiều quy tắc cùng áp dụng cho một phần tử: tính trọng số (id 100, lớp 10, thẻ 1), quy tắc !important, style trong thẻ, thứ tự cuối cùng; mọi kết quả đều chạy trình duyệt thật.</li></ul>
+</section>
+<section data-document-role="page" data-label="Mục tiêu và nội dung bài" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4</p><h1>Mục tiêu và nội dung bài</h1>
+<h3>Sau bài học, em có thể</h3>
+<ul><li>Hiểu vì sao cần mức ưu tiên khi nhiều quy tắc xung đột.</li><li>Tính trọng số theo SGK: id = 100, class/lớp giả/thuộc tính = 10, thẻ/phần tử giả = 1.</li><li>Biết thứ bậc: !important &gt; style trong thẻ &gt; trọng số &gt; thứ tự.</li><li>Dự đoán màu cuối cùng của phần tử trong các đề HSG.</li></ul>
+<h3>Nội dung bộ slide</h3>
+<ul><li>Vì sao có xung đột</li><li>Cách tính trọng số</li><li>!important, style</li><li>Luyện tập</li></ul>
+<p><b>TRỌNG TÂM: Học theo thứ tự: kiến thức → trọng tâm → bài tập củng cố → bài khó HSG.</b></p>
+</section>
+<section data-document-role="page" data-label="Xung đột quy tắc và mức ưu tiên" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 1</p><h1>Xung đột quy tắc và mức ưu tiên</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Mức ưu tiên (độ đặc hiệu, tiếng Anh: specificity) là cơ chế để trình duyệt quyết định khai báo nào được áp dụng khi có nhiều quy tắc CSS cùng gán giá trị khác nhau cho cùng một thuộc tính của cùng một phần tử.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Một phần tử HTML thường khớp đồng thời nhiều bộ chọn: bộ chọn thẻ, bộ chọn lớp, bộ chọn id, thậm chí cả thuộc tính style viết ngay trong thẻ. Nếu các khai báo này cùng đặt giá trị cho color mà giá trị khác nhau thì xảy ra xung đột.</li><li>Trình duyệt không chọn ngẫu nhiên và cũng không chỉ nhìn vào thứ tự viết. Nó so sánh theo một thứ bậc cố định ; khai báo thắng ở bậc đầu tiên có sự khác biệt sẽ được áp dụng. Vì vậy người học cần biết tính toán để dự đoán chính xác kết quả.</li></ul>
+<h3>Thứ bậc so sánh (cao → thấp)</h3>
+<ul><li>Khai báo có !important.</li><li>Thuộc tính style trong thẻ.</li><li>Trọng số của bộ chọn (lớn hơn thì thắng).</li><li>Thứ tự xuất hiện (viết sau thắng).</li><li>Nếu không có quy tắc nào: kế thừa từ phần tử cha.</li></ul>
+<p>Mã Python:</p><pre>p{color:blue}
+.a{color:green}
+#b{color:red}
+
+&lt;p id=&quot;b&quot; class=&quot;a&quot;&gt;Xin chào&lt;/p&gt;</pre>
+<p><b>TRỌNG TÂM: Ba quy tắc cùng chọn thẻ p: màu nào thắng? Phải tính trọng số để trả lời chắc chắn, không đoán.</b></p>
+</section>
+<section data-document-role="page" data-label="Trọng số của bộ chọn" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 1</p><h1>Trọng số của bộ chọn</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Trọng số của một bộ chọn là một giá trị số được tính từ các thành phần cấu tạo nên bộ chọn đó. Bộ chọn có trọng số lớn hơn thì khai báo của nó có độ ưu tiên cao hơn.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>SGK quy ước ba mức trọng số theo mức độ “cụ thể” của bộ chọn: bộ chọn id chỉ đích danh duy nhất một phần tử nên mạnh nhất (100); bộ chọn lớp, thuộc tính và lớp giả chọn một nhóm phần tử nên ở mức trung bình (10); bộ chọn thẻ và phần tử giả chọn mọi phần tử cùng loại nên yếu nhất (1).</li><li>Ký tự đại diện * có trọng số 0. Các kí hiệu tổ hợp như &gt;, +, ~ và dấu cách không làm thay đổi trọng số.</li></ul>
+<h3>Bảng trọng số theo SGK</h3>
+<table border="1"><tr><td>Loại bộ chọn</td><td>Ví dụ</td><td>Trọng số</td></tr><tr><td>id</td><td>#intro</td><td>100</td></tr><tr><td>class</td><td>.note</td><td>10</td></tr><tr><td>lớp giả</td><td>:hover,:nth-child</td><td>10</td></tr><tr><td>thuộc tính</td><td>[href]</td><td>10</td></tr><tr><td>thẻ</td><td>p, em, a</td><td>1</td></tr><tr><td>phần tử giả</td><td>::first-line</td><td>1</td></tr><tr><td>*</td><td>mọi phần tử</td><td>0</td></tr></table>
+<p><b>TRỌNG TÂM: Nhớ nhanh: id 100 – lớp 10 – thẻ 1. Trọng số lớn hơn thì thắng.</b></p>
+</section>
+<section data-document-role="page" data-label="Công thức tính trọng số bộ chọn tổ hợp" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 2</p><h1>Công thức tính trọng số bộ chọn tổ hợp</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Với bộ chọn gồm nhiều thành phần, trọng số của cả bộ chọn bằng tổng trọng số của từng thành phần.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Để tính, ta đọc bộ chọn từ trái sang phải, nhận diện từng thành phần thuộc loại nào (id, lớp, thuộc tính, lớp giả, thẻ, phần tử giả) rồi cộng giá trị tương ứng ở bảng trọng số.</li><li>Cần lưu ý hai lỗi hay gặp: (1) quên cộng các thẻ đứng trước hoặc sau (ví dụ nav a:hover có hai thẻ nav và a); (2) nhầm lớp giả như:hover thành 1 điểm trong khi đúng là 10 điểm.</li></ul>
+<h3>Công thức</h3>
+<ul><li>Trọng số = 100 × (số id) + 10 × (số lớp + thuộc tính + lớp giả) + 1 × (số thẻ + phần tử giả)</li></ul>
+<table border="1"><tr><td>Bộ chọn</td><td>Cách tính</td><td>Tổng</td></tr><tr><td>p em</td><td>1 + 1</td><td>2</td></tr><tr><td>.menu a</td><td>10 + 1</td><td>11</td></tr><tr><td>a:hover</td><td>1 + 10</td><td>11</td></tr><tr><td>nav a:hover</td><td>1 + 1 + 10</td><td>12</td></tr><tr><td>#intro em</td><td>100 + 1</td><td>101</td></tr></table>
+<p><b>TRỌNG TÂM: Ví dụ: tính trọng số rồi so sánh; tổng lớn nhất thì thắng.</b></p>
+</section>
+<section data-document-role="page" data-label="Ví dụ mẫu 1: id, lớp và thẻ cùng chọn một phần tử" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 2</p><h1>Ví dụ mẫu 1: id, lớp và thẻ cùng chọn một phần tử</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Phần tử &lt;p id=&quot;b&quot; class=&quot;a&quot;&gt; đồng thời khớp ba bộ chọn: p,.a và #b.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Bước 1 – Liệt kê các quy tắc khớp với phần tử: p{color:blue},.a{color:green}, #b{color:red}.</li><li>Bước 2 – Tính trọng số: p = 1;.a = 10; #b = 100.</li><li>Bước 3 – So sánh: 100 &gt; 10 &gt; 1 nên quy tắc của #b thắng. Hai quy tắc còn lại bị loại bỏ, bất kể thứ tự viết trong tệp CSS.</li><li>Kết luận: màu chữ của phần tử là ĐỎ. Kết quả này đã được kiểm chứng bằng trình duyệt thật.</li></ul>
+<p>Mã Python:</p><pre>p{color:blue}
+.a{color:green}
+#b{color:red}
+
+&lt;p id=&quot;b&quot; class=&quot;a t&quot;&gt;</pre>
+<p><b>TRỌNG TÂM: Chữ ĐỎ: bộ chọn #b (100) thắng.a (10) và p (1).</b></p>
+</section>
+<section data-document-role="page" data-label="Ví dụ mẫu 2: cộng trọng số bộ chọn tổ hợp" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 2</p><h1>Ví dụ mẫu 2: cộng trọng số bộ chọn tổ hợp</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Phần tử em nằm trong thẻ p có id=&quot;intro&quot; khớp các bộ chọn p em,.note (nếu có lớp note) và #intro em.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>p em gồm hai thẻ: 1 + 1 = 2.</li><li>.note gồm một lớp: 10. Chú ý: bộ chọn này chỉ khớp nếu phần tử có class note.</li><li>#intro em gồm một id và một thẻ: 100 + 1 = 101.</li><li>Phần tử em ở đoạn mã bên chỉ khớp p em (2) và #intro em (101) vì không có lớp note. Quy tắc có trọng số lớn hơn là #intro em nên màu chữ là ĐỎ.</li></ul>
+<h3>Bảng tính</h3>
+<table border="1"><tr><td>Bộ chọn</td><td>Cách tính</td><td>Tổng</td></tr><tr><td>p em</td><td>1 + 1</td><td>2</td></tr><tr><td>.note</td><td>10</td><td>10</td></tr><tr><td>#intro em</td><td>100 + 1</td><td>101</td></tr></table>
+<p>Mã Python:</p><pre>p em{color:blue}
+.note{color:green}
+#intro em{color:red}</pre>
+<p><b>TRỌNG TÂM: Màu chữ của em: ĐỎ (quy tắc #intro em = 101 thắng).</b></p>
+</section>
+<section data-document-role="page" data-label="Ví dụ mẫu 3: lớp giả:hover cộng thêm 10" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 2</p><h1>Ví dụ mẫu 3: lớp giả:hover cộng thêm 10</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Lớp giả (pseudo-class) như:hover,:nth-child(),:first-child mô tả một trạng thái hoặc vị trí của phần tử; mỗi lớp giả được tính 10 điểm như một lớp.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Khi người dùng trỏ chuột lên liên kết, cả ba quy tắc a:hover,.menu a và nav a:hover đều khớp. Ta tính: a:hover = 1 + 10 = 11;.menu a = 10 + 1 = 11; nav a:hover = 1 + 1 + 10 = 12.</li><li>Quy tắc nav a:hover (12) lớn nhất nên màu khi hover là đỏ. Khi không trỏ chuột, quy tắc:hover không khớp, chỉ còn.menu a nên màu là xanh lá.</li><li>Bài học: cùng một phần tử, kết quả có thể thay đổi theo trạng thái vì tập quy tắc khớp thay đổi.</li></ul>
+<p>Mã Python:</p><pre>a:hover{color:blue}
+.menu a{color:green}
+nav a:hover{color:red}</pre>
+<p><b>TRỌNG TÂM: Khi hover: đỏ (12). Không hover: xanh lá (.menu a = 11).</b></p>
+</section>
+<section data-document-role="page" data-label="Cùng trọng số: quy tắc viết sau thắng" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 3</p><h1>Cùng trọng số: quy tắc viết sau thắng</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Khi hai quy tắc có trọng số bằng nhau, quy tắc nào được viết sau (xuất hiện sau trong tệp CSS hoặc trong trang) sẽ được áp dụng.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Thứ tự chỉ có vai trò quyết định cuối cùng, tức chỉ được xét khi mọi bậc trước (!important, style trong thẻ, trọng số) đều hoà. Đây là điều học sinh hay hiểu sai: không phải cứ viết sau là thắng.</li><li>Ví dụ dưới đây có.a{color:green} (10) và p{color:red} (1) viết sau. Dù p đứng sau nhưng trọng số 1 &lt; 10 nên.a thắng.</li><li>Ngược lại, h1{color:red} rồi h1{color:blue} có cùng trọng số 1, nên quy tắc sau thắng và h1 có màu xanh dương.</li></ul>
+<p>Mã Python:</p><pre>p{color:blue}
+.a{color:green}
+p{color:red}</pre>
+<p><b>TRỌNG TÂM: p (1) &lt;.a (10) → chữ XANH LÁ, dù p{red} đứng sau. Sau thắng chỉ khi hoà trọng số.</b></p>
+</section>
+<section data-document-role="page" data-label="Thuộc tính style trong thẻ" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 3</p><h1>Thuộc tính style trong thẻ</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Style trong thẻ (inline style) là khai báo CSS viết trực tiếp trong thuộc tính style của thẻ HTML, chỉ tác động lên đúng phần tử chứa nó.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Do phạm vi tác động hẹp nhất và gắn trực tiếp vào phần tử, style trong thẻ có mức ưu tiên cao hơn mọi bộ chọn trong thẻ &lt;style&gt; hoặc tệp CSS ngoài, kể cả bộ chọn id có trọng số 100.</li><li>Ngoại lệ duy nhất là khai báo có !important. Ngoài ra, style trong thẻ khó tái sử dụng và khó bảo trì, nên chỉ dùng cho thay đổi cục bộ hoặc khi kiểm thử nhanh.</li></ul>
+<p>Mã Python:</p><pre>#b { color: red; }
+.a { color: green; }
+
+&lt;p id=&quot;b&quot; class=&quot;a&quot;
+   style=&quot;color:purple&quot;&gt;</pre>
+<p><b>TRỌNG TÂM: Chữ TÍM: style trong thẻ thắng cả id (100).</b></p>
+</section>
+<section data-document-role="page" data-label="Khai báo !important" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 3</p><h1>Khai báo !important</h1>
+<h3>Định nghĩa</h3>
+<ul><li>!important là dấu hiệu viết ngay sau giá trị của khai báo (ví dụ color: red !important;) để nâng khai báo đó lên mức ưu tiên cao nhất.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Khai báo có !important thắng cả style trong thẻ và mọi bộ chọn bình thường, kể cả id. Vì quá mạnh nên chỉ dùng khi thật cần ghi đè, chẳng hạn ghi đè mã CSS của thư viện bên ngoài.</li><li>Lạm dụng !important làm mã khó sửa và khó dự đoán: muốn thay đổi sau này lại phải thêm một !important khác. Khi hai khai báo cùng có !important thì quay lại xét trọng số rồi thứ tự như bình thường.</li></ul>
+<p>Mã Python:</p><pre>#b { color: red !important; }
+
+&lt;p id=&quot;b&quot;
+   style=&quot;color:purple&quot;&gt;</pre>
+<p><b>TRỌNG TÂM: Chữ ĐỎ: !important thắng cả style trong thẻ.</b></p>
+</section>
+<section data-document-role="page" data-label="Kế thừa: khi không có quy tắc trực tiếp" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 3</p><h1>Kế thừa: khi không có quy tắc trực tiếp</h1>
+<h3>Định nghĩa</h3>
+<ul><li>Kế thừa (inheritance) là cơ chế phần tử con tự nhận giá trị của một số thuộc tính từ phần tử cha khi không có quy tắc nào đặt giá trị trực tiếp cho nó.</li></ul>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Các thuộc tính liên quan đến văn bản như color, font-family, font-size, line-height, text-align được kế thừa. Các thuộc tính về hộp như border, margin, padding, background thì không được kế thừa.</li><li>Kế thừa là mức ưu tiên thấp nhất: chỉ cần có một quy tắc chọn trực tiếp phần tử, dù trọng số chỉ là 1 (như p{color:red}), quy tắc đó vẫn thắng giá trị kế thừa từ cha.</li></ul>
+<h3>Hai trường hợp (đã chạy trình duyệt)</h3>
+<table border="1"><tr><td>Trường hợp</td><td>Màu của p</td></tr><tr><td>.box{green} (p chỉ kế thừa)</td><td>XANH LÁ</td></tr><tr><td>.box{green} và p{red}</td><td>ĐỎ</td></tr></table>
+<p>Mã Python:</p><pre>.box { color: green; }
+p { color: red; }
+
+&lt;div class=&quot;box&quot;&gt;
+  &lt;p&gt;Xin chào&lt;/p&gt;
+&lt;/div&gt;</pre>
+<p><b>TRỌNG TÂM: Quy tắc trực tiếp (dù chỉ 1 điểm) luôn thắng giá trị kế thừa.</b></p>
+</section>
+<section data-document-role="page" data-label="Thứ bậc ưu tiên và quy trình giải bài" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 3</p><h1>Thứ bậc ưu tiên và quy trình giải bài</h1>
+<h3>Giải thích chi tiết</h3>
+<ul><li>Quy trình 5 bước giải một bài “màu chữ cuối cùng là gì?”: (1) liệt kê mọi quy tắc khớp với phần tử, nhớ cả trạng thái như hover; (2) loại bỏ quy tắc không khớp; (3) kiểm tra !important ; (4) kiểm tra style trong thẻ ; (5) tính trọng số các bộ chọn còn lại, so sánh, nếu hoà thì chọn quy tắc viết sau.</li><li>Chỉ khi không có bất kỳ quy tắc nào chọn trực tiếp phần tử thì mới xét giá trị kế thừa từ phần tử cha.</li></ul>
+<h3>Thứ bậc từ cao xuống thấp</h3>
+<table border="1"><tr><td>Bậc</td><td>Nội dung</td><td>Ví dụ</td></tr><tr><td>1</td><td>khai báo có !important</td><td>color: red !important</td></tr><tr><td>2</td><td>style trong thẻ</td><td>style=&quot;color:purple&quot;</td></tr><tr><td>3</td><td>trọng số lớn hơn</td><td>#b (100) &gt;.a (10) &gt; p (1)</td></tr><tr><td>4</td><td>hoà → viết sau thắng</td><td>h1{…} h1{…}</td></tr><tr><td>5</td><td>không có quy tắc → kế thừa</td><td>body{color:blue}</td></tr></table>
+<p><b>TRỌNG TÂM: Ghi nhớ: !important &gt; style trong thẻ &gt; trọng số &gt; thứ tự &gt; kế thừa.</b></p>
+</section>
+<section data-document-role="page" data-label="Tự kiểm tra 1: tính trọng số" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 4</p><h1>Tự kiểm tra 1: tính trọng số</h1>
+<h3>Câu hỏi</h3>
+<ul><li>Phần tử p có id=&quot;b&quot;, class=&quot;a&quot;. Màu chữ cuối cùng?</li></ul>
+<p>Mã Python:</p><pre>p{color:blue}
+.a{color:green}
+#b{color:red}</pre>
+<h3>Đáp án và giải thích từng bước</h3>
+<ul><li>p = 1;.a = 10; #b = 100.</li><li>#b lớn nhất → chữ ĐỎ.</li></ul>
+</section>
+<section data-document-role="page" data-label="Tự kiểm tra 2: lớp giả" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 4</p><h1>Tự kiểm tra 2: lớp giả</h1>
+<h3>Câu hỏi</h3>
+<ul><li>Khi trỏ chuột lên liên kết (a trong nav trong.menu), màu chữ?</li></ul>
+<p>Mã Python:</p><pre>a:hover{color:blue}
+.menu a{color:green}
+nav a:hover{color:red}</pre>
+<h3>Đáp án và giải thích từng bước</h3>
+<ul><li>a:hover = 11;.menu a = 11; nav a:hover = 12.</li><li>Đỏ thắng (12).</li></ul>
+</section>
+<section data-document-role="page" data-label="Tự kiểm tra 3: cùng trọng số" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 4</p><h1>Tự kiểm tra 3: cùng trọng số</h1>
+<h3>Câu hỏi</h3>
+<ul><li>Hai quy tắc h1{color:red} rồi h1{color:blue}. Màu h1?</li></ul>
+<p>Mã Python:</p><pre>h1{color:red}
+h1{color:blue}</pre>
+<h3>Đáp án và giải thích từng bước</h3>
+<ul><li>Cùng trọng số (1) → quy tắc sau thắng: xanh dương.</li></ul>
+</section>
+<section data-document-role="page" data-label="Tự kiểm tra (HSG): đúng hay sai?" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · 4</p><h1>Tự kiểm tra (HSG): đúng hay sai?</h1>
+<h3>Câu hỏi</h3>
+<ul><li>(a) #b mạnh hơn.a. (b) style trong thẻ thắng #b không có !important. (c) !important thắng style trong thẻ. (d) a:hover có trọng số 2. (e) Cùng trọng số thì quy tắc đứng trước thắng.</li></ul>
+<h3>Đáp án và giải thích từng bước</h3>
+<ul><li>(a) Đúng (100 &gt; 10).</li><li>(b) Đúng.</li><li>(c) Đúng.</li><li>(d) Sai: 1 + 10 = 11.</li><li>(e) Sai: quy tắc sau thắng.</li></ul>
+</section>
+<section data-document-role="page" data-label="Những điều phải nhớ" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>TRỌNG TÂM</p><h1>Những điều phải nhớ</h1>
+<h3>Ghi nhớ</h3>
+<ul><li>Trọng số SGK: id 100, class/lớp giả/thuộc tính 10, thẻ/phần tử giả 1, cộng lại.</li><li>Thứ bậc: !important &gt; style trong thẻ &gt; trọng số &gt; thứ tự cuối &gt; kế thừa.</li><li>Cùng trọng số: sau thắng.</li><li>Mọi đáp án đều được kiểm bằng trình duyệt thật.</li></ul>
+<table border="1"><tr><td>Cần…</td><td>Dùng</td></tr><tr><td>id</td><td>100</td></tr><tr><td>class,:hover</td><td>10</td></tr><tr><td>thẻ</td><td>1</td></tr><tr><td>nav a:hover</td><td>12</td></tr></table>
+</section>
+<section data-document-role="page" data-label="Điều dễ nhầm và mở rộng" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>NÂNG CAO</p><h1>Điều dễ nhầm và mở rộng</h1>
+<h3>Bẫy thường gặp</h3>
+<ul><li>* có trọng số 0.</li><li>!important nên dùng tiết kiệm.</li><li>Kế thừa yếu hơn mọi quy tắc trực tiếp.</li></ul>
+<h3>Mở rộng</h3>
+<ul><li>Specificity chuẩn W3C gồm 4 cấp.</li><li>:where() trọng số 0.</li><li>@layer.</li></ul>
+</section>
+<section data-document-role="page" data-label="Bài tập củng cố" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · TẬP</p><h1>Bài tập củng cố</h1>
+<ul><li>Trọng số của id?</li><li>Trọng số của lớp giả:hover?</li><li>Trọng số của nav a:hover?</li><li>Mạnh hơn style trong thẻ?</li><li>Cùng trọng số, ai thắng?</li></ul>
+</section>
+<section data-document-role="page" data-label="Đáp án chi tiết" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · ĐÁP ÁN</p><h1>Đáp án chi tiết</h1>
+<ul><li>100.</li><li>10.</li><li>12.</li><li>!important.</li><li>Quy tắc sau.</li></ul>
+</section>
+<section data-document-role="page" data-label="Bài tập luyện HSG (1)" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · HSG</p><h1>Bài tập luyện HSG (1)</h1>
+<ul><li>Mức 1. Tính trọng số của.menu li a.</li><li>Mức 1. p,.x, #y: sắp theo mạnh dần.</li></ul>
+</section>
+<section data-document-role="page" data-label="Bài tập luyện HSG (2)" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · HSG</p><h1>Bài tập luyện HSG (2)</h1>
+<ul><li>Mức 2. #a p và.b p: bộ chọn nào thắng?</li><li>Mức 2. Có style trong thẻ và #id: màu nào?</li></ul>
+</section>
+<section data-document-role="page" data-label="Bài tập luyện HSG (3)" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · HSG</p><h1>Bài tập luyện HSG (3)</h1>
+<ul><li>Mức 3 (HSG). Ba quy tắc: div p:first-child,.box p, #m p. Tính trọng số và chọn kết quả.</li><li>Mức 3 (HSG). Giải thích vì sao thêm !important vào mọi nơi là thói quen xấu.</li></ul>
+</section>
+<section data-document-role="page" data-label="Đáp án chi tiết (1)" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · HSG · ĐÁP ÁN</p><h1>Đáp án chi tiết (1)</h1>
+<ul><li>10 + 1 + 1 = 12.</li><li>p &lt;.x &lt; #y.</li></ul>
+</section>
+<section data-document-role="page" data-label="Đáp án chi tiết (2)" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · HSG · ĐÁP ÁN</p><h1>Đáp án chi tiết (2)</h1>
+<ul><li>#a p = 101 thắng.b p = 11.</li><li>style trong thẻ.</li></ul>
+</section>
+<section data-document-role="page" data-label="Đáp án chi tiết (3)" style="width:1280px;height:720px;padding:40px;font-family:Arial">
+<p>CSS 4 · HSG · ĐÁP ÁN</p><h1>Đáp án chi tiết (3)</h1>
+<ul><li>div p:first-child = 1+1+10 = 12;.box p = 11; #m p = 101 → #m p thắng.</li><li>Khó bảo trì, dễ xung đột.</li></ul>
+</section>
+</body></html>
