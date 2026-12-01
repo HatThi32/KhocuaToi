@@ -29,12 +29,14 @@ def ERR(code):
     o=RUN(code).strip().split('\n');return o[-1]
 
 # ===== Slide lí thuyết ĐẦY ĐỦ (chuẩn mới): định nghĩa + giải thích chi tiết + công thức/quy tắc + ví dụ + cốt lõi =====
-def LT(c,tag,title,dn,gt,ct=None,ctt='Công thức · Quy tắc',vd='',core=None,fs=21,dnt='Định nghĩa'):
+def LT(c,tag,title,dn,gt,ct=None,ctt='Công thức · Quy tắc',vd='',core=None,fs=21,dnt='Định nghĩa',corepos='right'):
     left=''
     if dn: left+=card(dnt,P(dn,fs=fs))
     if gt: left+=card('Giải thích chi tiết',P(*gt,fs=fs))
     right=''
     if ct: right+=card(ctt,ct)
     right+=vd
-    if core: right+=KEY(core)
+    if core:
+        if corepos=='left': left+=KEY(core)
+        else: right+=KEY(core)
     return S2(c,tag,title,left,right)
