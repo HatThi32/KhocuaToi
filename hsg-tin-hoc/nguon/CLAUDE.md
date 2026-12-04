@@ -52,3 +52,8 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 - Luyện tập/quiz bài học: đáp án + giải thích hiện NGAY sau khi chọn (renderQ `instant:true`).
 - buildExam chặn trùng: hai đề bất kỳ không chung quá 2 câu (PREV/OV/blocked); kiểm tra bằng `tests/tbank.js`.
 - Canva: pipeline HTML-import (build.js → canva-src → import-design-from-url) vẫn đang dùng; xóa `hsg-tin-hoc/canva-src` khi xong.
+
+## Thống kê & sổ lỗi (v4)
+- Lịch sử theo TỪNG CÂU: `STAT.qh[id]=[lượt,lượt đúng,6 kết quả gần nhất '1'/'0',ngày (dnum),đáp án sai gần nhất]`, `STAT.day['yyyy-mm-dd']=[lượt,đúng]`. `STAT.wrong` luôn suy ra từ qh (`inBook`): câu ra khỏi sổ khi đúng 2 lần liên tiếp. `migrate()` đổi dữ liệu cũ (chỉ giữ được danh sách câu sai, số lượt cũ vào `STAT.legacy`).
+- Mọi tỉ lệ tính theo số câu khác nhau, kết quả mới nhất mỗi câu (`tally`, `SK()` có cache, xoá cache trong `save()`). Đúng/Sai chỉ tính đúng khi đủ các ý; câu bỏ trống khi thi không ghi vào qh. `STAT.topic/tag/hh` vẫn là số lượt (dùng cho tiến bộ sau khi học).
+- `syState()` cắt bớt để ô Google Sheets < 50.000 ký tự (bỏ chi tiết đề cũ, rồi câu đã vững lâu nhất). Test: `tests/t14.js`. (t12, tsync cũ đã lỗi thời do hộp giới thiệu thi thử.)
