@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D5DF6"/><stop offset="1" stop-color="#12B8D6"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16294A"/><stop offset="1" stop-color="#0C1B33"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<g transform="translate(0 0) scale(1)">
+<circle cx="86" cy="96" r="10" fill="#fff" opacity=".35"/><circle cx="430" cy="300" r="7" fill="#fff" opacity=".3"/><circle cx="64" cy="330" r="6" fill="#fff" opacity=".3"/>
+<!-- thân màn hình -->
+<rect x="92" y="196" width="328" height="232" rx="46" fill="#fff"/>
+<rect x="92" y="196" width="328" height="232" rx="46" fill="none" stroke="#0C1B33" stroke-opacity=".12" stroke-width="4"/>
+<rect x="116" y="218" width="280" height="148" rx="28" fill="url(#sc)"/>
+<!-- mắt/ngoặc code -->
+<polyline points="206,250 168,292 206,334" fill="none" stroke="#7CF5C8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="280" y1="244" x2="246" y2="340" stroke="#FFD166" stroke-width="22" stroke-linecap="round"/>
+<polyline points="306,250 344,292 306,334" fill="none" stroke="#7CF5C8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- miệng cười + má hồng -->
+<path d="M214 392 Q256 420 298 392" fill="none" stroke="#12B8D6" stroke-width="12" stroke-linecap="round"/>
+<circle cx="170" cy="396" r="12" fill="#FF8FA3" opacity=".75"/><circle cx="342" cy="396" r="12" fill="#FF8FA3" opacity=".75"/>
+<!-- mũ tốt nghiệp -->
+<path d="M186 168 L186 204 Q256 232 326 204 L326 168 Z" fill="#26325F"/>
+<polygon points="256,64 410,122 256,180 102,122" fill="#2E3B73"/>
+<polygon points="256,64 410,122 256,180 102,122" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+<circle cx="256" cy="122" r="9" fill="#FFD166"/>
+<path d="M256 122 L396 128 L396 196" fill="none" stroke="#FFD166" stroke-width="7" stroke-linecap="round"/>
+<circle cx="396" cy="204" r="13" fill="#FFD166"/>
+<path d="M388 214 L384 238 M396 216 L396 242 M404 214 L408 238" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/>
+<!-- huy chương ngôi sao -->
+<circle cx="408" cy="410" r="50" fill="#FFD166" stroke="#fff" stroke-width="8"/>
+<polygon points="408,378 417,401 442,403 423,419 429,443 408,430 387,443 393,419 374,403 399,401" fill="#F59E0B"/>
+</g></svg>

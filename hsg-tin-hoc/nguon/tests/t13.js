@@ -1,0 +1,23 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1100,height:800}});
+await ctx.route('https://script.google.com/**',async route=>{const q=JSON.parse(route.request().postData()||'{}');
+ const sum={n:20,c:10,topics:{python:[10,5]},exams:[],weak:[['thuat-toan',2,1],['S6',3,2],['css-box',3,3]],wrong:0,learned:0,dk:{}};
+ const out=q.a==='admin_list'?(q.ap==='gv'?{ok:true,list:[{u:'vana',name:'Nguyễn Văn A',lop:'11A1',t:Date.now(),sum}]}:{ok:false,error:'x'}):{ok:false,error:'?'};
+ await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(out)})});
+const errs=[];const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+require('path').resolve(__dirname,'..','..','index.html'));
+await p.getByRole('button',{name:'Giáo viên'}).first().click();await p.fill('#sa','gv');await p.press('#sa','Enter');await p.waitForTimeout(400);
+// weak list
+await p.getByRole('button',{name:'Quản trị lớp'}).click();await p.waitForTimeout(300);
+await p.getByText('Nguyễn Văn A').first().click();await p.waitForTimeout(300);
+const li=await p.locator('li:has-text("đúng")').allInnerTexts();console.log(JSON.stringify(li));
+await p.locator('li:has-text("Mô hình hộp") button:has-text("Luyện tập")').click();await p.waitForTimeout(400);
+console.log('practice view:',await p.locator('text=/Câu 1/').count());
+await p.reload();await p.getByRole('button',{name:'Giáo viên'}).first().click();await p.fill('#sa','gv');await p.press('#sa','Enter');await p.waitForTimeout(400);
+await p.getByRole('button',{name:'Bắt đầu làm bài'}).first().click();await p.waitForTimeout(300);
+console.log('intro:',await p.locator('.intro-box').innerText());
+await p.locator('.intro-box').getByRole('button',{name:'Bắt đầu làm bài'}).click();await p.waitForTimeout(500);
+console.log('fullscreen:',await p.evaluate(()=>!!document.fullscreenElement),'exam q:',await p.locator('text=/Câu 1/').count());
+console.log('manifest:',await p.evaluate(()=>document.querySelector('link[rel=manifest]').href));
+await p.screenshot({path:'/tmp/intro.png'});
+console.log('errs',JSON.stringify(errs));await b.close()})();

@@ -1,7 +1,16 @@
 <title>Luyện HSG Tin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b6e8a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HSG Tin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
+.intro-ov{position:fixed;inset:0;z-index:9999;background:rgba(10,25,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.intro-box{background:var(--surface);color:var(--fg);border-radius:18px;max-width:460px;width:100%;padding:24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.intro-box h2{margin:6px 0 8px;font-size:1.5rem}.intro-box p{font-size:1.1rem;line-height:1.55;margin:0}.intro-ic{font-size:3rem}
 /* Bố cục: thanh điều hướng 4 tab ở trên, nội dung một cột (tối đa 860px); đề thi có lưới số câu cố định bên trên */
 :root{--bg:#eef2f6;--surface:#fff;--surface2:#e4eaf1;--fg:#16212c;--muted:#566574;--line:#cbd5df;--accent:#0b6e8a;--accent-fg:#fff;--accent-soft:#d5ecf3;--ok:#18794e;--ok-soft:#dcf2e6;--bad:#b3261e;--bad-soft:#fbe3e0;--warn:#8a5a00;--warn-soft:#fdf0cf;--code-bg:#15222d;--code-fg:#e3edf5;
 --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
@@ -214,10 +223,10 @@ const NAV=[['exam','Đề thi thử'],['learn','Học theo chủ đề'],['prac'
 let EX=null,PR=null,BK={topic:'all',type:'all',level:'all',s:''};
 let RETY=null;const keepY=()=>{RETY=window.scrollY};const restY=()=>{if(RETY!=null){const y=RETY;RETY=null;[0,120,400].forEach(d=>setTimeout(()=>window.scrollTo(0,y),d))}else window.scrollTo(0,0)};
 function go(v){LSN=null;UNI=null;view=v;LS.set('hsg.view',v);draw();window.scrollTo(0,0)}
-function draw(){
+function draw(){if(!(typeof EX!=="undefined"&&EX&&!EX.done&&view==="exam"))fsOff();
  const y=window.scrollY;
  app.replaceChildren(
-  h('header',null,h('div',{class:'bar'},h('div',{class:'brand'},'Luyện HSG Tin học',h('small',{text:'THPT · KNTT · KHMT và Tin học ứng dụng'})),h('nav',{'aria-label':'Chức năng'},NAV.map(([k,t])=>h('button',{type:'button','aria-current':view===k?'true':'false',text:t,onclick:()=>go(k)}))))),
+  h('header',null,h('div',{class:'bar'},h('div',{class:'brand'},h('img',{src:'icons/icon-192.png',alt:'',width:'34',height:'34',style:'border-radius:8px;vertical-align:middle;margin-right:8px'}),'Luyện HSG Tin học',h('small',{text:'THPT · KNTT · KHMT và Tin học ứng dụng'})),h('nav',{'aria-label':'Chức năng'},NAV.map(([k,t])=>h('button',{type:'button','aria-current':view===k?'true':'false',text:t,onclick:()=>go(k)}))))),
   h('div',{class:'wrap'},h('main',null,LSN?vLesson():UNI?vUnit():view==='learn'?vLearn():view==='exam'?vExam():view==='prac'?vPrac():view==='stat'?vStat():view==='review'?vReview():vBank())));window.scrollTo(0,y)}
 /* ---------- ÔN TẬP THEO LỖI SAI ---------- */
 const LESSONS=/*LESSONS*/{};
@@ -325,6 +334,22 @@ const tfT=FMT[fk||'dn'].tfT;const tf=[];
  return mc.concat(tf)}
 function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 let tick=null;
+
+/* Giới thiệu trước khi thi thử + bật toàn màn hình (cần thao tác bấm của người dùng) */
+function fsOn(){try{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e)}catch(x){}}
+function fsOff(){try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}
+function introExam(go){
+  const ov=h('div',{class:'intro-ov',role:'dialog','aria-modal':'true'});
+  const close=()=>ov.remove();
+  ov.append(h('div',{class:'intro-box'},
+    h('div',{class:'intro-ic',text:'🎯'}),
+    h('h2',{text:'Thử sức nào!'}),
+    h('p',{text:'Bạn hãy thử mình tự giải đề thi này xem sức mình đến đâu nhé! Nếu sai tôi sẽ hỗ trợ bạn tiến bộ nhanh hơn!'}),
+    h('div',{class:'row',style:'justify-content:center;gap:10px;margin-top:14px'},
+      h('button',{class:'btn',type:'button',text:'Bắt đầu làm bài',onclick:()=>{close();fsOn();go()}}),
+      h('button',{class:'btn sec',type:'button',text:'Để sau',onclick:close}))));
+  document.body.append(ov);
+}
 function vExam(){
  if(!EX)return examHome();
  if(EX.done)return examResult();
@@ -339,7 +364,7 @@ function examHome(){
  const nM=Q.filter(q=>q.type==='mcq'&&!q.ext).length,nT=Q.filter(q=>q.type==='tf'&&!q.ext).length,nO=Q.filter(q=>q.type==='open').length;
  const summ=h('div',{class:'card'},h('div',{class:'row',style:'justify-content:space-between;gap:10px;flex-wrap:wrap'},h('div',null,h('b',{text:'Ngân hàng: '+Q.filter(q=>!q.ext).length+' câu'}),h('div',{class:'note',text:nM+' trắc nghiệm · '+nT+' đúng/sai · '+nO+' tự luận SQL (luyện theo chủ đề)'})),h('button',{class:'btn sec sm',type:'button',text:'Kết quả các lần thi trước ('+STAT.exams.length+')',onclick:()=>{const e=document.getElementById('histcard');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}})));
  return h('div',null,h('h2',{text:'Đề thi thử'}),summ,h('p',{class:'lead',text:'Chọn cấu trúc đề: Đà Nẵng 2026 (30 câu trắc nghiệm 0,2 điểm và 4 câu đúng/sai, tổng 10 điểm) hoặc Ninh Bình 2025-2026 (30 câu trắc nghiệm 0,4 điểm và 5 câu đúng/sai, tổng 20 điểm). Các câu được rút ngẫu nhiên có hạt giống cố định theo số hiệu đề, nên nhập lại số cũ sẽ ra lại đúng đề đó.'}),
-  h('div',{class:'card'},h('div',{class:'row'},h('label',null,'Số hiệu đề ',seed),fmtSel,mode,min,h('button',{class:'btn',type:'button',text:'Bắt đầu làm bài',onclick:()=>{const s=+seed.value||1,hd=mode.value==='hard',d=+min.value,fk=fmtSel.value;CURF=FMT[fk];EX={fk:fk,F:FMT[fk],seed:s,hard:hd,qs:examFor(s,hd,fk),st:{},i:0,left:d*60,dur:d*60,done:false};EX.qs.forEach(q=>EX.st[q.id]={});startTick();draw()}})),
+  h('div',{class:'card'},h('div',{class:'row'},h('label',null,'Số hiệu đề ',seed),fmtSel,mode,min,h('button',{class:'btn',type:'button',text:'Bắt đầu làm bài',onclick:()=>introExam(()=>{const s=+seed.value||1,hd=mode.value==='hard',d=+min.value,fk=fmtSel.value;CURF=FMT[fk];EX={fk:fk,F:FMT[fk],seed:s,hard:hd,qs:examFor(s,hd,fk),st:{},i:0,left:d*60,dur:d*60,done:false};EX.qs.forEach(q=>EX.st[q.id]={});startTick();draw()})})),
    h('p',{class:'note',style:'margin:10px 0 0',text:'Cơ cấu Đà Nẵng 2026 (mã 5001): Web 9, Python 9, CSDL 4, Mạng 3, AI 2, Đạo đức và nghề 3; 4 câu đúng/sai (CSDL, Python, Web, AI). Cơ cấu Ninh Bình (theo công văn 1229/SGDĐT-QLCL): AI 4, Mạng 5, Đạo đức và nghề 4, Web 8, Python 9 câu trắc nghiệm; 5 câu đúng/sai gồm 3 câu chung (mạng, CSDL, web) và 2 câu Khoa học máy tính (Python, thuật toán). Chương trình lớp 12 không học JavaScript nên bộ câu hỏi không có nội dung này.'})),
   h('div',{class:'card'},h('h3',{text:'Thang điểm câu đúng/sai'}),h('p',{class:'note',style:'margin:6px 0 0',text:'Cấu trúc Đà Nẵng: đúng 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1,0 điểm. Cấu trúc Ninh Bình: 0,3 · 0,6 · 1,0 · 1,6 điểm. Điểm ở đây chỉ để tham khảo.'})),
   hist.length?h('div',{class:'card',id:'histcard'},h('h3',{text:'Kết quả các lần thi trước ('+hist.length+')'}),h('div',{class:'histlist'},hist.map(x=>h('div',{class:'qitem row',style:'justify-content:space-between;gap:8px;flex-wrap:wrap'},h('span',null,h('b',{text:x.score.toFixed(2).replace('.',',')+' / '+(x.total||10)}),' · đề '+x.seed+(x.hard?' nâng cao':' chuẩn')+' · '+x.date),x.ids?h('button',{class:'btn sec sm',type:'button',text:'Xem lại bài làm',onclick:()=>openOld(x)}):h('span',{class:'note',text:'(chỉ lưu điểm)'}))))):null,
@@ -429,5 +454,29 @@ function vBank(){
   h('div',{class:'card'},h('div',{class:'row'},sel('t1','topic',[['all','Mọi chủ đề']].concat(Object.keys(TOPIC).map(k=>[k,TOPIC[k]]))),sel('t2','type',[['all','Mọi dạng'],['mcq','Trắc nghiệm'],['tf','Đúng/Sai'],['open','Tự luận']]),sel('t3','level',[['all','Mọi mức'],['1','Cơ bản'],['2','Vận dụng'],['3','Khó']]),s),h('div',{class:'note',style:'margin-top:8px',text:f.length+' câu'+(f.length>60?' (hiện 60 câu đầu, hãy lọc thêm)':'')})),
   shown.map(q=>{const st=BK['_'+q.id]=BK['_'+q.id]||{};return h('details',{class:'card'},h('summary',{class:'qitem',style:'border:0;padding:0'},h('span',{class:'tag',text:TOPIC[q.topic]}),h('span',{class:'tag'+(q.level===3?' l3':''),text:LV[q.level]}),h('span',{text:q.stem.length>110?q.stem.slice(0,110)+'…':q.stem})),h('div',{style:'margin-top:12px'},renderQ(q,Object.assign({shown:true},{sel:q.key,tf:q.items?q.items.map(i=>i.v):null,shown:true}),{reveal:true})))}))}
 draw();
+})();
+
+/* Cài về điện thoại (PWA): nút "Cài app" + hướng dẫn cho iPhone */
+(function(){
+  try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone)return;
+  let dp=null,hid=false;try{hid=localStorage.getItem('hsg.pwa.hide')==='1'}catch(e){}
+  if(hid)return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const pill=()=>{
+    if(document.getElementById('pwaPill'))return;
+    const b=document.createElement('div');b.id='pwaPill';
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:900;background:#0b6e8a;color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';
+    const im=document.createElement('img');im.src='icons/icon-192.png';im.width=44;im.height=44;im.style.borderRadius='10px';
+    const t=document.createElement('div');t.style.cssText='flex:1;font-size:.95rem;line-height:1.35';
+    t.innerHTML='<b>Cài app về điện thoại</b><br>'+(ios&&!dp?'Bấm nút Chia sẻ ⬆️ rồi chọn “Thêm vào MH chính”.':'Học và luyện đề như ứng dụng, mở nhanh, toàn màn hình.');
+    b.append(im,t);
+    if(dp){const g=document.createElement('button');g.textContent='Cài';g.style.cssText='background:#fff;color:#0b6e8a;border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:1rem';g.onclick=()=>{dp.prompt();dp.userChoice.finally(()=>{dp=null;b.remove()})};b.append(g)}
+    const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Ẩn');x.style.cssText='background:transparent;color:#fff;border:0;font-size:1.2rem;padding:4px 8px';x.onclick=()=>{try{localStorage.setItem('hsg.pwa.hide','1')}catch(e){}b.remove()};b.append(x);
+    document.body.append(b);
+  };
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setTimeout(pill,1500)});
+  if(ios)setTimeout(pill,3000);
 })();
 </script>
