@@ -1,0 +1,216 @@
+<!-- HEAD -->
+<title>Bài 19 · Giảng chi tiết từng trường hợp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#FFF8E7;--ink:#0B2545;--ac:#0B2545;--ac2:#F2A900;--red:#C62828;--or:#E65100;--gr:#1B5E20;--card:#fff;--line:#0B2545;--code:#0F1B2D}
+*{box-sizing:border-box}
+body{margin:0;background:#1b2433;font-family:'Be Vietnam Pro',system-ui,Arial,sans-serif;color:var(--ink);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+#wrap{position:fixed;inset:0 0 52px 0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.s{width:1280px;height:720px;position:absolute;left:50%;top:50%;background:var(--bg);padding:26px 44px 30px;display:none;flex-direction:column;transform-origin:center center;border-top:12px solid var(--ac2)}
+.s.on{display:flex}
+.hd{display:flex;align-items:baseline;gap:18px;margin-bottom:14px;border-bottom:4px solid var(--ac);padding-bottom:8px}
+.k{background:var(--ac);color:#fff;font-weight:800;font-size:22px;padding:2px 14px;border-radius:6px;letter-spacing:.04em;white-space:nowrap}
+h1{margin:0;font-size:42px;line-height:1.1;text-transform:uppercase;font-weight:800;color:var(--ac);letter-spacing:.01em}
+.bd{flex:1;display:grid;gap:20px;min-height:0}
+.g2{grid-template-columns:1fr 1fr}.g21{grid-template-columns:1.15fr 1fr}.g12{grid-template-columns:1fr 1.15fr}.g1{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+p,li,td,summary{font-size:calc(23px*var(--z,1));line-height:1.42;margin:0}
+ul,ol{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:6px}
+b,strong{color:var(--red);font-weight:800}
+.card{background:var(--card);border:3px solid var(--ac);border-radius:12px;padding:12px 16px}
+.card>h3,.cap{margin:-12px -16px 10px;padding:6px 16px;background:var(--ac);color:#fff;font-size:calc(22px*var(--z,1));text-transform:uppercase;letter-spacing:.04em;border-radius:8px 8px 0 0;font-weight:800}
+.key,.warn,.ok{font-size:calc(23px*var(--z,1));line-height:1.42}
+.key{background:#FFEBEE;border:3px solid var(--red);border-radius:12px;padding:10px 16px}.key:before{content:"CẦN NHỚ  ";font-weight:800;color:var(--red)}
+.warn{background:#FFF3E0;border:3px solid var(--or);border-radius:12px;padding:10px 16px}.warn:before{content:"LỖI THƯỜNG GẶP  ";font-weight:800;color:var(--or)}
+.ok{background:#E8F5E9;border:3px solid var(--gr);border-radius:12px;padding:10px 16px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th{font-size:calc(21px*var(--z,1))}
+th,td{border:2px solid var(--ac);padding:5px 10px;text-align:left;vertical-align:top}
+th{background:var(--ac);color:#fff;text-transform:uppercase}
+td.m,code{font-family:'JetBrains Mono',Consolas,monospace;font-weight:700;font-size:calc(21px*var(--z,1))}
+code{background:#FFE9A8;padding:1px 6px;border-radius:5px;color:#0B2545}
+pre.code{margin:0;background:var(--code);color:#E8F1FF;font-family:'JetBrains Mono',Consolas,monospace;font-size:calc(21px*var(--z,1));line-height:1.5;padding:12px 16px;border-radius:10px;border-left:8px solid var(--ac2);white-space:pre-wrap;overflow:hidden;font-weight:500}
+.lab{font-weight:800;font-size:21px;letter-spacing:.05em;text-transform:uppercase;color:var(--ac)}
+.res{background:#fff;border:3px solid var(--gr);border-radius:10px;padding:8px 14px;min-height:60px}
+.res .lab{color:var(--gr);display:block;margin-bottom:4px}
+.q{background:#fff;border:3px solid var(--ac);border-radius:12px;padding:10px 16px;display:flex;gap:14px;align-items:flex-start}
+.q .n{background:var(--ac2);color:#0B2545;font-weight:800;font-size:26px;border-radius:50%;min-width:42px;height:42px;display:grid;place-items:center}
+.a{background:#E8F5E9;border:3px solid var(--gr)}.a .n{background:var(--gr);color:#fff}
+.tf{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--ac);border-radius:10px;padding:6px 12px}
+.tf .bg{font-weight:800;font-size:20px;color:#fff;padding:2px 10px;border-radius:6px;white-space:nowrap}
+.tf .bg.d{background:var(--gr)}.tf .bg.sa{background:var(--red)}
+.tf p{font-size:calc(21px*var(--z,1));line-height:1.35}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:'Be Vietnam Pro',Arial,sans-serif}
+svg .mono{font-family:'JetBrains Mono',Consolas,monospace;font-weight:700}
+.col>*{flex-shrink:0}
+#nav{position:fixed;left:0;right:0;bottom:0;height:52px;background:#0B2545;color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px}
+#nav button{font:700 18px 'Be Vietnam Pro',sans-serif;background:#F2A900;color:#0B2545;border:0;border-radius:8px;padding:6px 18px;cursor:pointer}
+#bar{flex:1;height:8px;background:#ffffff33;border-radius:4px}#bar i{display:block;height:100%;background:#F2A900;border-radius:4px}
+#cnt{font-weight:700;min-width:70px;text-align:center}
+.pg{position:absolute;right:30px;bottom:4px;font-size:20px;font-weight:700;color:#0B2545aa}
+.title-s{background:linear-gradient(135deg,#0B2545 0%,#13315c 60%,#1c4a85 100%);color:#fff}
+.title-s h1{color:#fff;font-size:68px;border:0}
+.title-s .hd{border:0}
+.chip{display:inline-block;background:#F2A900;color:#0B2545;font-weight:800;font-size:22px;padding:4px 14px;border-radius:20px;margin:4px 6px 4px 0}
+.p2{--ac:#00695C;--ac2:#FFB300}.p3{--ac:#4527A0;--ac2:#FFB300}.p4{--ac:#AD1457;--ac2:#FFB300}.p5{--ac:#BF360C;--ac2:#FFB300}.p6{--ac:#B71C1C;--ac2:#FFB300}.p7{--ac:#1565C0;--ac2:#FFB300}.p8{--ac:#00838F;--ac2:#FFB300}.p9{--ac:#558B2F;--ac2:#FFB300}.p10{--ac:#6A1B9A;--ac2:#FFB300}.p11{--ac:#D84315;--ac2:#FFB300}.p12{--ac:#283593;--ac2:#FFB300}
+/*PALETTE*/
+.q_p1a{--ac:#801E1E;--ac2:#2BB5A0}
+.q_p1b{--ac:#80261E;--ac2:#4FB0E8}
+.q_p1c{--ac:#802D1E;--ac2:#4FB0E8}
+.q_p2a{--ac:#80351E;--ac2:#2BB5A0}
+.q_p2b{--ac:#803D1E;--ac2:#4FB0E8}
+.q_p2c{--ac:#80441E;--ac2:#2BB5A0}
+.q_p3a{--ac:#804C1E;--ac2:#E8618C}
+.q_p3b{--ac:#80531E;--ac2:#4FB0E8}
+.q_p3c{--ac:#805B1E;--ac2:#2BB5A0}
+.q_p4a{--ac:#80631E;--ac2:#E8618C}
+.q_p4b{--ac:#806A1E;--ac2:#4FB0E8}
+.q_p5{--ac:#80721E;--ac2:#2BB5A0}
+.q_p6a{--ac:#807A1E;--ac2:#2BB5A0}
+.q_p6b{--ac:#7F801E;--ac2:#E8618C}
+.q_p7{--ac:#77801E;--ac2:#4FB0E8}
+.q_p8{--ac:#70801E;--ac2:#FF7A59}
+.q_w1a{--ac:#1E7080;--ac2:#FF7A59}
+.q_w1b{--ac:#1E6580;--ac2:#F2C230}
+.q_w1c{--ac:#1E5A80;--ac2:#E8618C}
+.q_w2{--ac:#1E4F80;--ac2:#F4A300}
+.q_w3a{--ac:#1E4480;--ac2:#F4A300}
+.q_w3b{--ac:#1E3980;--ac2:#FF7A59}
+.q_w4{--ac:#1E2E80;--ac2:#2BB5A0}
+.q_w5a{--ac:#1E2380;--ac2:#F2C230}
+.q_w5b{--ac:#231E80;--ac2:#F2C230}
+.q_w6a{--ac:#2E1E80;--ac2:#E8618C}
+.q_c1{--ac:#1E8026;--ac2:#FF7A59}
+.q_c2{--ac:#1E8035;--ac2:#F2C230}
+.q_c3a{--ac:#1E8044;--ac2:#E8618C}
+.q_c3b{--ac:#1E8053;--ac2:#4FB0E8}
+.q_c4a{--ac:#1E8062;--ac2:#F4A300}
+.q_c4b{--ac:#1E8071;--ac2:#F2C230}
+.q_c5{--ac:#1E8080;--ac2:#E8618C}
+.q_m1{--ac:#371E80;--ac2:#FF7A59}
+.q_m2{--ac:#491E80;--ac2:#2BB5A0}
+.q_m3{--ac:#5B1E80;--ac2:#F2C230}
+.q_m4a{--ac:#6E1E80;--ac2:#E8618C}
+.q_m4b{--ac:#801E80;--ac2:#4FB0E8}
+.q_a1{--ac:#801E80;--ac2:#FF7A59}
+.q_a2{--ac:#801E65;--ac2:#2BB5A0}
+.q_a3{--ac:#801E4A;--ac2:#4FB0E8}
+.q_a4{--ac:#801E2E;--ac2:#F4A300}
+.q_n1{--ac:#804F1E;--ac2:#E8618C}
+.q_n2{--ac:#80781E;--ac2:#E8618C}
+/*ENDPALETTE*/
+.rt{width:auto;border-collapse:collapse;background:#fff}.rt td,.rt th{border:1px solid #000;padding:3px 12px;background:#fff;color:#000;text-transform:none;font-size:23px;font-weight:400;font-family:Georgia,serif;text-align:center}.rt th{font-weight:700}
+.res input,.res select,.res textarea,.res button{font-size:24px;font-family:Arial,sans-serif;margin:4px 2px;padding:3px 6px}.res input[type=radio],.res input[type=checkbox]{width:26px;height:26px;vertical-align:middle}.res label{font-family:Georgia,serif;font-size:26px}.res fieldset{font-family:Georgia,serif;font-size:25px;margin:4px 0;line-height:1.7}.res ol,.res ul{gap:0}.res li,.res dt,.res dd{font-family:Georgia,serif;font-size:25px;line-height:1.35}.res dl{margin:0}.res dt{font-weight:700}.res dd{margin-left:28px}
+.bwin{border:3px solid #455A64;border-radius:10px;overflow:hidden;background:#fff}
+.bwin .tab{background:#CFD8DC;padding:6px 14px;font-size:21px;font-weight:700;display:flex;gap:10px;align-items:center}
+.bwin .tab span{background:#fff;padding:4px 14px;border-radius:8px 8px 0 0}
+.bwin .url{background:#ECEFF1;padding:6px 14px;font-size:20px;font-family:'JetBrains Mono',monospace;border-bottom:2px solid #B0BEC5}
+.bwin .page{padding:10px 16px}
+body.m{background:var(--bg)}
+body.m #wrap{position:static;display:block;overflow:visible}
+body.m .s{position:static;display:flex!important;width:auto;height:auto;transform:none!important;margin:0 0 14px;padding:16px 16px 24px;border-radius:0}
+body.m .bd{display:flex;flex-direction:column}
+body.m h1{font-size:28px}body.m .k{font-size:17px}
+body.m .s{--z:1!important}body.m p,body.m li,body.m td,body.m th{font-size:17px}
+body.m pre.code,body.m .mono,body.m td.m,body.m code{font-size:15px}
+body.m #nav{display:none}
+body.m .title-s h1{font-size:38px}
+body.m svg{min-width:0}
+body.m .wide{overflow-x:auto}
+/*THEME2*/
+.s{background:color-mix(in srgb,var(--ac) 5%,#FFFDF6);border-top:14px solid var(--ac2);background-image:linear-gradient(180deg,color-mix(in srgb,var(--ac) 9%,#fff) 0,color-mix(in srgb,var(--ac) 3%,#FFFDF6) 130px)}
+.hd{border-bottom:5px solid var(--ac);position:relative}
+.hd:after{content:"";position:absolute;left:0;bottom:-5px;width:180px;height:5px;background:var(--ac2)}
+.k{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));box-shadow:0 2px 0 var(--ac2)}
+h1{color:color-mix(in srgb,var(--ac) 88%,#000)}
+b,strong{color:#B3171B;background:linear-gradient(transparent 60%,#FFE27A 60%);padding:0 2px;border-radius:2px}
+th b,.cap b,h3 b,.k b,.title-s b,.chip b,.bg b{color:inherit;background:none;padding:0}
+.card{background:#fff;border:3px solid var(--ac);box-shadow:0 4px 0 color-mix(in srgb,var(--ac) 35%,transparent)}
+.card>h3,.cap{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 72%,#fff));border-radius:8px 8px 0 0}
+.key{background:linear-gradient(90deg,#FFE9EA,#FFF6F6);border:3px solid #C62828;border-left:14px solid #C62828;box-shadow:0 3px 0 #C6282855}
+.key:before{content:"★ CẦN NHỚ";display:inline-block;background:#C62828;color:#fff;padding:1px 12px;border-radius:14px;font-size:.78em;margin-right:10px;letter-spacing:.05em}
+.warn{background:linear-gradient(90deg,#FFEFD6,#FFF8EC);border:3px solid #E65100;border-left:14px solid #E65100}
+.warn:before{content:"⚠ LỖI THƯỜNG GẶP";display:inline-block;background:#E65100;color:#fff;padding:1px 12px;border-radius:14px;font-size:.78em;margin-right:10px;letter-spacing:.05em}
+.ok{border-left:14px solid #1B5E20}
+td{background:#fff}tr:nth-child(even) td{background:color-mix(in srgb,var(--ac) 8%,#fff)}
+th{background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 75%,#000))}
+table{box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 30%,transparent)}
+code{background:color-mix(in srgb,var(--ac2) 30%,#fff);color:color-mix(in srgb,var(--ac) 70%,#000)}
+pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px solid var(--ac2);box-shadow:0 4px 0 #0003}
+.res{border-left:12px solid var(--gr);background:#F6FFF7}
+.res .lab{display:inline-block;background:var(--gr);color:#fff;padding:0 12px;border-radius:12px;font-size:.85em}
+.q{border-left:12px solid var(--ac2)}
+.title-s{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 45%,#000) 0%,var(--ac) 65%,color-mix(in srgb,var(--ac) 65%,#fff) 100%);border-top:14px solid var(--ac2)}
+.title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
+.chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
+#nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
+</style>
+
+<div id="wrap">
+<section class="s title-s "><div class="hd"><span class="k">TIN HỌC · BÀI 19</span></div>
+<div class="bd g21" style="align-items:center"><div class="col" style="gap:22px"><h1>GIẢNG CHI TIẾT<br>TỪNG TRƯỜNG HỢP</h1><p style="font-size:28px;line-height:1.5"><b>An toàn và phân quyền CSDL</b>. Mỗi phần có tình huống cụ thể, ví dụ chạy thật, giải thích từng bước và lỗi hay gặp.</p><div><span class="chip">Bảo mật</span></div></div><svg viewBox="0 0 520 420" style="width:100%"><rect x="6" y="6" width="508" height="408" rx="18" fill="#0E1A2E" stroke="#FFD54F" stroke-width="4"/><circle cx="40" cy="40" r="9" fill="#EF5350"/><circle cx="68" cy="40" r="9" fill="#FFCA28"/><circle cx="96" cy="40" r="9" fill="#66BB6A"/><line x1="6" y1="68" x2="514" y2="68" stroke="#ffffff33" stroke-width="2"/><text x="36" y="122" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">1</text><text x="84" y="122" font-size="34" font-weight="800" fill="#FFD54F" font-family="monospace">Bảo mật</text></svg></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 1</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Phân quyền theo vai trò (nguyên tắc tối thiểu)</b></p><p style="margin:0 0 8px">Mỗi người chỉ có đúng quyền cần để làm việc.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">GRANT SELECT ON DonHang TO ketoan;
+GRANT SELECT, INSERT ON DonHang TO banhang;
+REVOKE INSERT ON DonHang FROM banhang;   -- thu hồi quyền thêm</pre></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 1 (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Kế toán chỉ cần xem → chỉ SELECT.</li><li>Bán hàng cần xem và lập đơn → SELECT, INSERT.</li><li>Nếu tài khoản bị lộ, thiệt hại chỉ trong phạm vi quyền được cấp.</li></ol></div></div><div class="col"><div class="warn">Cấp cho mọi người quyền quản trị cho tiện.</div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 2</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Các biện pháp bảo vệ CSDL và mỗi biện pháp chống rủi ro nào</b></p><p style="margin:0 0 8px">Ghép đôi để nhớ:</p></div><div class="key">Bốn câu hỏi thường gặp: "ngăn người lạ" = xác thực; "giới hạn thao tác" = phân quyền; "đọc được không" = mã hoá; "mất dữ liệu" = sao lưu.</div></div><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Xác thực (mật khẩu, mã OTP): ngăn người lạ vào.</li><li>Phân quyền: hạn chế người trong hệ thống làm quá quyền.</li><li>Mã hoá: dữ liệu bị đánh cắp vẫn không đọc được.</li><li>Sao lưu định kì: khôi phục khi mất dữ liệu.</li><li>Nhật kí truy cập: biết ai làm gì, khi nào.</li></ol></div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 3</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Tình huống: nhân viên làm mất dữ liệu do xoá nhầm</b></p><p style="margin:0 0 8px">Biện pháp nào giúp khôi phục và biện pháp nào giúp ngăn ngừa?</p></div></div><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Khôi phục: sao lưu định kì rồi phục hồi bản gần nhất.</li><li>Ngăn ngừa: không cấp quyền DELETE cho vai trò không cần.</li><li>Điều tra: xem nhật kí để biết thao tác nào gây ra.</li></ol></div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 4</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Tình huống: kế toán cần xem doanh thu nhưng không được sửa đơn hàng</b></p><p style="margin:0 0 8px">Áp dụng nguyên tắc quyền tối thiểu.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">CREATE USER ketoan;
+GRANT SELECT ON DonHang TO ketoan;
+-- không cấp INSERT, UPDATE, DELETE</pre></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 4 (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Kế toán chỉ cần đọc → chỉ SELECT.</li><li>Nếu cố UPDATE sẽ bị từ chối.</li><li>Nếu mật khẩu kế toán bị lộ, kẻ xấu cũng chỉ đọc được.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 5: Sao lưu 3 – 2 – 1 và khôi phục</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Sao lưu 3 – 2 – 1 và khôi phục</b></p><p style="margin:0 0 8px">Mẹo ghi nhớ để trả lời tự luận.</p></div></div><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Giữ 3 bản sao dữ liệu.</li><li>Lưu trên 2 loại thiết bị khác nhau.</li><li>Ít nhất 1 bản để ở nơi khác (ví dụ lưu trữ đám mây).</li><li>Sao lưu định kì và thử khôi phục để chắc bản sao dùng được.</li></ol></div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 6: SQL injection: tiêm câu lệnh qua ô nhập</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>SQL injection: tiêm câu lệnh qua ô nhập</b></p><p style="margin:0 0 8px">Một lỗi bảo mật rất kinh điển của ứng dụng dùng CSDL.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">Ô tên đăng nhập nhập:  ' OR '1'='1
+Câu truy vấn ghép chuỗi: SELECT * FROM TaiKhoan WHERE ten = '' OR '1'='1' ...
+→ điều kiện luôn đúng: đăng nhập không cần mật khẩu</pre></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19 · Bảo mật</span><h1>Trường hợp 6: SQL injection: tiêm câu lệnh qua ô nhập (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ghi nhớ</h3><p>Xem lại kết quả ở slide trước.</p></div></div><div class="col"><div class="key">Cách phòng: không ghép chuỗi trực tiếp; dùng câu lệnh tham số hoá và kiểm tra dữ liệu nhập.</div></div></div></section>
+
+<section class="s q_c5"><div class="hd"><span class="k">BÀI 19</span><h1>Tóm tắt các trường hợp đã học</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Danh sách (1)</h3><ul style="gap:4px"><li><b>Bảo mật</b>: Phân quyền theo vai trò (nguyên tắc tối thiểu)</li><li><b>Bảo mật</b>: Các biện pháp bảo vệ CSDL và mỗi biện pháp chống rủi ro nào</li><li><b>Bảo mật</b>: Tình huống: nhân viên làm mất dữ liệu do xoá nhầm</li></ul></div></div><div class="col"><div class="card"><h3>Danh sách (2)</h3><ul style="gap:4px"><li><b>Bảo mật</b>: Tình huống: kế toán cần xem doanh thu nhưng không được sửa đơn hàng</li><li><b>Bảo mật</b>: Sao lưu 3 – 2 – 1 và khôi phục</li><li><b>Bảo mật</b>: SQL injection: tiêm câu lệnh qua ô nhập</li></ul></div></div></div></section>
+</div>
+<div id="nav"><button id="pv">◀ Trước</button><div id="bar"><i style="width:0"></i></div><span id="cnt">1/1</span><button id="nx">Sau ▶</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.s')),i=0,wrap=document.getElementById('wrap');
+S.forEach(function(s,k){var p=document.createElement('div');p.className='pg';p.textContent=(k+1)+' / '+S.length;s.appendChild(p)});
+function mobile(){return innerWidth<900}
+function fit(){var m=mobile();document.body.classList.toggle('m',m);if(m){S.forEach(function(s){s.style.transform=''});return}
+var sc=Math.min(innerWidth/1280,(innerHeight-52)/720);S.forEach(function(s){s.style.transform='translate(-50%,-50%) scale('+sc+')'})}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle('on',k===i)});document.getElementById('cnt').textContent=(i+1)+'/'+S.length;document.querySelector('#bar i').style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+document.getElementById('pv').onclick=function(){show(i-1)};document.getElementById('nx').onclick=function(){show(i+1)};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1)});
+addEventListener('resize',fit);
+function over(s,bd){return bd.scrollHeight>bd.clientHeight+1||s.scrollHeight>s.clientHeight+1}
+function autofit(){if(mobile())return;S.forEach(function(s){if(s.classList.contains('title-s'))return;var bd=s.querySelector('.bd');s.classList.add('on');s.style.visibility='hidden';var z=1;s.style.setProperty('--z',z);
+ if(over(s,bd)){while(z>0.8&&over(s,bd)){z=Math.round((z-0.04)*100)/100;s.style.setProperty('--z',z)}}
+ else{while(z<1.45){var n=Math.round((z+0.04)*100)/100;s.style.setProperty('--z',n);if(over(s,bd)){s.style.setProperty('--z',z);break}z=n}}
+ s.style.visibility='';s.classList.remove('on')});show(i)}
+var h=parseInt((location.hash||'').replace('#s',''),10);fit();show(isNaN(h)?0:h-1);
+window.__show=show;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(autofit);
+})();
+</script>
