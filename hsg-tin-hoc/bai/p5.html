@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -184,6 +190,13 @@ print(dem)</pre><div class="res"><span class="lab">Nối tiếp: 2n; lồng nhau
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 1</span><h1>Kí hiệu O: bỏ hằng số và số hạng thấp</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Quy tắc đơn giản hoá</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Chỉ giữ <b>số hạng lớn nhất</b> khi n lớn và <b>bỏ hệ số</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">3n² + 5n + 20 → <b>O(n²)</b>; 100n → <b>O(n)</b>; n + log n → <b>O(n)</b>; n log n + n² → <b>O(n²)</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">O là <b>cận trên</b>: nói thuật toán “không chậm hơn cỡ” đó.</p></div></div><div class="col"><table><tr><th>Số phép đếm được</th><th>Độ phức tạp</th></tr><tr><td>5n + 3</td><td><b>O(n)</b></td></tr><tr><td>n² + 1000n</td><td><b>O(n²)</b></td></tr><tr><td>2n + n²/2</td><td><b>O(n²)</b></td></tr><tr><td>7</td><td><b>O(1)</b></td></tr><tr><td>n log n + n</td><td><b>O(n log n)</b></td></tr></table><div class="key">Hệ số 100 hay 1000 không đổi <b>cấp</b> độ phức tạp: khi n đủ lớn, n² luôn lấn át 1000n.</div></div></div></section>
 
+<section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · Ví dụ</span><h1>Ví dụ: đếm phép toán rồi bỏ hằng số</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Kí hiệu <b>O</b> chỉ giữ <b>số hạng bậc cao nhất</b> và bỏ hệ số: 3n² + 5n + 2 là O(n²).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Tỉ số f(n)/n² tiến về hằng số 3: khi n lớn, hai số hạng sau gần như không ảnh hưởng, nên chỉ cần nói thuật toán là O(n²).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">for n in [10, 100, 1000]:
+    f = 3 * n * n + 5 * n + 2
+    print(n, f, round(f / (n * n), 3))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">10 352 3.52
+100 30502 3.05
+1000 3005002 3.005</pre></div></div></div></section>
+
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 2</span><h1>Vòng lặp lồng phụ thuộc: n(n+1)/2</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Tính tay</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>for i in range(n): for j in range(i, n)</code>: vòng j chạy <b>n − i</b> lần.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Tổng = n + (n−1) + … + 1 = <b>n(n+1)/2</b>. Với n = 10: <b>55</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Bậc vẫn là <b>O(n²)</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">n = 10
 dem = 0
@@ -200,6 +213,14 @@ print(s)</pre><div class="res"><span class="lab">55 và 15</span><pre style="fon
 
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 2</span><h1>Bảng đếm: j chạy từ i đến n − 1 (n = 5)</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>i</th><th>j chạy</th><th>số lần</th><th>cộng dồn</th></tr><tr><td>0</td><td>0,1,2,3,4</td><td>5</td><td>5</td></tr><tr><td>1</td><td>1,2,3,4</td><td>4</td><td>9</td></tr><tr><td>2</td><td>2,3,4</td><td>3</td><td>12</td></tr><tr><td>3</td><td>3,4</td><td>2</td><td>14</td></tr><tr><td>4</td><td>4</td><td>1</td><td>15</td></tr></table><div class="key">15 = 5×6/2. Mẹo: <b>nửa hình vuông</b> n × n (tam giác) → n²/2.</div></div></div></section>
+
+<section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · Ví dụ</span><h1>Ví dụ: đếm số lần chạy của vòng lồng</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Vòng lồng với j từ i đến n−1: số lần = n + (n−1) + … + 1 = n(n+1)/2, tức O(n²).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Máy đếm được 15 lần, bằng công thức 5·6/2 = 15: tổng chạy theo cấp số cộng nên là O(n²).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 5
+dem = 0
+for i in range(n):
+    for j in range(i, n):
+        dem += 1
+print(dem, n * (n + 1) // 2)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">15 15</pre></div></div></div></section>
 
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 2</span><h1>Vòng lặp nhân đôi: log n</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>i *= 2 hay n //= 2</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mỗi vòng, i <b>gấp đôi</b> (hoặc n giảm một nửa) → chỉ cần <b>log₂ n</b> vòng để đạt n.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">n = 16: i = 1, 2, 4, 8 → <b>4 vòng</b> (i = 16 không còn &lt; n).</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">n = 10⁹ chỉ cần <b>30</b> vòng: lí do tìm kiếm nhị phân rất nhanh.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 16
@@ -264,8 +285,28 @@ print(dem_phep(8), dem_phep(16), dem_phep(32))</pre><div class="res"><span class
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 3</span><h1>Các lớp độ phức tạp thường gặp</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lớp</th><th>Tên</th><th>Ví dụ</th><th>n = 10⁵: số phép</th></tr><tr><td>O(1)</td><td>hằng</td><td>công thức, truy cập a[i]</td><td>1</td></tr><tr><td>O(log n)</td><td>logarit</td><td>tìm kiếm nhị phân</td><td>≈ 17</td></tr><tr><td>O(n)</td><td>tuyến tính</td><td>duyệt dãy, tìm max</td><td>10⁵</td></tr><tr><td>O(n log n)</td><td>n log n</td><td>sắp xếp trộn, sort() của Python</td><td>≈ 1,7·10⁶</td></tr><tr><td>O(n²)</td><td>bình phương</td><td>hai vòng lồng, sắp xếp chọn</td><td>10¹⁰</td></tr><tr><td>O(2ⁿ)</td><td>mũ</td><td>liệt kê mọi tập con</td><td>không thể (n ≥ 40)</td></tr><tr><td>O(n!)</td><td>giai thừa</td><td>liệt kê mọi hoán vị</td><td>không thể (n ≥ 12)</td></tr></table><div class="key">Thứ tự tăng: <b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</b>. Ba hàng cuối là “bùng nổ”.</div></div></div></section>
 
+<section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · Ví dụ</span><h1>Ví dụ: số phép toán của từng lớp với n = 1000</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Thứ tự tăng: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Với n = 1000: log n chỉ khoảng 10, nhưng n² đã là một triệu. Chọn thuật toán đúng lớp quan trọng hơn tối ưu từng lệnh.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">import math
+n = 1000
+print("O(1)      ", 1)
+print("O(log n)  ", round(math.log2(n)))
+print("O(n)      ", n)
+print("O(n log n)", round(n * math.log2(n)))
+print("O(n^2)    ", n * n)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">O(1)       1
+O(log n)   10
+O(n)       1000
+O(n log n) 9966
+O(n^2)     1000000</pre></div></div></div></section>
+
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 3</span><h1>Ước lượng thời gian chạy từ giới hạn đề</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Quy tắc kinh nghiệm</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Python làm khoảng <b>10⁷ phép/giây</b> (vòng lặp thuần), C++ khoảng <b>10⁸–10⁹</b>. Đề HSG thường cho <b>1–2 giây</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Tính <b>số phép = độ phức tạp(n)</b>: nếu <b>vượt ~10⁷</b> với Python thì cần thuật toán tốt hơn.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Ví dụ n = 10⁵, O(n²) = <b>10¹⁰</b> → quá chậm; O(n log n) ≈ 1,7·10⁶ → được.</p></div></div><div class="col"><table><tr><th>Giới hạn n</th><th>Thuật toán tối đa chấp nhận được</th></tr><tr><td>n ≤ 20</td><td>O(2ⁿ) hoặc O(n!) nhỏ</td></tr><tr><td>n ≤ 1000</td><td><b>O(n²)</b></td></tr><tr><td>n ≤ 10⁵</td><td><b>O(n log n)</b></td></tr><tr><td>n ≤ 10⁶</td><td><b>O(n)</b></td></tr><tr><td>n ≤ 10¹⁸</td><td><b>O(log n)</b> hoặc O(1)</td></tr></table><div class="key">Đọc <b>giới hạn n</b> trong đề là bước đầu tiên để chọn thuật toán.</div></div></div></section>
+
+<section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · Ví dụ</span><h1>Ví dụ: chọn thuật toán theo giới hạn n</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Python chạy khoảng <b>10⁷–10⁸</b> phép đơn giản mỗi giây; từ giới hạn n của đề suy ra lớp độ phức tạp chấp nhận được.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> n = 10⁵ thì n² = 10¹⁰ quá chậm, cần O(n log n) hoặc O(n). n ≤ 10⁴ mới dùng được O(n²).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">for n in [100, 10**4, 10**5, 10**6]:
+    print("n =", n, "| n^2 =", n**2, "| ok" if n**2 &lt;= 10**8 else "| QUÁ CHẬM")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">n = 100 | n^2 = 10000 | ok
+n = 10000 | n^2 = 100000000 | ok
+n = 100000 | n^2 = 10000000000 | QUÁ CHẬM
+n = 1000000 | n^2 = 1000000000000 | QUÁ CHẬM</pre></div></div></div></section>
 
 <section class="s q_p5"><div class="hd"><span class="k">PYTHON 5 · 3</span><h1>Ví dụ: bài toán cặp tổng k</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Ba cách giải một bài</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Đếm cặp (i &lt; j) có a[i] + a[j] = k.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Cách 1</b> hai vòng lồng: O(n²).</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Cách 2</b> sắp xếp + hai con trỏ: O(n log n).</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Cách 3</b> dùng dict đếm: O(n).</p></div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">import time

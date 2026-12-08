@@ -47,4 +47,44 @@ S+=END(c,B,['<b>//</b> làm tròn <b>xuống</b> (−7 // 2 = −4); <b>a = (a /
  [('<b>3</b> và <b>4</b> (3×7+4 = 25).',),('<b>-4</b> và <b>3</b> (−4×7+3 = −25).',),('2 ** 8 = <b>256</b>.',),('<b>6</b> và <b>6</b> (làm tròn chẵn).',),('(not 1) and 0 = False; False or 7 = <b>7</b>.',)],
  [('Cho <code>a = 17, b = 5</code>. Tính <code>a // b * b + a % b</code>, <code>-a // b</code>, <code>-a % b</code>.',),('Nhập số giây s (≤ 86399). Viết biểu thức giờ, phút, giây. Với s = 86399 cho kết quả gì?',),('Đúng hay sai: (a) <code>-9 % 4 == 3</code>. (b) <code>1 &lt; 2 &lt; 3</code> là True. (c) <code>"B" &lt; "a"</code> là True. (d) <code>bool(0 or "")</code> là False.',),('Viết biểu thức kiểm tra n là số có ba chữ số.',),('Viết biểu thức (không dùng if) cho kết quả 1 nếu n chẵn, 0 nếu lẻ.',),('Giải thích vì sao <code>0.1 * 3 &gt; 0.3</code> là True.',)],
  [(RUN('print(17 // 5 * 5 + 17 % 5, -17 // 5, -17 % 5)')+' (đúng 17; dư −17 % 5 = 3).',),('h = s // 3600; m = s % 3600 // 60; g = s % 60. s = 86399 → '+RUN('s=86399\nprint(s // 3600, s % 3600 // 60, s % 60)')+'.',),('(a) <b>Đúng</b>: −9 // 4 = −3, dư −9 − (−3)×4 = 3. (b) <b>Đúng</b>. (c) <b>Đúng</b> (mã 66 &lt; 97). (d) <b>Đúng</b> ("" là giả, 0 or "" trả "" → False).',),('<code>100 &lt;= abs(n) &lt;= 999</code> hoặc <code>99 &lt; n &lt; 1000</code> (n dương).',),('<code>1 - n % 2</code> hoặc <code>int(n % 2 == 0)</code>.',),('0.1 × 3 = 0.30000000000000004 &gt; 0.3 do <b>sai số biểu diễn nhị phân</b>.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Biểu thức, toán hạng và toán tử',EXP(c,T,'Ví dụ: một biểu thức có giá trị',
+ '<b>Biểu thức</b> kết hợp hằng, biến, toán tử, lời gọi hàm và <b>cho ra một giá trị</b>.',
+ 'a = 4\nb = 3\nprint(a * b + 2)\nprint(max(a, b) - 1)\nprint(a > b)',
+ 'a * b + 2 có toán hạng a, b, 2 và toán tử *, +; giá trị là 14. max(a, b) - 1 là biểu thức có lời gọi hàm (3). a &gt; b là biểu thức cho giá trị True.'))
+after(S,'Bảy toán tử số học',EXP(c,T,'Ví dụ: bảy toán tử số học',
+ 'Bảy toán tử: <b>+ − * / // % **</b>.',
+ 'print(17 + 5, 17 - 5, 17 * 5)\nprint(17 / 5)\nprint(17 // 5)\nprint(17 % 5)\nprint(2 ** 10)',
+ '/ cho 3.4 (số thực), // cho 3 (phần nguyên), % cho 2 (phần dư), ** cho 1024. Hệ thức: 17 = 3 × 5 + 2.'))
+after(S,'Tách các chữ số của 4729',EXP(c,T,'Ví dụ: tách chữ số bằng // và %',
+ '<b>n % 10</b> lấy chữ số cuối; <b>n // 10</b> bỏ chữ số cuối.',
+ 'n = 4729\nwhile n > 0:\n    print(n, "-> chữ số cuối", n % 10)\n    n //= 10',
+ 'Vòng lặp lấy lần lượt 9, 2, 7, 4 (từ phải sang trái). Đây là kĩ thuật tính tổng chữ số, đảo số.'))
+after(S,'Bảng so sánh: chia nguyên của Python',EXP(c,T,'Ví dụ: // làm tròn xuống, không cắt cụt',
+ 'Với số âm, <b>//</b> làm tròn <b>xuống</b> (về phía âm vô cùng); cắt cụt (như C++) làm tròn về 0.',
+ 'print(7 // 2, -7 // 2)\nprint(7 % 2, -7 % 2)\nprint(int(-3.5), -7 // 2)',
+ '-7 // 2 = -4 (không phải -3); -7 % 2 = 1 (dư cùng dấu với số chia). int(-3.5) = -3 là cắt cụt, khác //.'))
+after(S,'Thứ tự ưu tiên các toán tử',EXP(c,T,'Ví dụ: thứ tự ưu tiên thay đổi kết quả',
+ 'Thứ tự: <b>( )</b> › <b>**</b> › <b>*, /, //, %</b> › <b>+, −</b> › so sánh › not › and › or.',
+ 'print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(2 ** 3 * 2)\nprint(2 * 3 ** 2)\nprint(-3 ** 2)',
+ 'Nhân trước cộng (14); ngoặc đổi thứ tự (20); ** trước * (16 và 18); -3 ** 2 = -(3 ** 2) = -9.'))
+after(S,'Tính từng bước: 3 + 4 * 2',EXP(c,T,'Ví dụ: chạy kiểm tra 3 + 4 * 2 ** 2 // 3 - 1',
+ 'Tính từng bước theo thứ tự ưu tiên rồi <b>kiểm tra bằng máy</b>.',
+ 'print(2 ** 2)\nprint(4 * 4)\nprint(16 // 3)\nprint(3 + 5 - 1)\nprint(3 + 4 * 2 ** 2 // 3 - 1)',
+ 'Từng bước 4 → 16 → 5 → 7 và biểu thức đầy đủ cũng cho <b>7</b>: tính tay và máy phải trùng nhau.'))
+after(S,'Toán tử logic: and, or, not',EXP(c,T,'Ví dụ: and, or, not',
+ '<b>and</b> đúng khi cả hai đúng; <b>or</b> đúng khi ít nhất một đúng; <b>not</b> đảo giá trị.',
+ 'a, b = 5, 10\nprint(a > 3 and b > 3)\nprint(a > 7 or b > 7)\nprint(not a > 7)\nprint(a > 3 and b < 5)',
+ 'True, True, True, False: and chỉ đúng khi cả hai vế đúng (dòng cuối vế phải sai); not đảo "a &gt; 7" từ False thành True.'))
+after(S,'Phân tích: not 0 or 0 and 1',EXP(c,T,'Ví dụ: not 0 or 0 and 1',
+ 'Ưu tiên <b>not › and › or</b>; and, or trong Python trả về <b>một trong hai toán hạng</b>.',
+ 'print(not 0)\nprint(0 and 1)\nprint(not 0 or 0 and 1)\nprint(0 or 5, 3 and 7)',
+ 'not 0 = True; 0 and 1 = 0; True or 0 = True. Ngoài ra "0 or 5" cho 5 và "3 and 7" cho 7 (không phải True/False).'))
+after(S,'Tính tay 37 & 12 và 37 >> 2',EXP(c,T,'Ví dụ: toán tử bit',
+ 'Toán tử bit làm việc trên từng bit: <b>&amp;</b> (và), <b>|</b> (hoặc), <b>^</b> (xor), <b>&gt;&gt;</b> (dịch phải).',
+ 'print(format(37, "08b"), 37)\nprint(format(12, "08b"), 12)\nprint(format(37 & 12, "08b"), 37 & 12)\nprint(37 >> 2, format(37 >> 2, "08b"))',
+ '37 = 100101, 12 = 001100: chỉ bit nào cùng là 1 mới giữ lại nên 37 &amp; 12 = 4. Dịch phải 2 bit bằng chia nguyên cho 4: 37 &gt;&gt; 2 = 9.'))
+
 mkdeck('p1b.html','Python 1B · Toán tử và biểu thức',S)

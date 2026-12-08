@@ -34,4 +34,16 @@ S+=END(c,B,['<b>def tên(tham_số):</b>; <b>return</b> trả giá trị và k�
  [('<b>None</b>.',),('<b>6</b>.',),('<b>global</b>.',),('<b>5</b>.',),('<b>3</b>.',)],
  [('Mức 1. Viết hàm <code>max3(a, b, c)</code> trả số lớn nhất, không dùng max.',),('Mức 1. Viết hàm <code>dao(n)</code> đảo ngược số nguyên dương. Thử 1230.',),('Mức 2. Viết hàm <code>la_nt(n)</code> và dùng nó đếm số nguyên tố trong khoảng [a, b]. Thử [10, 50].',),('Mức 2. Hàm <code>chuan(s)</code> chuẩn hoá tên: bỏ khoảng trắng thừa, viết hoa chữ đầu mỗi từ.',),('Mức 3 (HSG). Viết hàm <code>dem_cap(a, k)</code> đếm số cặp (i &lt; j) có a[i] + a[j] = k trong O(n) bằng dict. Thử [3,1,4,1,5,9,2,6], k = 7.',),('Mức 3 (HSG). Viết hàm nhận danh sách số và trả về <b>hai giá trị</b>: phần tử xuất hiện nhiều nhất (nhỏ nhất nếu hoà) và số lần xuất hiện. Thử [3,1,3,2,1,3,1].',)],
  [('<code>def max3(a,b,c): m=a; … </code> (giống slide “Số lớn nhất của ba số”).',),(V('def dao(n):\n    d=0\n    while n:\n        d=d*10+n%10\n        n//=10\n    return d\nprint(dao(1230))')+'.',),(V('def nt(n):\n    return n>1 and all(n%d for d in range(2,int(n**.5)+1))\nprint(sum(nt(i) for i in range(10,51)))')+' số.',),('<code>" ".join(w.capitalize() for w in s.split())</code>.',),(V('def dem_cap(a,k):\n    d={};t=0\n    for x in a:\n        t+=d.get(k-x,0);d[x]=d.get(x,0)+1\n    return t\nprint(dem_cap([3,1,4,1,5,9,2,6],7))')+' cặp.',),(V('def f(a):\n    d={}\n    for x in a: d[x]=d.get(x,0)+1\n    m=max(d.values())\n    return min(k for k in d if d[k]==m), m\nprint(f([3,1,3,2,1,3,1]))')+' (tuple).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'print và return khác nhau',EXP(c,T,'Ví dụ: print khác return',
+ '<b>print</b> chỉ hiện ra màn hình; <b>return</b> <b>trả giá trị</b> cho nơi gọi để dùng tiếp. Hàm không return trả về <b>None</b>.',
+ 'def a(x):\n    print(x * 2)\ndef b(x):\n    return x * 2\nkq_a = a(5)\nkq_b = b(5)\nprint("kq_a =", kq_a)\nprint("kq_b =", kq_b, "| gấp đôi:", kq_b * 2)',
+ 'a(5) in 10 nhưng giá trị trả về là None nên không dùng tiếp được; b(5) trả 10 nên tính tiếp được 20.'))
+after(S,'Theo dõi phạm vi biến',EXP(c,T,'Ví dụ: biến cục bộ và toàn cục',
+ 'Biến gán trong hàm là <b>cục bộ</b>, mất khi hàm kết thúc; muốn sửa biến toàn cục phải khai báo <b>global</b>.',
+ 'x = 10\ndef f():\n    x = 99\n    print("trong f:", x)\ndef g():\n    global x\n    x = 5\nf()\nprint("sau f:", x)\ng()\nprint("sau g:", x)',
+ 'f tạo x cục bộ = 99 nên x toàn cục vẫn 10; g khai báo global nên đổi được x thành 5.'))
+
 mkdeck('p4a.html','Python 4A · Hàm và phạm vi biến',S)

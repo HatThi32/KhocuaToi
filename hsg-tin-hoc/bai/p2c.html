@@ -174,6 +174,17 @@ het 4</pre></div><div class="key">Điều kiện được kiểm tra <b>trước
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 1</span><h1>Bảng theo dõi vòng while</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lần</th><th>i trước</th><th>i &lt;= 3 ?</th><th>Việc làm</th><th>i sau</th></tr><tr><td>1</td><td>1</td><td>đúng</td><td>in “lan 1”</td><td>2</td></tr><tr><td>2</td><td>2</td><td>đúng</td><td>in “lan 2”</td><td>3</td></tr><tr><td>3</td><td>3</td><td>đúng</td><td>in “lan 3”</td><td>4</td></tr><tr><td>4</td><td>4</td><td><b>sai</b></td><td>thoát vòng lặp</td><td>4</td></tr></table><div class="key">Ba bước của vòng while: <b>khởi tạo</b> (i = 1) – <b>kiểm tra điều kiện</b> – <b>cập nhật</b> (i += 1). Thiếu một bước là lỗi.</div></div></div></section>
 
+<section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · Ví dụ</span><h1>Ví dụ: theo dõi vòng while</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Vòng <b>while</b> kiểm tra điều kiện <b>trước mỗi lượt</b>; điều kiện sai thì dừng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Lượt 1: s=5, n=3; lượt 2: s=8, n=1; lượt 3: s=9, n=−1. Khi n = −1 điều kiện n &gt; 0 sai nên dừng: s = 9.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s, n = 0, 5
+while n &gt; 0:
+    s += n
+    n -= 2
+    print("s =", s, "n =", n)
+print("kết thúc: s =", s)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">s = 5 n = 3
+s = 8 n = 1
+s = 9 n = -1
+kết thúc: s = 9</pre></div></div></div></section>
+
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 1</span><h1>Vòng lặp vô hạn: lỗi kinh điển</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Khi nào xảy ra?</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Nếu <b>điều kiện không bao giờ sai</b> (quên cập nhật biến) thì chương trình <b>chạy mãi</b>, treo máy hoặc báo quá thời gian (TLE) khi thi.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Nguyên nhân hay gặp: quên <code>i += 1</code>; cập nhật <b>sai chiều</b> (giảm khi cần tăng); điều kiện luôn đúng.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Cách phòng: trước khi chạy, hỏi “<b>biến nào thay đổi để điều kiện thành sai?</b>”.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">i = 1
 while i &lt;= 3:
@@ -183,6 +194,17 @@ while i &lt;= 3:
 i = 10
 while i &gt; 0:
     i += 1   # sai chiều: i tăng, không bao giờ &lt;= 0</pre><div class="warn">Khi chạy máy tính, dừng chương trình bằng <b>Ctrl + C</b>. Khi thi, vòng lặp vô hạn bị <b>0 điểm</b> bài đó.</div></div></div></section>
+
+<section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · Ví dụ</span><h1>Ví dụ: quên cập nhật biến điều kiện</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Vòng lặp <b>vô hạn</b> xảy ra khi điều kiện không bao giờ sai, thường vì <b>quên cập nhật</b> biến trong thân vòng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> n luôn bằng 3 nên điều kiện không bao giờ sai: chương trình thật sẽ chạy mãi. Sửa bằng cách thêm n -= 1 trong thân vòng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 3
+dem = 0
+while n &gt; 0 and dem &lt; 4:   # dem &lt; 4 chỉ để dừng ví dụ
+    print("n vẫn =", n)
+    dem += 1
+# thiếu n -= 1 nên n &gt; 0 mãi mãi</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">n vẫn = 3
+n vẫn = 3
+n vẫn = 3
+n vẫn = 3</pre></div></div></div></section>
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 1</span><h1>for hay while?</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Cách chọn</h3><table><tr><th>Dùng for khi</th><th>Dùng while khi</th></tr><tr><td>Biết trước <b>số lần lặp</b></td><td>Chưa biết số lần, phụ thuộc <b>điều kiện</b></td></tr><tr><td>Duyệt <b>mọi phần tử</b> của dãy, xâu</td><td>Lặp đến khi <b>một đại lượng thay đổi</b> đạt trạng thái nào đó</td></tr><tr><td>Ví dụ: tính tổng 1..n</td><td>Ví dụ: tách chữ số, Euclid, đọc đến khi gặp 0</td></tr></table></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">n = 12345
@@ -194,6 +216,14 @@ print(dem)</pre><div class="res"><span class="lab">Đếm chữ số của 12345
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 2</span><h1>Tách chữ số: hai phép toán then chốt</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>% 10 và // 10</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>n % 10</b> cho <b>chữ số hàng đơn vị</b> (chữ số cuối).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>n // 10</b> <b>bỏ chữ số cuối</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Lặp hai việc trên đến khi n = 0 là lấy được <b>mọi chữ số từ phải sang trái</b>.</p></div></div><div class="col"><table><tr><th>n</th><th>n % 10</th><th>n // 10</th></tr><tr><td>4762</td><td>2</td><td>476</td></tr><tr><td>476</td><td>6</td><td>47</td></tr><tr><td>47</td><td>7</td><td>4</td></tr><tr><td>4</td><td>4</td><td>0</td></tr></table><div class="key">Các chữ số lấy ra: 2, 6, 7, 4 (<b>ngược thứ tự</b> viết).</div></div></div></section>
+
+<section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · Ví dụ</span><h1>Ví dụ: tổng chữ số</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>n % 10</b> lấy chữ số cuối, <b>n // 10</b> bỏ chữ số cuối.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Lần lượt cộng 8, 6, 4, 2 → <b>20</b>. Dừng khi n về 0.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 2468
+s = 0
+while n &gt; 0:
+    s += n % 10
+    n //= 10
+print(s)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">20</pre></div></div></div></section>
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 2</span><h1>Tổng các chữ số, đếm chữ số</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Mẫu chương trình</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Tổng chữ số</b>: cộng <code>n % 10</code> vào biến tổng.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Đếm chữ số</b>: mỗi lần bỏ một chữ số thì đếm +1.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Có thể giải bằng <code>str(n)</code> nhưng <b>với bài số học</b> nên dùng % và //.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">n = int(input())
@@ -217,6 +247,18 @@ print(dao, goc == dao)</pre><div class="res"><span class="lab">Kết quả (n = 
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 2</span><h1>Theo dõi đảo số n = 1230</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lần</th><th>n % 10</th><th>dao mới</th><th>n mới</th></tr><tr><td>(đầu)</td><td>—</td><td>0</td><td>1230</td></tr><tr><td>1</td><td>0</td><td>0×10+0 = 0</td><td>123</td></tr><tr><td>2</td><td>3</td><td>0×10+3 = 3</td><td>12</td></tr><tr><td>3</td><td>2</td><td>3×10+2 = 32</td><td>1</td></tr><tr><td>4</td><td>1</td><td>32×10+1 = 321</td><td>0</td></tr></table><div class="key">Số 1230 đảo thành <b>321</b> (mất số 0 đầu). Đề thi hay hỏi: chữ số 0 ở cuối khi đảo.</div></div></div></section>
+
+<section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · Ví dụ</span><h1>Ví dụ: đảo số 1230</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Đảo số: lấy chữ số cuối nối vào bên phải kết quả: <b>dao = dao * 10 + n % 10</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Kết quả 321, không phải 0321: số nguyên không giữ số 0 đứng đầu (chữ số 0 cuối của 1230 bị mất).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n, dao = 1230, 0
+while n &gt; 0:
+    dao = dao * 10 + n % 10
+    n //= 10
+    print("n =", n, "dao =", dao)
+print(dao)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">n = 123 dao = 0
+n = 12 dao = 3
+n = 1 dao = 32
+n = 0 dao = 321
+321</pre></div></div></div></section>
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 2</span><h1>Chữ số lớn nhất, nhỏ nhất, đếm chữ số lẻ</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Kết hợp vòng lặp và so sánh</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mỗi lần lấy <code>c = n % 10</code>, ta so sánh c với giá trị lớn nhất hiện có, hoặc đếm nếu thoả điều kiện.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Khởi tạo lớn nhất bằng <b>−1</b> hoặc <b>0</b>, nhỏ nhất bằng <b>9</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">n = 5918037
@@ -349,6 +391,16 @@ print(a)</pre><div class="res"><span class="lab">Kết quả</span><pre style="f
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 4</span><h1>Theo dõi Euclid: a = 48, b = 18</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lần</th><th>a</th><th>b</th><th>a % b</th></tr><tr><td>(đầu)</td><td>48</td><td>18</td><td>12</td></tr><tr><td>1</td><td>18</td><td>12</td><td>6</td></tr><tr><td>2</td><td>12</td><td>6</td><td>0</td></tr><tr><td>3</td><td>6</td><td>0</td><td>dừng</td></tr></table><div class="key">ƯCLN(48, 18) = <b>6</b>. BCNN = 48 × 18 // 6 = <b>144</b>. Phép gán bộ <code>a, b = b, a % b</code> tính vế phải <b>trước</b> rồi mới gán.</div></div></div></section>
+
+<section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · Ví dụ</span><h1>Ví dụ: Euclid tìm ƯCLN(48, 18)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Thuật toán <b>Euclid</b>: ƯCLN(a, b) = ƯCLN(b, a % b); dừng khi b = 0.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Các cặp (48,18) → (18,12) → (12,6) → (6,0). Khi b = 0 thì ƯCLN là <b>6</b>.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a, b = 48, 18
+while b != 0:
+    print(a, b)
+    a, b = b, a % b
+print("ƯCLN =", a)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">48 18
+18 12
+12 6
+ƯCLN = 6</pre></div></div></div></section>
 
 <section class="s q_p2c"><div class="hd"><span class="k">PYTHON 2C · 4</span><h1>Dãy Collatz: không biết trước số bước</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Bài toán</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Bắt đầu từ n. Nếu n chẵn: n = n // 2; nếu lẻ: n = 3n + 1. Lặp đến khi n = 1. <b>Đếm số bước</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Chưa ai chứng minh dãy luôn về 1, nhưng thử đến số rất lớn đều đúng. Rất hợp để minh hoạ <b>while</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">n = 27

@@ -38,4 +38,20 @@ S+=END(c,B,['<b>input()</b> dừng chờ và <b>luôn trả về xâu</b>: ép k
  [('<b>85</b> (nối xâu).',),('<code>a, b = map(float, input().split())</code>',),('Kết quả: '+RUN('print(f"{2.5:.0f} {3.5:.0f} {0.125:.2f}")')+' (làm tròn chẵn ở đúng giữa).',),('(a) cú pháp; (b) ValueError (lúc chạy); (c) <b>lỗi logic</b>.',),('Để biết kết quả đúng là gì, từ đó biết chương trình đúng hay sai.',)],
  [('Nhập a, b nguyên. In thương nguyên, dư và thương thực (2 chữ số thập phân), mỗi số một dòng. Với a = 17, b = 5?',),('Nhập n (số tiền, nghìn đồng, n ≤ 10000). In số tờ 200, 100, 20, 10 ít nhất theo thứ tự. Thử n = 1380.',),('Nhập số nguyên 4 chữ số. In tổng chữ số và chữ số hàng trăm. Thử 7305.',),('Cho <code>x = input()</code>. Viết biểu thức cho kết quả True nếu x là số chẵn khi x gõ vào là "14".',),('Vì sao <code>f"{2.0:.2f}"</code> in 2.00 còn <code>round(2.0, 2)</code> in 2.0?',),('Kẻ bảng theo dõi chương trình: <code>n = 1234; t = n % 10; n //= 10; t += n % 10; n //= 10; t += n % 10</code>.',)],
  [(RUN('a,b=17,5\nprint(a//b)\nprint(a%b)\nprint(f"{a/b:.2f}")').replace('\n',' · ')+'.',),(RUN('n=1380\nt200,n=n//200,n%200\nt100,n=n//100,n%100\nt20,n=n//20,n%20\nprint(t200,t100,t20,n//10)')+' (1380 = 6×200 + 1×100 + 4×20).',),('<code>n=int(input()); print(sum(map(int,str(n))), n//100%10)</code> → '+RUN('n=7305\nprint(sum(map(int,str(n))), n//100%10)')+' (7+3+0+5 = 15; hàng trăm 3).',),('<code>int(x) % 2 == 0</code> → '+RUN('x="14"\nprint(int(x) % 2 == 0)')+'.',),('<b>f-string</b> cho xâu có đủ 2 chữ số; <b>round</b> trả về <b>số</b> nên 2.0 chỉ in 2.0.',),('t=4, n=123 → t=7, n=12 → t=9, n=1. Kết quả: t = <b>9</b> (4 + 3 + 2), n = 1.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Định dạng số trong f-string',EXP(c,T,'Ví dụ: định dạng số trong f-string',
+ 'Trong f-string, <b>{giá_trị:đặc_tả}</b> định dạng số: <b>.2f</b> 2 chữ số thập phân, <b>5d</b> rộng 5 ô, <b>,</b> ngăn cách nghìn.',
+ 'pi = 3.14159\nn = 42\nprint(f"{pi:.2f}")\nprint(f"[{n:5d}]")\nprint(f"[{n:<5d}]")\nprint(f"{1234567:,}")',
+ '.2f làm tròn 3.14; 5d căn phải trong 5 ô, &lt;5d căn trái; dấu phẩy chèn dấu ngăn nghìn (1,234,567).'))
+after(S,'Ba loại lỗi của chương trình',EXP(c,T,'Ví dụ: lỗi cú pháp, lỗi chạy, lỗi logic',
+ '<b>Lỗi cú pháp</b>: viết sai ngôn ngữ; <b>lỗi chạy</b>: dừng khi đang chạy; <b>lỗi logic</b>: chạy được nhưng kết quả sai.',
+ 'try:\n    eval("print(1")\nexcept SyntaxError:\n    print("1) cú pháp: thiếu dấu )")\ntry:\n    print(5 / 0)\nexcept ZeroDivisionError:\n    print("2) lỗi chạy: chia cho 0")\na, b = 4, 6\nprint("3) logic: TB =", a + b / 2, "(đúng phải là 5.0)")',
+ 'Hai lỗi đầu có báo lỗi rõ; lỗi logic nguy hiểm nhất vì máy không báo gì: viết a + b / 2 thay vì (a + b) / 2.'))
+after(S,'Sáu lỗi chạy thường gặp',EXP(c,T,'Ví dụ: tên của các lỗi chạy',
+ 'Biết <b>tên lỗi</b> và <b>nguyên nhân</b>: ZeroDivisionError, ValueError, TypeError, NameError, IndexError, KeyError.',
+ 'cases = [lambda: 1/0, lambda: int("abc"), lambda: "a" + 1, lambda: bien_khong_co, lambda: [1, 2][5], lambda: {"a": 1}["b"]]\nfor f in cases:\n    try:\n        f()\n    except Exception as e:\n        print(type(e).__name__)',
+ 'Sáu thao tác sai cho sáu tên lỗi: chia 0, ép "abc" thành số, cộng xâu với số, dùng biến chưa tạo, chỉ số ngoài dãy, khoá không tồn tại.',fs=17))
+
 mkdeck('p1c.html','Python 1C · Nhập xuất dữ liệu và giải bài toán đơn giản',S)

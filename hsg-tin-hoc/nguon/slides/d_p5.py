@@ -33,4 +33,24 @@ S+=END(c,B,['Độ phức tạp là cách số phép toán <b>tăng theo n</b>; 
  [('<b>O(n²)</b>.',),('<b>log₂ n</b> lần.',),('<b>O(n log n)</b>.',),('<b>Không</b> (≈ 10¹²).',),('<b>O(n²)</b>.',)],
  [('Mức 1. Đếm số lần <code>dem += 1</code> với n = 7: <code>for i in range(n): for j in range(n): dem += 1</code>.',),('Mức 1. Độ phức tạp của đoạn tính tổng 1..n bằng vòng lặp và bằng công thức?',),('Mức 2. Đếm số lần chạy: <code>for i in range(1, n+1): j = i; while j &lt; n: j *= 2</code> (n = 64) và ước lượng độ phức tạp.',),('Mức 2. Bài “đếm phần tử khác nhau” với n = 10⁵ dùng list hay set? Giải thích.',),('Mức 3 (HSG). Với n = 20, đoạn <code>for i in range(n): for j in range(i+1, n): for k in range(j+1, n)</code> chạy bao nhiêu lần? Công thức tổng quát.',),('Mức 3 (HSG). Tính số lần chạy <code>s += 1</code>: <code>i = 1; while i &lt;= n: for j in range(i): s += 1; i *= 2</code> với n = 64, và độ phức tạp.',)],
  [('<b>49</b> lần (7²).',),('Vòng lặp: <b>O(n)</b>; công thức: <b>O(1)</b>.',),(V('n=64\nd=0\nfor i in range(1,n+1):\n    j=i\n    while j<n:\n        j*=2;d+=1\nprint(d)')+' lần; ≈ n log n (cận trên).',),('Dùng <b>set</b> → O(n); dùng list <code>in</code> → O(n²).',),(V('n=20\nd=0\nfor i in range(n):\n    for j in range(i+1,n):\n        for k in range(j+1,n): d+=1\nprint(d)')+' = C(20,3); tổng quát n(n−1)(n−2)/6 → O(n³).',),(V('n=64\ni=1;s=0\nwhile i<=n:\n    for j in range(i): s+=1\n    i*=2\nprint(s)')+' = 1 + 2 + 4 + … + 64 = 2n − 1 → O(n).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Kí hiệu O: bỏ hằng số',EXP(c,T,'Ví dụ: đếm phép toán rồi bỏ hằng số',
+ 'Kí hiệu <b>O</b> chỉ giữ <b>số hạng bậc cao nhất</b> và bỏ hệ số: 3n² + 5n + 2 là O(n²).',
+ 'for n in [10, 100, 1000]:\n    f = 3 * n * n + 5 * n + 2\n    print(n, f, round(f / (n * n), 3))',
+ 'Tỉ số f(n)/n² tiến về hằng số 3: khi n lớn, hai số hạng sau gần như không ảnh hưởng, nên chỉ cần nói thuật toán là O(n²).'))
+after(S,'Bảng đếm: j chạy từ i đến n',EXP(c,T,'Ví dụ: đếm số lần chạy của vòng lồng',
+ 'Vòng lồng với j từ i đến n−1: số lần = n + (n−1) + … + 1 = n(n+1)/2, tức O(n²).',
+ 'n = 5\ndem = 0\nfor i in range(n):\n    for j in range(i, n):\n        dem += 1\nprint(dem, n * (n + 1) // 2)',
+ 'Máy đếm được 15 lần, bằng công thức 5·6/2 = 15: tổng chạy theo cấp số cộng nên là O(n²).'))
+after(S,'Các lớp độ phức tạp thường gặp',EXP(c,T,'Ví dụ: số phép toán của từng lớp với n = 1000',
+ 'Thứ tự tăng: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ).',
+ 'import math\nn = 1000\nprint("O(1)      ", 1)\nprint("O(log n)  ", round(math.log2(n)))\nprint("O(n)      ", n)\nprint("O(n log n)", round(n * math.log2(n)))\nprint("O(n^2)    ", n * n)',
+ 'Với n = 1000: log n chỉ khoảng 10, nhưng n² đã là một triệu. Chọn thuật toán đúng lớp quan trọng hơn tối ưu từng lệnh.'))
+after(S,'Ước lượng thời gian chạy từ giới hạn đề',EXP(c,T,'Ví dụ: chọn thuật toán theo giới hạn n',
+ 'Python chạy khoảng <b>10⁷–10⁸</b> phép đơn giản mỗi giây; từ giới hạn n của đề suy ra lớp độ phức tạp chấp nhận được.',
+ 'for n in [100, 10**4, 10**5, 10**6]:\n    print("n =", n, "| n^2 =", n**2, "| ok" if n**2 <= 10**8 else "| QUÁ CHẬM")',
+ 'n = 10⁵ thì n² = 10¹⁰ quá chậm, cần O(n log n) hoặc O(n). n ≤ 10⁴ mới dùng được O(n²).'))
+
 mkdeck('p5.html','Python 5 · Độ phức tạp thuật toán',S)

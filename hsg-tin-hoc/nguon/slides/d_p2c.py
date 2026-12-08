@@ -40,4 +40,28 @@ S+=END(c,B,['<b>while</b> kiểm tra điều kiện <b>trước</b> mỗi lần 
  [('<b>90</b>.',),('<b>5</b>.',),('<b>0</b> lần.',),('<b>6</b>.',),('<b>Không</b> (cần lớn hơn 1).',)],
  [('Mức 1. Nhập n, in tổng các chữ số. Thử 90879.',),('Mức 1. Nhập a, b, in ƯCLN và BCNN. Thử 48 18.',),('Mức 2. Đếm số chữ số 0 của n. Thử 1002030.',),('Mức 2. Đếm các số nguyên tố từ 1 đến n, thử n = 100.',),('Mức 3 (HSG). Tìm các số có ba chữ số bằng tổng lập phương các chữ số (số Armstrong).',),('Mức 3 (HSG). Tìm số nhỏ nhất có đúng 12 ước số. Gợi ý: duyệt n tăng dần, đếm ước đến √n.',)],
  [(V('print(sum(map(int,"90879")))')+'.',),(V('from math import gcd\nprint(gcd(48,18), 48*18//gcd(48,18))')+'.',),(V('n=1002030\nk=0\nwhile n>0:\n    k+= n%10==0\n    n//=10\nprint(k)')+' chữ số 0.',),(V('print(sum(all(i%d for d in range(2,int(i**.5)+1)) for i in range(2,101)))')+' số.',),(V('print([n for n in range(100,1000) if sum(int(c)**3 for c in str(n))==n])')+'.',),(V('n=1\nwhile True:\n    d=0\n    k=1\n    while k*k<=n:\n        if n%k==0:\n            d+=2 if k*k!=n else 1\n        k+=1\n    if d==12: break\n    n+=1\nprint(n)')+' (= 60).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Bảng theo dõi vòng while',EXP(c,T,'Ví dụ: theo dõi vòng while',
+ 'Vòng <b>while</b> kiểm tra điều kiện <b>trước mỗi lượt</b>; điều kiện sai thì dừng.',
+ 's, n = 0, 5\nwhile n > 0:\n    s += n\n    n -= 2\n    print("s =", s, "n =", n)\nprint("kết thúc: s =", s)',
+ 'Lượt 1: s=5, n=3; lượt 2: s=8, n=1; lượt 3: s=9, n=−1. Khi n = −1 điều kiện n &gt; 0 sai nên dừng: s = 9.'))
+after(S,'Vòng lặp vô hạn',EXP(c,T,'Ví dụ: quên cập nhật biến điều kiện',
+ 'Vòng lặp <b>vô hạn</b> xảy ra khi điều kiện không bao giờ sai, thường vì <b>quên cập nhật</b> biến trong thân vòng.',
+ 'n = 3\ndem = 0\nwhile n > 0 and dem < 4:   # dem < 4 chỉ để dừng ví dụ\n    print("n vẫn =", n)\n    dem += 1\n# thiếu n -= 1 nên n > 0 mãi mãi',
+ 'n luôn bằng 3 nên điều kiện không bao giờ sai: chương trình thật sẽ chạy mãi. Sửa bằng cách thêm n -= 1 trong thân vòng.'))
+after(S,'Tách chữ số: hai phép toán then chốt',EXP(c,T,'Ví dụ: tổng chữ số',
+ '<b>n % 10</b> lấy chữ số cuối, <b>n // 10</b> bỏ chữ số cuối.',
+ 'n = 2468\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)',
+ 'Lần lượt cộng 8, 6, 4, 2 → <b>20</b>. Dừng khi n về 0.'))
+after(S,'Theo dõi đảo số n = 1230',EXP(c,T,'Ví dụ: đảo số 1230',
+ 'Đảo số: lấy chữ số cuối nối vào bên phải kết quả: <b>dao = dao * 10 + n % 10</b>.',
+ 'n, dao = 1230, 0\nwhile n > 0:\n    dao = dao * 10 + n % 10\n    n //= 10\n    print("n =", n, "dao =", dao)\nprint(dao)',
+ 'Kết quả 321, không phải 0321: số nguyên không giữ số 0 đứng đầu (chữ số 0 cuối của 1230 bị mất).'))
+after(S,'Theo dõi Euclid',EXP(c,T,'Ví dụ: Euclid tìm ƯCLN(48, 18)',
+ 'Thuật toán <b>Euclid</b>: ƯCLN(a, b) = ƯCLN(b, a % b); dừng khi b = 0.',
+ 'a, b = 48, 18\nwhile b != 0:\n    print(a, b)\n    a, b = b, a % b\nprint("ƯCLN =", a)',
+ 'Các cặp (48,18) → (18,12) → (12,6) → (6,0). Khi b = 0 thì ƯCLN là <b>6</b>.'))
+
 mkdeck('p2c.html','Python 2C · Vòng lặp while và thuật toán số học',S)

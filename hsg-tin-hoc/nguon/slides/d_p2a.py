@@ -42,4 +42,16 @@ S+=END(c,B,['<b>if</b> làm khi đúng; <b>if-else</b> chọn một trong hai; <
  [('<code>10 &lt;= x &lt;= 99 and x % 2 == 0</code> (hoặc <code>abs(x)</code> nếu cho số âm).',),('<b>A</b>.',),('Nhánh <b>else</b> (0 là giả).',),('<code>n % 12 == 0</code> (bội chung nhỏ nhất của 4 và 6 là 12).',),('<b>Không</b>: chia hết cho 100 mà không chia hết cho 400.',)],
  [('Mức 1. Nhập số nguyên n. In “Duong”, “Am” hoặc “Khong”. Thử n = −3.',),('Mức 1. Nhập ba số a, b, c. In số <b>ở giữa</b> (trung vị) mà không dùng sort. Thử 5 9 7.',),('Mức 2. Nhập thu nhập. Thuế: ≤ 10 triệu: 5%; phần từ 10 đến 30 triệu: 10%; phần trên 30 triệu: 20%. Tính thuế cho 45 triệu.',),('Mức 2. Nhập ngày, tháng, năm. Cho biết ngày đó <b>có hợp lệ</b> không (kể cả năm nhuận). Thử 29 2 2023 và 29 2 2024.',),('Mức 3 (HSG). Nhập giờ h, phút m. Tính góc nhỏ (độ) giữa kim giờ và kim phút. Thử 3 00, 12 30, 6 15.',),('Mức 3 (HSG). Nhập 4 số. In YES nếu <b>có thể</b> chọn ba số làm độ dài ba cạnh một tam giác vuông. Thử 3 4 5 9 và 5 12 13 14 và 2 3 4 5.',)],
  [(RUN('n=-3\nprint("Duong" if n>0 else "Am" if n<0 else "Khong")')+' (biểu thức điều kiện lồng nhau).',),('Sắp xếp rồi lấy giữa là cách gọn; nếu không dùng sort: <code>a + b + c - max(a,b,c) - min(a,b,c)</code> = '+RUN('a,b,c=5,9,7\nprint(a+b+c-max(a,b,c)-min(a,b,c))')+'.',),('Thuế = 10×5% + 20×10% + 15×20% = 0,5 + 2 + 3 = <b>5,5 triệu</b>. Kiểm: '+RUN('t=45\nprint(min(t,10)*0.05+max(0,min(t,30)-10)*0.1+max(0,t-30)*0.2)')+'.',),('Hợp lệ khi 1 ≤ tháng ≤ 12 và 1 ≤ ngày ≤ số ngày trong tháng. 29/2/2023: 2023 không nhuận → <b>không hợp lệ</b>; 29/2/2024: hợp lệ.',),('Góc kim giờ = (h % 12) × 30 + m × 0,5; góc kim phút = m × 6; góc = |hiệu|, rồi lấy <code>min(g, 360 − g)</code>. 3:00 → '+RUN('h,m=3,0\ng=abs((h%12)*30+m*0.5-m*6)\nprint(min(g,360-g))')+'; 12:30 → '+RUN('h,m=12,30\ng=abs((h%12)*30+m*0.5-m*6)\nprint(min(g,360-g))')+'; 6:15 → '+RUN('h,m=6,15\ng=abs((h%12)*30+m*0.5-m*6)\nprint(min(g,360-g))')+'.',),('Thử từng bộ ba (có 4 bộ), sắp xếp rồi kiểm tra a² + b² = c². 3 4 5 9 → YES (3,4,5); 5 12 13 14 → YES; 2 3 4 5 → NO (kiểm: '+RUN('from itertools import combinations\nfor q in ((3,4,5,9),(5,12,13,14),(2,3,4,5)):\n    print("YES" if any(sorted(t)[0]**2+sorted(t)[1]**2==sorted(t)[2]**2 for t in combinations(q,3)) else "NO", end=" ")')+').',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Theo dõi xếp loại',EXP(c,T,'Ví dụ: if – elif – else chỉ chạy một nhánh',
+ 'Chuỗi <b>if/elif/else</b> xét từ trên xuống và chỉ chạy <b>MỘT</b> nhánh: nhánh đầu tiên có điều kiện đúng.',
+ 'diem = 7.2\nif diem >= 8:\n    print("Giỏi")\nelif diem >= 6.5:\n    print("Khá")\nelif diem >= 5:\n    print("Trung bình")\nelse:\n    print("Yếu")',
+ '7.2 không &gt;= 8 nên bỏ qua; 7.2 &gt;= 6.5 đúng nên in <b>Khá</b> và <b>dừng</b>, không xét điều kiện 5 dù 7.2 &gt;= 5 cũng đúng.'))
+after(S,'Lỗi thường gặp với rẽ nhánh',EXP(c,T,'Ví dụ: hai lỗi rẽ nhánh hay gặp',
+ 'Lỗi hay gặp: dùng <b>=</b> thay vì <b>==</b> khi so sánh, và dùng nhiều <b>if</b> thay cho <b>elif</b>.',
+ 'x = 8\nprint("nhiều if:")\nif x > 5: print("  > 5")\nif x > 3: print("  > 3")\nprint("if/elif:")\nif x > 5: print("  > 5")\nelif x > 3: print("  > 3")',
+ 'Nhiều if độc lập: cả hai dòng đều chạy. Với elif chỉ chạy dòng đầu. Muốn "chỉ một trường hợp" phải dùng elif.'))
+
 mkdeck('p2a.html','Python 2A · Cấu trúc rẽ nhánh',S)

@@ -37,4 +37,28 @@ S+=END(c,B,['<b>for</b> gán lần lượt từng phần tử của dãy cho bi�
  [('Dãy 3, 7, 11, 15, 19: <b>5</b>.',),('0+1+2+3+4 = <b>10</b>.',),('<b>3</b> (lần lặp cuối).',),('4 × 3 = <b>12</b>.',),('Khi vòng lặp hết dãy mà <b>không gặp break</b>.',)],
  [('Mức 1. In tổng các số chẵn từ 1 đến n. Thử n = 10.',),('Mức 1. In bảng cửu chương của số k (k × 1 đến k × 10). Thử k = 7.',),('Mức 2. Đếm số chữ cái hoa, chữ số trong xâu nhập vào. Thử “Tin Hoc 12 - NB 2026”.',),('Mức 2. Tìm số lớn nhì (khác lớn nhất) trong dãy. Thử 4 9 2 9 7.',),('Mức 3 (HSG). Đếm cặp (i, j), 1 ≤ i &lt; j ≤ 30 mà i·j chia hết cho 6 (không dùng công thức).',),('Mức 3 (HSG). Đếm số cặp (i, j) 1 ≤ i, j ≤ 100 với i² + j² là số chính phương. Gợi ý: dùng <code>math.isqrt</code>.',)],
  [(RUN('n=10\nprint(sum(i for i in range(2,n+1,2)))')+' (2+4+6+8+10).',),('<code>for i in range(1, 11): print(7, "x", i, "=", 7 * i)</code>',),('<code>sum(c.isupper() for c in s)</code> và <code>sum(c.isdigit() for c in s)</code> → '+RUN('s="Tin Hoc 12 - NB 2026"\nprint(sum(c.isupper() for c in s), sum(c.isdigit() for c in s))')+'.',),('<code>sorted(set(a))[-2]</code> → '+RUN('a=[4,9,2,9,7]\nprint(sorted(set(a))[-2])')+' (loại trùng rồi lấy phần tử áp cuối).',),('Duyệt hai vòng, điều kiện <code>i * j % 6 == 0</code> → '+RUN('t=0\nfor i in range(1,31):\n    for j in range(i+1,31):\n        if i*j%6==0: t+=1\nprint(t)')+' cặp.',),('<code>from math import isqrt</code>; với mỗi (i, j): <code>s = i*i + j*j; isqrt(s)**2 == s</code> → '+RUN('from math import isqrt\nt=0\nfor i in range(1,101):\n    for j in range(1,101):\n        s=i*i+j*j\n        if isqrt(s)**2==s: t+=1\nprint(t)')+' cặp (có thứ tự).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'for hoạt động như thế nào?',EXP(c,T,'Ví dụ: for gán lần lượt từng giá trị cho biến',
+ 'Vòng <b>for</b> lấy lần lượt từng giá trị trong dãy gán cho biến lặp rồi chạy thân vòng lặp.',
+ 'for i in range(3):\n    print("lần", i, "i =", i)\nprint("sau vòng lặp i =", i)',
+ 'Thân vòng lặp chạy 3 lần với i = 0, 1, 2. Sau khi kết thúc, i giữ giá trị cuối (2).'))
+after(S,'Hàm range: ba cách viết',EXP(c,T,'Ví dụ: ba cách viết range',
+ '<b>range(n)</b>: 0 đến n−1. <b>range(a, b)</b>: a đến b−1. <b>range(a, b, bước)</b>: nhảy theo bước; luôn <b>dừng trước b</b>.',
+ 'print(list(range(5)))\nprint(list(range(2, 7)))\nprint(list(range(1, 20, 4)))\nprint(list(range(10, 0, -3)))',
+ 'Không bao giờ có giá trị b. Số phần tử range(1, 20, 4) là 5 (1, 5, 9, 13, 17). Bước âm để đếm ngược.'))
+after(S,'Theo dõi tìm lớn nhất',EXP(c,T,'Ví dụ: theo dõi tìm số lớn nhất',
+ 'Giữ biến <b>lon</b>; gặp phần tử lớn hơn thì cập nhật.',
+ 'a = [4, 9, 2, 9, 7]\nlon = a[0]\nfor x in a:\n    if x > lon:\n        lon = x\n    print("xét", x, "-> lon =", lon)',
+ 'lon tăng 4 → 9 rồi giữ nguyên: phần tử 9 thứ hai không lớn <b>hơn</b> 9 nên không cập nhật (dùng &gt;, không phải &gt;=).'))
+after(S,'Đếm số lần lặp: for i in 1..5',EXP(c,T,'Ví dụ: đếm tổng số lần chạy của vòng lồng',
+ 'Vòng lồng: tổng số lần = cộng số lần vòng trong qua từng lần của vòng ngoài.',
+ 'dem = 0\nfor i in range(1, 6):\n    for j in range(i):\n        dem += 1\n    print("i =", i, "-> đã chạy", dem)\nprint("tổng:", dem)',
+ 'Vòng trong lặp 1, 2, 3, 4, 5 lần nên tổng 1+2+3+4+5 = <b>15</b>.'))
+after(S,'Bảng theo dõi có điều kiện',EXP(c,T,'Ví dụ: đếm khi (i + j) % 2 == 0',
+ 'Vòng lồng kèm điều kiện: chỉ các cặp (i, j) thoả điều kiện mới được đếm.',
+ 'dem = 0\nfor i in range(1, 4):\n    for j in range(1, 4):\n        if (i + j) % 2 == 0:\n            dem += 1\n            print((i, j), "tổng chẵn")\nprint("đếm:", dem)',
+ 'Trong 9 cặp chỉ 5 cặp có tổng chẵn: (1,1) (1,3) (2,2) (3,1) (3,3).'))
+
 mkdeck('p2b.html','Python 2B · Vòng lặp for và hàm range',S)

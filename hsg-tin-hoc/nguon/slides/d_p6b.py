@@ -36,4 +36,24 @@ S+=END(c,B,['<b>Chọn</b>: mỗi lượt đưa phần tử nhỏ nhất về đ
  [('<b>Chọn</b>.',),('<b>Chèn</b>.',),('<b>None</b>.',),('<b>O(n log n)</b>.',),('<b>n − 1</b>.',)],
  [('Mức 1. Sắp xếp giảm dần danh sách không dùng sort. Thử [4, 9, 2, 7].',),('Mức 1. In danh sách sau từng lượt của sắp xếp chèn cho [5, 2, 4, 6, 1, 3].',),('Mức 2. Đếm số lần đổi chỗ của sắp xếp nổi bọt cho [5, 1, 4, 2, 8].',),('Mức 2. Sắp xếp học sinh theo điểm giảm dần, bằng điểm theo tên tăng dần. Thử [("An",8),("Binh",9),("Chi",8)].',),('Mức 3 (HSG). Đếm số cặp nghịch thế của dãy n = 10⁵ bằng sắp xếp trộn trong O(n log n) (sửa bước trộn).',),('Mức 3 (HSG). Cho n đoạn [l, r]; hợp các đoạn chồng nhau và in tổng độ dài phần được phủ. Thử [(1,3),(2,6),(8,10),(15,18)].',)],
  [(V('a=[4,9,2,7]\nfor i in range(len(a)):\n    for j in range(i+1,len(a)):\n        if a[j]>a[i]: a[i],a[j]=a[j],a[i]\nprint(a)')+'.',),('Đặt <code>print(a)</code> ở cuối mỗi lượt i của vòng for ngoài.',),(V('b=[5,1,4,2,8]\nd=0\nfor i in range(4):\n    for j in range(4-i):\n        if b[j]>b[j+1]:\n            b[j],b[j+1]=b[j+1],b[j];d+=1\nprint(d)')+' lần (= số nghịch thế).',),('<code>sorted(hs, key=lambda p: (-p[1], p[0]))</code> → '+V('hs=[("An",8),("Binh",9),("Chi",8)]\nprint(sorted(hs,key=lambda p:(-p[1],p[0])))')+'.',),('Khi lấy phần tử từ nửa phải trước phần tử còn lại nửa trái, cộng thêm <b>số phần tử còn lại của nửa trái</b> vào đáp án.',),('Sắp xếp theo l; duyệt, gộp nếu l ≤ r hiện tại → '+V('d=sorted([(1,3),(2,6),(8,10),(15,18)])\nt=0;cl,cr=d[0]\nfor l,r in d[1:]:\n    if l<=cr: cr=max(cr,r)\n    else: t+=cr-cl;cl,cr=l,r\nt+=cr-cl\nprint(t)')+'.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Theo dõi sắp xếp chọn',EXP(c,T,'Ví dụ: sắp xếp chọn từng lượt',
+ 'Mỗi lượt <b>chọn phần tử nhỏ nhất</b> của phần chưa sắp rồi <b>đổi chỗ</b> vào đầu.',
+ 'a = [29, 10, 14, 37, 13]\nfor i in range(len(a) - 1):\n    m = i\n    for j in range(i + 1, len(a)):\n        if a[j] < a[m]:\n            m = j\n    a[i], a[m] = a[m], a[i]\n    print("lượt", i + 1, a)',
+ 'Sau lượt i, i phần tử đầu đã đúng vị trí: 10, 13, 14, 29, 37.'))
+after(S,'Đếm số phép so sánh của nổi bọt',EXP(c,T,'Ví dụ: nổi bọt dừng sớm',
+ 'Nổi bọt so sánh cặp kề nhau; nếu một lượt <b>không đổi chỗ</b> thì dãy đã sắp, dừng sớm.',
+ 'a = [1, 2, 3, 5, 4]\nso_sanh = 0\nfor luot in range(len(a) - 1):\n    doi = False\n    for j in range(len(a) - 1 - luot):\n        so_sanh += 1\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            doi = True\n    if not doi:\n        break\nprint(a, "so sánh:", so_sanh)',
+ 'Dãy gần như đã sắp nên chỉ 4 + 3 = 7 lần so sánh (không phải 10). Lượt thứ hai không đổi chỗ nên dừng.'))
+after(S,'Theo dõi chèn a',EXP(c,T,'Ví dụ: sắp xếp chèn',
+ 'Mỗi lượt lấy một phần tử và <b>chèn</b> vào đúng chỗ trong phần đã sắp.',
+ 'a = [29, 10, 14, 37, 13]\nfor i in range(1, len(a)):\n    x = a[i]\n    j = i - 1\n    while j >= 0 and a[j] > x:\n        a[j + 1] = a[j]\n        j -= 1\n    a[j + 1] = x\n    print("sau khi chèn", x, ":", a)',
+ 'Phần bên trái luôn đã sắp: 10 chèn trước 29; 14 vào giữa; 37 giữ nguyên; 13 chèn vào sau 10.'))
+after(S,'So sánh ba thuật toán cơ bản',EXP(c,T,'Ví dụ: đếm phép so sánh của ba thuật toán',
+ 'Cả ba đều O(n²) trong trường hợp xấu; khác nhau ở số lần <b>so sánh</b> và <b>đổi chỗ</b>.',
+ 'def chen(a):\n    a = a[:]; ss = 0\n    for i in range(1, len(a)):\n        j = i\n        while j > 0:\n            ss += 1\n            if a[j - 1] <= a[j]: break\n            a[j - 1], a[j] = a[j], a[j - 1]; j -= 1\n    return ss\nn = 6\nprint("chọn luôn:", n * (n - 1) // 2)\nfor ten, d in [("đã sắp", [1,2,3,4,5,6]), ("ngược", [6,5,4,3,2,1])]:\n    print(ten, "chèn:", chen(d))',
+ 'Sắp chọn luôn 15 lần so sánh, còn chèn chỉ 5 lần khi dãy đã sắp (nhưng 15 khi dãy ngược): chèn tốt hơn với dữ liệu gần sắp.')) 
+
 mkdeck('p6b.html','Python 6B · Thuật toán sắp xếp',S)

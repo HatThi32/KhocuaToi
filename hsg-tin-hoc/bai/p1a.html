@@ -214,6 +214,13 @@ print(a, b)</pre><div class="res"><span class="lab">Kết quả chạy</span><pr
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 2</span><h1>Bảng theo dõi biến: cách tính không cần chạy máy</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Dòng lệnh</th><th>a</th><th>b</th><th>Giải thích</th></tr><tr><td><code>a = 5</code></td><td>5</td><td>—</td><td>tạo a, cất 5</td></tr><tr><td><code>b = a * 2</code></td><td>5</td><td>10</td><td>5 × 2 = 10 cất vào b</td></tr><tr><td><code>a = a + 1</code></td><td>6</td><td>10</td><td>lấy a cũ (5) + 1 = 6, ghi đè a</td></tr><tr><td><code>b = a + b</code></td><td>6</td><td>16</td><td>6 + 10 = 16, ghi đè b</td></tr><tr><td><code>a = b - a</code></td><td>10</td><td>16</td><td>16 − 6 = 10, ghi đè a</td></tr></table><div class="key">Cách làm bài “tính giá trị biến”: kẻ <b>bảng</b>, mỗi lệnh một dòng, <b>chỉ ghi lại biến vừa thay đổi</b>. Đây là kĩ năng ăn điểm trong đề thi.</div></div></div></section>
 
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: theo dõi giá trị biến qua từng lệnh</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Biến lưu giá trị và <b>giá trị thay đổi theo từng lệnh gán</b>. Muốn biết kết quả không cần chạy máy: ghi giá trị của từng biến sau mỗi lệnh.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Sau a = 5, b = 3; a = a + b → a = 8; b = a - b → b = 8 - 3 = 5. Kết quả 8 5: lệnh sau dùng giá trị biến <b>tại thời điểm đó</b>.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a = 5
+b = 3
+a = a + b
+b = a - b
+print(a, b)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">8 5</pre></div></div></div></section>
+
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 2</span><h1>Bẫy: y = x không làm y “bám theo” x</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Quan sát bảng theo dõi</h3><table><tr><th>Lệnh</th><th>x</th><th>y</th></tr><tr><td><code>x = 5</code></td><td>5</td><td>—</td></tr><tr><td><code>y = x</code></td><td>5</td><td>5</td></tr><tr><td><code>x = x + 1</code></td><td>6</td><td>5</td></tr></table><p style="margin:0 0 8px"><code>y = x</code> chỉ <b>sao chép giá trị lúc đó</b> (5) cho y. Sau này x đổi thì y <b>không đổi</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(24px*var(--z,1))">x = 5
 y = x
@@ -239,6 +246,16 @@ print(x, y, a + b + c)</pre><div class="res"><span class="lab">Kết quả</span
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 2</span><h1>Quy tắc đặt tên biến</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Tên</th><th>Hợp lệ?</th><th>Lí do</th></tr><tr><td><code>tong</code>, <code>tong_2</code>, <code>_x</code></td><td><b>Hợp lệ</b></td><td>chữ cái, chữ số, dấu gạch dưới</td></tr><tr><td><code>2a</code></td><td><b>Sai</b></td><td>không được bắt đầu bằng chữ số</td></tr><tr><td><code>a-b</code></td><td><b>Sai</b></td><td>dấu <b>-</b> là phép trừ, không dùng trong tên</td></tr><tr><td><code>so luong</code></td><td><b>Sai</b></td><td>không có dấu cách; dùng <code>so_luong</code></td></tr><tr><td><code>for</code>, <code>if</code>, <code>while</code></td><td><b>Sai</b></td><td>từ khoá của Python</td></tr><tr><td><code>Ten</code> và <code>ten</code></td><td>hai biến khác nhau</td><td>Python <b>phân biệt chữ hoa, thường</b></td></tr></table><div class="key">Nên đặt tên có nghĩa (<code>diem_tb</code>, <code>chu_vi</code>) và viết thường, nối bằng <b>_</b>. Không đặt trùng tên hàm (<code>print</code>, <code>sum</code>, <code>max</code>…).</div></div></div></section>
+
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: tên biến hợp lệ và không hợp lệ</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Tên biến gồm chữ, số, dấu gạch dưới; <b>không bắt đầu bằng số</b>, không chứa dấu cách, không trùng từ khoá; phân biệt chữ hoa và thường.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> diem_1 hợp lệ; Diem khác diem (chữ hoa/thường là hai biến khác nhau); 1diem bị báo lỗi vì bắt đầu bằng số.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">diem_1 = 8
+Diem = 9
+print(diem_1, Diem)
+try:
+    eval("1diem = 5")
+except SyntaxError:
+    print("1diem: tên sai (bắt đầu bằng số)")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">8 9
+1diem: tên sai (bắt đầu bằng số)</pre></div></div></div></section>
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Lệnh 1</span><h1>Lệnh: print và input</h1></div>
 <div class="bd g2"><div class="col"><div class="cmdb">Xuất và nhập dữ liệu</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-t">print</span>(<span class="sx-a">giá_trị_1</span>, <span class="sx-a">giá_trị_2</span>, <span class="sx-a">sep</span>=<span class="sx-v">" "</span>, <span class="sx-a">end</span>=<span class="sx-v">"\n"</span>)
@@ -302,6 +319,15 @@ print("5" * 3)</pre><div class="res"><span class="lab">Cùng toán tử, khác k
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 3</span><h1>Bốn kiểu dữ liệu cơ bản</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Kiểu</th><th>Ý nghĩa</th><th>Ví dụ giá trị</th><th>Cách nhận biết</th></tr><tr><td><code>int</code></td><td>số <b>nguyên</b></td><td><code>5</code>, <code>-12</code>, <code>0</code></td><td>không có dấu chấm thập phân</td></tr><tr><td><code>float</code></td><td>số <b>thực</b> (có phần thập phân)</td><td><code>3.14</code>, <code>2.0</code>, <code>1e3</code></td><td>có dấu <b>chấm</b> (hoặc kí hiệu e)</td></tr><tr><td><code>str</code></td><td><b>xâu</b> kí tự (chữ)</td><td><code>"Tin"</code>, <code>'a'</code>, <code>"5"</code></td><td>nằm trong nháy đơn hoặc kép</td></tr><tr><td><code>bool</code></td><td>giá trị <b>logic</b></td><td><code>True</code>, <code>False</code></td><td>chỉ có hai giá trị, viết hoa chữ đầu</td></tr></table><div class="key">Hàm <code>type(x)</code> cho biết kiểu của x. <b>5</b> và <b>5.0</b> khác kiểu (int / float); <b>5</b> và <b>"5"</b> khác kiểu (int / str).</div></div></div></section>
 
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: hàm type cho biết kiểu</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Bốn kiểu cơ bản: <b>int</b> (số nguyên), <b>float</b> (số thực), <b>str</b> (xâu), <b>bool</b> (đúng/sai).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Bốn giá trị trông giống số 7 nhưng thuộc bốn kiểu khác nhau: 7 (int), 7.0 (float, có dấu chấm), "7" (str, có nháy), 7 &gt; 3 cho True (bool).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(type(7))
+print(type(7.0))
+print(type("7"))
+print(type(7 &gt; 3))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;</pre></div></div></div></section>
+
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 3</span><h1>Kiểm tra kiểu bằng type()</h1></div>
 <div class="bd g2"><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">print(type(5), type(5.0))
 print(type("5"), type(True))
@@ -313,6 +339,15 @@ print(type(7 / 2), type(7 // 2))</pre><p style="margin:0 0 8px;font-size:calc(21
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 3</span><h1>Kiểu của kết quả phép toán (hay gặp trong đề)</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Biểu thức</th><th>Giá trị</th><th>Kiểu</th><th>Vì sao</th></tr><tr><td><code>7 / 2</code></td><td>3.5</td><td>float</td><td><b>/</b> luôn cho số thực</td></tr><tr><td><code>7 // 2</code></td><td>3</td><td>int</td><td>chia nguyên hai số nguyên</td></tr><tr><td><code>10 / 5</code></td><td>2.0</td><td>float</td><td>chia hết vẫn là float (2.0)</td></tr><tr><td><code>4 // 2.0</code></td><td>2.0</td><td>float</td><td>có một toán hạng float</td></tr><tr><td><code>2 ** -1</code></td><td>0.5</td><td>float</td><td>mũ âm cho số thực</td></tr><tr><td><code>int("12") + 3</code></td><td>15</td><td>int</td><td>"12" đổi thành số 12 rồi cộng</td></tr><tr><td><code>str(12) + "3"</code></td><td>123</td><td>str</td><td>nối hai xâu</td></tr><tr><td><code>"12" * 2</code></td><td>1212</td><td>str</td><td>lặp xâu hai lần</td></tr></table><div class="key">Quy tắc nhanh: có <b>/</b> hoặc có <b>số thực</b> → float; hai int với + − × // % → int; có <b>xâu</b> → xem phép toán là nối hay lặp.</div></div></div></section>
+
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: kiểu của kết quả phép toán</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>/</b> luôn cho float; <b>//</b> và <b>%</b> cho int nếu hai toán hạng là int; có một toán hạng float thì kết quả float.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> 6 / 3 ra 2.0 (float) dù chia hết; 7 // 2 ra 3 (int); 7.0 // 2 ra 3.0 (float); 2 ** -1 ra 0.5 (float).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(type(6 / 3), 6 / 3)
+print(type(7 // 2), 7 // 2)
+print(type(7.0 // 2), 7.0 // 2)
+print(type(2 ** -1), 2 ** -1)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">&lt;class 'float'&gt; 2.0
+&lt;class 'int'&gt; 3
+&lt;class 'float'&gt; 3.0
+&lt;class 'float'&gt; 0.5</pre></div></div></div></section>
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 3</span><h1>Số thực và sai số: 0.1 + 0.2</h1></div>
 <div class="bd g2"><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">print(0.1 + 0.2)
@@ -385,11 +420,49 @@ TypeError: can't multiply sequence by non-int of type 'str'</pre></div></div><di
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 4</span><h1>bool(): giá trị “rỗng” là False, còn lại là True</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Giá trị</th><th>bool(…)</th><th>Nhận xét</th></tr><tr><td><code>0</code>, <code>0.0</code></td><td>False</td><td>số không</td></tr><tr><td><code>""</code> (xâu rỗng)</td><td>False</td><td>không có kí tự</td></tr><tr><td><code>[]</code>, <code>{}</code>, <code>()</code></td><td>False</td><td>tập rỗng (học ở bài sau)</td></tr><tr><td><code>5</code>, <code>-1</code>, <code>0.5</code></td><td>True</td><td>khác 0</td></tr><tr><td><code>"0"</code>, <code>"False"</code>, <code>" "</code></td><td><b>True</b></td><td>xâu <b>có kí tự</b> là True, dù nội dung là chữ “False”</td></tr></table><div class="warn"><code>bool("False")</code> là <b>True</b>! Python chỉ xét xâu có rỗng hay không, <b>không đọc nghĩa</b>. Kết quả thật: </div><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:24px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">False False True True True True</pre></div></div></section>
 
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: giá trị nào là False?</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Giá trị "rỗng" (0, 0.0, "", [], None) là <b>False</b>; mọi giá trị còn lại là <b>True</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chú ý: chuỗi "0" và danh sách [0] đều True vì không rỗng; chỉ số 0, chuỗi rỗng, danh sách rỗng, None là False.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">for x in [0, 1, -3, 0.0, "", "0", [], [0], None]:
+    print(repr(x), "-&gt;", bool(x))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">0 -&gt; False
+1 -&gt; True
+-3 -&gt; True
+0.0 -&gt; False
+'' -&gt; False
+'0' -&gt; True
+[] -&gt; False
+[0] -&gt; True
+None -&gt; False</pre></div></div></div></section>
+
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 5</span><h1>Hệ cơ số: số 37 viết ở hệ nhị phân thế nào?</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Ý tưởng</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Chúng ta viết số ở <b>hệ thập phân</b> (cơ số 10). Máy tính dùng <b>hệ nhị phân</b> (cơ số 2, chỉ có chữ số 0 và 1). Ngoài ra còn <b>hệ thập lục phân</b> (cơ số 16, dùng 0–9 và a–f).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Đổi <b>thập phân → nhị phân</b>: <b>chia liên tiếp cho 2</b>, ghi các số dư, rồi đọc <b>từ dưới lên</b>.</p></div></div><div class="col"><table><tr><th>Phép chia</th><th>Thương</th><th>Dư</th></tr><tr><td>37 : 2</td><td>18</td><td><b>1</b></td></tr><tr><td>18 : 2</td><td>9</td><td><b>0</b></td></tr><tr><td>9 : 2</td><td>4</td><td><b>1</b></td></tr><tr><td>4 : 2</td><td>2</td><td><b>0</b></td></tr><tr><td>2 : 2</td><td>1</td><td><b>0</b></td></tr><tr><td>1 : 2</td><td>0</td><td><b>1</b></td></tr></table><div class="key">Đọc số dư từ dưới lên: <b>100101</b>. Vậy 37 = 100101₂.</div></div></div></section>
 
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: đổi 37 sang nhị phân bằng phép chia</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Đổi sang nhị phân: <b>chia liên tiếp cho 2</b>, ghi các số dư rồi đọc <b>từ dưới lên</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Các số dư 1,0,1,0,0,1 đọc từ dưới lên được <b>100101</b>. Hàm bin(37) xác nhận 0b100101.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 37
+so_du = []
+while n &gt; 0:
+    so_du.append(n % 2)
+    n //= 2
+print(so_du)
+print("".join(str(d) for d in reversed(so_du)))
+print(bin(37))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[1, 0, 1, 0, 0, 1]
+100101
+0b100101</pre></div></div></div></section>
+
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 5</span><h1>Đổi ngược: nhị phân → thập phân</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Dùng trọng số 2⁰, 2¹, 2²…</h3><p style="margin:0 0 8px">Mỗi chữ số nhị phân có <b>trọng số</b> là luỹ thừa của 2, tính từ <b>phải sang trái</b>. Cộng các trọng số ở vị trí có chữ số <b>1</b>.</p></div></div><div class="col"><table><tr><th>Chữ số</th><th>1</th><th>0</th><th>0</th><th>1</th><th>0</th><th>1</th></tr><tr><td>Trọng số</td><td>2⁵=32</td><td>2⁴=16</td><td>2³=8</td><td>2²=4</td><td>2¹=2</td><td>2⁰=1</td></tr><tr><td>Đóng góp</td><td>32</td><td>0</td><td>0</td><td>4</td><td>0</td><td>1</td></tr></table><div class="key">100101₂ = 32 + 4 + 1 = <b>37</b>. Kiểm tra ngược với phép chia ở trên.</div></div></div></section>
+
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: nhị phân 100101 sang thập phân</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Đổi nhị phân sang thập phân: mỗi chữ số nhân với <b>2 mũ vị trí</b> (từ phải, bắt đầu 0) rồi cộng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ các bit 1 đóng góp: 1 + 4 + 32 = <b>37</b>. Hàm int(s, 2) cho cùng kết quả.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">s = "100101"
+tong = 0
+for i, ch in enumerate(reversed(s)):
+    tong += int(ch) * 2 ** i
+    print(ch, "x 2^" + str(i), "=", int(ch) * 2 ** i)
+print("tổng =", tong, "|", int(s, 2))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">1 x 2^0 = 1
+0 x 2^1 = 0
+1 x 2^2 = 4
+0 x 2^3 = 0
+0 x 2^4 = 0
+1 x 2^5 = 32
+tổng = 37 | 37</pre></div></div></div></section>
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 5</span><h1>Đổi cơ số bằng hàm có sẵn của Python</h1></div>
 <div class="bd g2"><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">print(bin(37))
@@ -406,6 +479,15 @@ print(bin(37)[2:], len(bin(37)[2:]))</pre><p style="margin:0 0 8px;font-size:cal
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 5</span><h1>Bảng chữ số hệ 16 và liên hệ với hệ 2</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Hệ 10</th><th>0</th><th>5</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr><tr><td class="m">Hệ 16</td><td>0</td><td>5</td><td>9</td><td>a</td><td>b</td><td>c</td><td>d</td><td>e</td><td>f</td></tr><tr><td class="m">Hệ 2 (4 bit)</td><td>0000</td><td>0101</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></table><div class="key">Mỗi chữ số hệ 16 ứng với <b>đúng 4 chữ số nhị phân</b>. Vì vậy 255 = <b>ff₁₆</b> = <b>1111 1111₂</b> (8 bit đầy). Bộ nhớ máy tính tính theo <b>bit</b> và <b>byte</b> (1 byte = 8 bit, lưu được 256 giá trị 0–255).</div></div></div></section>
+
+<section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · Ví dụ</span><h1>Ví dụ: một chữ số hex = 4 bit</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Một chữ số hệ 16 tương ứng với <b>đúng 4 bit</b> nhị phân; chữ A–F là 10–15.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> A = 10 = 1010, F = 15 = 1111. Vì thế đổi hex ↔ nhị phân chỉ cần ghép/tách từng nhóm 4 bit: 255 = 0xff = 11111111.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">for h in "09AF":
+    print(h, int(h, 16), format(int(h, 16), "04b"))
+print(hex(255), bin(255))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">0 0 0000
+9 9 1001
+A 10 1010
+F 15 1111
+0xff 0b11111111</pre></div></div></div></section>
 
 <section class="s q_p1a"><div class="hd"><span class="k">PYTHON 1A · 5</span><h1>Tự kiểm tra: đổi cơ số và kiểu của kết quả</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Không chạy máy. (a) Đổi 25 sang nhị phân. (b) 1101₂ bằng bao nhiêu ở hệ 10? (c) Kết quả của <code>print(type(7 // 2), type(7 / 2), int("11", 2))</code>?</p></div></div><div class="col"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px"><b>(a)</b> 25:2=12 dư <b>1</b>; 12:2=6 dư <b>0</b>; 6:2=3 dư <b>0</b>; 3:2=1 dư <b>1</b>; 1:2=0 dư <b>1</b>. Đọc từ dưới lên: <b>11001₂</b>.</p><p style="margin:0 0 8px"><b>(b)</b> 1101₂ = 8 + 4 + 0 + 1 = <b>13</b>.</p><p style="margin:0 0 8px"><b>(c)</b> 7 // 2 là int, 7 / 2 là float, int("11", 2) = 3:</p><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">&lt;class 'int'&gt; &lt;class 'float'&gt; 3</pre></div></div></div></section>

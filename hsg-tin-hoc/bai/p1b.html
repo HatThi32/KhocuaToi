@@ -163,8 +163,28 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 1</span><h1>Biểu thức, toán hạng và toán tử</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Gọi tên các thành phần</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Biểu thức</b> là một dãy gồm giá trị, biến và các phép toán, mà máy <b>tính ra một giá trị</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Trong <code>a + 3 * 2</code>: <code>a, 3, 2</code> là các <b>toán hạng</b>; <code>+</code> và <code>*</code> là các <b>toán tử</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Muốn biết kết quả, ta phải biết <b>tính cái nào trước</b> (thứ tự ưu tiên) và <b>kết quả thuộc kiểu nào</b>.</p></div></div><div class="col"><table><tr><th>Biểu thức</th><th>Giá trị</th></tr><tr><td><code>2 + 3 * 4</code></td><td>14</td></tr><tr><td><code>(2 + 3) * 4</code></td><td>20</td></tr><tr><td><code>"ab" + "c"</code></td><td>abc</td></tr><tr><td><code>5 &gt; 3</code></td><td>True</td></tr></table><div class="key">Biểu thức không chỉ là số: nối xâu và so sánh cũng là biểu thức.</div></div></div></section>
 
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: một biểu thức có giá trị</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>Biểu thức</b> kết hợp hằng, biến, toán tử, lời gọi hàm và <b>cho ra một giá trị</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> a * b + 2 có toán hạng a, b, 2 và toán tử *, +; giá trị là 14. max(a, b) - 1 là biểu thức có lời gọi hàm (3). a &gt; b là biểu thức cho giá trị True.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a = 4
+b = 3
+print(a * b + 2)
+print(max(a, b) - 1)
+print(a &gt; b)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">14
+3
+True</pre></div></div></div></section>
+
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 1</span><h1>Bảy toán tử số học</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Toán tử</th><th>Tên</th><th>Ví dụ</th><th>Kết quả</th><th>Kiểu</th></tr><tr><td><code>+</code></td><td>cộng</td><td><code>7 + 2</code></td><td>9</td><td>int</td></tr><tr><td><code>-</code></td><td>trừ</td><td><code>7 - 2</code></td><td>5</td><td>int</td></tr><tr><td><code>*</code></td><td>nhân</td><td><code>7 * 2</code></td><td>14</td><td>int</td></tr><tr><td><code>/</code></td><td>chia (số thực)</td><td><code>7 / 2</code></td><td>3.5</td><td>float</td></tr><tr><td><code>//</code></td><td>chia lấy <b>phần nguyên</b></td><td><code>7 // 2</code></td><td>3</td><td>int</td></tr><tr><td><code>%</code></td><td>chia lấy <b>phần dư</b></td><td><code>7 % 2</code></td><td>1</td><td>int</td></tr><tr><td><code>**</code></td><td>luỹ thừa</td><td><code>2 ** 3</code></td><td>8</td><td>int</td></tr></table><div class="key">Nhớ: <b>/</b> luôn ra số thực. Muốn thương <b>nguyên</b> dùng <b>//</b>. Muốn <b>dư</b> dùng <b>%</b>.</div></div></div></section>
+
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: bảy toán tử số học</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Bảy toán tử: <b>+ − * / // % **</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> / cho 3.4 (số thực), // cho 3 (phần nguyên), % cho 2 (phần dư), ** cho 1024. Hệ thức: 17 = 3 × 5 + 2.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(17 + 5, 17 - 5, 17 * 5)
+print(17 / 5)
+print(17 // 5)
+print(17 % 5)
+print(2 ** 10)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">22 12 85
+3.4
+3
+2
+1024</pre></div></div></div></section>
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 1</span><h1>Chia nguyên và chia dư: nhìn như phép chia ở tiểu học</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>17 chia 5</h3><p style="margin:0 0 8px">Chia 17 kẹo cho 5 bạn: mỗi bạn được <b>3</b> cái, còn <b>dư 2</b> cái.</p><p style="margin:0 0 8px"><b>17 // 5 = 3</b> (thương) và <b>17 % 5 = 2</b> (số dư).</p><p style="margin:0 0 8px">Hai kết quả liên hệ bằng đẳng thức <b>luôn đúng</b>:</p><div class="key" style="text-align:center;font-size:26px"><b>a = (a // b) × b + a % b</b></div><p style="margin:0 0 8px">Kiểm tra: 3 × 5 + 2 = <b>17</b> ✓.</p></div></div><div class="col"><pre class="code" style="font-size:calc(24px*var(--z,1))">print(17 // 5, 17 % 5)
@@ -188,6 +208,15 @@ print((22 + 5) % 24)</pre><div class="res"><span class="lab">Kết quả chạy<
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 1</span><h1>Tách các chữ số của 4729: bảng theo dõi</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Bước</th><th>n</th><th>n % 10 (chữ số cuối)</th><th>n // 10 (số mới)</th></tr><tr><td>1</td><td>4729</td><td>9</td><td>472</td></tr><tr><td>2</td><td>472</td><td>2</td><td>47</td></tr><tr><td>3</td><td>47</td><td>7</td><td>4</td></tr><tr><td>4</td><td>4</td><td>4</td><td>0</td></tr></table><div class="key">Lặp lại hai thao tác này đến khi n = 0 sẽ <b>lấy hết các chữ số từ phải sang trái</b>. Đây là kĩ thuật nền cho bài tính tổng chữ số, đảo số, kiểm tra số đối xứng (sẽ học ở bài lặp).</div></div></div></section>
 
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: tách chữ số bằng // và %</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>n % 10</b> lấy chữ số cuối; <b>n // 10</b> bỏ chữ số cuối.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Vòng lặp lấy lần lượt 9, 2, 7, 4 (từ phải sang trái). Đây là kĩ thuật tính tổng chữ số, đảo số.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 4729
+while n &gt; 0:
+    print(n, "-&gt; chữ số cuối", n % 10)
+    n //= 10</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">4729 -&gt; chữ số cuối 9
+472 -&gt; chữ số cuối 2
+47 -&gt; chữ số cuối 7
+4 -&gt; chữ số cuối 4</pre></div></div></div></section>
+
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 2</span><h1>// với số âm: làm tròn về phía “nhỏ hơn”</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Quy tắc của Python</h3><p style="margin:0 0 8px"><b>a // b</b> là <b>⌊a / b⌋</b>: lấy thương thực rồi <b>làm tròn xuống</b> (về phía −∞), <b>không phải</b> bỏ phần thập phân.</p><p style="margin:0 0 8px">Với số dương hai cách cho cùng kết quả, nhưng với số âm thì <b>khác</b>.</p><p style="margin:0 0 8px"><b>-7 / 2 = -3,5</b>. Làm tròn xuống: <b>-4</b>. Vậy <b>-7 // 2 = -4</b>.</p></div></div><div class="col"><div class="res"><span class="lab">Làm tròn xuống: -3,5 → -4</span><svg viewBox="0 0 520 130" style="width:100%"><line x1="20" y1="70" x2="500" y2="70" stroke="#0B2545" stroke-width="4"/><line x1="20" y1="62" x2="20" y2="78" stroke="#0B2545" stroke-width="3"/><text x="20" y="104" text-anchor="middle" font-size="22" font-weight="800" font-family="monospace" fill="#0B2545">-5</text><line x1="180" y1="62" x2="180" y2="78" stroke="#0B2545" stroke-width="3"/><text x="180" y="104" text-anchor="middle" font-size="22" font-weight="800" font-family="monospace" fill="#0B2545">-4</text><line x1="340" y1="62" x2="340" y2="78" stroke="#0B2545" stroke-width="3"/><text x="340" y="104" text-anchor="middle" font-size="22" font-weight="800" font-family="monospace" fill="#0B2545">-3</text><line x1="500" y1="62" x2="500" y2="78" stroke="#0B2545" stroke-width="3"/><text x="500" y="104" text-anchor="middle" font-size="22" font-weight="800" font-family="monospace" fill="#0B2545">-2</text><circle cx="260.0" cy="70" r="9" fill="#D84315" stroke="#0B2545" stroke-width="2"/><text x="260.0" y="42" text-anchor="middle" font-size="21" font-weight="800" font-family="sans-serif" fill="#D84315">-3,5</text><circle cx="180.0" cy="70" r="9" fill="#2E7D32" stroke="#0B2545" stroke-width="2"/><text x="180.0" y="42" text-anchor="middle" font-size="21" font-weight="800" font-family="sans-serif" fill="#2E7D32">-4</text></svg></div><div class="key">Hãy nhớ: <b>xuống</b> nghĩa là về bên <b>trái</b> trên trục số. Không phải “bỏ phần lẻ”.</div></div></div></section>
 
@@ -202,6 +231,13 @@ print(-7 % 3, -8 % 3, -9 % 3)</pre><div class="res"><span class="lab">Kết qu�
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 2</span><h1>Bảng so sánh: chia nguyên của Python và cắt cụt</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Phép tính</th><th>Thương thực</th><th>// (làm tròn xuống)</th><th>int() (cắt cụt)</th><th>%</th></tr><tr><td>7 và 2</td><td>3,5</td><td>3</td><td>3</td><td>1</td></tr><tr><td>−7 và 2</td><td>−3,5</td><td><b>−4</b></td><td>−3</td><td><b>1</b></td></tr><tr><td>7 và −2</td><td>−3,5</td><td><b>−4</b></td><td>−3</td><td><b>−1</b></td></tr><tr><td>−7 và −2</td><td>3,5</td><td>3</td><td>3</td><td>−1</td></tr><tr><td>−7 và 3</td><td>−2,33…</td><td><b>−3</b></td><td>−2</td><td><b>2</b></td></tr></table><div class="warn">Nhiều ngôn ngữ khác (C, Java) cho <code>-7 / 2 = -3</code>, dư <code>-1</code>. <b>Python khác</b>: -7 // 2 = -4, dư 1. Đề thi hay kiểm tra điểm này.</div></div></div></section>
+
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: // làm tròn xuống, không cắt cụt</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Với số âm, <b>//</b> làm tròn <b>xuống</b> (về phía âm vô cùng); cắt cụt (như C++) làm tròn về 0.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> -7 // 2 = -4 (không phải -3); -7 % 2 = 1 (dư cùng dấu với số chia). int(-3.5) = -3 là cắt cụt, khác //.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(7 // 2, -7 // 2)
+print(7 % 2, -7 % 2)
+print(int(-3.5), -7 // 2)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">3 -4
+1 1
+-3 -4</pre></div></div></div></section>
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Lệnh 1</span><h1>Lệnh: toán tử số học</h1></div>
 <div class="bd g2"><div class="col"><div class="cmdb">Phép toán với số</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-a">a</span> <span class="sx-t">+</span> <span class="sx-a">b</span>   <span class="sx-t">-</span>   <span class="sx-t">*</span>   <span class="sx-t">/</span>   <span class="sx-t">//</span>   <span class="sx-t">%</span>   <span class="sx-t">**</span></div><div class="atl"><p class="atn" style="font-size:calc(21px*var(--z,1))">Thuộc tính:</p><ul class="atu"><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">/</b>: chia, luôn cho số thực: <code>7 / 2 = 3.5</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">//</b>: chia lấy phần NGUYÊN (làm tròn xuống): <code>7 // 2 = 3</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">%</b>: chia lấy phần DƯ: <code>7 % 2 = 1</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">**</b>: lũy thừa: <code>2 ** 3 = 8</code>.</li><li style="font-size:calc(21px*var(--z,1))"><b class="sx-a">Thứ tự</b>: ** trước; rồi * / // %; rồi + -; ngoặc ( ) ưu tiên nhất.</li></ul></div></div><div class="col"><div class="card"><h3>Ví dụ</h3><pre class="code" style="font-size:calc(20px*var(--z,1))">print(7 / 2, 7 // 2, 7 % 2)
@@ -262,8 +298,30 @@ print(100 / 10 / 2)</pre><div class="res"><span class="lab">Kết quả chạy</
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 3</span><h1>Thứ tự ưu tiên các toán tử (từ cao xuống thấp)</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Mức</th><th>Toán tử</th><th>Chiều tính</th></tr><tr><td>1</td><td><code>( )</code> ngoặc</td><td>trong ra ngoài</td></tr><tr><td>2</td><td><code>**</code></td><td><b>phải sang trái</b></td></tr><tr><td>3</td><td><code>-x</code> (dấu âm đứng trước)</td><td>—</td></tr><tr><td>4</td><td><code>*  /  //  %</code></td><td>trái sang phải</td></tr><tr><td>5</td><td><code>+  -</code></td><td>trái sang phải</td></tr><tr><td>6</td><td><code>&lt;  &lt;=  &gt;  &gt;=  ==  !=</code></td><td>so sánh</td></tr><tr><td>7</td><td><code>not</code></td><td>—</td></tr><tr><td>8</td><td><code>and</code></td><td>—</td></tr><tr><td>9</td><td><code>or</code></td><td>thấp nhất</td></tr></table><div class="key">Không chắc thì <b>dùng ngoặc</b>: ngoặc luôn làm rõ ý và không làm chậm chương trình.</div></div></div></section>
 
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: thứ tự ưu tiên thay đổi kết quả</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Thứ tự: <b>( )</b> › <b>**</b> › <b>*, /, //, %</b> › <b>+, −</b> › so sánh › not › and › or.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Nhân trước cộng (14); ngoặc đổi thứ tự (20); ** trước * (16 và 18); -3 ** 2 = -(3 ** 2) = -9.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(2 ** 3 * 2)
+print(2 * 3 ** 2)
+print(-3 ** 2)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">14
+20
+16
+18
+-9</pre></div></div></div></section>
+
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 3</span><h1>Tính từng bước: 3 + 4 * 2 ** 2 // 3 - 1</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Bước</th><th>Biểu thức còn lại</th><th>Phép vừa tính</th></tr><tr><td>0</td><td>3 + 4 * 2 ** 2 // 3 - 1</td><td>—</td></tr><tr><td>1</td><td>3 + 4 * <b>4</b> // 3 - 1</td><td>2 ** 2 = 4</td></tr><tr><td>2</td><td>3 + <b>16</b> // 3 - 1</td><td>4 * 4 = 16 (trái sang phải)</td></tr><tr><td>3</td><td>3 + <b>5</b> - 1</td><td>16 // 3 = 5</td></tr><tr><td>4</td><td><b>8</b> - 1</td><td>3 + 5 = 8</td></tr><tr><td>5</td><td><b>7</b></td><td>8 - 1 = 7</td></tr></table><div class="key">Cách làm bài: viết lại biểu thức sau <b>mỗi bước</b>, chỉ tính <b>một phép</b>. Kiểm tra bằng máy: </div><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:24px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">7</pre></div></div></section>
+
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: chạy kiểm tra 3 + 4 * 2 ** 2 // 3 - 1</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Tính từng bước theo thứ tự ưu tiên rồi <b>kiểm tra bằng máy</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Từng bước 4 → 16 → 5 → 7 và biểu thức đầy đủ cũng cho <b>7</b>: tính tay và máy phải trùng nhau.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(2 ** 2)
+print(4 * 4)
+print(16 // 3)
+print(3 + 5 - 1)
+print(3 + 4 * 2 ** 2 // 3 - 1)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">4
+16
+5
+7
+7</pre></div></div></div></section>
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 3</span><h1>Hàm toán học có sẵn</h1></div>
 <div class="bd g2"><div class="col"><table><tr><th>Hàm</th><th>Ý nghĩa</th><th>Ví dụ</th></tr><tr><td><code>abs(x)</code></td><td>giá trị tuyệt đối</td><td>abs(-7) = 7</td></tr><tr><td><code>round(x, k)</code></td><td>làm tròn đến k chữ số</td><td>round(3.567, 2) = 3.57</td></tr><tr><td><code>divmod(a, b)</code></td><td>trả cả (thương, dư)</td><td>divmod(17, 5) = (3, 2)</td></tr><tr><td><code>pow(a, b)</code></td><td>a ** b</td><td>pow(2, 5) = 32</td></tr><tr><td><code>max, min, sum</code></td><td>lớn nhất, nhỏ nhất, tổng</td><td>max(4, 9, 2) = 9</td></tr><tr><td><code>math.sqrt, floor, ceil</code></td><td>căn, làm tròn xuống/lên</td><td>cần <code>import math</code></td></tr></table></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">import math
@@ -306,6 +364,16 @@ True True</pre></div></div></div></section>
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 5</span><h1>Toán tử logic: and, or, not</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr><tr><td class="m">True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr><tr><td class="m">True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr><tr><td class="m">False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr><tr><td class="m">False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr></table><div class="key"><b>and</b>: <b>cả hai</b> đúng mới đúng. <b>or</b>: <b>ít nhất một</b> đúng là đúng. <b>not</b>: đảo ngược. Ưu tiên: <b>not › and › or</b>.</div></div></div></section>
 
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: and, or, not</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>and</b> đúng khi cả hai đúng; <b>or</b> đúng khi ít nhất một đúng; <b>not</b> đảo giá trị.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> True, True, True, False: and chỉ đúng khi cả hai vế đúng (dòng cuối vế phải sai); not đảo "a &gt; 7" từ False thành True.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a, b = 5, 10
+print(a &gt; 3 and b &gt; 3)
+print(a &gt; 7 or b &gt; 7)
+print(not a &gt; 7)
+print(a &gt; 3 and b &lt; 5)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True
+True
+True
+False</pre></div></div></div></section>
+
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 5</span><h1>Tính biểu thức logic từng bước</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Ví dụ: True or False and False</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Ưu tiên <b>and</b> trước <b>or</b>: ta nhóm thành <code>True or (False and False)</code>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>False and False</code> = False. Rồi <code>True or False</code> = <b>True</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Nếu cố tính <code>(True or False) and False</code> sẽ được False: <b>khác nhau</b> vì thứ tự ưu tiên.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">print(True or False and False)
 print((True or False) and False)
@@ -335,6 +403,15 @@ mac dinh
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 5</span><h1>Phân tích: not 0 or 0 and 1</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Bước</th><th>Biểu thức còn lại</th><th>Lí do</th></tr><tr><td>0</td><td>not 0 or 0 and 1</td><td>—</td></tr><tr><td>1</td><td><b>True</b> or 0 and 1</td><td>not 0 = True (0 là giả)</td></tr><tr><td>2</td><td>True or <b>0</b></td><td>0 and 1: vế trái 0 là giả → trả về 0</td></tr><tr><td>3</td><td><b>True</b></td><td>True or …: vế trái đúng → True, bỏ qua vế phải</td></tr></table><div class="key">Ưu tiên <b>not › and › or</b>, và <b>and/or trả về toán hạng quyết định</b>. In thật: </div><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:24px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True</pre></div></div></section>
 
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: not 0 or 0 and 1</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Ưu tiên <b>not › and › or</b>; and, or trong Python trả về <b>một trong hai toán hạng</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> not 0 = True; 0 and 1 = 0; True or 0 = True. Ngoài ra "0 or 5" cho 5 và "3 and 7" cho 7 (không phải True/False).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(not 0)
+print(0 and 1)
+print(not 0 or 0 and 1)
+print(0 or 5, 3 and 7)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True
+0
+True
+5 7</pre></div></div></div></section>
+
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 6</span><h1>Phép toán trên bit (nâng cao)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Làm việc với dãy 0 và 1</h3><ul style="gap:7px"><li><code>a &amp; b</code> (và): bit nào <b>cả hai</b> là 1 thì ra 1.</li><li><code>a | b</code> (hoặc): ra 1 nếu <b>ít nhất một</b> là 1.</li><li><code>a ^ b</code> (xor): ra 1 nếu hai bit <b>khác nhau</b>.</li><li><code>a &gt;&gt; k</code>: dịch phải k bit = <b>a // 2<sup>k</sup></b>.</li><li><code>a &lt;&lt; k</code>: dịch trái k bit = <b>a × 2<sup>k</sup></b>.</li></ul></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">print(37 &amp; 12, 37 | 12, 37 ^ 12)
 print(37 &gt;&gt; 2, 37 &lt;&lt; 1)
@@ -344,6 +421,15 @@ print(bin(37), bin(12))</pre><div class="res"><span class="lab">Kết quả ch�
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 6</span><h1>Tính tay 37 & 12 và 37 >> 2</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th></th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th><th>Giá trị</th></tr><tr><td class="m">37</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>37</td></tr><tr><td class="m">12</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>12</td></tr><tr><td class="m"><b>37 &amp; 12</b></td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td><td><b>4</b></td></tr><tr><td class="m"><b>37 &gt;&gt; 2</b></td><td></td><td></td><td>1</td><td>0</td><td>0</td><td>1</td><td><b>9</b></td></tr></table><div class="key"><b>&amp;</b>: chỉ bit 2 cùng là 1 → 100₂ = 4. <b>&gt;&gt; 2</b> bỏ 2 bit cuối (01), còn 1001₂ = 9 = 37 // 4. Mẹo: <b>n &amp; 1</b> cho bit cuối (chẵn/lẻ).</div></div></div></section>
+
+<section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · Ví dụ</span><h1>Ví dụ: toán tử bit</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Toán tử bit làm việc trên từng bit: <b>&amp;</b> (và), <b>|</b> (hoặc), <b>^</b> (xor), <b>&gt;&gt;</b> (dịch phải).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> 37 = 100101, 12 = 001100: chỉ bit nào cùng là 1 mới giữ lại nên 37 &amp; 12 = 4. Dịch phải 2 bit bằng chia nguyên cho 4: 37 &gt;&gt; 2 = 9.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">print(format(37, "08b"), 37)
+print(format(12, "08b"), 12)
+print(format(37 &amp; 12, "08b"), 37 &amp; 12)
+print(37 &gt;&gt; 2, format(37 &gt;&gt; 2, "08b"))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">00100101 37
+00001100 12
+00000100 4
+9 00001001</pre></div></div></div></section>
 
 <section class="s q_p1b"><div class="hd"><span class="k">PYTHON 1B · 7</span><h1>Bài mẫu: đổi số giây ra giờ – phút – giây</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Phân tích</h3><ol style="gap:6px"><li>Đầu vào: số giây <b>s</b> (ví dụ 3725).</li><li>Giờ = <b>s // 3600</b>; còn lại <b>s % 3600</b> giây.</li><li>Phút = (s % 3600) <b>// 60</b>; giây = <b>s % 60</b>.</li></ol><p style="margin:0 0 8px">Kiểm tra: 3725 = 1×3600 + 2×60 + 5.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">s = 3725

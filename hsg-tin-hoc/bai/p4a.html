@@ -182,6 +182,18 @@ print(kq)</pre><div class="res"><span class="lab">Kết quả</span><pre style="
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 1</span><h1>print và return khác nhau</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th></th><th>print</th><th>return</th></tr><tr><td>Tác dụng</td><td><b>hiện</b> giá trị lên màn hình</td><td><b>trả</b> giá trị về nơi gọi, <b>kết thúc hàm</b></td></tr><tr><td>Dùng tiếp kết quả?</td><td>không (hàm trả None)</td><td><b>có</b> (gán, tính tiếp)</td></tr><tr><td>Lệnh sau nó trong hàm</td><td>vẫn chạy</td><td><b>không chạy</b></td></tr><tr><td>Ví dụ</td><td><code>def f(x): print(x * 2)</code></td><td><code>def f(x): return x * 2</code></td></tr></table><div class="key">Hàm không có <b>return</b> (hoặc <code>return</code> trống) trả về <b>None</b>. Lỗi hay gặp: <code>y = f(3) + 1</code> khi f chỉ print → TypeError.</div></div></div></section>
 
+<section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · Ví dụ</span><h1>Ví dụ: print khác return</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>print</b> chỉ hiện ra màn hình; <b>return</b> <b>trả giá trị</b> cho nơi gọi để dùng tiếp. Hàm không return trả về <b>None</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> a(5) in 10 nhưng giá trị trả về là None nên không dùng tiếp được; b(5) trả 10 nên tính tiếp được 20.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def a(x):
+    print(x * 2)
+def b(x):
+    return x * 2
+kq_a = a(5)
+kq_b = b(5)
+print("kq_a =", kq_a)
+print("kq_b =", kq_b, "| gấp đôi:", kq_b * 2)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">10
+kq_a = None
+kq_b = 10 | gấp đôi: 20</pre></div></div></div></section>
+
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 1</span><h1>Hàm không return trả về None</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Chứng minh bằng chương trình</h3><p style="margin:0 0 8px"><code>kq = f(3)</code> với f chỉ có print: kq nhận <b>None</b>.</p><p style="margin:0 0 8px"><code>None + 1</code> gây <b>TypeError</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">def f(x):
     print(x * 2)
@@ -333,6 +345,21 @@ print(f(), x, h(), x)</pre><div class="res"><span class="lab">Kết quả</span>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 3</span><h1>Theo dõi phạm vi biến của chương trình trên</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lệnh</th><th>x toàn cục</th><th>x của f</th><th>Ghi chú</th></tr><tr><td><code>x = 10</code></td><td>10</td><td>—</td><td>tạo biến toàn cục</td></tr><tr><td><code>f()</code> gán x = 20</td><td>10</td><td>20</td><td>x cục bộ của f, che x toàn cục</td></tr><tr><td><code>g()</code>: nonlocal x += 1</td><td>10</td><td><b>21</b></td><td>g đổi x của f; trả 21</td></tr><tr><td><code>h()</code>: global x += 5</td><td><b>15</b></td><td>—</td><td>đổi biến toàn cục</td></tr><tr><td><code>print(…, x)</code> sau cùng</td><td>15</td><td>—</td><td>in 21, 10, 15, 15</td></tr></table><div class="key">Python tính các đối số của print <b>từ trái sang phải</b>: giá trị x thứ hai được lấy <b>trước khi h() chạy</b>, nên là 10.</div></div></div></section>
+
+<section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · Ví dụ</span><h1>Ví dụ: biến cục bộ và toàn cục</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Biến gán trong hàm là <b>cục bộ</b>, mất khi hàm kết thúc; muốn sửa biến toàn cục phải khai báo <b>global</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> f tạo x cục bộ = 99 nên x toàn cục vẫn 10; g khai báo global nên đổi được x thành 5.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">x = 10
+def f():
+    x = 99
+    print("trong f:", x)
+def g():
+    global x
+    x = 5
+f()
+print("sau f:", x)
+g()
+print("sau g:", x)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">trong f: 99
+sau f: 10
+sau g: 5</pre></div></div></div></section>
 
 <section class="s q_p4a"><div class="hd"><span class="k">PYTHON 4A · 3</span><h1>Nên tránh biến toàn cục</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Nguyên tắc lập trình tốt</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Hàm tốt chỉ phụ thuộc vào <b>tham số</b> và cho kết quả qua <b>return</b> (hàm “thuần”).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Dùng biến toàn cục làm hàm khó kiểm thử, dễ lỗi khi nhiều hàm cùng sửa.</p><p style="margin:0 0 8px;font-size:calc(18px*var(--z,1))">Ngoại lệ hợp lí: <b>hằng số</b> (viết hoa: <code>MAX = 100</code>).</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))"># xấu

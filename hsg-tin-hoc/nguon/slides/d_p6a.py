@@ -28,4 +28,12 @@ S+=END(c,B,['<b>Tuần tự</b>: duyệt từng phần tử, O(n), không cần 
  [('<b>20</b>.',),('<b>Đã sắp xếp</b>.',),('<b>1</b>.',),('<b>3</b>.',),('<b>Đầu tiên</b>.',)],
  [('Mức 1. Viết tìm kiếm tuần tự trả vị trí <b>cuối cùng</b> của k. Thử [7,3,9,3,5,8], k = 3.',),('Mức 1. Dùng nhị phân kiểm tra k có trong dãy tăng. Thử [2,5,8,12], k = 8 và 9.',),('Mức 2. Đếm số lần k xuất hiện trong dãy tăng bằng bisect. Thử [1,2,2,2,3,5], k = 2.',),('Mức 2. Tìm phần tử <b>nhỏ nhất ≥ k</b>. Thử [3,8,12,17], k = 10.',),('Mức 3 (HSG). Cắt dây: n dây, cần ≥ k đoạn bằng nhau, tìm L lớn nhất. Thử [802,743,457,539], k = 11.',),('Mức 3 (HSG). Cho dãy tăng và q truy vấn (l, r): đếm số phần tử trong [l, r] bằng bisect. n = 10⁵, q = 10⁵.',)],
  [(V('a=[7,3,9,3,5,8]\nprint(max(i for i,x in enumerate(a) if x==3))')+'.',),(V('from bisect import bisect_left\na=[2,5,8,12]\nfor k in (8,9):\n    i=bisect_left(a,k)\n    print(i<len(a) and a[i]==k, end=" ")')+'.',),(V('from bisect import *\nprint(bisect_right([1,2,2,2,3,5],2)-bisect_left([1,2,2,2,3,5],2))')+'.',),(V('from bisect import *\na=[3,8,12,17]\nprint(a[bisect_left(a,10)])')+'.',),('Đáp án 200 (xem slide “Cắt dây”).',),('<code>bisect_right(a, r) − bisect_left(a, l)</code>: O(log n) mỗi truy vấn; tổng O(q log n).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Theo dõi tìm k = 31',EXP(c,T,'Ví dụ: tìm nhị phân k = 31',
+ 'Mỗi bước so k với phần tử giữa rồi <b>bỏ một nửa</b> miền tìm.',
+ 'a = [3, 8, 12, 17, 25, 31, 40]\nk = 31\nl, r = 0, len(a) - 1\nwhile l <= r:\n    m = (l + r) // 2\n    print("l =", l, "r =", r, "m =", m, "a[m] =", a[m])\n    if a[m] == k:\n        print("tìm thấy ở", m)\n        break\n    elif a[m] < k:\n        l = m + 1\n    else:\n        r = m - 1',
+ 'Chỉ 2 lần so sánh: a[3] = 17 &lt; 31 nên bỏ nửa trái (l = 4); a[5] = 31 bằng k nên dừng.'))
+
 mkdeck('p6a.html','Python 6A · Thuật toán tìm kiếm',S)

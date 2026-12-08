@@ -47,4 +47,40 @@ S+=END(c,B,['Chương trình chạy <b>từng lệnh, từ trên xuống</b>; ba
  [('<b>float</b> (kết quả 2.0).',),('<b>3</b>: gán sao chép giá trị tại thời điểm đó.',),('<b>ValueError</b>; phải viết <code>int(float("3.9"))</code> = 3.',),('12:2=6 dư 0; 6:2=3 dư 0; 3:2=1 dư 1; 1:2=0 dư 1 → <b>1100</b>.',),('<b>abb</b>: nhân trước (b×2 = "bb"), rồi nối "a".',)],
  [('Kẻ bảng theo dõi: <code>a=2; b=3; a=a*b; b=a+b; a=b-a</code>. In a, b.',),('Đúng hay sai: (a) <code>type(3.0) == int</code>. (b) <code>bool(" ")</code> là False. (c) <code>int(True)</code> = 1. (d) <code>"2" + "2"</code> = 4.',),('Kết quả của <code>print(0.1 * 3 == 0.3, abs(0.1 * 3 - 0.3) &lt; 1e-9)</code>?',),('Số 200 viết bằng nhị phân có mấy chữ số? Viết ra.',),('Vì sao <code>print("Diem: " + 9.5)</code> lỗi? Nêu hai cách sửa.',),('Cho <code>s = "12"</code>. Tính <code>int(s) + len(s)</code> và <code>s * 2</code>.',)],
  [('a=2; b=3 → a=6 → b=9 → a=3. In <b>3 9</b>.',),('(a) <b>Sai</b>: là float. (b) <b>Sai</b>: xâu có một dấu cách là True. (c) <b>Đúng</b>. (d) <b>Sai</b>: là "22".',),('<b>False True</b> (0.1×3 = 0.30000000000000004).',),('200 = 11001000₂ (128+64+8): <b>8 chữ số</b>. Kiểm tra: '+RUN('print(bin(200))')+'.',),('Vì số thực + xâu → TypeError. Sửa: <code>"Diem: " + str(9.5)</code> hoặc <code>print("Diem:", 9.5)</code>.',),('int("12") + 2 = <b>14</b>; "12" × 2 = <b>"1212"</b>.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Bảng theo dõi biến',EXP(c,T,'Ví dụ: theo dõi giá trị biến qua từng lệnh',
+ 'Biến lưu giá trị và <b>giá trị thay đổi theo từng lệnh gán</b>. Muốn biết kết quả không cần chạy máy: ghi giá trị của từng biến sau mỗi lệnh.',
+ 'a = 5\nb = 3\na = a + b\nb = a - b\nprint(a, b)',
+ 'Sau a = 5, b = 3; a = a + b → a = 8; b = a - b → b = 8 - 3 = 5. Kết quả 8 5: lệnh sau dùng giá trị biến <b>tại thời điểm đó</b>.'))
+after(S,'Quy tắc đặt tên biến',EXP(c,T,'Ví dụ: tên biến hợp lệ và không hợp lệ',
+ 'Tên biến gồm chữ, số, dấu gạch dưới; <b>không bắt đầu bằng số</b>, không chứa dấu cách, không trùng từ khoá; phân biệt chữ hoa và thường.',
+ 'diem_1 = 8\nDiem = 9\nprint(diem_1, Diem)\ntry:\n    eval("1diem = 5")\nexcept SyntaxError:\n    print("1diem: tên sai (bắt đầu bằng số)")',
+ 'diem_1 hợp lệ; Diem khác diem (chữ hoa/thường là hai biến khác nhau); 1diem bị báo lỗi vì bắt đầu bằng số.'))
+after(S,'Bốn kiểu dữ liệu cơ bản',EXP(c,T,'Ví dụ: hàm type cho biết kiểu',
+ 'Bốn kiểu cơ bản: <b>int</b> (số nguyên), <b>float</b> (số thực), <b>str</b> (xâu), <b>bool</b> (đúng/sai).',
+ 'print(type(7))\nprint(type(7.0))\nprint(type("7"))\nprint(type(7 > 3))',
+ 'Bốn giá trị trông giống số 7 nhưng thuộc bốn kiểu khác nhau: 7 (int), 7.0 (float, có dấu chấm), "7" (str, có nháy), 7 &gt; 3 cho True (bool).'))
+after(S,'Kiểu của kết quả phép toán',EXP(c,T,'Ví dụ: kiểu của kết quả phép toán',
+ '<b>/</b> luôn cho float; <b>//</b> và <b>%</b> cho int nếu hai toán hạng là int; có một toán hạng float thì kết quả float.',
+ 'print(type(6 / 3), 6 / 3)\nprint(type(7 // 2), 7 // 2)\nprint(type(7.0 // 2), 7.0 // 2)\nprint(type(2 ** -1), 2 ** -1)',
+ '6 / 3 ra 2.0 (float) dù chia hết; 7 // 2 ra 3 (int); 7.0 // 2 ra 3.0 (float); 2 ** -1 ra 0.5 (float).'))
+after(S,'bool(): giá trị “rỗng” là False',EXP(c,T,'Ví dụ: giá trị nào là False?',
+ 'Giá trị "rỗng" (0, 0.0, "", [], None) là <b>False</b>; mọi giá trị còn lại là <b>True</b>.',
+ 'for x in [0, 1, -3, 0.0, "", "0", [], [0], None]:\n    print(repr(x), "->", bool(x))',
+ 'Chú ý: chuỗi "0" và danh sách [0] đều True vì không rỗng; chỉ số 0, chuỗi rỗng, danh sách rỗng, None là False.',fs=18))
+after(S,'Hệ cơ số: số 37 viết ở hệ nhị phân',EXP(c,T,'Ví dụ: đổi 37 sang nhị phân bằng phép chia',
+ 'Đổi sang nhị phân: <b>chia liên tiếp cho 2</b>, ghi các số dư rồi đọc <b>từ dưới lên</b>.',
+ 'n = 37\nso_du = []\nwhile n > 0:\n    so_du.append(n % 2)\n    n //= 2\nprint(so_du)\nprint("".join(str(d) for d in reversed(so_du)))\nprint(bin(37))',
+ 'Các số dư 1,0,1,0,0,1 đọc từ dưới lên được <b>100101</b>. Hàm bin(37) xác nhận 0b100101.'))
+after(S,'Đổi ngược: nhị phân',EXP(c,T,'Ví dụ: nhị phân 100101 sang thập phân',
+ 'Đổi nhị phân sang thập phân: mỗi chữ số nhân với <b>2 mũ vị trí</b> (từ phải, bắt đầu 0) rồi cộng.',
+ 's = "100101"\ntong = 0\nfor i, ch in enumerate(reversed(s)):\n    tong += int(ch) * 2 ** i\n    print(ch, "x 2^" + str(i), "=", int(ch) * 2 ** i)\nprint("tổng =", tong, "|", int(s, 2))',
+ 'Chỉ các bit 1 đóng góp: 1 + 4 + 32 = <b>37</b>. Hàm int(s, 2) cho cùng kết quả.',fs=18))
+after(S,'Bảng chữ số hệ 16 và liên hệ với hệ 2',EXP(c,T,'Ví dụ: một chữ số hex = 4 bit',
+ 'Một chữ số hệ 16 tương ứng với <b>đúng 4 bit</b> nhị phân; chữ A–F là 10–15.',
+ 'for h in "09AF":\n    print(h, int(h, 16), format(int(h, 16), "04b"))\nprint(hex(255), bin(255))',
+ 'A = 10 = 1010, F = 15 = 1111. Vì thế đổi hex ↔ nhị phân chỉ cần ghép/tách từng nhóm 4 bit: 255 = 0xff = 11111111.'))
+
 mkdeck('p1a.html','Python 1A · Chương trình, biến và kiểu dữ liệu',S)

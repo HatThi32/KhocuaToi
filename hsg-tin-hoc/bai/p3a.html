@@ -168,6 +168,14 @@ print(s[7])</pre><div class="res"><span class="lab">Dòng in đầu tiên</span>
 <section class="s q_p3a"><div class="hd"><span class="k">PYTHON 3A · 1</span><h1>Chỉ số dương và âm của s = "Tin Hoc 12"</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Kí tự</th><th>T</th><th>i</th><th>n</th><th>␣</th><th>H</th><th>o</th><th>c</th><th>␣</th><th>1</th><th>2</th></tr><tr><td>Chỉ số dương</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td>Chỉ số âm</td><td>−10</td><td>−9</td><td>−8</td><td>−7</td><td>−6</td><td>−5</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td></tr></table><div class="key">Kí tự có chỉ số dương <b>i</b> cũng có chỉ số âm <b>i − len(s)</b>. Ở đây <b>len = 10</b>: <code>s[-1]</code> là “2”, <code>s[-3]</code> là dấu cách.</div></div></div></section>
 
+<section class="s q_p3a"><div class="hd"><span class="k">PYTHON 3A · Ví dụ</span><h1>Ví dụ: chỉ số dương, chỉ số âm</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Chỉ số bắt đầu từ <b>0</b>; chỉ số <b>âm</b> đếm từ cuối (−1 là kí tự cuối). Dấu cách cũng chiếm một vị trí.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> len = 10 (kể cả dấu cách). s[0] = T, s[3] là dấu cách, s[-1] = 2, s[-2] = 1; s[4] = H và s[-6] cũng = H: hai cách đánh chỉ số cho cùng một vị trí (4 − 10 = −6).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "Tin Hoc 12"
+print(len(s))
+print(s[0], s[3] == " ", s[-1], s[-2])
+print(s[4], s[-6])</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">10
+T True 2 1
+H H</pre></div></div></div></section>
+
 <section class="s q_p3a"><div class="hd"><span class="k">PYTHON 3A · 1</span><h1>Cắt lát s[a:b]: lấy từ a đến b − 1</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Quy tắc</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>s[a:b]</b> lấy các kí tự chỉ số a, a+1, …, <b>b − 1</b> (không lấy b).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Bỏ a: bắt đầu từ đầu. Bỏ b: đến hết. Chỉ số <b>vượt phạm vi không báo lỗi</b> khi cắt lát.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Độ dài lát cắt = <b>b − a</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">s = "Tin hoc 12 - Da Nang"
 print(s[4:7])
@@ -212,6 +220,20 @@ a5 555</pre></div><div class="key"><b>"10" &lt; "9"</b> là True vì so sánh k�
 
 <section class="s q_p3a"><div class="hd"><span class="k">PYTHON 3A · 2</span><h1>Các phương thức xâu thường dùng</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Phương thức</th><th>Ý nghĩa</th><th>Ví dụ → kết quả</th></tr><tr><td><code>upper() lower()</code></td><td>đổi chữ hoa, thường</td><td>DA NANG da nang</td></tr><tr><td><code>strip()</code></td><td>bỏ khoảng trắng hai đầu</td><td>'ab c'</td></tr><tr><td><code>find(t)</code></td><td>vị trí đầu tiên của t, <b>−1</b> nếu không có</td><td>3 -1</td></tr><tr><td><code>count(t)</code></td><td>đếm t <b>không chồng lấn</b></td><td>2 2</td></tr><tr><td><code>replace(a, b)</code></td><td>thay mọi a bằng b</td><td>XXabd</td></tr><tr><td><code>startswith(t)</code>, <code>endswith(t)</code></td><td>kiểm tra đầu, cuối</td><td>True True</td></tr><tr><td><code>isdigit() isalpha()</code></td><td>toàn chữ số / chữ cái?</td><td>True False True</td></tr></table><div class="key">Mọi phương thức đều <b>trả về giá trị mới</b>; không có lệnh nào làm đổi xâu gốc. Phải <b>gán lại</b> nếu muốn dùng kết quả.</div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">PYTHON 3A · Ví dụ</span><h1>Ví dụ: các phương thức xâu</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Phương thức xâu <b>không sửa xâu gốc</b> mà trả về xâu mới (xâu bất biến).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> strip bỏ khoảng trắng hai đầu, upper viết hoa, replace thay thế, split tách thành danh sách từ. Dòng cuối chứng tỏ s gốc <b>không đổi</b>.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">s = "  Tin hoc 12  "
+print(s.strip())
+print(s.upper())
+print(s.replace("12", "11"))
+print(s.split())
+print(s.find("hoc"), s.count("i"))
+print(repr(s))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Tin hoc 12
+  TIN HOC 12  
+  Tin hoc 11  
+['Tin', 'hoc', '12']
+6 1
+'  Tin hoc 12  '</pre></div></div></div></section>
 
 <section class="s q_p3a"><div class="hd"><span class="k">PYTHON 3A · 2</span><h1>find, index, count: chú ý các trường hợp biên</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>So sánh</h3><table><tr><th>Phương thức</th><th>Không tìm thấy</th></tr><tr><td><code>s.find(t)</code></td><td>trả về <b>−1</b></td></tr><tr><td><code>s.index(t)</code></td><td>gây lỗi <b>ValueError</b></td></tr><tr><td><code>s.count(t)</code></td><td>trả về <b>0</b></td></tr></table><p style="margin:0 0 8px"><b>count</b> không đếm chồng lấn: <code>"aaaa".count("aa")</code> là <b>2</b>, không phải 3.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">s = "abcabcabd"

@@ -30,4 +30,12 @@ S+=END(c,B,['Ma trận = <b>danh sách các danh sách</b>; <b>m[i][j]</b> = hà
  [('<b>3</b>.',),('<b>5</b>.',),('(0,3), (1,2), (2,1), (3,0).',),('<b>3 × 2</b>.',),('<code>[[0] * m for _ in range(n)]</code>.',)],
  [('Mức 1. Nhập ma trận n × m, in tổng từng hàng.',),('Mức 1. Nhập ma trận vuông, in tổng hai đường chéo.',),('Mức 2. Kiểm tra ma trận vuông có <b>đối xứng</b> không. Thử [[1,2],[2,1]] và [[1,2],[3,1]].',),('Mức 2. In ma trận sau khi <b>xoay 90°</b>. Thử [[1,2,3],[4,5,6]].',),('Mức 3 (HSG). Tìm <b>hình vuông con</b> n×n có tổng lớn nhất trong lưới (dùng tổng tiền tố 2D). Thử k = 2.',),('Mức 3 (HSG). Đường đi ngắn nhất trong mê cung 0/1 (1 là tường) từ (0,0) đến (n−1, m−1) bằng BFS.',)],
  [('<code>[sum(r) for r in a]</code>.',),('<code>sum(a[i][i] for i in range(n)) + sum(a[i][n−1−i] for i in range(n))</code> (chú ý trừ trùng ở tâm nếu n lẻ).',),('<code>a == [list(r) for r in zip(*a)]</code> → '+V('a=[[1,2],[2,1]];b=[[1,2],[3,1]]\nf=lambda a:a==[list(r) for r in zip(*a)]\nprint(f(a),f(b))')+'.',),('<code>[list(r)[::-1] for r in zip(*a)]</code> → '+V('a=[[1,2,3],[4,5,6]]\nprint([list(r)[::-1] for r in zip(*a)])')+'.',),('Dựng P[i+1][j+1] = a + P trên + P trái − P chéo; tổng hình vuông = 4 số. Với a = [[1,2,3],[4,5,6],[7,8,9]], k = 2 → '+V('a=[[1,2,3],[4,5,6],[7,8,9]]\nk=2\nn=3\nprint(max(sum(a[i+x][j+y] for x in range(k) for y in range(k)) for i in range(n-k+1) for j in range(n-k+1)))')+'.',),('BFS bằng <code>deque</code>, ghi khoảng cách từng ô; ô tới được lần đầu là ngắn nhất (xem bài Ngăn xếp và hàng đợi).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Chỉ số của ma trận 3 × 3',EXP(c,T,'Ví dụ: m[i][j] là hàng i, cột j',
+ '<b>m[i][j]</b>: <b>i là hàng</b>, <b>j là cột</b>, đều tính từ 0.',
+ 'm = [[1, 2, 3],\n     [4, 5, 6],\n     [7, 8, 9]]\nprint(m[0][2], m[2][0])\nprint(m[1])\nprint([hang[1] for hang in m])\nprint([m[i][i] for i in range(3)])',
+ 'm[0][2] = 3 (hàng 0, cột 2); m[1] là cả hàng 1; hang[1] lấy cột 1; m[i][i] là đường chéo chính 1, 5, 9.'))
+
 mkdeck('p3c.html','Python 3C · Mảng hai chiều',S)

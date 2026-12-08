@@ -35,4 +35,20 @@ S+=END(c,B,['Đệ quy = <b>cơ sở</b> + <b>bước đệ quy</b> thu nhỏ b�
  [('<b>f(0) = 1</b> (hoặc f(1) = 1).',),('<b>63</b> (2⁶ − 1).',),('<b>1000</b>.',),('<b>O(2ⁿ)</b>.',),('<b>O(n)</b>.',)],
  [('Mức 1. Viết hàm đệ quy tính tổng 1 + 2 + … + n. Thử n = 10.',),('Mức 1. Đệ quy đảo ngược một xâu. Thử “tin hoc”.',),('Mức 2. Đệ quy kiểm tra xâu đối xứng. Thử “level”, “lever”.',),('Mức 2. Đếm số cách lên n bậc thang, mỗi lần 1 hoặc 2 bậc. Thử n = 10 (dùng ghi nhớ).',),('Mức 3 (HSG). Sinh mọi hoán vị của [1, 2, 3] bằng đệ quy; đếm số hoán vị của 6 phần tử.',),('Mức 3 (HSG). Tính C(n, k) bằng đệ quy với ghi nhớ; thử C(30, 15).',)],
  [('<code>def t(n): return 0 if n == 0 else n + t(n − 1)</code> → '+V('def t(n): return 0 if n==0 else n+t(n-1)\nprint(t(10))')+'.',),('<code>def d(s): return s if len(s) <= 1 else d(s[1:]) + s[0]</code> → '+V('def d(s): return s if len(s)<=1 else d(s[1:])+s[0]\nprint(d("tin hoc"))')+'.',),('<code>def ok(s): return len(s) < 2 or (s[0] == s[-1] and ok(s[1:-1]))</code> → '+V('def ok(s): return len(s)<2 or (s[0]==s[-1] and ok(s[1:-1]))\nprint(ok("level"),ok("lever"))')+'.',),('f(n) = f(n−1) + f(n−2) với f(1) = 1, f(2) = 2 → '+V('from functools import lru_cache\n@lru_cache(None)\ndef f(n): return n if n<3 else f(n-1)+f(n-2)\nprint(f(10))')+'.',),('Cố định vị trí đầu rồi hoán vị phần còn lại → '+V('def hv(a):\n    if len(a)<=1: return [a]\n    kq=[]\n    for i in range(len(a)):\n        for p in hv(a[:i]+a[i+1:]): kq.append([a[i]]+p)\n    return kq\nprint(hv([1,2,3]))\nprint(len(hv(list(range(6)))))')+'.',),('C(n,k) = C(n−1,k−1) + C(n−1,k); cơ sở k = 0 hoặc k = n → '+V('from functools import lru_cache\n@lru_cache(None)\ndef C(n,k): return 1 if k in (0,n) else C(n-1,k-1)+C(n-1,k)\nprint(C(30,15))')+'.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Ngăn xếp lời gọi của f(4)',EXP(c,T,'Ví dụ: các lời gọi xếp chồng',
+ 'Mỗi lời gọi hàm được đặt vào <b>ngăn xếp lời gọi</b>; gọi tới trường hợp cơ sở thì <b>trả ngược</b> về.',
+ 'def f(n):\n    print("gọi f(" + str(n) + ")")\n    if n == 0:\n        return 0\n    kq = n + f(n - 1)\n    print("f(" + str(n) + ") trả", kq)\n    return kq\nf(3)',
+ 'Gọi xuống f(3), f(2), f(1), f(0) rồi trả ngược 0, 1, 3, 6: lời gọi cuối cùng được vào là lời gọi đầu tiên được trả (LIFO).'))
+after(S,'Số lời gọi của f(n) = f(n−1) + f(n−2)',EXP(c,T,'Ví dụ: đếm số lời gọi của Fibonacci',
+ 'Fibonacci đệ quy gọi hai lời gọi con nên số lời gọi tăng <b>rất nhanh</b>.',
+ 'dem = 0\ndef fib(n):\n    global dem\n    dem += 1\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nfor n in (5, 10, 20):\n    dem = 0\n    fib(n)\n    print("fib(" + str(n) + ") gọi", dem, "lần")',
+ 'fib(5) gọi 15 lần, fib(10) 177 lần, fib(20) 21891 lần: tăng gần như gấp 1,6 lần mỗi khi n tăng 1 (lũy thừa).'))
+after(S,'Độ phức tạp của đệ quy: cây lời gọi',EXP(c,T,'Ví dụ: ghi nhớ giảm số lời gọi',
+ 'Cây lời gọi cho thấy nhiều bài con bị <b>tính lặp</b>; ghi nhớ (memoization) tránh lặp đó.',
+ 'dem = 0\nnho = {}\ndef fib(n):\n    global dem\n    dem += 1\n    if n < 2: return n\n    if n not in nho:\n        nho[n] = fib(n - 1) + fib(n - 2)\n    return nho[n]\nprint(fib(30), "số lời gọi:", dem)',
+ 'fib(30) chỉ cần 59 lời gọi thay vì hàng triệu: khi cây lời gọi lặp bài con, lưu kết quả lại sẽ biến thời gian lũy thừa thành O(n).'))
+
 mkdeck('p7.html','Python 7 · Đệ quy và chia để trị',S)

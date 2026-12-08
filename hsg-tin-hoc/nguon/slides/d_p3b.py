@@ -35,4 +35,16 @@ S+=END(c,B,['List: <b>mutable</b>, có chỉ số, cắt lát như xâu; tuple <
  [('<b>[3, 2, 1]</b>.',),('<b>3</b>.',),('<b>copy</b> tạo danh sách mới; <b>b = a</b> dùng chung.',),('<b>[3, 2, 1]</b>.',),('<b>0</b> (không lỗi).',)],
  [('Mức 1. Nhập dãy số, in các số chẵn theo thứ tự ban đầu. Thử 4 7 2 9 6.',),('Mức 1. Đếm số phần tử <b>khác nhau</b> của dãy. Thử 3 1 3 2 3 1.',),('Mức 2. In số lần xuất hiện của mỗi giá trị, theo thứ tự giá trị tăng dần. Thử 3 1 3 2 3 1.',),('Mức 2. Sắp xếp danh sách học sinh (tên, điểm) giảm dần theo điểm; bằng nhau xếp theo tên.',),('Mức 3 (HSG). Cho dãy a, đếm số cặp (i &lt; j) có a[i] + a[j] = k bằng dict trong O(n). Thử a = 3 1 4 1 5 9 2 6, k = 7.',),('Mức 3 (HSG). Tìm <b>độ dài dãy con liên tiếp dài nhất</b> gồm các phần tử đôi một khác nhau. Thử 2 3 4 3 5 6 2 7.',)],
  [(V('a=[4,7,2,9,6]\nprint([x for x in a if x%2==0])')+'.',),(V('print(len(set([3,1,3,2,3,1])))')+' giá trị khác nhau.',),(V('a=[3,1,3,2,3,1]\nfor v in sorted(set(a)):\n    print(v,a.count(v),end="; ")')+'.',),('<code>ds.sort(key=lambda p: (-p[1], p[0]))</code>.',),('Duyệt từng x, cộng <code>dem[k - x]</code> rồi tăng <code>dem[x]</code> → '+V('a=[3,1,4,1,5,9,2,6]\nk=7\nd={}\nt=0\nfor x in a:\n    t+=d.get(k-x,0)\n    d[x]=d.get(x,0)+1\nprint(t)')+' cặp.',),('Cửa sổ trượt với set/dict ghi vị trí gần nhất → '+V('a=[2,3,4,3,5,6,2,7]\nvt={}\nl=0\nbest=0\nfor r,x in enumerate(a):\n    if x in vt and vt[x]>=l:\n        l=vt[x]+1\n    vt[x]=r\n    best=max(best,r-l+1)\nprint(best)')+'.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Các thao tác thêm, xoá, tìm',EXP(c,T,'Ví dụ: thêm, xoá, tìm trong danh sách',
+ '<b>append</b> thêm cuối, <b>insert</b> thêm vào vị trí, <b>pop</b> lấy ra, <b>remove</b> xoá theo giá trị, <b>in</b> kiểm tra có mặt.',
+ 'a = [3, 1, 2]\na.append(9)\nprint(a)\na.insert(1, 7)\nprint(a)\nprint(a.pop(), a)\na.remove(1)\nprint(a, 2 in a, a.index(2))',
+ 'Mỗi lệnh thay đổi danh sách <b>tại chỗ</b> (list khả biến). pop() lấy phần tử cuối (9) và trả về nó.'))
+after(S,'So sánh bốn kiểu dữ liệu',EXP(c,T,'Ví dụ: list, tuple, set, dict',
+ '<b>list</b> sửa được, có thứ tự; <b>tuple</b> không sửa được; <b>set</b> không trùng; <b>dict</b> lưu theo khoá.',
+ 'l = [1, 2, 2]\nt = (1, 2, 2)\ns = {1, 2, 2}\nd = {"an": 9, "binh": 8}\nprint(l, t, s)\nprint(len(l), len(s), d["an"])\ntry:\n    t[0] = 5\nexcept TypeError:\n    print("tuple không sửa được")',
+ 'Số 2 trùng: list và tuple giữ cả hai, set chỉ giữ một. dict tra theo khoá "an". Gán vào tuple gây TypeError.'))
+
 mkdeck('p3b.html','Python 3B · List, tuple, set, dict',S)

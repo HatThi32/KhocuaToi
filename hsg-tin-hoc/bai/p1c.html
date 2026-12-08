@@ -259,6 +259,17 @@ tuoi * 2 = 34
 <section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · 2</span><h1>Định dạng số trong f-string: {giá_trị:đặc_tả}</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Đặc tả</th><th>Ý nghĩa</th><th>Ví dụ (x = 3.14159)</th><th>Kết quả</th></tr><tr><td><code>:.2f</code></td><td>2 chữ số thập phân (làm tròn)</td><td><code>{x:.2f}</code></td><td>3.14</td></tr><tr><td><code>:8.3f</code></td><td>rộng 8, 3 chữ số thập phân</td><td><code>{x:8.3f}</code></td><td>[   3.142]</td></tr><tr><td><code>:05d</code></td><td>số nguyên, rộng 5, đệm số 0</td><td><code>{42:05d}</code></td><td>00042</td></tr><tr><td><code>:&gt;6</code>, <code>:&lt;6</code>, <code>:^6</code></td><td>căn phải, trái, giữa</td><td><code>{"ab":&gt;6}</code></td><td>[    ab]</td></tr><tr><td><code>:,</code></td><td>ngăn cách hàng nghìn</td><td><code>{1234567:,}</code></td><td>1,234,567</td></tr><tr><td><code>:.1%</code></td><td>phần trăm</td><td><code>{0.256:.1%}</code></td><td>25.6%</td></tr></table><div class="warn"><code>:.2f</code> làm tròn như <code>round</code> nhưng <b>luôn đủ 2 chữ số</b>: 2.5 → "2.50". Đề thi “in 2 chữ số thập phân” phải dùng đặc tả này.</div></div></div></section>
 
+<section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · Ví dụ</span><h1>Ví dụ: định dạng số trong f-string</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Trong f-string, <b>{giá_trị:đặc_tả}</b> định dạng số: <b>.2f</b> 2 chữ số thập phân, <b>5d</b> rộng 5 ô, <b>,</b> ngăn cách nghìn.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> .2f làm tròn 3.14; 5d căn phải trong 5 ô, &lt;5d căn trái; dấu phẩy chèn dấu ngăn nghìn (1,234,567).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">pi = 3.14159
+n = 42
+print(f"{pi:.2f}")
+print(f"[{n:5d}]")
+print(f"[{n:&lt;5d}]")
+print(f"{1234567:,}")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">3.14
+[   42]
+[42   ]
+1,234,567</pre></div></div></div></section>
+
 <section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · 2</span><h1>Các cách định dạng khác (để đọc hiểu)</h1></div>
 <div class="bd g2"><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">x, n = 3.14159, 7
 print("%.2f" % x)
@@ -330,6 +341,20 @@ True</pre></div><div class="key">Kết hợp <b>tính toán</b> với <b>so sán
 <section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · 4</span><h1>Ba loại lỗi của chương trình</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Loại lỗi</th><th>Khi nào xảy ra</th><th>Python báo?</th><th>Ví dụ</th></tr><tr><td><b>Lỗi cú pháp</b></td><td>viết sai quy tắc ngôn ngữ</td><td>Có, <b>trước khi chạy</b></td><td><code>print("a"</code> thiếu ngoặc</td></tr><tr><td><b>Lỗi khi chạy</b> (ngoại lệ)</td><td>gặp phép toán không thực hiện được</td><td>Có, <b>khi chạy tới dòng đó</b></td><td><code>10 / 0</code></td></tr><tr><td><b>Lỗi logic</b></td><td>chương trình chạy bình thường nhưng <b>kết quả sai</b></td><td><b>Không báo!</b></td><td>dùng <code>+</code> thay vì <code>*</code></td></tr></table><div class="key">Lỗi logic khó nhất vì máy không báo gì. Cách phát hiện: <b>chạy thử với dữ liệu đã tính tay</b> rồi so sánh.</div></div></div></section>
 
+<section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · Ví dụ</span><h1>Ví dụ: lỗi cú pháp, lỗi chạy, lỗi logic</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>Lỗi cú pháp</b>: viết sai ngôn ngữ; <b>lỗi chạy</b>: dừng khi đang chạy; <b>lỗi logic</b>: chạy được nhưng kết quả sai.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Hai lỗi đầu có báo lỗi rõ; lỗi logic nguy hiểm nhất vì máy không báo gì: viết a + b / 2 thay vì (a + b) / 2.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">try:
+    eval("print(1")
+except SyntaxError:
+    print("1) cú pháp: thiếu dấu )")
+try:
+    print(5 / 0)
+except ZeroDivisionError:
+    print("2) lỗi chạy: chia cho 0")
+a, b = 4, 6
+print("3) logic: TB =", a + b / 2, "(đúng phải là 5.0)")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">1) cú pháp: thiếu dấu )
+2) lỗi chạy: chia cho 0
+3) logic: TB = 7.0 (đúng phải là 5.0)</pre></div></div></div></section>
+
 <section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · 4</span><h1>Đọc thông báo lỗi (traceback)</h1></div>
 <div class="bd g2"><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">def tb(a, b):
     return (a + b) / 0
@@ -346,6 +371,19 @@ ZeroDivisionError: division by zero</pre></div></div><div class="col"><div class
 <div class="bd g1"><div class="col"><table><tr><th>Lỗi</th><th>Ví dụ gây lỗi</th><th>Giải thích</th></tr><tr><td><code>ZeroDivisionError</code></td><td><code>10 // (5 - 5)</code></td><td>chia cho 0</td></tr><tr><td><code>ValueError</code></td><td><code>int("12a")</code></td><td>giá trị không hợp lệ cho hàm</td></tr><tr><td><code>TypeError</code></td><td><code>"abc" + 5</code></td><td>sai kiểu dữ liệu cho phép toán</td></tr><tr><td><code>NameError</code></td><td><code>print(y + 1)</code></td><td>dùng tên chưa được tạo</td></tr><tr><td><code>IndexError</code></td><td><code>a = [1,2,3]; a[3]</code></td><td>chỉ số vượt phạm vi (a có chỉ số 0..2)</td></tr><tr><td><code>KeyError</code></td><td><code>d = {"a":1}; d["b"]</code></td><td>khoá không có trong từ điển</td></tr></table><div class="key">Kiểm chứng (dòng cuối của thông báo): </div><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">ZeroDivisionError: integer division or modulo by zero
 ValueError: invalid literal for int() with base 10: '12a'
 IndexError: list index out of range</pre></div></div></section>
+
+<section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · Ví dụ</span><h1>Ví dụ: tên của các lỗi chạy</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Biết <b>tên lỗi</b> và <b>nguyên nhân</b>: ZeroDivisionError, ValueError, TypeError, NameError, IndexError, KeyError.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Sáu thao tác sai cho sáu tên lỗi: chia 0, ép "abc" thành số, cộng xâu với số, dùng biến chưa tạo, chỉ số ngoài dãy, khoá không tồn tại.</div></div><div class="col"><pre class="code" style="font-size:calc(17px*var(--z,1))">cases = [lambda: 1/0, lambda: int("abc"), lambda: "a" + 1, lambda: bien_khong_co, lambda: [1, 2][5], lambda: {"a": 1}["b"]]
+for f in cases:
+    try:
+        f()
+    except Exception as e:
+        print(type(e).__name__)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">ZeroDivisionError
+ValueError
+TypeError
+NameError
+IndexError
+KeyError</pre></div></div></div></section>
 
 <section class="s q_p1c"><div class="hd"><span class="k">PYTHON 1C · 4</span><h1>Gỡ lỗi bằng print()</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Cách làm</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Khi kết quả sai: <b>in giá trị các biến ở từng bước</b> để thấy chỗ nào lệch so với tính tay.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Ví dụ dưới có <b>lỗi logic</b>: muốn tính trung bình hai số nhưng cho kết quả sai.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">a, b = 7, 9

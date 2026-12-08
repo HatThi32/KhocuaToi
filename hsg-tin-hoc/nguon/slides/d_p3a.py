@@ -35,4 +35,16 @@ S+=END(c,B,['Xâu là dãy <b>bất biến</b>, có chỉ số dương từ 0 v�
  [('<b>2</b>.',),('<b>cba</b>.',),('<b>2</b>.',),('<b>ababc</b>.',),('<b>Sai</b> (mã “a” = 97 &gt; “B” = 66).',)],
  [('Mức 1. Nhập xâu, in số nguyên âm (u, e, o, a, i). Thử “Da Nang 2026”.',),('Mức 1. Nhập họ tên, in tên (từ cuối) viết hoa. Thử “nguyen van an”.',),('Mức 2. Chuẩn hoá tên: bỏ khoảng trắng thừa, viết hoa chữ đầu mỗi từ. Thử “  nGUYEN   van  an ”.',),('Mức 2. Kiểm tra hai xâu có phải <b>đảo chữ cái</b> (anagram) của nhau không. Thử “listen”, “silent”.',),('Mức 3 (HSG). Tìm xâu con đối xứng <b>dài nhất</b> của một xâu. Thử “babad”, “cbbd”.',),('Mức 3 (HSG). Nén RLE rồi giải nén: “aaabccdd” → “a3b1c2d2” → xâu gốc.',)],
  [(V('print(sum(c in "ueoai" for c in "da nang 2026"))')+' nguyên âm.',),(V('print("nguyen van an".split()[-1].upper())')+'.',),(V('print(" ".join(w.capitalize() for w in "  nGUYEN   van  an ".split()))')+'.',),(V('print(sorted("listen")==sorted("silent"))')+' (so sánh danh sách đã sắp xếp).',),('Duyệt tâm đối xứng, mở rộng hai bên: babad → '+V('def f(s):\n    best=""\n    for i in range(len(s)):\n        for a,b in ((i,i),(i,i+1)):\n            while a>=0 and b<len(s) and s[a]==s[b]:\n                a-=1;b+=1\n            if b-a-1>len(best): best=s[a+1:b]\n    return best\nprint(f("babad"),f("cbbd"))')+'.',),('Giải nén: đọc xen kẽ kí tự và số (một chữ số) → '+V('s="a3b1c2d2"\nprint("".join(s[i]*int(s[i+1]) for i in range(0,len(s),2)))')+'.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Chỉ số dương và âm của s',EXP(c,T,'Ví dụ: chỉ số dương, chỉ số âm',
+ 'Chỉ số bắt đầu từ <b>0</b>; chỉ số <b>âm</b> đếm từ cuối (−1 là kí tự cuối). Dấu cách cũng chiếm một vị trí.',
+ 's = "Tin Hoc 12"\nprint(len(s))\nprint(s[0], s[3] == " ", s[-1], s[-2])\nprint(s[4], s[-6])',
+ 'len = 10 (kể cả dấu cách). s[0] = T, s[3] là dấu cách, s[-1] = 2, s[-2] = 1; s[4] = H và s[-6] cũng = H: hai cách đánh chỉ số cho cùng một vị trí (4 − 10 = −6).'))
+after(S,'Các phương thức xâu thường dùng',EXP(c,T,'Ví dụ: các phương thức xâu',
+ 'Phương thức xâu <b>không sửa xâu gốc</b> mà trả về xâu mới (xâu bất biến).',
+ 's = "  Tin hoc 12  "\nprint(s.strip())\nprint(s.upper())\nprint(s.replace("12", "11"))\nprint(s.split())\nprint(s.find("hoc"), s.count("i"))\nprint(repr(s))',
+ 'strip bỏ khoảng trắng hai đầu, upper viết hoa, replace thay thế, split tách thành danh sách từ. Dòng cuối chứng tỏ s gốc <b>không đổi</b>.',fs=18))
+
 mkdeck('p3a.html','Python 3A · Xâu kí tự',S)

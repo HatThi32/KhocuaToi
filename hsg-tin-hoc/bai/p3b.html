@@ -170,6 +170,19 @@ print(a, len(a))</pre><div class="res"><span class="lab">Kết quả</span><pre 
 <section class="s q_p3b"><div class="hd"><span class="k">PYTHON 3B · 1</span><h1>Các thao tác thêm, xoá, tìm</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Thao tác</th><th>Ý nghĩa</th><th>Ví dụ</th></tr><tr><td><code>a.append(x)</code></td><td>thêm x vào cuối</td><td>[1, 2, 3]</td></tr><tr><td><code>a.insert(i, x)</code></td><td>chèn x vào vị trí i</td><td>[1, 2, 3]</td></tr><tr><td><code>a.pop()</code> / <code>a.pop(i)</code></td><td>xoá và <b>trả về</b> phần tử cuối / thứ i</td><td>3 1 [2]</td></tr><tr><td><code>a.remove(x)</code></td><td>xoá x <b>đầu tiên</b> tìm thấy</td><td>[2, 1]</td></tr><tr><td><code>a.index(x)</code></td><td>vị trí x đầu tiên (lỗi nếu không có)</td><td>2</td></tr><tr><td><code>x in a</code></td><td>có trong danh sách không</td><td>True</td></tr><tr><td><code>a.extend(b)</code> hoặc <code>a + b</code></td><td>nối danh sách</td><td>[1, 2, 3] [1, 2, 3, 4]</td></tr></table><div class="key"><b>append, insert, pop, remove, extend, sort, reverse</b> đều <b>sửa trực tiếp</b> danh sách và <b>trả về None</b>.</div></div></div></section>
 
+<section class="s q_p3b"><div class="hd"><span class="k">PYTHON 3B · Ví dụ</span><h1>Ví dụ: thêm, xoá, tìm trong danh sách</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>append</b> thêm cuối, <b>insert</b> thêm vào vị trí, <b>pop</b> lấy ra, <b>remove</b> xoá theo giá trị, <b>in</b> kiểm tra có mặt.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Mỗi lệnh thay đổi danh sách <b>tại chỗ</b> (list khả biến). pop() lấy phần tử cuối (9) và trả về nó.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a = [3, 1, 2]
+a.append(9)
+print(a)
+a.insert(1, 7)
+print(a)
+print(a.pop(), a)
+a.remove(1)
+print(a, 2 in a, a.index(2))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[3, 1, 2, 9]
+[3, 7, 1, 2, 9]
+9 [3, 7, 1, 2]
+[3, 7, 2] True 2</pre></div></div></div></section>
+
 <section class="s q_p3b"><div class="hd"><span class="k">PYTHON 3B · 1</span><h1>Bẫy: các hàm sửa trực tiếp trả về None</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Nhầm lẫn kinh điển</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>b = a.append(5)</code> làm b = <b>None</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>b = a.sort()</code> làm b = <b>None</b>, và a đã bị sắp xếp.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Muốn danh sách mới đã sắp xếp: <b>sorted(a)</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">a = [4, 1, 3]
 b = a.sort()
@@ -325,6 +338,20 @@ Counter({3: 3, 1: 2, 2: 1}) [(3, 3)]
 
 <section class="s q_p3b"><div class="hd"><span class="k">PYTHON 3B · 4</span><h1>So sánh bốn kiểu dữ liệu</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th></th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr><tr><td>Kí hiệu</td><td>[1, 2]</td><td>(1, 2)</td><td>{1, 2}</td><td>{k: v}</td></tr><tr><td>Thứ tự</td><td>có</td><td>có</td><td><b>không</b></td><td>giữ thứ tự thêm vào</td></tr><tr><td>Sửa được</td><td>có</td><td><b>không</b></td><td>có</td><td>có</td></tr><tr><td>Trùng</td><td>cho phép</td><td>cho phép</td><td><b>không</b></td><td>khoá không trùng</td></tr><tr><td>Tra cứu</td><td>theo chỉ số</td><td>theo chỉ số</td><td>x in s (nhanh)</td><td>theo khoá (nhanh)</td></tr><tr><td>Dùng khi</td><td>dãy dữ liệu</td><td>bộ cố định, khoá dict</td><td>loại trùng, kiểm tra thuộc</td><td>tra cứu, đếm tần suất</td></tr></table><div class="key">Kiểm tra <code>x in list</code> mất O(n); <code>x in set</code> hoặc <code>x in dict</code> chỉ O(1). Đây là lí do bài “có phần tử trùng” dùng set thay vì list.</div></div></div></section>
+
+<section class="s q_p3b"><div class="hd"><span class="k">PYTHON 3B · Ví dụ</span><h1>Ví dụ: list, tuple, set, dict</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>list</b> sửa được, có thứ tự; <b>tuple</b> không sửa được; <b>set</b> không trùng; <b>dict</b> lưu theo khoá.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Số 2 trùng: list và tuple giữ cả hai, set chỉ giữ một. dict tra theo khoá "an". Gán vào tuple gây TypeError.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">l = [1, 2, 2]
+t = (1, 2, 2)
+s = {1, 2, 2}
+d = {"an": 9, "binh": 8}
+print(l, t, s)
+print(len(l), len(s), d["an"])
+try:
+    t[0] = 5
+except TypeError:
+    print("tuple không sửa được")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[1, 2, 2] (1, 2, 2) {1, 2}
+3 2 9
+tuple không sửa được</pre></div></div></div></section>
 
 <section class="s q_p3b"><div class="hd"><span class="k">PYTHON 3B · 4</span><h1>Phát hiện phần tử trùng: list chậm, set nhanh</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>So sánh hai cách</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Dùng list</b> <code>seen</code>: mỗi lần <code>x in seen</code> duyệt cả list → tổng <b>O(n²)</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Dùng set</b>: kiểm tra và thêm đều O(1) trung bình → tổng <b>O(n)</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Cách ngắn nhất: <code>len(set(a)) != len(a)</code>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(21px*var(--z,1))">def co_trung(a):

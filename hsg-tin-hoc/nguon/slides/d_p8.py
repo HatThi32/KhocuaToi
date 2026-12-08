@@ -36,4 +36,24 @@ S+=END(c,B,['<b>Ngăn xếp LIFO</b>: append/pop ở cuối list; luôn kiểm t
  [('<b>Vào sau, ra trước</b> (LIFO).',),('<b>popleft()</b>.',),('<b>Hàng đợi</b> (deque).',),('<b>IndexError</b>.',),('<b>O(n)</b>.',)],
  [('Mức 1. Đảo ngược một dãy số bằng ngăn xếp. Thử [1, 2, 3, 4].',),('Mức 1. Kiểm tra xâu chỉ có ( và ) có cân bằng không. Thử “(())”, “)(”.',),('Mức 2. Tính giá trị biểu thức hậu tố “3 4 + 2 *”.',),('Mức 2. Mô phỏng hàng đợi: lệnh “push x”, “pop”, “size”.',),('Mức 3 (HSG). Với dãy a, tìm với mỗi i phần tử <b>nhỏ hơn gần nhất bên trái</b> (hoặc −1) trong O(n).',),('Mức 3 (HSG). Mê cung n × m: đường đi ngắn nhất từ S đến E, in cả đường đi (lưu cha).',)],
  [(V('st=[1,2,3,4]\nr=[]\nwhile st: r.append(st.pop())\nprint(r)')+'.',),('Đếm cân bằng: ngăn xếp hoặc biến <code>d</code> (d &lt; 0 → sai) → '+V('def f(s):\n    d=0\n    for c in s:\n        d+=1 if c=="(" else -1\n        if d<0: return False\n    return d==0\nprint(f("(())"),f(")("))')+'.',),(V('st=[]\nfor t in "3 4 + 2 *".split():\n    if t in "+*":\n        b=st.pop();a=st.pop();st.append(a+b if t=="+" else a*b)\n    else: st.append(int(t))\nprint(st[-1])')+' (= (3 + 4) × 2).',),('Đọc lệnh, <code>q.append</code>, <code>q.popleft()</code>, <code>len(q)</code> (dùng deque).',),('Đổi chiều so sánh và duyệt trái → phải với ngăn xếp tăng dần → '+V('a=[3,1,4,1,5,9,2]\nkq=[-1]*len(a);st=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]>=x: st.pop()\n    kq[i]=a[st[-1]] if st else -1\n    st.append(i)\nprint(kq)')+'.',),('BFS + mảng <code>cha[(x,y)]</code>; truy ngược từ E về S rồi đảo lại.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Theo dõi kiểm tra xâu',EXP(c,T,'Ví dụ: kiểm tra dấu ngoặc bằng ngăn xếp',
+ 'Gặp ngoặc <b>mở</b> thì đẩy vào ngăn xếp; gặp ngoặc <b>đóng</b> thì phải khớp với ngoặc mở ở đỉnh.',
+ 'def hop_le(s):\n    ngan = []\n    cap = {")": "(", "]": "[", "}": "{"}\n    for ch in s:\n        if ch in "([{":\n            ngan.append(ch)\n        elif not ngan or ngan.pop() != cap[ch]:\n            return False\n    return not ngan\nfor s in ["([])", "([)]", "(("]:\n    print(s, hop_le(s))',
+ '"([])" hợp lệ; "([)]" sai vì ] gặp ( ở đỉnh; "((" sai vì còn ngoặc mở thừa trong ngăn xếp.'))
+after(S,'Theo dõi hậu tố',EXP(c,T,'Ví dụ: tính biểu thức hậu tố bằng ngăn xếp',
+ 'Gặp số thì đẩy; gặp toán tử thì <b>lấy hai số trên đỉnh</b>, tính rồi đẩy kết quả.',
+ 'ngan = []\nfor t in "5 1 2 + 4 * + 3 -".split():\n    if t in "+-*":\n        b, a = ngan.pop(), ngan.pop()\n        ngan.append({"+": a + b, "-": a - b, "*": a * b}[t])\n        print(t, ngan)\n    else:\n        ngan.append(int(t))',
+ 'Kết quả cuối là 14 = 5 + (1 + 2) × 4 − 3. Ngăn xếp luôn chỉ chứa các giá trị trung gian.'))
+after(S,'Theo dõi ngăn xếp đơn điệu',EXP(c,T,'Ví dụ: phần tử lớn hơn kế tiếp',
+ 'Ngăn xếp <b>đơn điệu</b> giữ chỉ số các phần tử chưa tìm được phần tử lớn hơn kế tiếp.',
+ 'a = [2, 1, 5, 3, 6, 4]\nkq = [-1] * len(a)\nngan = []\nfor i, x in enumerate(a):\n    while ngan and a[ngan[-1]] < x:\n        kq[ngan.pop()] = x\n    ngan.append(i)\nprint(kq)',
+ 'Kết quả [5, 5, 6, 6, -1, -1]: mỗi phần tử chỉ bị đẩy vào và lấy ra một lần nên cả thuật toán O(n).'))
+after(S,'So sánh các cấu trúc',EXP(c,T,'Ví dụ: ngăn xếp và hàng đợi cho thứ tự khác nhau',
+ '<b>Ngăn xếp</b>: vào sau ra trước (LIFO). <b>Hàng đợi</b>: vào trước ra trước (FIFO).',
+ 'from collections import deque\nngan = []\nhang = deque()\nfor x in [1, 2, 3]:\n    ngan.append(x)\n    hang.append(x)\nprint("ngăn xếp lấy ra:", ngan.pop(), ngan.pop(), ngan.pop())\nprint("hàng đợi lấy ra:", hang.popleft(), hang.popleft(), hang.popleft())',
+ 'Cùng đưa vào 1, 2, 3: ngăn xếp lấy ra 3, 2, 1; hàng đợi lấy ra 1, 2, 3.'))
+
 mkdeck('p8.html','Python 8 · Ngăn xếp và hàng đợi',S)

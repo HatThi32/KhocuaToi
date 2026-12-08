@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -197,6 +203,23 @@ print(tim_tt(a, 8), tim_tt(a, 4))</pre><div class="res"><span class="lab">(vị 
 
 <section class="s q_p6a"><div class="hd"><span class="k">PYTHON 6A · 2</span><h1>Theo dõi tìm k = 31 trong [3, 8, 12, 17, 25, 31, 40]</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lần</th><th>l</th><th>r</th><th>m</th><th>a[m]</th><th>so với 31</th><th>hành động</th></tr><tr><td>1</td><td>0</td><td>6</td><td>3</td><td>17</td><td>17 &lt; 31</td><td>l = 4</td></tr><tr><td>2</td><td>4</td><td>6</td><td>5</td><td>31</td><td><b>bằng</b></td><td>trả m = 5</td></tr></table><div class="key">Chỉ <b>2 lần</b> so sánh. Mảng 1000 phần tử: tối đa <b>⌊log₂ 1000⌋ + 1 = 10</b> lần.</div></div></div></section>
+
+<section class="s q_p6a"><div class="hd"><span class="k">PYTHON 6A · Ví dụ</span><h1>Ví dụ: tìm nhị phân k = 31</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Mỗi bước so k với phần tử giữa rồi <b>bỏ một nửa</b> miền tìm.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ 2 lần so sánh: a[3] = 17 &lt; 31 nên bỏ nửa trái (l = 4); a[5] = 31 bằng k nên dừng.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">a = [3, 8, 12, 17, 25, 31, 40]
+k = 31
+l, r = 0, len(a) - 1
+while l &lt;= r:
+    m = (l + r) // 2
+    print("l =", l, "r =", r, "m =", m, "a[m] =", a[m])
+    if a[m] == k:
+        print("tìm thấy ở", m)
+        break
+    elif a[m] &lt; k:
+        l = m + 1
+    else:
+        r = m - 1</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">l = 0 r = 6 m = 3 a[m] = 17
+l = 4 r = 6 m = 5 a[m] = 31
+tìm thấy ở 5</pre></div></div></div></section>
 
 <section class="s q_p6a"><div class="hd"><span class="k">PYTHON 6A · 2</span><h1>Đếm số lần so sánh trên mảng 15 phần tử</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Dãy a (15 phần tử)</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>a</b> = 2, 5, 8, 12, 16, 23, 38, 56, 72, 91, 95, 99, 104, 110, 120.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mọi phần tử tìm được sau <b>tối đa 4</b> lần so sánh (2⁴ − 1 = 15).</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Hàm <b>tim</b> như slide trước (trả vị trí và số lần so sánh).</p></div></div><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">for k in (95, 23, 56, 100):

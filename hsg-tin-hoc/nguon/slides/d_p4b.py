@@ -33,4 +33,12 @@ S+=END(c,B,['<b>Ngoại lệ</b>: IndexError, KeyError, ValueError, ZeroDivision
  [('<b>ValueError</b>.',),('<b>IndexError</b>.',),('<b>finally</b>.',),('<b>AssertionError</b>.',),('Lấy thông báo lỗi (in ra, ghi lại).',)],
  [('Mức 1. Đọc một số nguyên, nếu nhập sai thì in “Loi” và dừng. Thử “12”, “abc”.',),('Mức 1. Hàm <code>chia_an_toan(a, b)</code> trả None nếu b = 0.',),('Mức 2. Viết bộ <code>assert</code> kiểm thử hàm <code>la_nt(n)</code> với các biên 0, 1, 2, 4, 9, 97.',),('Mức 2. Hàm sau có lỗi, hãy tìm và sửa: tính tổng các số từ 1 đến n bằng <code>for i in range(1, n)</code>.',),('Mức 3 (HSG). Hàm <code>vi_tri_dau(a, k)</code> tìm vị trí <b>đầu tiên</b> của k trong mảng tăng có giá trị trùng bằng nhị phân; hãy sửa để không trả về vị trí giữa chừng.',),('Mức 3 (HSG). Hàm đọc dãy số có thể chứa chữ: bỏ qua phần tử không phải số, trả tổng và <b>số phần tử lỗi</b>. Thử “3 x 4 5.5 y 6”.',)],
  [('<code>try: n = int(input()); print(n)\\nexcept ValueError: print("Loi")</code>.',),('<code>return None if b == 0 else a / b</code>.',),('<code>assert not nt(0) and not nt(1) and nt(2) and not nt(4) and not nt(9) and nt(97)</code>.',),('Lỗi lệch một: phải là <code>range(1, n + 1)</code>.',),('Khi a[m] == k, <b>không return</b> mà đặt <code>kq = m; r = m − 1</code> để tiếp tục tìm bên trái → '+V('def f(a,k):\n    l,r,kq=0,len(a)-1,-1\n    while l<=r:\n        m=(l+r)//2\n        if a[m]==k: kq=m; r=m-1\n        elif a[m]<k: l=m+1\n        else: r=m-1\n    return kq\nprint(f([1,2,2,2,3],2), f([1,3],2))')+'.',),('Dùng try – except ValueError cho từng phần tử → '+V('s="3 x 4 5.5 y 6"\nt=0;e=0\nfor w in s.split():\n    try: t+=float(w)\n    except ValueError: e+=1\nprint(t,e)')+'.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Các ngoại lệ thường gặp',EXP(c,T,'Ví dụ: bắt đúng loại ngoại lệ',
+ '<b>try/except</b> bắt đúng loại lỗi cần xử lí; mỗi loại lỗi có <b>cách xử lí riêng</b>.',
+ 'def chia(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return "không chia được cho 0"\n    except TypeError:\n        return "sai kiểu dữ liệu"\nprint(chia(6, 3))\nprint(chia(6, 0))\nprint(chia(6, "a"))',
+ 'Cùng một hàm nhưng mỗi lỗi vào nhánh except riêng; chương trình không bị dừng đột ngột.'))
+
 mkdeck('p4b.html','Python 4B · Ngoại lệ, kiểm thử và sửa lỗi',S)

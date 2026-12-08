@@ -205,6 +205,17 @@ Kha</pre></div></div></div></section>
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · 1</span><h1>Theo dõi xếp loại: vì sao điểm 7.2 được “Khá”?</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Điều kiện được xét</th><th>d = 7.2</th><th>Kết quả</th><th>Hành động</th></tr><tr><td><code>d &gt;= 8</code></td><td>7.2 ≥ 8</td><td>False</td><td>bỏ qua</td></tr><tr><td><code>d &gt;= 6.5</code></td><td>7.2 ≥ 6.5</td><td><b>True</b></td><td>in “Kha”, <b>thoát</b></td></tr><tr><td><code>d &gt;= 5</code></td><td>—</td><td>không xét</td><td>—</td></tr><tr><td><code>else</code></td><td>—</td><td>không chạy</td><td>—</td></tr></table><div class="key">Nhờ <b>điều kiện trên đã loại trừ</b> các trường hợp lớn hơn, ở <code>elif d &gt;= 6.5</code> ta <b>không cần viết thêm</b> <code>and d &lt; 8</code>.</div></div></div></section>
 
+<section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · Ví dụ</span><h1>Ví dụ: if – elif – else chỉ chạy một nhánh</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Chuỗi <b>if/elif/else</b> xét từ trên xuống và chỉ chạy <b>MỘT</b> nhánh: nhánh đầu tiên có điều kiện đúng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> 7.2 không &gt;= 8 nên bỏ qua; 7.2 &gt;= 6.5 đúng nên in <b>Khá</b> và <b>dừng</b>, không xét điều kiện 5 dù 7.2 &gt;= 5 cũng đúng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">diem = 7.2
+if diem &gt;= 8:
+    print("Giỏi")
+elif diem &gt;= 6.5:
+    print("Khá")
+elif diem &gt;= 5:
+    print("Trung bình")
+else:
+    print("Yếu")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Khá</pre></div></div></div></section>
+
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · 1</span><h1>Bẫy: sai thứ tự các điều kiện</h1></div>
 <div class="bd g2"><div class="col"><pre class="code" style="font-size:calc(22px*var(--z,1))">d = 9
 if d &gt;= 5:
@@ -357,6 +368,19 @@ print(lon, max(a, b, c))</pre><div class="res"><span class="lab">Kết quả (4 
 
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · 4</span><h1>Lỗi thường gặp với rẽ nhánh</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Lỗi</th><th>Ví dụ sai</th><th>Cách sửa</th></tr><tr><td>Dùng <b>=</b> thay <b>==</b></td><td><code>if x = 5:</code> (SyntaxError)</td><td><code>if x == 5:</code></td></tr><tr><td>Thiếu dấu <b>:</b></td><td><code>if x &gt; 0</code></td><td><code>if x &gt; 0:</code></td></tr><tr><td>Sai thụt lề</td><td>lệnh của if không thụt vào</td><td>thụt 4 dấu cách</td></tr><tr><td>So sánh xâu với số</td><td><code>x = input(); if x &gt; 5</code> (TypeError)</td><td><code>if int(x) &gt; 5</code></td></tr><tr><td><code>x == 3 or 5</code></td><td>luôn đúng</td><td><code>x == 3 or x == 5</code> hoặc <code>x in (3, 5)</code></td></tr><tr><td>Sai thứ tự elif</td><td>điều kiện rộng đặt trước</td><td>đặt điều kiện hẹp trước</td></tr></table><div class="key">Chạy thử <b>mọi nhánh</b>: mỗi nhánh một bộ dữ liệu, kể cả các giá trị <b>biên</b> (bằng đúng mốc).</div></div></div></section>
+
+<section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · Ví dụ</span><h1>Ví dụ: hai lỗi rẽ nhánh hay gặp</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Lỗi hay gặp: dùng <b>=</b> thay vì <b>==</b> khi so sánh, và dùng nhiều <b>if</b> thay cho <b>elif</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Nhiều if độc lập: cả hai dòng đều chạy. Với elif chỉ chạy dòng đầu. Muốn "chỉ một trường hợp" phải dùng elif.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">x = 8
+print("nhiều if:")
+if x &gt; 5: print("  &gt; 5")
+if x &gt; 3: print("  &gt; 3")
+print("if/elif:")
+if x &gt; 5: print("  &gt; 5")
+elif x &gt; 3: print("  &gt; 3")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">nhiều if:
+  &gt; 5
+  &gt; 3
+if/elif:
+  &gt; 5</pre></div></div></div></section>
 
 <section class="s q_p2a"><div class="hd"><span class="k">PYTHON 2A · Lệnh 1</span><h1>Lệnh: if – elif – else</h1></div>
 <div class="bd g2"><div class="col"><div class="cmdb">Rẽ nhánh theo điều kiện</div><div class="syn" style="font-size:calc(26px*var(--z,1))"><span class="sx-t">if</span> <span class="sx-a">điều_kiện_1</span>:

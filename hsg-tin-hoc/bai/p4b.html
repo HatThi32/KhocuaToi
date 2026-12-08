@@ -163,6 +163,20 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 <section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · 1</span><h1>Các ngoại lệ thường gặp</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Mã nguồn</th><th>Ngoại lệ</th><th>Nguyên nhân</th></tr><tr><td><code>a=[1,2,3]; a[3]</code></td><td><b>IndexError</b></td><td>chỉ số ngoài phạm vi</td></tr><tr><td><code>d={"a":1}; d["b"]</code></td><td><b>KeyError</b></td><td>khoá không có trong dict</td></tr><tr><td><code>int("12a")</code></td><td><b>ValueError</b></td><td>giá trị không đổi được</td></tr><tr><td><code>10 // (5 - 5)</code></td><td><b>ZeroDivisionError</b></td><td>chia cho 0</td></tr><tr><td><code>"abc" + 5</code></td><td><b>TypeError</b></td><td>sai kiểu dữ liệu</td></tr><tr><td><code>print(y + 1)</code> (y chưa gán)</td><td><b>NameError</b></td><td>dùng tên chưa tồn tại</td></tr></table><div class="key">Dòng cuối của <b>traceback</b> luôn có dạng <b>TênLỗi: mô tả</b>. Đọc dòng này trước tiên!</div></div></div></section>
 
+<section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · Ví dụ</span><h1>Ví dụ: bắt đúng loại ngoại lệ</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>try/except</b> bắt đúng loại lỗi cần xử lí; mỗi loại lỗi có <b>cách xử lí riêng</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Cùng một hàm nhưng mỗi lỗi vào nhánh except riêng; chương trình không bị dừng đột ngột.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">def chia(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "không chia được cho 0"
+    except TypeError:
+        return "sai kiểu dữ liệu"
+print(chia(6, 3))
+print(chia(6, 0))
+print(chia(6, "a"))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">2.0
+không chia được cho 0
+sai kiểu dữ liệu</pre></div></div></div></section>
+
 <section class="s q_p4b"><div class="hd"><span class="k">PYTHON 4B · 1</span><h1>Nhắc lại: ba loại lỗi</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Phân loại</h3><table><tr><th>Loại</th><th>Khi nào phát hiện</th><th>Ví dụ</th></tr><tr><td><b>Cú pháp</b></td><td>trước khi chạy</td><td>thiếu <b>:</b>, ngoặc</td></tr><tr><td><b>Ngoại lệ</b> (chạy)</td><td>trong khi chạy</td><td>chia 0, IndexError</td></tr><tr><td><b>Logic</b></td><td><b>không báo</b>, kết quả sai</td><td>dùng &gt; thay &gt;=</td></tr></table></div></div><div class="col"><pre class="code" style="font-size:calc(24px*var(--z,1))">print(10 / 0)</pre><div class="res"><span class="lab">ZeroDivisionError</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">ZeroDivisionError: division by zero</pre></div><div class="key">Lỗi logic là nguy hiểm nhất vì máy <b>không báo</b>: phải <b>kiểm thử</b> mới phát hiện.</div></div></div></section>
 
