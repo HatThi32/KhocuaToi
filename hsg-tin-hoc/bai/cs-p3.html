@@ -155,12 +155,10 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 
 <div id="wrap">
 <section class="s title-s "><div class="hd"><span class="k">TIN HỌC · BÀI 9</span></div>
-<div class="bd g21" style="align-items:center"><div class="col" style="gap:22px"><h1>GIẢNG CHI TIẾT<br>TỪNG TRƯỜNG HỢP</h1><p style="font-size:28px;line-height:1.5"><b>Xâu, danh sách và ma trận</b>. Mỗi phần có tình huống cụ thể, ví dụ chạy thật, giải thích từng bước và lỗi hay gặp.</p><div><span class="chip">Chỉ số và cắt lát</span><span class="chip">Khả biến và bất biến</span><span class="chip">Ma trận (danh sách của danh sách)</span></div></div><svg viewBox="0 0 520 420" style="width:100%"><rect x="6" y="6" width="508" height="408" rx="18" fill="#0E1A2E" stroke="#FFD54F" stroke-width="4"/><circle cx="40" cy="40" r="9" fill="#EF5350"/><circle cx="68" cy="40" r="9" fill="#FFCA28"/><circle cx="96" cy="40" r="9" fill="#66BB6A"/><line x1="6" y1="68" x2="514" y2="68" stroke="#ffffff33" stroke-width="2"/><text x="36" y="122" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">1</text><text x="84" y="122" font-size="34" font-weight="800" fill="#FFD54F" font-family="monospace">Chỉ số và cắt lát</text><text x="36" y="186" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">2</text><text x="84" y="186" font-size="34" font-weight="800" fill="#80DEEA" font-family="monospace">Khả biến và bất biến</text><text x="36" y="250" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">3</text><text x="84" y="250" font-size="34" font-weight="800" fill="#A5D6A7" font-family="monospace">Ma trận (danh sách của danh sách)</text></svg></div></section>
+<div class="bd g21" style="align-items:center"><div class="col" style="gap:22px"><h1>GIẢNG CHI TIẾT<br>TỪNG TRƯỜNG HỢP</h1><p style="font-size:28px;line-height:1.5"><b>Xâu, danh sách và ma trận</b>. Mỗi khái niệm, đặc điểm đều đi kèm ví dụ chạy thật và kết quả để em tự rút ra.</p><div><span class="chip">Chỉ số và cắt lát</span><span class="chip">Khả biến và bất biến</span><span class="chip">Ma trận (danh sách của danh sách)</span></div></div><svg viewBox="0 0 520 420" style="width:100%"><rect x="6" y="6" width="508" height="408" rx="18" fill="#0E1A2E" stroke="#FFD54F" stroke-width="4"/><circle cx="40" cy="40" r="9" fill="#EF5350"/><circle cx="68" cy="40" r="9" fill="#FFCA28"/><circle cx="96" cy="40" r="9" fill="#66BB6A"/><line x1="6" y1="68" x2="514" y2="68" stroke="#ffffff33" stroke-width="2"/><text x="36" y="122" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">1</text><text x="84" y="122" font-size="34" font-weight="800" fill="#FFD54F" font-family="monospace">Chỉ số và cắt lát</text><text x="36" y="186" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">2</text><text x="84" y="186" font-size="34" font-weight="800" fill="#80DEEA" font-family="monospace">Khả biến và bất biến</text><text x="36" y="250" font-size="30" font-weight="800" fill="#ffffff66" font-family="monospace">3</text><text x="84" y="250" font-size="34" font-weight="800" fill="#A5D6A7" font-family="monospace">Ma trận (danh sách của danh sách)</text></svg></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 1: Chỉ số dương và âm</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Chỉ số dương và âm</b></p><p style="margin:0 0 8px">Xâu "Tin hoc" có 7 kí tự, kể cả dấu cách. Hãy kẻ bảng chỉ số:</p><p style="margin:0 0 8px">  T  i  n  ␣  h  o  c
-  0  1  2  3  4  5  6   (chỉ số dương)
- -7 -6 -5 -4 -3 -2 -1   (chỉ số âm)</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "Tin hoc"
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Ý 1 · Chỉ số và cắt lát</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px">Xâu kí tự (str) là dãy các kí tự; danh sách (list) là dãy các phần tử có thể thuộc nhiều kiểu. Cả hai đánh chỉ số từ 0 và hỗ trợ cắt lát. Tính chất: xâu là kiểu dữ liệu bất biến, danh sách là kiểu dữ liệu khả biến.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Chỉ số dương và âm</p><div class="key"><b>Từ ví dụ rút ra:</b> len(s) = 7; chỉ số hợp lệ từ -7 đến 6.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "Tin hoc"
 print(s[0], s[2], s[-1], s[-3])
 print(len(s))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">T n c h
 7</pre></div></div></div></section>
@@ -168,8 +166,18 @@ print(len(s))</pre><div class="res"><span class="lab">Kết quả khi chạy</sp
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 1: Chỉ số dương và âm (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>s[0] = "T"; s[2] = "n".</li><li>s[-1] = "c" (kí tự cuối); s[-3] = "h".</li><li>len(s) = 7; chỉ số hợp lệ từ -7 đến 6.</li></ol></div></div><div class="col"><div class="warn">s[7] gây IndexError vì chỉ số lớn nhất là 6.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 2: Cắt lát s[a:b]: lấy từ a đến TRƯỚC b</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Cắt lát s[a:b]: lấy từ a đến TRƯỚC b</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "0123456789"
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Ý 2 · Chỉ số và cắt lát</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Chỉ số bắt đầu từ 0; chỉ số âm đếm từ cuối (-1 là phần tử cuối). s[a:b:k] lấy từ a tới TRƯỚC b, bước k; bỏ trống thì lấy hết.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Kiểm tra xâu đối xứng (palindrome)</p><div class="key"><b>Từ ví dụ rút ra:</b> So sánh với chính nó: bằng nhau thì đối xứng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def doi_xung(s):
+    return s == s[::-1]
+print(doi_xung("radar"), doi_xung("tin"))
+print(doi_xung("abba"))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True False
+True</pre></div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 2: Kiểm tra xâu đối xứng (palindrome) (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>s[::-1] là xâu đảo ngược.</li><li>So sánh với chính nó: bằng nhau thì đối xứng.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Ý 3 · Chỉ số và cắt lát</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Chỉ số âm: s[-1] là kí tự cuối, s[-2] là kí tự kề cuối. Với xâu độ dài n, chỉ số hợp lệ là từ −n đến n−1; ngoài khoảng đó sẽ báo IndexError. Riêng cắt lát thì không báo lỗi mà trả về phần có được.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Cắt lát s[a:b]: lấy từ a đến TRƯỚC b</p><div class="key"><b>Từ ví dụ rút ra:</b> Độ dài kết quả = b − a (khi hợp lệ): 5 − 2 = 3.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "0123456789"
 print(s[2:5])
 print(s[:3])
 print(s[7:])
@@ -180,11 +188,11 @@ print(s[3:100])</pre><div class="res"><span class="lab">Kết quả khi chạy</
 789
 3456789</pre></div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 2: Cắt lát s[a:b]: lấy từ a đến TRƯỚC b (giải thích)</h1></div>
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 3: Cắt lát s[a:b]: lấy từ a đến TRƯỚC b (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>s[2:5]: vị trí 2,3,4 → "234".</li><li>Bỏ a: bắt đầu từ đầu. Bỏ b: đi tới cuối.</li><li>s[-3:]: ba kí tự cuối "789".</li><li>Cắt lát vượt quá độ dài KHÔNG báo lỗi, chỉ lấy phần có.</li></ol></div></div><div class="col"><div class="key">Độ dài kết quả = b − a (khi hợp lệ): 5 − 2 = 3.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 3: Bước nhảy và đảo ngược</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Bước nhảy và đảo ngược</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "0123456789"
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Ý 4 · Chỉ số và cắt lát</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Cắt lát s[a:b] lấy các vị trí a, a+1, …, b−1 (không có b). Bước âm đảo chiều: s[::-1] là xâu đảo ngược. Hãy tự vẽ dãy chỉ số bên dưới từng kí tự trước khi cắt.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Bước nhảy và đảo ngược</p><div class="key"><b>Từ ví dụ rút ra:</b> s[8:2:-2]: từ 8 lùi, bước 2, dừng trước vị trí 2 → 8,6,4.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "0123456789"
 print(s[::2])
 print(s[1::3])
 print(s[::-1])
@@ -193,18 +201,8 @@ print(s[8:2:-2])</pre><div class="res"><span class="lab">Kết quả khi chạy<
 9876543210
 864</pre></div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 3: Bước nhảy và đảo ngược (giải thích)</h1></div>
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 4: Bước nhảy và đảo ngược (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>s[::2]: bước 2 → 0,2,4,6,8.</li><li>s[1::3]: từ 1, bước 3 → 1,4,7.</li><li>s[::-1]: bước âm đảo chiều toàn xâu.</li><li>s[8:2:-2]: từ 8 lùi, bước 2, dừng trước vị trí 2 → 8,6,4.</li></ol></div></div><div class="col"><div class="warn">Với bước âm, quên đảo vị trí a, b (a phải lớn hơn b).</div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 4: Kiểm tra xâu đối xứng (palindrome)</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Kiểm tra xâu đối xứng (palindrome)</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def doi_xung(s):
-    return s == s[::-1]
-print(doi_xung("radar"), doi_xung("tin"))
-print(doi_xung("abba"))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True False
-True</pre></div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 4: Kiểm tra xâu đối xứng (palindrome) (giải thích)</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>s[::-1] là xâu đảo ngược.</li><li>So sánh với chính nó: bằng nhau thì đối xứng.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 5: Các hàm xử lí xâu hay gặp</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Các hàm xử lí xâu hay gặp</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "  Ha Noi, Hue  "
@@ -221,8 +219,8 @@ a-b-c</pre></div></div></div></section>
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Chỉ số và cắt lát</span><h1>Trường hợp 5: Các hàm xử lí xâu hay gặp (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>strip() bỏ khoảng trắng hai đầu.</li><li>split(", ") cắt thành danh sách.</li><li>count đếm số lần xuất hiện; find trả về vị trí đầu tiên (hoặc -1).</li><li>replace trả về xâu MỚI; xâu gốc không đổi.</li><li>join nối các phần tử bằng chuỗi đứng trước dấu chấm.</li></ol></div></div><div class="col"><div class="warn">Tưởng s.replace(...) đổi trực tiếp s.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 6: Xâu bất biến: gán từng kí tự gây lỗi</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Xâu bất biến: gán từng kí tự gây lỗi</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "Tin"
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Ý 1 · Khả biến và bất biến</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Xâu (str) không đổi được từng kí tự: s[0]="X" gây lỗi. Danh sách (list) sửa được. Hai tên cùng trỏ một list thì sửa qua tên này, tên kia cũng đổi; muốn bản sao dùng a.copy() hoặc a[:].</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Xâu bất biến: gán từng kí tự gây lỗi</p><div class="key"><b>Từ ví dụ rút ra:</b> Muốn đổi: tạo xâu mới bằng cắt lát và nối.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">s = "Tin"
 try:
     s[0] = "X"
 except TypeError as e:
@@ -234,36 +232,8 @@ Xin</pre></div></div></div></section>
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 6: Xâu bất biến: gán từng kí tự gây lỗi (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Không sửa được từng kí tự của xâu.</li><li>Muốn đổi: tạo xâu mới bằng cắt lát và nối.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 7: Gán b = a không tạo bản sao</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Gán b = a không tạo bản sao</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a = [1, 2, 3]
-b = a
-c = a[:]
-b.append(4)
-print(a, b, c)
-print(a is b, a is c)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3]
-True False</pre></div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 7: Gán b = a không tạo bản sao (giải thích)</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>b = a: b và a cùng là TÊN của một danh sách.</li><li>b.append(4) thêm vào danh sách chung nên a cũng thấy.</li><li>c = a[:] tạo bản sao độc lập nên không đổi.</li><li>is kiểm tra có phải cùng một đối tượng.</li></ol></div></div><div class="col"><div class="warn">Muốn bản sao mà viết b = a.</div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 8: Hàm làm thay đổi danh sách được truyền vào</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Hàm làm thay đổi danh sách được truyền vào</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">def them(ds):
-    ds.append(99)
-x = [1]
-them(x)
-print(x)
-def them2(ds):
-    ds = ds + [99]
-y = [1]
-them2(y)
-print(y)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[1, 99]
-[1]</pre></div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 8: Hàm làm thay đổi danh sách được truyền vào (giải thích)</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>them: ds cùng trỏ tới x, append sửa tại chỗ nên x đổi.</li><li>them2: ds + [99] tạo danh sách mới gán lại cho tên ds (cục bộ), y không đổi.</li></ol></div></div><div class="col"><div class="key">Phân biệt "sửa tại chỗ" (append, sort) với "tạo đối tượng mới" (+, sorted).</div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 9: Các phương thức danh sách thay đổi tại chỗ</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Các phương thức danh sách thay đổi tại chỗ</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">a = [5, 2, 8]
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Ý 2 · Khả biến và bất biến</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Danh sách có thể thay đổi tại chỗ bằng append, insert, pop, remove, sort. Phép gán b = a KHÔNG tạo bản sao mà chỉ thêm một tên khác cho cùng danh sách. Muốn bản sao độc lập dùng a.copy() hoặc a[:]. Với danh sách chứa danh sách (ma trận), cần sao chép sâu mới độc lập hoàn toàn.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Các phương thức danh sách thay đổi tại chỗ</p><div class="key"><b>Từ ví dụ rút ra:</b> sort() sắp xếp tại chỗ, trả về None; sorted(a) trả về danh sách mới.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">a = [5, 2, 8]
 a.append(1)
 a.insert(0, 9)
 print(a)
@@ -279,8 +249,36 @@ print(sorted(a, reverse=True), a)</pre><div class="res"><span class="lab">Kết 
 [5, 8, 9]
 [9, 8, 5] [5, 8, 9]</pre></div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 9: Các phương thức danh sách thay đổi tại chỗ (giải thích)</h1></div>
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 7: Các phương thức danh sách thay đổi tại chỗ (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>insert(0, 9) chèn vào đầu.</li><li>remove(2) xoá phần tử có GIÁ TRỊ 2 (lần đầu).</li><li>pop() xoá và trả về phần tử cuối.</li><li>sort() sắp xếp tại chỗ, trả về None; sorted(a) trả về danh sách mới.</li></ol></div></div><div class="col"><div class="warn">Viết a = a.sort() nên a thành None.</div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 8: Gán b = a không tạo bản sao</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Gán b = a không tạo bản sao</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">a = [1, 2, 3]
+b = a
+c = a[:]
+b.append(4)
+print(a, b, c)
+print(a is b, a is c)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3]
+True False</pre></div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 8: Gán b = a không tạo bản sao (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>b = a: b và a cùng là TÊN của một danh sách.</li><li>b.append(4) thêm vào danh sách chung nên a cũng thấy.</li><li>c = a[:] tạo bản sao độc lập nên không đổi.</li><li>is kiểm tra có phải cùng một đối tượng.</li></ol></div></div><div class="col"><div class="warn">Muốn bản sao mà viết b = a.</div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 9: Hàm làm thay đổi danh sách được truyền vào</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Hàm làm thay đổi danh sách được truyền vào</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">def them(ds):
+    ds.append(99)
+x = [1]
+them(x)
+print(x)
+def them2(ds):
+    ds = ds + [99]
+y = [1]
+them2(y)
+print(y)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[1, 99]
+[1]</pre></div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 9: Hàm làm thay đổi danh sách được truyền vào (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>them: ds cùng trỏ tới x, append sửa tại chỗ nên x đổi.</li><li>them2: ds + [99] tạo danh sách mới gán lại cho tên ds (cục bộ), y không đổi.</li></ol></div></div><div class="col"><div class="key">Phân biệt "sửa tại chỗ" (append, sort) với "tạo đối tượng mới" (+, sorted).</div></div></div></section>
 
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 10: Bản sao nông với danh sách lồng nhau</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Bản sao nông với danh sách lồng nhau</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">import copy
@@ -295,31 +293,31 @@ print(c)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><p
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Khả biến và bất biến</span><h1>Trường hợp 10: Bản sao nông với danh sách lồng nhau (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>copy() chỉ sao chép lớp ngoài; các danh sách con vẫn dùng chung.</li><li>deepcopy sao chép sâu, độc lập hoàn toàn.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 11: Chỉ số m[i][j]: hàng i, cột j</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Chỉ số m[i][j]: hàng i, cột j</b></p><p style="margin:0 0 8px">Ma trận 3 × 3:</p><p style="margin:0 0 8px">  1 2 3
-  4 5 6
-  7 8 9</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-print(m[0][2], m[2][0], m[1][1])
-print(m[1])
-print([r[0] for r in m])</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">3 7 5
-[4, 5, 6]
-[1, 4, 7]</pre></div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 11: Chỉ số m[i][j]: hàng i, cột j (giải thích)</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>m[0][2]: hàng 0, cột 2 → 3.</li><li>m[1] là cả hàng 1: [4, 5, 6].</li><li>Lấy cột 0: duyệt từng hàng r rồi r[0].</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
-
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 12: Đường chéo chính và đường chéo phụ</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Đường chéo chính và đường chéo phụ</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Ý 1 · Ma trận (danh sách của danh sách)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">M[i][j]: hàng i, cột j. Đường chéo chính: i == j; đường chéo phụ: i + j == n−1.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Đường chéo chính và đường chéo phụ</p><div class="key"><b>Từ ví dụ rút ra:</b> Chéo phụ: i + j == n − 1 → m[0][2] + m[1][1] + m[2][0] = 3 + 5 + 7 = 15.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 n = 3
 chinh = sum(m[i][i] for i in range(n))
 phu = sum(m[i][n - 1 - i] for i in range(n))
 print(chinh, phu)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">15 15</pre></div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 12: Đường chéo chính và đường chéo phụ (giải thích)</h1></div>
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 11: Đường chéo chính và đường chéo phụ (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Chéo chính: i == j → 1 + 5 + 9 = 15.</li><li>Chéo phụ: i + j == n − 1 → m[0][2] + m[1][1] + m[2][0] = 3 + 5 + 7 = 15.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 13</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Duyệt hai vòng lồng: tổng từng hàng và từng cột</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6]]
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Ý 2 · Ma trận (danh sách của danh sách)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Tạo ma trận n×n đúng cách: [[0]*n for _ in range(n)]. Cách sai [[0]*n]*n tạo n hàng cùng trỏ một danh sách, sửa một hàng thì mọi hàng đổi theo.</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Tạo ma trận đúng và sai</p><div class="key"><b>Từ ví dụ rút ra:</b> [[0]*n for _ in range(n)] tạo n hàng riêng biệt.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 3
+sai = [[0] * n] * n
+sai[0][0] = 5
+print(sai)
+d = [[0] * n for _ in range(n)]
+d[0][0] = 5
+print(d)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[[5, 0, 0], [5, 0, 0], [5, 0, 0]]
+[[5, 0, 0], [0, 0, 0], [0, 0, 0]]</pre></div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 12: Tạo ma trận đúng và sai (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>[[0]*n]*n tạo n tham chiếu tới CÙNG một hàng; sửa một chỗ thì mọi hàng đổi.</li><li>[[0]*n for _ in range(n)] tạo n hàng riêng biệt.</li></ol></div></div><div class="col"><div class="warn">Dùng [[0]*n]*n để tạo ma trận.</div></div></div></section>
+
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Ý 3 · Ma trận (danh sách của danh sách)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Ý cần hiểu</h3><p style="margin:0 0 8px">Duyệt hai vòng lồng: vòng ngoài là hàng i, vòng trong là cột j. Tổng một hàng: sum(m[i]); tổng một cột: sum(m[i][j] for i in range(n)).</p></div><p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> Duyệt hai vòng lồng: tổng từng hàng và từng cột</p><div class="key"><b>Từ ví dụ rút ra:</b> Tổng cột: cố định j, chạy i qua các hàng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6]]
 for i in range(len(m)):
     print("hàng", i, sum(m[i]))
 for j in range(len(m[0])):
@@ -332,18 +330,18 @@ cột 2 9</pre></div></div></div></section>
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 13 (giải thích)</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>len(m) là số hàng; len(m[0]) là số cột.</li><li>sum(m[i]) tổng một hàng.</li><li>Tổng cột: cố định j, chạy i qua các hàng.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 14: Tạo ma trận đúng và sai</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Tạo ma trận đúng và sai</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">n = 3
-sai = [[0] * n] * n
-sai[0][0] = 5
-print(sai)
-d = [[0] * n for _ in range(n)]
-d[0][0] = 5
-print(d)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">[[5, 0, 0], [5, 0, 0], [5, 0, 0]]
-[[5, 0, 0], [0, 0, 0], [0, 0, 0]]</pre></div></div></div></section>
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 14: Chỉ số m[i][j]: hàng i, cột j</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Chỉ số m[i][j]: hàng i, cột j</b></p><p style="margin:0 0 8px">Ma trận 3 × 3:</p><p style="margin:0 0 8px">  1 2 3
+  4 5 6
+  7 8 9</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(m[0][2], m[2][0], m[1][1])
+print(m[1])
+print([r[0] for r in m])</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">3 7 5
+[4, 5, 6]
+[1, 4, 7]</pre></div></div></div></section>
 
-<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 14: Tạo ma trận đúng và sai (giải thích)</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>[[0]*n]*n tạo n tham chiếu tới CÙNG một hàng; sửa một chỗ thì mọi hàng đổi.</li><li>[[0]*n for _ in range(n)] tạo n hàng riêng biệt.</li></ol></div></div><div class="col"><div class="warn">Dùng [[0]*n]*n để tạo ma trận.</div></div></div></section>
+<section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 14: Chỉ số m[i][j]: hàng i, cột j (giải thích)</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>m[0][2]: hàng 0, cột 2 → 3.</li><li>m[1] là cả hàng 1: [4, 5, 6].</li><li>Lấy cột 0: duyệt từng hàng r rồi r[0].</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9 · Ma trận (danh sách của danh sách)</span><h1>Trường hợp 15: Chuyển vị ma trận</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Tình huống</h3><p><b>Chuyển vị ma trận</b></p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">m = [[1, 2, 3], [4, 5, 6]]
@@ -354,7 +352,7 @@ print(t)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><p
 <div class="bd g2"><div class="col"><div class="card"><h3>Giải thích từng bước</h3><ol style="gap:6px"><li>Hàng j của t là cột j của m: t[j][i] = m[i][j].</li><li>Ma trận 2 × 3 thành 3 × 2.</li></ol></div></div><div class="col"><div class="key">Xem lại kết quả và đối chiếu từng bước.</div></div></div></section>
 
 <section class="s q_p3a"><div class="hd"><span class="k">BÀI 9</span><h1>Tóm tắt các trường hợp đã học</h1></div>
-<div class="bd g2"><div class="col"><div class="card"><h3>Danh sách (1)</h3><ul style="gap:4px"><li><b>Chỉ số và cắt lát</b>: Chỉ số dương và âm</li><li><b>Chỉ số và cắt lát</b>: Cắt lát s[a:b]: lấy từ a đến TRƯỚC b</li><li><b>Chỉ số và cắt lát</b>: Bước nhảy và đảo ngược</li><li><b>Chỉ số và cắt lát</b>: Kiểm tra xâu đối xứng (palindrome)</li><li><b>Chỉ số và cắt lát</b>: Các hàm xử lí xâu hay gặp</li><li><b>Khả biến và bất biến</b>: Xâu bất biến: gán từng kí tự gây lỗi</li><li><b>Khả biến và bất biến</b>: Gán b = a không tạo bản sao</li><li><b>Khả biến và bất biến</b>: Hàm làm thay đổi danh sách được truyền vào</li></ul></div></div><div class="col"><div class="card"><h3>Danh sách (2)</h3><ul style="gap:4px"><li><b>Khả biến và bất biến</b>: Các phương thức danh sách thay đổi tại chỗ</li><li><b>Khả biến và bất biến</b>: Bản sao nông với danh sách lồng nhau</li><li><b>Ma trận (danh sách của danh sách)</b>: Chỉ số m[i][j]: hàng i, cột j</li><li><b>Ma trận (danh sách của danh sách)</b>: Đường chéo chính và đường chéo phụ</li><li><b>Ma trận (danh sách của danh sách)</b>: Duyệt hai vòng lồng: tổng từng hàng và từng cột</li><li><b>Ma trận (danh sách của danh sách)</b>: Tạo ma trận đúng và sai</li><li><b>Ma trận (danh sách của danh sách)</b>: Chuyển vị ma trận</li></ul></div></div></div></section>
+<div class="bd g2"><div class="col"><div class="card"><h3>Danh sách (1)</h3><ul style="gap:4px"><li><b>Chỉ số và cắt lát</b>: Chỉ số dương và âm</li><li><b>Chỉ số và cắt lát</b>: Kiểm tra xâu đối xứng (palindrome)</li><li><b>Chỉ số và cắt lát</b>: Cắt lát s[a:b]: lấy từ a đến TRƯỚC b</li><li><b>Chỉ số và cắt lát</b>: Bước nhảy và đảo ngược</li><li><b>Chỉ số và cắt lát</b>: Các hàm xử lí xâu hay gặp</li><li><b>Khả biến và bất biến</b>: Xâu bất biến: gán từng kí tự gây lỗi</li><li><b>Khả biến và bất biến</b>: Các phương thức danh sách thay đổi tại chỗ</li><li><b>Khả biến và bất biến</b>: Gán b = a không tạo bản sao</li></ul></div></div><div class="col"><div class="card"><h3>Danh sách (2)</h3><ul style="gap:4px"><li><b>Khả biến và bất biến</b>: Hàm làm thay đổi danh sách được truyền vào</li><li><b>Khả biến và bất biến</b>: Bản sao nông với danh sách lồng nhau</li><li><b>Ma trận (danh sách của danh sách)</b>: Đường chéo chính và đường chéo phụ</li><li><b>Ma trận (danh sách của danh sách)</b>: Tạo ma trận đúng và sai</li><li><b>Ma trận (danh sách của danh sách)</b>: Duyệt hai vòng lồng: tổng từng hàng và từng cột</li><li><b>Ma trận (danh sách của danh sách)</b>: Chỉ số m[i][j]: hàng i, cột j</li><li><b>Ma trận (danh sách của danh sách)</b>: Chuyển vị ma trận</li></ul></div></div></div></section>
 </div>
 <div id="nav"><button id="pv">◀ Trước</button><div id="bar"><i style="width:0"></i></div><span id="cnt">1/1</span><button id="nx">Sau ▶</button></div>
 <script>

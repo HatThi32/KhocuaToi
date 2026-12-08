@@ -57,16 +57,85 @@ def case_slides(c,B,no,cs):
         else:
             out.append(S2(c,B,t+' (giải thích)',card('Giải thích từng bước',STEPS(steps)) if steps else card('Ghi nhớ','<p>Xem lại kết quả ở slide trước.</p>'),kw or KEY('Xem lại kết quả và đối chiếu từng bước.')))
     return out
+
+import re as _re
+def _toks(x): return set(w for w in _re.findall(r'[\wÀ-ỹ]+',x.lower()) if len(w)>1)
+def _ctext(cs):
+    w=cs.get('why') or ''
+    if isinstance(w,list): w=' '.join(w)
+    return ' '.join([cs['t']]+(cs.get('p') or [])+[w,cs.get('code') or ''])
+def assign(ps,cs):
+    """gán mỗi câu khái niệm một trường hợp. Câu 'Định nghĩa/Khái niệm' dùng ví dụ cơ bản đầu tiên;
+    các câu còn lại: ưu tiên mỗi ví dụ dùng một lần theo độ trùng từ (có trọng số hiếm), hết thì dùng lại ví dụ gần nhất."""
+    import math
+    docs=[_toks(_ctext(c)) for c in cs]
+    df={}
+    for d in docs:
+        for w in d: df[w]=df.get(w,0)+1
+    idf=lambda w:math.log(1+len(cs)/df.get(w,1))
+    sc={}
+    for j,p in enumerate(ps):
+        tp=_toks(p)
+        for k,d in enumerate(docs):
+            inter=sum(idf(w) for w in tp&d);den=(sum(idf(w) for w in tp)*sum(idf(w) for w in d))**.5+1e-9
+            sc[(j,k)]=inter/den
+    asg={};used=set()
+    for j,p in enumerate(ps):
+        if (p.startswith('Định nghĩa') or p.startswith('Khái niệm')) and 0 not in used and cs:
+            asg[j]=0;used.add(0)
+    for (j,k),v in sorted(sc.items(),key=lambda x:-x[1]):
+        if j in asg or k in used: continue
+        asg[j]=k;used.add(k)
+    for j in range(len(ps)):
+        if j not in asg and cs: asg[j]=max(range(len(cs)),key=lambda k:sc[(j,k)])
+    return asg
+def ex_right(cs,mh=250):
+    right=None;lefthtml=''
+    if cs.get('code') is not None:
+        code=cs['code'];fs=20 if nl(code)<=9 else 18
+        right=CODE(code,fs)
+        if cs.get('out') not in (None,''): right+=RES(OUT(cs['out'],22),'Kết quả khi chạy')
+        if cs.get('inp'): right=card('Dữ liệu nhập',OUT(cs['inp'],22))+right
+    elif cs.get('sql'):
+        q=cs['sql']['q'];right=CODE(q,20 if nl(q)<=4 else 18)+RES(OUT(sqltxt(cs['sql']['res']),20),'Kết quả khi chạy')
+    elif cs.get('html'):
+        h=cs['html'];right=CODE(DEMO(h['body'],h.get('css','')),18 if nl(DEMO(h['body'],h.get('css','')))>7 else 20);hh=min(mh,60+34*(h['body'].count('\n')+1));lefthtml=BROWSER(h['body'],h.get('css',''),h=hh,lab='Kết quả hiển thị')
+    return right,lefthtml
+PRE=[('Định nghĩa:','Định nghĩa'),('Khái niệm:','Khái niệm'),('Quy trình:','Quy trình'),('Phân biệt:','Phân biệt'),('Tính chất:','Tính chất'),('Nhận xét:','Nhận xét'),('Chú ý','Chú ý'),('Cách nhớ:','Cách nhớ')]
+def concept_slide(c,B,sec,j,p,cs):
+    lab='Ý cần hiểu';txt=p
+    for a,b in PRE:
+        if p.startswith(a): lab=b;txt=p[len(a):].strip() if a.endswith(':') else p;break
+    txt=txt[:1].upper()+txt[1:]
+    right,lh=ex_right(cs,185)
+    why=cs.get('why')
+    if isinstance(why,list): why=' '.join(why)
+    steps=[esc(x) for x in (cs.get('steps') or [])]
+    left=card(lab,P(esc(txt)))+'<p style="margin:6px 0 0"><b>Ví dụ minh họa:</b> '+esc(cs['t'])+'</p>'
+    if lh and right: right=right+lh;lh=''
+    if right is None: right=card('Giải thích từng bước',STEPS(steps)) if steps else ''
+    if not why and steps: why=cs['steps'][-1]
+    kw=KEY('<b>Từ ví dụ rút ra:</b> '+esc(why)) if why else ''
+    return S2(c,B,esc('Ý %d · %s'%(j+1,sec)) if len(sec)<=34 else esc('Ý %d'%(j+1)),left+kw,right)
+
 def build(unit):
     global c
     u=UN['u'][unit];c=CLS[unit];no=UN['order'].index(unit)+1
     B='BÀI %d'%no
-    S=[TITLE('TIN HỌC · BÀI %d'%no,'GIẢNG CHI TIẾT<br>TỪNG TRƯỜNG HỢP','<b>%s</b>. Mỗi phần có tình huống cụ thể, ví dụ chạy thật, giải thích từng bước và lỗi hay gặp.'%esc(u['t']),[esc(s['h']) for s in u['secs']][:4])]
+    S=[TITLE('TIN HỌC · BÀI %d'%no,'GIẢNG CHI TIẾT<br>TỪNG TRƯỜNG HỢP','<b>%s</b>. Mỗi khái niệm, đặc điểm đều đi kèm ví dụ chạy thật và kết quả để em tự rút ra.'%esc(u['t']),[esc(s['h']) for s in u['secs']][:4])]
     allc=[]
-    for i,s in enumerate(u['secs']):
-        for k,cs in enumerate(CS.get('%s:%d'%(unit,i),[])):
-            n=len(allc)+1;allc.append((s['h'],cs['t']))
-            S+=case_slides(c,esc(B+' · '+s['h']),n,cs)
+    for i,s_ in enumerate(u['secs']):
+        cs_=CS.get('%s:%d'%(unit,i),[]);ps=s_.get('p',[]);asg=assign(ps,cs_) if cs_ else {}
+        first=set();Bs=esc(B+' · '+s_['h'])
+        for j,p in enumerate(ps):
+            if j in asg:
+                k=asg[j];S.append(concept_slide(c,Bs,s_['h'],j,p,cs_[k]))
+                if k not in first:
+                    first.add(k);allc.append((s_['h'],cs_[k]['t']))
+                    S+=case_slides(c,Bs,len(allc),cs_[k])[1:]
+        for k,cs in enumerate(cs_):
+            if k in first: continue
+            allc.append((s_['h'],cs['t']));S+=case_slides(c,Bs,len(allc),cs)
     items=['<b>%s</b>: %s'%(esc(h),esc(t)) for h,t in allc]
     half=(len(items)+1)//2
     S.append(S2(c,B,'Tóm tắt các trường hợp đã học',card('Danh sách (1)',ul(items[:half],4)),card('Danh sách (2)',ul(items[half:],4))))
