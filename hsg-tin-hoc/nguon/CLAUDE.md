@@ -60,3 +60,6 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 
 ## Giảng chi tiết từng trường hợp (cases)
 - `nguon/gen/cases/{lib,c_web,c_py,c_py2,c_rest}.py`: mỗi phần của bài học có danh sách "trường hợp" (tiêu đề, giải thích, mã/HTML/SQL, giải thích từng bước, vì sao, lỗi hay gặp). Kết quả Python chạy thật, SQL chạy sqlite thật. Dựng: `cd gen/cases && python3 build_cases.py` (ghi `nguon/cases.js`) rồi `python3 build.py`. Khoá `unit:chỉ số phần`. Hiển thị trong `learnui.js` (trước "Bài tập nhanh"). Kiểm thử: `tests/t15.js` (chạy lâu, ~15 phút).
+
+## Slide "Giảng chi tiết" (cs-*)
+`slides/gen_cs.py [unit…]` sinh `bai/cs-<unit>.html` từ `cases.js` + `units.js` (mỗi trường hợp = vài slide: tình huống, code/kết quả, giải thích từng bước, cần nhớ, lỗi thường gặp). Kiểm tra tràn: `node shot2.js ../../bai/cs-X.html csX`. Canva: `node build.js cs-X` (tiêu đề đã escape `<`), đẩy `canva-src/`, import; link lưu trong `CV` (khóa `cs-<unit>`) và `/home/claude/canva/links.txt`. Sau khi sửa cases: build_cases → build.py → gen_cs → build Canva.
