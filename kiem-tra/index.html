@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra online – miễn phí, không quảng cáo</title>
+  <meta name="description" content="Tạo bài kiểm tra trắc nghiệm online cho học sinh: nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận. Miễn phí, không quảng cáo, không giới hạn số học sinh. Kết quả lưu vào Google Sheets của giáo viên.">
+  <meta property="og:title" content="Kiểm tra online – miễn phí, không quảng cáo">
+  <meta property="og:description" content="Học sinh vào link là làm bài ngay, không cần tài khoản, không cần nâng VIP.">
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'input'] },
+      startup: { typeset: false },
+    };
+  </script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="top" id="topbar">
+    <div class="wrap">
+      <a class="brand" href="./" id="brandLink"><img src="../assets/images/logo.png" alt=""><strong>Kiểm tra online</strong></a>
+      <nav id="topNav">
+        <a href="./">Học sinh</a>
+        <a href="#gv">Giáo viên</a>
+        <a href="../">Trang chủ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== TRANG CHỦ ===================== -->
+  <main id="v-home" class="view wrap">
+    <section class="hero">
+      <h1>Kiểm tra online <span>miễn phí</span></h1>
+      <p class="lead">Học sinh vào link (hoặc quét mã QR) là làm bài ngay — không cần tài khoản, không VIP, không quảng cáo.
+        Chấm điểm tự động, kết quả lưu vào Google Sheets của thầy/cô.</p>
+    </section>
+    <div class="cards2">
+      <div class="card">
+        <h2>🧑‍🎓 Học sinh vào làm bài</h2>
+        <p class="muted">Nhập mã bài kiểm tra giáo viên đưa cho em (6 ký tự).</p>
+        <form id="homeJoin" class="row">
+          <input id="homeCode" placeholder="Ví dụ: AB12CD" maxlength="12" autocomplete="off" style="text-transform:uppercase">
+          <button class="btn primary" type="submit">Vào làm bài</button>
+        </form>
+        <p class="muted small" id="homeNoServer" hidden>Nếu giáo viên gửi đường link, hãy bấm thẳng vào link đó.</p>
+      </div>
+      <div class="card">
+        <h2>👩‍🏫 Giáo viên</h2>
+        <p class="muted">Soạn đề (dán chữ hoặc mở file Word), đặt thời gian, gửi link cho cả lớp, xem điểm trực tiếp.</p>
+        <a class="btn primary" href="#gv">Vào trang giáo viên</a>
+      </div>
+    </div>
+    <section class="features">
+      <h2>Có gì?</h2>
+      <ul class="feat">
+        <li><b>4 dạng câu hỏi</b> theo cấu trúc đề THPT 2025: nhiều lựa chọn, đúng/sai, trả lời ngắn, tự luận.</li>
+        <li><b>Mở đề từ file Word</b> (kể cả công thức MathType/Equation, hình ảnh) hoặc dán chữ; đáp án bằng dấu <code>*</code>, gạch chân hoặc bảng đáp án cuối đề.</li>
+        <li><b>Đảo câu, đảo đáp án</b> khác nhau cho từng học sinh; hẹn giờ mở/đóng; giới hạn số lượt làm.</li>
+        <li><b>Đếm giờ, tự nộp khi hết giờ</b>, tự lưu bài khi mất mạng hay lỡ tải lại trang; ghi nhận số lần rời khỏi trang.</li>
+        <li><b>Không lộ đáp án</b>: máy chủ chấm điểm, đáp án không gửi về máy học sinh.</li>
+        <li><b>Xem điểm trực tiếp</b>, phổ điểm, tỉ lệ đúng từng câu; chấm tự luận; xuất Excel. Không giới hạn số học sinh.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===================== HỌC SINH: VÀO BÀI ===================== -->
+  <main id="v-join" class="view wrap narrow" hidden>
+    <div class="card" id="joinCard">
+      <div id="joinLoading" class="center muted">Đang tải bài kiểm tra…</div>
+      <div id="joinError" class="alert error" hidden></div>
+      <div id="joinBody" hidden>
+        <p class="tag" id="joinCode"></p>
+        <h1 id="joinTitle"></h1>
+        <ul class="info" id="joinInfo"></ul>
+        <div id="joinNote" class="note" hidden></div>
+        <form id="joinForm">
+          <label>Họ và tên <input id="stName" autocomplete="name" maxlength="80" required placeholder="Ví dụ: Nguyễn Văn An"></label>
+          <label id="stClassWrap">Lớp <input id="stClass" maxlength="30" placeholder="Ví dụ: 10A1"></label>
+          <div id="joinMsg" class="alert error" hidden></div>
+          <button class="btn primary big" type="submit" id="joinBtn">Bắt đầu làm bài</button>
+          <button class="btn ghost big" type="button" id="joinResume" hidden>Tiếp tục bài đang làm</button>
+        </form>
+        <p class="muted small" id="joinRules"></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== HỌC SINH: LÀM BÀI ===================== -->
+  <div id="v-exam" class="view" hidden>
+    <div class="exambar">
+      <div class="wrap exambar-in">
+        <div class="eb-title"><b id="exTitle"></b><span class="muted small" id="exWho"></span></div>
+        <div class="eb-right">
+          <span class="timer" id="exTimer">--:--</span>
+          <button class="btn ghost sm" id="exNavBtn" type="button">☰ <span id="exProgress">0/0</span></button>
+          <button class="btn primary sm" id="exSubmitBtn" type="button">Nộp bài</button>
+        </div>
+      </div>
+      <div class="savebar" id="exSave"></div>
+    </div>
+    <div class="wrap exam-layout">
+      <div id="exQuestions" class="questions"></div>
+      <aside class="qnav" id="exNav">
+        <div class="qnav-head">Danh sách câu <button class="x" id="exNavClose" type="button">✕</button></div>
+        <div id="exNavGrid"></div>
+        <div class="legend"><span class="dot done"></span>Đã làm <span class="dot flag"></span>Đánh dấu xem lại</div>
+        <button class="btn primary" id="exSubmitBtn2" type="button" style="width:100%">Nộp bài</button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================== HỌC SINH: KẾT QUẢ ===================== -->
+  <main id="v-result" class="view wrap narrow" hidden>
+    <div class="card center" id="resCard"></div>
+    <div id="resDetail"></div>
+  </main>
+
+  <!-- ===================== GIÁO VIÊN: KẾT NỐI ===================== -->
+  <main id="v-setup" class="view wrap" hidden>
+    <h1>Kết nối máy chủ của thầy/cô</h1>
+    <p class="lead">Đề thi và bài làm được lưu trong <b>Google Sheets của chính thầy/cô</b> (miễn phí, không giới hạn học sinh).
+      Chỉ cần cài đặt một lần, khoảng 5 phút.</p>
+    <div class="cards2">
+      <div class="card">
+        <h2>Bước 1–6: Tạo máy chủ trên Google</h2>
+        <ol class="steps">
+          <li>Mở <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> để tạo một Google Sheets mới (đặt tên, ví dụ “Kiểm tra online”).</li>
+          <li>Menu <b>Tiện ích mở rộng → Apps Script</b>.</li>
+          <li>Xóa hết mã có sẵn, dán mã máy chủ: <button class="btn primary sm" id="copyServer" type="button">📋 Sao chép mã máy chủ</button>
+            <a class="small" href="server.js" target="_blank">(xem mã)</a></li>
+          <li>Ở dòng <code>MAT_KHAU_GIAO_VIEN = '...'</code>, đổi thành <b>mật khẩu của thầy/cô</b>. Bấm <b>Lưu</b> 💾.</li>
+          <li>Bấm <b>Triển khai → Tùy chọn triển khai mới</b> → biểu tượng ⚙ chọn <b>Ứng dụng web</b>.<br>
+            <i>Thực thi với tư cách:</i> <b>Tôi</b> · <i>Người có quyền truy cập:</i> <b>Bất kỳ ai</b> → <b>Triển khai</b>.</li>
+          <li>Google hỏi cấp quyền: chọn tài khoản → <b>Nâng cao</b> → <b>Đi tới … (không an toàn)</b> → <b>Cho phép</b>
+            (đây là mã của chính thầy/cô nên Google cảnh báo như vậy). Sao chép <b>URL ứng dụng web</b> (đuôi <code>/exec</code>).</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Bước 7: Dán địa chỉ máy chủ</h2>
+        <form id="setupForm">
+          <label>URL ứng dụng web <input id="setupUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+          <label>Mật khẩu giáo viên <input id="setupPw" type="password" autocomplete="current-password"></label>
+          <div id="setupMsg" class="alert" hidden></div>
+          <button class="btn primary" type="submit">Kết nối</button>
+        </form>
+        <hr>
+        <p class="muted small">Chưa muốn cài? <button class="btn ghost sm" id="setupDemo" type="button">Dùng thử trên máy này</button><br>
+          Chế độ dùng thử lưu dữ liệu ngay trong trình duyệt này để thầy/cô xem thử cách soạn đề và giao diện làm bài của học sinh.
+          Học sinh ở máy khác <b>không</b> vào được bài trong chế độ này.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== GIÁO VIÊN: DANH SÁCH ===================== -->
+  <main id="v-list" class="view wrap" hidden>
+    <div class="toolbar">
+      <h1>Bài kiểm tra của tôi</h1>
+      <div class="spacer"></div>
+      <button class="btn primary" id="newTest" type="button">＋ Tạo bài kiểm tra</button>
+    </div>
+    <p class="muted small" id="serverInfo"></p>
+    <div id="testList" class="tlist"></div>
+  </main>
+
+  <!-- ===================== GIÁO VIÊN: SOẠN ĐỀ ===================== -->
+  <main id="v-edit" class="view wrap wide" hidden>
+    <div class="toolbar">
+      <button class="btn ghost sm" type="button" data-go="list">← Danh sách</button>
+      <h1 id="editHead">Tạo bài kiểm tra</h1>
+      <div class="spacer"></div>
+      <button class="btn ghost" type="button" id="editTry">👁 Làm thử như học sinh</button>
+      <button class="btn primary" type="button" id="editSave">💾 Lưu và lấy link</button>
+    </div>
+    <div class="edit-grid">
+      <div>
+        <div class="card">
+          <label>Tên bài kiểm tra <input id="fTitle" maxlength="200" placeholder="Ví dụ: Kiểm tra 15 phút – Tin học 10 – Bài 5"></label>
+          <label>Lời dặn học sinh (không bắt buộc) <textarea id="fNote" rows="2" placeholder="Ví dụ: Làm bài nghiêm túc, không trao đổi."></textarea></label>
+          <div class="grid3">
+            <label>Thời gian (phút) <input id="fDuration" type="number" min="1" max="600" value="45"></label>
+            <label>Số lượt được làm <input id="fAttempts" type="number" min="1" max="100" value="1"></label>
+            <label class="chk"><input type="checkbox" id="fRequireClass" checked> Bắt buộc nhập lớp</label>
+          </div>
+          <div class="grid2">
+            <label>Mở bài lúc (không bắt buộc) <input id="fOpenAt" type="datetime-local"></label>
+            <label>Đóng bài lúc (không bắt buộc) <input id="fCloseAt" type="datetime-local"></label>
+          </div>
+          <div class="chks">
+            <label class="chk"><input type="checkbox" id="fShuffleQ" checked> Đảo thứ tự câu hỏi</label>
+            <label class="chk"><input type="checkbox" id="fShuffleOpt" checked> Đảo phương án A–D</label>
+            <label class="chk"><input type="checkbox" id="fShowScore" checked> Cho xem điểm sau khi nộp</label>
+            <label class="chk"><input type="checkbox" id="fShowAnswers"> Cho xem đáp án sau khi nộp</label>
+            <label class="chk"><input type="checkbox" id="fAntiCheat" checked> Cảnh báo khi rời khỏi trang</label>
+          </div>
+          <details class="pts">
+            <summary>Thang điểm: <span id="ptsSummary"></span></summary>
+            <div class="grid4">
+              <label>Nhiều lựa chọn (mỗi câu) <input id="pMcq" type="number" step="0.05" min="0" value="0.25"></label>
+              <label>Đúng/sai (mỗi câu, đúng cả 4 ý) <input id="pTf" type="number" step="0.05" min="0" value="1"></label>
+              <label>Trả lời ngắn (mỗi câu) <input id="pShort" type="number" step="0.05" min="0" value="0.25"></label>
+              <label>Tự luận (mỗi câu) <input id="pEssay" type="number" step="0.25" min="0" value="1"></label>
+            </div>
+            <label class="chk"><input type="checkbox" id="fScale10" checked> Quy về thang điểm 10</label>
+            <p class="muted small">Câu đúng/sai chấm theo quy chế THPT 2025: đúng 1 ý được 10%, 2 ý 25%, 3 ý 50%, 4 ý 100% điểm câu.
+              Câu trả lời ngắn: ghi nhiều đáp án chấp nhận được, cách nhau bởi dấu <code>;</code> (ví dụ <code>Đáp án: 0,5; 1/2</code>); 1,5 và 1.5 được coi là như nhau.</p>
+          </details>
+        </div>
+        <div class="card">
+          <div class="toolbar tight">
+            <h2>Nội dung đề</h2>
+            <div class="spacer"></div>
+            <label class="btn ghost sm file">📄 Mở file Word<input type="file" id="fDocx" accept=".docx" hidden></label>
+            <button class="btn ghost sm" type="button" id="fSample">Đề mẫu</button>
+          </div>
+          <textarea id="fSource" rows="22" spellcheck="false" placeholder="Dán đề vào đây hoặc bấm “Mở file Word”. Bấm “Đề mẫu” để xem cách viết."></textarea>
+          <details class="guide">
+            <summary>Cách viết đề (bấm để xem)</summary>
+            <pre>[PHẦN I] (trắc nghiệm nhiều lựa chọn)
+Câu 1. Nội dung câu hỏi…
+A. Phương án A
+*B. Phương án đúng có dấu * phía trước
+C. …
+D. …
+
+[PHẦN II] (đúng/sai)
+Câu 1. Nội dung…
+a) Ý a (Đ)
+b) Ý b (S)
+c) Ý c (Đ)
+d) Ý d (S)
+
+[PHẦN III] (trả lời ngắn)
+Câu 1. Nội dung…
+Đáp án: 2,5
+
+[TỰ LUẬN]
+Câu 1. Nội dung…</pre>
+            <ul class="small">
+              <li>Đáp án có thể ghi bằng dòng <code>Đáp án: B</code> sau câu, gạch chân chữ cái trong Word, hoặc bảng đáp án sau dòng <code>HẾT</code>.</li>
+              <li>Công thức: <code>$x^2+1$</code>. Đoạn văn dùng chung cho nhiều câu: <code>[NHÓM: tiêu đề]</code> … <code>[HẾT NHÓM]</code>.</li>
+              <li>Chỉ làm trắc nghiệm? Không cần ghi <code>[PHẦN I]</code>, cứ viết Câu 1, Câu 2…</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div>
+        <div class="card sticky">
+          <h2>Xem trước <span class="muted small" id="pvCount"></span></h2>
+          <div id="pvWarn"></div>
+          <div id="pvBody" class="questions preview"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== GIÁO VIÊN: KẾT QUẢ ===================== -->
+  <main id="v-results" class="view wrap wide" hidden>
+    <div class="toolbar">
+      <button class="btn ghost sm" type="button" data-go="list">← Danh sách</button>
+      <h1 id="rsTitle"></h1>
+      <div class="spacer"></div>
+      <label class="chk"><input type="checkbox" id="rsAuto" checked> Tự cập nhật</label>
+      <button class="btn ghost sm" type="button" id="rsRefresh">⟳ Cập nhật</button>
+      <button class="btn ghost sm" type="button" id="rsShare">🔗 Link & QR</button>
+      <button class="btn ghost sm" type="button" id="rsEdit">✎ Sửa đề</button>
+      <button class="btn ghost sm" type="button" id="rsExport">⬇ Excel</button>
+    </div>
+    <div class="openbar" id="rsOpenBar"></div>
+    <div class="stats" id="rsStats"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="rsTable" type="button">Bảng điểm</button>
+      <button class="tab" data-tab="rsItems" type="button">Phân tích từng câu</button>
+    </div>
+    <div id="rsTable" class="tabpane"></div>
+    <div id="rsItems" class="tabpane" hidden></div>
+  </main>
+
+  <!-- ===================== HỘP THOẠI ===================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="x modal-x" id="modalX" type="button">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="../xao-de/core.js"></script>
+  <script src="../xao-de/word.js"></script>
+  <script src="../xao-de/xlsx.js"></script>
+  <script src="../xao-de/mathtype.js"></script>
+  <script src="../xao-de/docx-reader.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="server.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

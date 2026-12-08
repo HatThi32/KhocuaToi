@@ -54,3 +54,22 @@ Hướng dẫn chi tiết: [`on-tap-tin-hoc/README.md`](on-tap-tin-hoc/README.md
 **Dùng ngay trên trình duyệt:** https://hatthi32.github.io/KhocuaToi/hsg-tin-hoc/
 
 Là một tệp HTML duy nhất (`hsg-tin-hoc/index.html`), mở trực tiếp bằng trình duyệt cũng chạy. Số liệu của học sinh chỉ lưu trong trình duyệt của em.
+
+## Kiểm tra online (`kiem-tra/`)
+
+Cho học sinh làm bài kiểm tra trực tuyến — **miễn phí, không quảng cáo, không giới hạn số học sinh**, học sinh không cần tài khoản.
+
+**Dùng ngay:** https://hatthi32.github.io/KhocuaToi/kiem-tra/
+
+- 4 dạng câu theo cấu trúc THPT 2025: nhiều lựa chọn, đúng/sai (chấm 0,1 / 0,25 / 0,5 / 1), trả lời ngắn, tự luận (giáo viên chấm tay).
+- Soạn đề bằng cách dán chữ hoặc mở file Word (công thức MathType/Equation, hình ảnh) — cùng cách viết với Xáo Đề.
+- Gửi link hoặc mã QR; đảo câu/đảo phương án riêng cho từng học sinh; hẹn giờ mở/đóng; giới hạn số lượt.
+- Đếm giờ theo đồng hồ máy chủ, hết giờ tự nộp; tự lưu bài (mất mạng, tải lại trang vẫn làm tiếp); ghi nhận số lần rời trang.
+- Máy chủ chấm điểm, đáp án không gửi về máy học sinh.
+- Giáo viên xem điểm trực tiếp, phổ điểm, tỉ lệ đúng từng câu, chấm tự luận, cho làm lại, xuất Excel.
+
+Dữ liệu lưu trong **Google Sheets của chính giáo viên** qua Google Apps Script (mã `kiem-tra/server.js`).
+Cài đặt một lần khoảng 5 phút — làm theo hướng dẫn trên trang (mục Giáo viên) hoặc phần đầu file `server.js`.
+Có chế độ **Dùng thử trên máy này** để xem trước mà không cần cài đặt.
+
+Kiểm thử máy chủ: `node --test kiem-tra/tests/server.test.js`.
