@@ -63,3 +63,6 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 
 ## Slide "Giảng chi tiết" (cs-*)
 `slides/gen_cs.py [unit…]` sinh `bai/cs-<unit>.html` từ `cases.js` + `units.js` (mỗi trường hợp = vài slide: tình huống, code/kết quả, giải thích từng bước, cần nhớ, lỗi thường gặp). Kiểm tra tràn: `node shot2.js ../../bai/cs-X.html csX`. Canva: `node build.js cs-X` (tiêu đề đã escape `<`), đẩy `canva-src/`, import; link lưu trong `CV` (khóa `cs-<unit>`) và `/home/claude/canva/links.txt`. Sau khi sửa cases: build_cases → build.py → gen_cs → build Canva.
+
+## Slide cũ viết lại
+Các d_*.py (trừ cs-*) có khối cuối dùng slides/lib8.py (EXP/EXW/EXQ/after) chèn slide "Ví dụ" có kết quả chạy thật sau slide khái niệm.
