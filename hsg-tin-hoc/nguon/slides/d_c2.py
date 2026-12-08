@@ -27,4 +27,31 @@ S+=END(c,B,['<b>Khoá chính</b>: duy nhất, không rỗng; chọn mã hệ th�
  [('<b>Khoá chính</b>.',),('<b>Khoá ngoài</b>.',),('<b>CHAR/VARCHAR</b>.',),('<b>DECIMAL</b>.',),('Sửa <b>mọi dòng</b>.',)],
  [('Mức 1. Xác định khoá chính của HocSinh(MaHS, TenHS, Lop, NgaySinh).',),('Mức 1. Kiểu dữ liệu cho NgaySinh.',),('Mức 2. Tìm khoá ngoài của MuonSach(MaMuon, MaDG, MaSach, NgayMuon, SoNgay).',),('Mức 2. Viết câu tăng SoNgay thêm 1 cho lượt mượn có MaMuon=3.',),('Mức 3 (HSG). Giải thích vì sao không xoá được độc giả còn lượt mượn.',),('Mức 3 (HSG). Vì sao mã vạch 0934… lưu INT gây lỗi?',)],
  [('<b>MaHS</b>.',),('<b>DATE</b>.',),('<b>MaDG, MaSach</b>.',),('<code>UPDATE MuonSach SET SoNgay=SoNgay+1 WHERE MaMuon=3;</code>',),('Toàn vẹn tham chiếu.',),('Mất số 0 đầu và có thể tràn.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+D="create table KhachHang(MaKH integer primary key, TenKH text);\ncreate table DonHang(MaDH integer primary key, MaKH integer references KhachHang(MaKH));\ninsert into KhachHang values(1,'An'),(2,'Bình');"
+after(S,'Khoá chính (primary key)',EXP(c,T,'Ví dụ: khoá chính không cho trùng',
+ '<b>Khoá chính</b> định danh từng dòng: giá trị <b>duy nhất</b> và <b>không rỗng</b>.',
+ 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("create table KH(MaKH int primary key, Ten text)")\ncon.execute("insert into KH values(1, \'An\')")\ntry:\n    con.execute("insert into KH values(1, \'Bình\')")\nexcept sqlite3.IntegrityError as e:\n    print("bị từ chối:", e)',
+ 'Thêm dòng thứ hai trùng MaKH = 1 bị từ chối: khoá chính bảo đảm mỗi dòng có một định danh riêng.',fs=17))
+after(S,'Khoá ngoài (foreign key)',EXP(c,T,'Ví dụ: khoá ngoài phải trỏ tới khoá chính có thật',
+ '<b>Khoá ngoài</b> là cột trỏ tới khoá chính của bảng khác để liên kết hai bảng.',
+ 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("pragma foreign_keys = on")\ncon.execute("create table KH(MaKH int primary key)")\ncon.execute("create table DH(MaDH int primary key, MaKH int references KH(MaKH))")\ncon.execute("insert into KH values(1)")\ncon.execute("insert into DH values(10, 1)")\nprint("đơn 10 của khách 1: được")\ntry:\n    con.execute("insert into DH values(11, 9)")\nexcept sqlite3.IntegrityError as e:\n    print("khách 9 không có:", e)',
+ 'Đơn hàng chỉ được thêm khi MaKH đã tồn tại trong KH; trỏ tới khách 9 (không có) bị từ chối.',fs=16))
+after(S,'So sánh khoá chính và khoá ngoài',EXQ(c,T,'Ví dụ: một khoá chính, nhiều dòng khoá ngoài',
+ 'Trong bảng của nó, khoá chính <b>không lặp</b>; khi làm khoá ngoài ở bảng khác thì giá trị <b>được lặp</b>.',
+ 'SELECT MaKH, COUNT(*) AS SoDon FROM DonHang GROUP BY MaKH',
+ 'MaKH = 1 xuất hiện hai lần trong DonHang (khoá ngoài lặp được) nhưng chỉ một lần trong KhachHang (khoá chính duy nhất).',
+ ddl=D+"insert into DonHang values(10,1),(11,1),(12,2);"))
+after(S,'Xác định khoá ngoài từ lược đồ',EXQ(c,T,'Ví dụ: nối bảng qua khoá ngoài',
+ 'Khoá ngoài chính là <b>cầu nối</b> để ghép dữ liệu hai bảng.',
+ 'SELECT d.MaDH, k.TenKH FROM DonHang d JOIN KhachHang k ON d.MaKH = k.MaKH',
+ 'Điều kiện nối d.MaKH = k.MaKH dùng đúng cặp khoá ngoài – khoá chính, nên mỗi đơn hiện đúng tên khách.',
+ ddl=D+"insert into DonHang values(10,1),(11,1),(12,2);"))
+after(S,'Kiểu dữ liệu: nguyên tắc chọn',EXP(c,T,'Ví dụ: số điện thoại không nên dùng INT',
+ 'Chọn kiểu theo <b>ý nghĩa</b>: cột dùng để tính toán mới dùng số; mã, số điện thoại dùng văn bản.',
+ 'sdt_int = int("0905123456")\nprint(sdt_int)\nprint("0905123456")\nprint(len(str(sdt_int)), len("0905123456"))',
+ 'Lưu dạng số làm mất số 0 đầu (905123456) và độ dài sai. Vì vậy SDT phải là TEXT/VARCHAR.'))
+
 mkdeck('c2.html','CSDL 2 · Khoá, ràng buộc và kiểu dữ liệu',S)

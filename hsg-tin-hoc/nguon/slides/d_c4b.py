@@ -32,4 +32,12 @@ S+=END(c,B,['<b>Truy vấn con</b> trong ngoặc, chạy trước.','Một giá 
  [('Dấu <b>( )</b>.',),('<b>IN</b>.',),('<b>NOT IN</b>.',),('Truy vấn con MAX.',),('<b>EXISTS</b>.',)],
  [('Mức 1. Học sinh có điểm Toán cao hơn trung bình môn Toán.',),('Mức 1. Sách chưa từng được mượn.',),('Mức 2. Độc giả có tổng số ngày mượn lớn hơn trung bình các độc giả.',),('Mức 2. Lượt thuê có số giờ lớn nhất trong trạm DN01.',),('Mức 3 (HSG). Tìm mã khách có tổng giờ lớn nhất, đúng cả khi đồng hạng.',),('Mức 3 (HSG). Nhạc sĩ có số bản thu âm nhiều nhất.',)],
  [('<code>Diem &gt; (SELECT AVG…)</code>.',),('<code>NOT IN</code> / LEFT JOIN.',),('Truy vấn con tính SUM theo độc giả rồi AVG.',),('<code>= (SELECT MAX… WHERE Tram=\'DN01\')</code>.',),('Slide “Truy vấn con trong FROM”.',),('Nhóm theo nhạc sĩ, so với MAX của các nhóm.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'JOIN hay truy vấn con?',EXQ(c,T,'Ví dụ: truy vấn con và JOIN cho cùng kết quả',
+ 'Truy vấn con dùng khi chỉ cần <b>lọc</b> theo kết quả của truy vấn khác; JOIN khi cần <b>lấy cột</b> từ bảng kia.',
+ 'SELECT TenKT FROM KhachThue\nWHERE MaKT IN (SELECT MaKT FROM LuotThue WHERE SoGio >= 6)',
+ 'Truy vấn con tìm các MaKT có lượt thuê ≥ 6 giờ, truy vấn ngoài lấy tên: chỉ cần cột TenKT nên không cần JOIN.',db='thuexe'))
+
 mkdeck('c4b.html','SQL 4B · Truy vấn con và nâng cao',S)

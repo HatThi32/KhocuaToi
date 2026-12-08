@@ -31,4 +31,16 @@ S+=END(c,B,['<b>JOIN … ON khoá ngoài = khoá chính</b> ghép các bảng.',
  [('<b>khoá ngoài = khoá chính</b>.',),('<b>LEFT JOIN</b>.',),('<b>3</b>.',),('<b>Tích Descartes</b>.',),('<b>LEFT JOIN … WHERE … IS NULL</b>.',)],
  [('Mức 1. Liệt kê tên bản nhạc và tên nhạc sĩ.',),('Mức 1. Liệt kê MaLuot và LoaiPT của mọi lượt thuê.',),('Mức 2. Tên bản nhạc và tên ca sĩ, sắp theo tên bản nhạc rồi ca sĩ.',),('Mức 2. Tổng giờ mỗi loại phương tiện.',),('Mức 3 (HSG). Với mỗi ca sĩ, số bản nhạc KHÁC NHAU đã thể hiện.',),('Mức 3 (HSG). Khách chưa từng thuê xe điện.',)],
  [('JOIN bannhac, nhacsi.',),('JOIN LuotThue, PhuongTien.',),('JOIN 3 bảng + ORDER BY 2 cột.',),('GROUP BY LoaiPT với SUM(SoGio).',),('COUNT(DISTINCT idBannhac) GROUP BY ca sĩ.',),('NOT IN / LEFT JOIN điều kiện loại xe điện.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Sơ đồ nối ba bảng',EXQ(c,T,'Ví dụ: nối ba bảng',
+ 'Muốn lấy thông tin từ ba bảng, nối <b>lần lượt</b> từng cặp qua khoá chính – khoá ngoài.',
+ 'SELECT t.TenKT, p.LoaiPT, l.SoGio\nFROM LuotThue l\nJOIN KhachThue t ON l.MaKT = t.MaKT\nJOIN PhuongTien p ON l.MaPT = p.MaPT\nWHERE l.SoGio >= 6',
+ 'LuotThue nối KhachThue (tên khách) rồi nối PhuongTien (loại xe): mỗi JOIN có một điều kiện ON riêng.',db='thuexe'))
+after(S,'INNER JOIN và LEFT JOIN',EXQ(c,T,'Ví dụ: LEFT JOIN giữ cả bên trái',
+ '<b>INNER JOIN</b> chỉ giữ dòng có cặp ở cả hai bảng; <b>LEFT JOIN</b> giữ <b>mọi dòng bảng trái</b>, thiếu cặp thì hiện NULL (trống).',
+ 'SELECT t.TenKT, COUNT(l.MaLuot) AS SoLuot\nFROM KhachThue t\nLEFT JOIN LuotThue l ON t.MaKT = l.MaKT\nGROUP BY t.MaKT',
+ 'Khách chưa thuê lần nào vẫn có dòng (SoLuot = 0). Nếu dùng INNER JOIN, khách đó biến mất khỏi kết quả.',db='thuexe'))
+
 mkdeck('c4a.html','SQL 4A · Liên kết bảng với JOIN',S)

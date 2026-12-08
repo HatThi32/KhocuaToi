@@ -34,4 +34,24 @@ S+=END(c,B,['<b>GROUP BY</b> gom nhóm rồi tính theo nhóm.','<b>WHERE</b> l�
  [('<b>HAVING</b>.',),('<b>WHERE, GROUP BY, HAVING</b>.',),('<b>COUNT(DISTINCT)</b>.',),('<b>&gt;= 2</b>.',),('<b>HAVING</b>.',)],
  [('Mức 1. Số lượt thuê của từng trạm.',),('Mức 1. Tổng giờ mỗi khách, xếp giảm dần.',),('Mức 2. Trạm có từ 4 lượt thuê trở lên.',),('Mức 2. Số học sinh mỗi lớp, chỉ lớp có từ 3 em.',),('Mức 3 (HSG). Loại phương tiện đã được từ 3 khách KHÁC NHAU trở lên thuê.',),('Mức 3 (HSG). Khách có tổng giờ thuê xe điện tại DN01 năm 2026 từ 6 giờ trở lên, hiển thị MaKT, TenKT, TongGio.',)],
  [(RESQ(DB,'SELECT Tram, COUNT(*) FROM LuotThue GROUP BY Tram').replace('\n',' / ')+'.',),('<code>GROUP BY MaKT ORDER BY SUM(SoGio) DESC</code>.',),('<code>GROUP BY Tram HAVING COUNT(*)&gt;=4</code>: DN01.',),('HocSinh GROUP BY Lop HAVING COUNT(*)&gt;=3.',),('JOIN, GROUP BY LoaiPT, <code>HAVING COUNT(DISTINCT MaKT)&gt;=3</code>.',),('JOIN 3 bảng, WHERE ba điều kiện, GROUP BY, HAVING SUM&gt;=6.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Cơ chế gom nhóm',EXQ(c,T,'Ví dụ: số lượt và tổng giờ của mỗi khách',
+ 'GROUP BY <b>gom</b> các dòng cùng giá trị thành nhóm rồi tính hàm tổng hợp <b>trong từng nhóm</b>.',
+ 'SELECT MaKT, COUNT(*) AS SoLuot, SUM(SoGio) AS TongGio FROM LuotThue GROUP BY MaKT',
+ 'Mỗi khách một dòng: K001 có 4 lượt, tổng 11 giờ. Số dòng kết quả bằng số nhóm (5 khách), không phải số dòng bảng.',db='thuexe'))
+after(S,'Quy tắc vàng của SELECT khi có GROUP BY',EXQ(c,T,'Ví dụ: cột trong SELECT phải là cột gom nhóm hoặc hàm tổng hợp',
+ 'Khi có GROUP BY, mỗi cột trong SELECT hoặc <b>nằm trong GROUP BY</b> hoặc <b>nằm trong hàm tổng hợp</b>.',
+ 'SELECT MaKT, MAX(SoGio) AS LauNhat FROM LuotThue GROUP BY MaKT',
+ 'MaKT (cột gom nhóm) và MAX(SoGio) (hàm tổng hợp) đều hợp lệ. Thêm cột như NgayThue vào SELECT thì không xác định được lấy ngày nào của nhóm.',db='thuexe'))
+after(S,'WHERE và HAVING',EXQ(c,T,'Ví dụ: HAVING lọc nhóm',
+ '<b>WHERE</b> lọc <b>dòng</b> trước khi gom; <b>HAVING</b> lọc <b>nhóm</b> sau khi gom (có thể dùng hàm tổng hợp).',
+ 'SELECT MaKT, SUM(SoGio) AS TongGio FROM LuotThue GROUP BY MaKT HAVING SUM(SoGio) >= 8',
+ 'Chỉ các nhóm có tổng giờ ≥ 8 được giữ (K001, K002, K005); K003 và K004 bị loại. Điều kiện dùng SUM nên phải để trong HAVING, không để WHERE.',db='thuexe'))
+after(S,'Thứ tự thực hiện (khác thứ tự viết)',EXQ(c,T,'Ví dụ: WHERE chạy trước GROUP BY, HAVING chạy sau',
+ 'Thứ tự thực hiện: <b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</b>.',
+ 'SELECT MaKT, SUM(SoGio) AS TongGio FROM LuotThue WHERE SoGio >= 3 GROUP BY MaKT HAVING SUM(SoGio) >= 8 ORDER BY TongGio DESC',
+ 'Bước 1 WHERE loại các lượt dưới 3 giờ; bước 2 gom nhóm; bước 3 HAVING giữ nhóm ≥ 8; cuối cùng ORDER BY dùng được bí danh TongGio vì SELECT đã chạy trước nó.',db='thuexe'))
+
 mkdeck('c3b.html','SQL 3B · GROUP BY, HAVING và thứ tự thực hiện',S)

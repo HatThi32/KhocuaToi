@@ -27,4 +27,16 @@ S+=END(c,B,['IPv4: 32 bit, 4 octet; <b>riêng</b>: 10/8, 172.16–31, 192.168/16
  [('<b>14</b>.',),('<b>30</b>.',),('<b>255.255.255.192</b>.',),('<b>8 giây</b>.',),('<b>192.168</b>.x.x.',)],
  [('Mức 1. Số host của /29.',),('Mức 1. Thời gian tải 20 MB qua 40 Mbps.',),('Mức 2. Tìm địa chỉ mạng của 10.1.1.200/27.',),('Mức 2. Chọn mặt nạ cho 50 thiết bị.',),('Mức 3 (HSG). Chia 192.168.5.0/24 thành 4 mạng con, liệt kê địa chỉ mạng và quảng bá.',),('Mức 3 (HSG). 40 học sinh xem video 5 Mb/s: chọn chuẩn đường truyền nào?',)],
  [(RUN("print(2**3-2)")+' host.',),(RUN("print(20*8/40)")+' giây.',),(RUN("import ipaddress\nprint(ipaddress.ip_interface('10.1.1.200/27').network)")+'.',),(RUN("print('/26 (62 host)')"),),('Dùng subnets(new_prefix=26) hoặc tính khối 64.',),('Nhu cầu 200 Mb/s: Gigabit.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Mặt nạ mạng con và ký hiệu /n',EXP(c,T,'Ví dụ: mặt nạ /24 và /26',
+ '<b>/n</b> là số bit dành cho <b>phần mạng</b>; mặt nạ càng dài thì mạng con càng nhỏ.',
+ 'import ipaddress\nfor n in ("192.168.1.0/24", "192.168.1.0/26"):\n    m = ipaddress.ip_network(n)\n    print(n, "mặt nạ", m.netmask, "số máy dùng được", m.num_addresses - 2)',
+ '/24 có mặt nạ 255.255.255.0 và 254 máy; /26 có 255.255.255.192 và 62 máy. Số máy = 2^(32−n) − 2.'))
+after(S,'Băng thông và đơn vị',EXP(c,T,'Ví dụ: đổi đơn vị băng thông và thời gian tải',
+ 'Băng thông tính bằng <b>bit/giây</b>; 1 byte = 8 bit, nên tệp tính bằng <b>byte</b> khi tải cần nhân 8.',
+ 'tep_MB = 100\nbang_thong_Mbps = 50\ngiay = tep_MB * 8 / bang_thong_Mbps\nprint("tải", tep_MB, "MB qua", bang_thong_Mbps, "Mbps mất", giay, "giây")',
+ '100 MB = 800 Mb; chia cho 50 Mb/s được 16 giây. Quên nhân 8 sẽ ra 2 giây (sai).'))
+
 mkdeck('m3.html','Mạng 3 · Địa chỉ IP, mạng con và băng thông',S)

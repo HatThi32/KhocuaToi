@@ -21,4 +21,29 @@ S+=END(c,B,['<b>CSDL</b> = dữ liệu có cấu trúc; <b>hệ QTCSDL</b> = ph�
  [('<b>Hệ QTCSDL</b>.',),('<b>Giao dịch</b>.',),('<b>Bản ghi</b>.',),('<b>Trường</b>.',),('<b>Kiểm soát truy cập (GRANT)</b>.',)],
  [('Mức 1. Phân biệt CSDL và hệ QTCSDL bằng ví dụ.',),('Mức 1. Kể ba lợi ích của CSDL so với tệp rời rạc.',),('Mức 2. Gọi tên chức năng trong mỗi tình huống: mất điện hỏng ổ đĩa; khách chỉ được xem.',),('Mức 2. Bảng HocSinh có 10 hàng, 4 cột: bao nhiêu bản ghi, bao nhiêu trường?',),('Mức 3 (HSG). Vì sao chuyển tiền cần giao dịch?',),('Mức 3 (HSG). So sánh CSDL tập trung và phân tán.',)],
  [('MySQL là hệ QTCSDL; dữ liệu trong đó là CSDL.',),('Giảm trùng lặp, nhất quán, dùng chung.',),('Sao lưu, kiểm soát truy cập.',),('10 bản ghi, 4 trường.',),('Trừ A và cộng B phải cùng thành công hoặc cùng huỷ.',),('Một nơi so với nhiều nơi thống nhất.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Dữ liệu rời rạc gây ra vấn đề gì?',EXP(c,T,'Ví dụ: dữ liệu rời rạc gây mâu thuẫn',
+ 'Mỗi lớp giữ một tệp riêng thì cùng một sách có thể ghi <b>nhiều tên khác nhau</b> (dư thừa và mâu thuẫn).',
+ 'lop12a = {"S01": "Lập trình Python"}\nlop12b = {"S01": "Python cơ bản"}\nprint(lop12a["S01"] == lop12b["S01"])\nprint("tên sách trong 2 tệp:", lop12a["S01"], "|", lop12b["S01"])',
+ 'Cùng mã S01 nhưng hai tên khác nhau: không biết tên nào đúng. CSDL lưu <b>một nơi duy nhất</b> nên tránh được mâu thuẫn.'))
+after(S,'Khái niệm: dữ liệu – CSDL – hệ QTCSDL',EXP(c,T,'Ví dụ: dữ liệu → CSDL → hệ QTCSDL',
+ '<b>CSDL</b> là tập dữ liệu có cấu trúc, lưu lâu dài; <b>hệ QTCSDL</b> là phần mềm tạo, truy cập và quản lí CSDL.',
+ 'import sqlite3                      # sqlite là một hệ QTCSDL\ncon = sqlite3.connect(":memory:")\ncon.execute("create table Sach(Ma text, Ten text)")\ncon.execute("insert into Sach values(\'S01\', \'Python\')")\nprint(con.execute("select * from Sach").fetchall())',
+ 'Dữ liệu ("S01", "Python") nằm trong bảng Sach (CSDL); chương trình sqlite là hệ QTCSDL nhận lệnh tạo bảng, thêm dòng, truy vấn.'))
+after(S,'Các nhóm chức năng của hệ QTCSDL',EXP(c,T,'Ví dụ: ba nhóm lệnh của hệ QTCSDL',
+ 'Ba nhóm chức năng: <b>định nghĩa</b> dữ liệu (CREATE), <b>thao tác</b> dữ liệu (INSERT, SELECT), <b>kiểm soát</b> truy cập (phân quyền).',
+ 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("CREATE TABLE HS(Ma int, Ten text)")        # định nghĩa\ncon.execute("INSERT INTO HS VALUES(1, \'An\')")        # thao tác\nprint(con.execute("SELECT * FROM HS").fetchall())       # thao tác',
+ 'CREATE tạo cấu trúc bảng; INSERT và SELECT thao tác dữ liệu. (Phân quyền như GRANT thuộc nhóm kiểm soát truy cập, sqlite không có.)',fs=17))
+after(S,'Giao dịch (transaction)',EXP(c,T,'Ví dụ: giao dịch hoàn tác khi lỗi',
+ '<b>Giao dịch</b> là nhóm thao tác <b>hoặc cùng thành công, hoặc cùng bị huỷ</b>.',
+ 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("create table TK(ten text, tien int)")\ncon.execute("insert into TK values(\'An\', 100), (\'Binh\', 50)")\ncon.commit()\ncon.execute("update TK set tien = tien - 70 where ten = \'An\'")\ncon.rollback()          # lỗi giữa chừng: huỷ cả giao dịch\nprint(con.execute("select * from TK").fetchall())',
+ 'rollback đưa số dư về như trước (100, 50): không có chuyện An bị trừ tiền mà Bình chưa được cộng.',fs=17))
+after(S,'Đặc điểm của một bảng quan hệ',EXQ(c,T,'Ví dụ: bảng, bản ghi, trường',
+ 'Bảng gồm các <b>trường</b> (cột), mỗi <b>bản ghi</b> (hàng) là một đối tượng; mỗi ô chứa một giá trị.',
+ 'SELECT * FROM HocSinh',
+ 'Bảng có 3 trường (MaHS, TenHS, Lop) và 3 bản ghi. Mỗi cột có một kiểu, mỗi dòng là một học sinh khác nhau.',
+ ddl="create table HocSinh(MaHS text, TenHS text, Lop text); insert into HocSinh values('HS01','An','12A'),('HS02','Bình','12A'),('HS03','Chi','12B');"))
+
 mkdeck('c1.html','CSDL 1 · Cơ sở dữ liệu và hệ quản trị CSDL',S)

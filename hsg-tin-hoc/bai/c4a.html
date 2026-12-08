@@ -242,6 +242,16 @@ Xa khơi                    | Tân Nhân  </pre></div><div class="key">Nối 3 b
 <section class="s q_c4a"><div class="hd"><span class="k">SQL 4A · 2</span><h1>Sơ đồ nối ba bảng</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Đi theo khoá ngoài</h3><ol style="gap:6px"><li>banthuam.<b>idBannhac</b> = bannhac.<b>idBannhac</b>.</li><li>banthuam.<b>idCasi</b> = casi.<b>idCasi</b>.</li><li>Nối đủ để có <b>tên bản nhạc</b> và <b>tên ca sĩ</b> cùng một dòng.</li></ol></div></div><div class="col"><svg viewBox="0 0 520 220" style="width:100%"><g font-family="sans-serif" font-weight="800" font-size="20"><rect x="10" y="80" width="130" height="60" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="3"/><text x="75" y="118" text-anchor="middle" fill="#0B2545">bannhac</text><rect x="195" y="80" width="130" height="60" rx="8" fill="#FFF9C4" stroke="#F9A825" stroke-width="3"/><text x="260" y="118" text-anchor="middle" fill="#0B2545">banthuam</text><rect x="380" y="80" width="130" height="60" rx="8" fill="#C8E6C9" stroke="#2E7D32" stroke-width="3"/><text x="445" y="118" text-anchor="middle" fill="#0B2545">casi</text><line x1="140" y1="110" x2="195" y2="110" stroke="#C62828" stroke-width="4"/><line x1="325" y1="110" x2="380" y2="110" stroke="#C62828" stroke-width="4"/><text x="167" y="70" text-anchor="middle" font-size="15" fill="#C62828">idBannhac</text><text x="352" y="70" text-anchor="middle" font-size="15" fill="#C62828">idCasi</text></g></svg><div class="key">Bảng ở giữa (<b>banthuam</b>) chứa <b>hai khoá ngoài</b>: là cầu nối.</div></div></div></section>
 
+<section class="s q_c4a"><div class="hd"><span class="k">SQL 4A · Ví dụ</span><h1>Ví dụ: nối ba bảng</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Muốn lấy thông tin từ ba bảng, nối <b>lần lượt</b> từng cặp qua khoá chính – khoá ngoài.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> LuotThue nối KhachThue (tên khách) rồi nối PhuongTien (loại xe): mỗi JOIN có một điều kiện ON riêng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT t.TenKT, p.LoaiPT, l.SoGio
+FROM LuotThue l
+JOIN KhachThue t ON l.MaKT = t.MaKT
+JOIN PhuongTien p ON l.MaPT = p.MaPT
+WHERE l.SoGio &gt;= 6</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">TenKT | LoaiPT  | SoGio
+------+---------+------
+Bình  | Xe điện | 6    
+Hà    | Xe đạp  | 8    </pre></div></div></div></section>
+
 <section class="s q_c4a"><div class="hd"><span class="k">SQL 4A · 2</span><h1>JOIN + GROUP BY: tổng số bản thu âm của mỗi nhạc sĩ</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Nhóm sau khi nối</h3><p style="margin:0 0 8px">“Với mỗi nhạc sĩ, cho biết tên và tổng số bản thu âm của các bản nhạc do nhạc sĩ đó sáng tác”.</p><p style="margin:0 0 8px">Nối 3 bảng, <b>nhóm theo nhạc sĩ</b>, đếm.</p></div><pre class="code" style="font-size:calc(14px*var(--z,1))">SELECT n.tenNhacsi, COUNT(*) AS SoBanThuAm
 FROM nhacsi n
@@ -281,6 +291,19 @@ K002 | Bình  | 6      </pre></div><div class="key">Nhóm theo <b>MaKT (khoá ch
 
 <section class="s q_c4a"><div class="hd"><span class="k">SQL 4A · 3</span><h1>INNER JOIN và LEFT JOIN</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th></th><th>INNER JOIN</th><th>LEFT JOIN</th></tr><tr><td><b>Giữ dòng nào?</b></td><td>chỉ dòng có <b>cặp khớp</b> ở cả hai bảng</td><td><b>mọi dòng bảng trái</b>; không khớp thì cột bên phải là <b>NULL</b></td></tr><tr><td><b>Dùng khi</b></td><td>chỉ quan tâm dữ liệu có liên kết</td><td>cần liệt kê cả đối tượng <b>chưa có</b> liên kết (khách chưa thuê)</td></tr><tr><td><b>Ví dụ</b></td><td>khách đã có lượt thuê</td><td>khách chưa từng thuê</td></tr></table><div class="key">Tìm đối tượng “<b>chưa từng</b> …” → <b>LEFT JOIN … WHERE cột_bên_phải IS NULL</b>.</div></div></div></section>
+
+<section class="s q_c4a"><div class="hd"><span class="k">SQL 4A · Ví dụ</span><h1>Ví dụ: LEFT JOIN giữ cả bên trái</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>INNER JOIN</b> chỉ giữ dòng có cặp ở cả hai bảng; <b>LEFT JOIN</b> giữ <b>mọi dòng bảng trái</b>, thiếu cặp thì hiện NULL (trống).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Khách chưa thuê lần nào vẫn có dòng (SoLuot = 0). Nếu dùng INNER JOIN, khách đó biến mất khỏi kết quả.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT t.TenKT, COUNT(l.MaLuot) AS SoLuot
+FROM KhachThue t
+LEFT JOIN LuotThue l ON t.MaKT = l.MaKT
+GROUP BY t.MaKT</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">TenKT | SoLuot
+------+-------
+An    | 4     
+Bình  | 3     
+Chi   | 2     
+Dũng  | 2     
+Hà    | 1     
+Khoa  | 0     </pre></div></div></div></section>
 
 <section class="s q_c4a"><div class="hd"><span class="k">SQL 4A · 3</span><h1>LEFT JOIN: khách chưa từng thuê</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Mẫu “chưa từng”</h3><p style="margin:0 0 8px">K006 (Khoa) không có lượt thuê nào: LEFT JOIN giữ lại dòng của Khoa, các cột của LuotThue là NULL, rồi lọc <b>IS NULL</b>.</p></div><pre class="code" style="font-size:calc(18px*var(--z,1))">SELECT k.MaKT, k.TenKT

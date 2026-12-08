@@ -24,4 +24,40 @@ S+=END(c,B,['<b>Bảo mật</b> = chống truy cập trái phép; <b>an toàn</b
  [('<b>GRANT</b>.',),('<b>REVOKE</b>.',),('<b>SELECT</b>.',),('<b>An toàn dữ liệu</b>.',),('<b>Quyền tối thiểu</b>.',)],
  [('Mức 1. Cho guest quyền đọc bảng sach.',),('Mức 1. Phân loại: mật khẩu, sao lưu, phân quyền, phục hồi.',),('Mức 2. Thiết kế quyền cho khách, thành viên, quản lí của một thư viện.',),('Mức 2. Thu hồi quyền DELETE của nhom_them trên bảng bannhac.',),('Mức 3 (HSG). Vì sao dùng một tài khoản chung cho mọi nhóm là sai?',),('Mức 3 (HSG). Giải thích SQL injection và cách phòng.',)],
  [('<code>GRANT SELECT ON thuvien.Sach TO guest;</code>',),('Bảo mật: mật khẩu, phân quyền; an toàn: sao lưu, phục hồi.',),('Khách SELECT; thành viên SELECT, INSERT; quản lí UPDATE, DELETE.',),('<code>REVOKE DELETE ON music.bannhac FROM nhom_them;</code>',),('Không phân biệt được người dùng, không truy vết.',),('Ghép chuỗi vào SQL; dùng tham số hoá.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Bảo mật và an toàn dữ liệu',EXP(c,T,'Ví dụ: dữ liệu nhạy cảm không nên lưu rõ',
+ '<b>Bảo mật</b> ngăn truy cập trái phép; ví dụ không lưu mật khẩu dạng chữ rõ mà lưu <b>băm</b>.',
+ 'import hashlib\nmk = "matkhau123"\nbam = hashlib.sha256(mk.encode()).hexdigest()\nprint(bam[:20], "...")\nprint("khớp:", hashlib.sha256("matkhau123".encode()).hexdigest() == bam)',
+ 'Trong CSDL chỉ lưu chuỗi băm; so khớp mật khẩu bằng cách băm lại. Ai xem được bảng cũng không đọc được mật khẩu gốc.'))
+after(S,'Các mối nguy với CSDL',EXP(c,T,'Ví dụ: SQL injection',
+ 'Một mối nguy lớn: <b>tiêm SQL</b> qua ô nhập khi ghép chuỗi vào câu lệnh.',
+ 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("create table U(ten text, mk text)")\ncon.execute("insert into U values(\'an\', \'123\')")\nnhap = "x\' OR \'1\'=\'1"\nq = "select * from U where ten = \'" + nhap + "\'"\nprint(con.execute(q).fetchall())\nprint(con.execute("select * from U where ten = ?", (nhap,)).fetchall())',
+ 'Ghép chuỗi: câu lệnh bị đổi nghĩa và trả về cả bảng; truy vấn có tham số (?) coi dữ liệu nhập chỉ là chữ nên trả về rỗng.',fs=16))
+after(S,'Phân quyền và nhóm người dùng',EXP(c,T,'Ví dụ: phân quyền theo vai trò',
+ '<b>Phân quyền</b>: mỗi nhóm người dùng chỉ có quyền cần thiết (nguyên tắc <b>tối thiểu</b>).',
+ 'quyen = {"quan_tri": {"SELECT", "INSERT", "UPDATE", "DELETE"}, "ke_toan": {"SELECT"}}\nfor ai in ["quan_tri", "ke_toan"]:\n    for lenh in ["SELECT", "DELETE"]:\n        print(ai, lenh, "được" if lenh in quyen[ai] else "bị từ chối")',
+ 'Kế toán chỉ xem (SELECT) nên lệnh DELETE bị từ chối; quản trị có đủ quyền.'))
+after(S,'GRANT: cấp quyền',EXP(c,T,'Ví dụ: GRANT cấp quyền (mô phỏng)',
+ '<b>GRANT quyền ON bảng TO người_dùng</b> cấp quyền cho người dùng.',
+ 'quyen = {}\ndef GRANT(q, bang, ai):\n    quyen.setdefault(ai, set()).add((q, bang))\nGRANT("SELECT", "DoanhThu", "ketoan")\nGRANT("INSERT", "DonHang", "nhanvien")\nprint(quyen)',
+ 'Sau hai lệnh GRANT, ketoan có SELECT trên DoanhThu và nhanvien có INSERT trên DonHang. (SQLite không có GRANT nên đây là mô phỏng.)'))
+after(S,'REVOKE: thu hồi quyền',EXP(c,T,'Ví dụ: REVOKE thu hồi quyền (mô phỏng)',
+ '<b>REVOKE quyền ON bảng FROM người_dùng</b> thu lại quyền đã cấp.',
+ 'quyen = {"ketoan": {("SELECT", "DoanhThu"), ("UPDATE", "DoanhThu")}}\ndef REVOKE(q, bang, ai):\n    quyen[ai].discard((q, bang))\nREVOKE("UPDATE", "DoanhThu", "ketoan")\nprint(quyen)',
+ 'Sau REVOKE, ketoan chỉ còn SELECT: thu hồi đúng quyền UPDATE, quyền khác giữ nguyên.'))
+after(S,'Phân biệt GRANT và REVOKE',EXP(c,T,'Ví dụ: cấp rồi thu hồi',
+ '<b>GRANT</b> thêm quyền, <b>REVOKE</b> bớt quyền.',
+ 'q = set()\nq.add("SELECT")\nprint("sau GRANT :", q)\nq.discard("SELECT")\nprint("sau REVOKE:", q)',
+ 'Hai lệnh có tác dụng ngược nhau: sau GRANT có quyền, sau REVOKE không còn.'))
+after(S,'Sao lưu và phục hồi',EXP(c,T,'Ví dụ: sao lưu rồi phục hồi',
+ '<b>Sao lưu</b> tạo bản sao dữ liệu để <b>phục hồi</b> khi hỏng hoặc mất.',
+ 'import sqlite3\nnguon = sqlite3.connect(":memory:")\nnguon.execute("create table T(x int)")\nnguon.execute("insert into T values(1),(2),(3)")\nbak = "\\n".join(nguon.iterdump())     # sao lưu: xuất ra lệnh SQL\nnguon.execute("delete from T")            # sự cố: mất dữ liệu\nkhoi_phuc = sqlite3.connect(":memory:")\nkhoi_phuc.executescript(bak)              # phục hồi từ bản sao\nprint("nguồn :", nguon.execute("select count(*) from T").fetchone())\nprint("phục hồi:", khoi_phuc.execute("select count(*) from T").fetchone())',
+  'Sau sự cố nguồn còn 0 dòng, nhưng chạy lại bản sao lưu (các lệnh SQL) khôi phục đủ 3 dòng.',fs=16))
+after(S,'Xác thực, mã hoá và nhật kí',EXP(c,T,'Ví dụ: xác thực và nhật kí truy cập',
+ '<b>Xác thực</b> kiểm tra đúng người; <b>nhật kí</b> ghi lại ai làm gì để truy vết.',
+ 'import datetime\nnguoidung = {"an": "123"}\nnhatki = []\ndef dangnhap(ten, mk):\n    ok = nguoidung.get(ten) == mk\n    nhatki.append((ten, "thành công" if ok else "THẤT BẠI"))\n    return ok\ndangnhap("an", "123"); dangnhap("an", "sai")\nprint(nhatki)',
+ 'Nhật kí giữ cả lần đăng nhập thất bại: nếu có nhiều lần thất bại liên tiếp, quản trị phát hiện được dấu hiệu tấn công.',fs=17))
+
 mkdeck('c5.html','CSDL 5 · An toàn, bảo mật và phân quyền',S)

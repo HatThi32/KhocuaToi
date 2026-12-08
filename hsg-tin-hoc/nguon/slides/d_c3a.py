@@ -34,4 +34,12 @@ S+=END(c,B,['<b>SELECT … FROM … WHERE … ORDER BY … LIMIT</b>.','<b>DISTI
  [('<b>WHERE</b>.',),('<b>ORDER BY … DESC</b>.',),('<b>COUNT(DISTINCT cột)</b>.',),('<b>IS NULL</b>.',),('<b>&gt;= 5</b>.',)],
  [('Mức 1. Liệt kê tên khách có tên bắt đầu bằng K.',),('Mức 1. Đếm số lượt thuê tại trạm DN01.',),('Mức 2. Điểm cao nhất, thấp nhất, trung bình số giờ thuê.',),('Mức 2. Liệt kê các lượt thuê năm 2026 tại DN01 hoặc DN02 có số giờ từ 3 trở lên, xếp giảm dần.',),('Mức 3 (HSG). Tổng số giờ thuê của tất cả các lượt thuê xe điện.',),('Mức 3 (HSG). Có bao nhiêu khách khác nhau đã từng thuê xe đạp?',)],
  [(SQL1("SELECT TenKT FROM KhachThue WHERE TenKT LIKE 'K%'",DBSETUP(DB))+'.',),(SQL1("SELECT COUNT(*) FROM LuotThue WHERE Tram='DN01'",DBSETUP(DB))+'.',),('<code>MAX, MIN, AVG(SoGio)</code> = %s.'%SQL1('SELECT MAX(SoGio), MIN(SoGio), ROUND(AVG(SoGio),2) FROM LuotThue',DBSETUP(DB)),),('Có ngoặc quanh OR; ORDER BY SoGio DESC.',),('JOIN PhuongTien, SUM(SoGio): <b>%s</b>.'%SQL1("SELECT SUM(l.SoGio) FROM LuotThue l JOIN PhuongTien p ON l.MaPT=p.MaPT WHERE p.LoaiPT='Xe điện'",DBSETUP(DB)),),('COUNT(DISTINCT MaKT) với JOIN: <b>%s</b>.'%SQL1("SELECT COUNT(DISTINCT l.MaKT) FROM LuotThue l JOIN PhuongTien p ON l.MaPT=p.MaPT WHERE p.LoaiPT='Xe đạp'",DBSETUP(DB)),)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Toán tử dùng trong điều kiện',EXQ(c,T,'Ví dụ: BETWEEN, IN, LIKE trong WHERE',
+ 'Điều kiện của WHERE dùng <b>so sánh</b>, <b>BETWEEN</b> (khoảng), <b>IN</b> (danh sách), <b>LIKE</b> (mẫu: % là chuỗi bất kì).',
+ "SELECT MaKT, SoGio FROM LuotThue WHERE SoGio BETWEEN 3 AND 4 AND MaKT IN ('K001','K002')",
+ 'Chỉ các lượt có 3 ≤ SoGio ≤ 4 của hai khách K001, K002 được giữ lại; BETWEEN gồm cả hai đầu mút.',db='thuexe'))
+
 mkdeck('c3a.html','SQL 3A · Truy vấn và hàm tổng hợp',S)

@@ -225,6 +225,14 @@ WHERE SoGio &gt;= 4 AND Tram = 'DN01'</pre></div><div class="col"><div class="re
 <section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · 2</span><h1>Toán tử dùng trong điều kiện</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Toán tử</th><th>Ý nghĩa</th><th>Ví dụ</th></tr><tr><td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td><td>so sánh (khác: <code>&lt;&gt;</code> hoặc <code>!=</code>)</td><td><code>SoGio &lt;&gt; 3</code></td></tr><tr><td><code>AND / OR / NOT</code></td><td>và / hoặc / phủ định</td><td><code>Tram='DN01' OR Tram='DN02'</code></td></tr><tr><td><code>IN (…)</code></td><td>thuộc một tập giá trị</td><td><code>Tram IN ('DN01','DN02')</code></td></tr><tr><td><code>BETWEEN a AND b</code></td><td>trong đoạn [a, b], <b>gồm hai đầu</b></td><td><code>SoGio BETWEEN 3 AND 5</code></td></tr><tr><td><code>LIKE</code></td><td>khớp mẫu: <b>%</b> nhiều kí tự, <b>_</b> một kí tự</td><td><code>TenKT LIKE 'H%'</code></td></tr><tr><td><code>IS NULL / IS NOT NULL</code></td><td>kiểm tra giá trị rỗng (<b>không dùng = NULL</b>)</td><td><code>SDT IS NULL</code></td></tr></table><div class="key">Tìm theo năm với ngày dạng chữ: <code>NgayThue LIKE '2026%'</code> hoặc <code>BETWEEN '2026-01-01' AND '2026-12-31'</code>.</div></div></div></section>
 
+<section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · Ví dụ</span><h1>Ví dụ: BETWEEN, IN, LIKE trong WHERE</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Điều kiện của WHERE dùng <b>so sánh</b>, <b>BETWEEN</b> (khoảng), <b>IN</b> (danh sách), <b>LIKE</b> (mẫu: % là chuỗi bất kì).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ các lượt có 3 ≤ SoGio ≤ 4 của hai khách K001, K002 được giữ lại; BETWEEN gồm cả hai đầu mút.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT MaKT, SoGio FROM LuotThue WHERE SoGio BETWEEN 3 AND 4 AND MaKT IN ('K001','K002')</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaKT | SoGio
+-----+------
+K001 | 3    
+K001 | 3    
+K001 | 4    
+K002 | 4    </pre></div></div></div></section>
+
 <section class="s q_c3a"><div class="hd"><span class="k">SQL 3A · 2</span><h1>AND, OR và dấu ngoặc</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Ngoặc quyết định</h3><p style="margin:0 0 8px">Đề: “số giờ từ 4 trở lên, tại trạm DN01 <b>hoặc</b> DN02, trong năm 2026”.</p><p style="margin:0 0 8px">Có <b>OR</b> trộn với <b>AND</b> thì <b>phải đặt ngoặc</b>.</p></div><pre class="code" style="font-size:calc(18px*var(--z,1))">SELECT MaLuot, Tram, SoGio, NgayThue
 FROM LuotThue

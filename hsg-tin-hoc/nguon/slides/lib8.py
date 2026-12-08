@@ -32,3 +32,21 @@ def after(S,title,*new):
         if m and title in _r8.sub('<[^>]+>','',m.group(1)):
             S[i+1:i+1]=list(new);return
     print('KHÔNG TÌM THẤY slide:',title)
+
+def EXQ(c,tag,title,claim,q,take,db=None,ddl=None,note=None):
+    """Ví dụ SQL chạy thật: db là tên CSDL của ngân hàng câu hỏi (lib7) hoặc ddl là mã tạo bảng sqlite riêng."""
+    import sqlite3
+    if db:
+        if 'SQLRUN' not in globals(): exec(open('lib7.py',encoding='utf-8').read(),globals())
+        o=SQLRUN(DBSETUP(db),q)
+    else:
+        con=sqlite3.connect(':memory:');con.executescript(ddl)
+        cur=con.execute(q);cols=[d[0] for d in cur.description] if cur.description else []
+        rows=[['' if v is None else str(v) for v in r] for r in cur.fetchall()]
+        w=[max([len(str(x))]+[len(r[i]) for r in rows]) for i,x in enumerate(cols)]
+        f=lambda r:' | '.join(str(v).ljust(w[i]) for i,v in enumerate(r))
+        o='\n'.join([f(cols),'-+-'.join('-'*n for n in w)]+[f(r) for r in rows]) if rows else '(không có dòng nào)'
+    left=card('Khái niệm cần hiểu',P(claim))
+    if note: left+=card('Đọc ví dụ',P(*note) if isinstance(note,list) else P(note))
+    left+=KEY('<b>Từ ví dụ rút ra:</b> '+take)
+    return S2(c,tag,title,left,CODE(q,20 if _nl(q)<=5 else 18)+RES(OUT(o,20),'Kết quả khi chạy'))

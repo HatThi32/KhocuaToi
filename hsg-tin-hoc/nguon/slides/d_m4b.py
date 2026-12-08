@@ -23,4 +23,28 @@ S+=END(c,B,['<b>4 bước</b>: khảo sát → logic → vật lí → HĐH mạ
  [('<b>Chọn HĐH mạng</b>.',),('<b>~100 m</b>.',),('<b>Switch</b>.',),('<b>5G</b>.',),('<b>32 cổng</b>.',)],
  [('Mức 1. Liệt kê 4 bước thiết kế.',),('Mức 1. Chọn switch cho 23 máy.',),('Mức 2. Nối hai toà nhà cách 150 m.',),('Mức 2. 60 học sinh xem video 2 Mb/s: băng thông?',),('Mức 3 (HSG). Giải thích vì sao chia phòng bằng switch giảm xung đột.',),('Mức 3 (HSG). Thiết kế mạng cho 2 toà, mỗi toà 2 phòng 30 máy.',)],
  [('Khảo sát, logic, vật lí, HĐH mạng.',),('Loại 24 cổng.',),('Cáp quang + bộ chuyển đổi.',),('120 Mb/s → Gigabit.',),('Mỗi cổng một miền xung đột riêng.',),('Switch mỗi phòng + switch tổng, cáp quang giữa 2 toà, workgroup/domain tuỳ quản trị.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Bốn bước thiết kế mạng',EXP(c,T,'Ví dụ: tính số cổng switch cần cho một phòng máy',
+ 'Thiết kế mạng: <b>khảo sát nhu cầu → chọn thiết bị → vẽ sơ đồ → triển khai</b>.',
+ 'may = 30\ncong_moi_switch = 24\nso_switch = -(-may // cong_moi_switch)   # làm tròn lên\nprint("cần", so_switch, "switch cho", may, "máy")',
+ '30 máy cần 2 switch 24 cổng (làm tròn lên): bước khảo sát số máy quyết định thiết bị phải mua.'))
+after(S,'Đường truyền: chọn theo khoảng cách',EXP(c,T,'Ví dụ: chọn cáp theo khoảng cách',
+ 'Cáp xoắn đôi tới <b>100 m</b>; xa hơn dùng <b>cáp quang</b> hoặc thêm thiết bị.',
+ 'for m in [20, 95, 150, 800]:\n    print(m, "m ->", "cáp xoắn đôi" if m <= 100 else "cáp quang")',
+ 'Đoạn 150 m và 800 m vượt giới hạn 100 m của cáp xoắn đôi nên dùng cáp quang.'))
+after(S,'Hub, switch, repeater và miền xung đột',EXP(c,T,'Ví dụ: số miền xung đột',
+ 'Hub: mọi cổng <b>cùng một miền xung đột</b>; switch: <b>mỗi cổng một miền</b>.',
+ 'cong = 8\nprint("hub: số miền xung đột =", 1)\nprint("switch: số miền xung đột =", cong)',
+ 'Switch tách mỗi cổng thành miền riêng nên các máy gửi dữ liệu cùng lúc mà không va chạm.'))
+after(S,'Cấu trúc phân cấp',EXP(c,T,'Ví dụ: phân cấp lõi – phân phối – truy cập',
+ 'Mạng lớn chia ba tầng: <b>lõi (core)</b>, <b>phân phối</b>, <b>truy cập</b>.',
+ 'tang = {"lõi": "nối các toà nhà, tốc độ cao", "phân phối": "tập hợp các tầng truy cập", "truy cập": "nối máy người dùng"}\nfor t, v in tang.items():\n    print(t, "->", v)',
+ 'Chia tầng giúp mở rộng và quản lí; lỗi ở một tầng truy cập không ảnh hưởng toàn mạng.'))
+after(S,'Mạng di động 2G đến 5G',EXP(c,T,'Ví dụ: thời gian tải một video qua các thế hệ',
+ 'Mỗi thế hệ mạng di động nhanh hơn nhiều: 2G (kb/s), 3G (Mb/s), 4G (hàng chục Mb/s), 5G (hàng trăm Mb/s).',
+ 'video_Mb = 800\ntoc_do = {"2G": 0.1, "3G": 4, "4G": 40, "5G": 400}   # Mb/s xấp xỉ\nfor g, v in toc_do.items():\n    print(g, round(video_Mb / v), "giây")',
+ 'Cùng một video 100 MB: 2G mất hơn hai giờ, 5G chỉ vài giây; tốc độ tăng khoảng 10 lần qua mỗi thế hệ.'))
+
 mkdeck('m4b.html','Mạng 4B · Thiết kế mạng',S)

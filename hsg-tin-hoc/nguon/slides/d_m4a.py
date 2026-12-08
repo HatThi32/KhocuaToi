@@ -23,4 +23,55 @@ S+=END(c,B,['Chia sẻ trong LAN: <b>bật chia sẻ + cấp quyền + cùng m�
  [('<b>Private</b>.',),('<b>Tường lửa</b>.',),('<b>Domain</b>.',),('<b>Không bấm</b>, báo cáo.',),('<b>2 bản, 2 nơi</b>.',)],
  [('Mức 1. Liệt kê điều kiện chia sẻ thư mục.',),('Mức 1. Phân biệt Private và Public.',),('Mức 2. Thiết lập chia sẻ máy in trong phòng.',),('Mức 2. Gặp email giả ngân hàng, em làm gì?',),('Mức 3 (HSG). Vì sao không nên tắt tường lửa vĩnh viễn để chia sẻ?',),('Mức 3 (HSG). Chọn workgroup hay domain cho trường có 100 máy, quản trị đơn giản? Vì sao?',)],
  [('Cùng mạng, bật chia sẻ, cấp quyền.',),('Private: nhóm tin cậy; Public: hạn chế.',),('Chia sẻ máy in, cùng mạng, cài driver.',),('Không bấm; kiểm tra kênh chính thức; báo cáo.',),('Mất lớp bảo vệ, dễ bị truy cập lạ; chỉ tạm dừng hoặc mở luật.',),('Workgroup: chọn theo yêu cầu quản trị, không theo số máy.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Vì sao phải chia sẻ tài nguyên?',EXP(c,T,'Ví dụ: chia sẻ máy in tiết kiệm thiết bị',
+ 'Chia sẻ tài nguyên giúp <b>tiết kiệm</b> thiết bị và <b>dùng chung</b> dữ liệu.',
+ 'may, may_in = 10, 1\nprint("không chia sẻ cần", may, "máy in")\nprint("chia sẻ cần", may_in, "máy in")\nprint("tiết kiệm", may - may_in, "máy in")',
+ 'Mười máy dùng chung một máy in qua mạng nên tiết kiệm được 9 máy in.'))
+after(S,'Điều kiện chia sẻ thư mục',EXP(c,T,'Ví dụ: kiểm tra điều kiện chia sẻ',
+ 'Để chia sẻ thư mục cần: máy <b>cùng mạng</b>, <b>bật chia sẻ</b>, <b>cấp quyền</b> cho người dùng.',
+ 'dk = {"cùng mạng": True, "bật chia sẻ": True, "có quyền": False}\nprint("chia sẻ được:", all(dk.values()))\nprint("thiếu:", [k for k, v in dk.items() if not v])',
+ 'Chỉ cần thiếu một điều kiện (ở đây là quyền) là người khác không truy cập được.'))
+after(S,'Cấu hình trên Windows',EXP(c,T,'Ví dụ: các bước chia sẻ thư mục',
+ 'Thứ tự thao tác: chuột phải thư mục → Share/Properties → chọn người dùng → đặt quyền → Apply.',
+ 'for i, b in enumerate(["chuột phải thư mục", "Properties → Sharing", "chọn người dùng", "đặt quyền Read/Write", "Apply"], 1):\n    print(i, b)',
+ 'Thứ tự các bước cần nhớ; thiếu bước đặt quyền thì người dùng chỉ thấy thư mục chứ không mở được.'))
+after(S,'Thư mục Public',EXP(c,T,'Ví dụ: thư mục Public ai cũng truy cập',
+ '<b>Public</b> là thư mục chia sẻ sẵn cho mọi người trong mạng.',
+ 'public = ["bai_giang.pdf", "mau_don.docx"]\nriêng = ["luong.xlsx"]\nprint("mọi người thấy:", public)\nprint("chỉ chủ máy thấy:", riêng)',
+ 'Dữ liệu cần bảo mật không đặt vào Public.'.replace('riêng','rieng')) if False else EXP(c,T,'Ví dụ: thư mục Public ai cũng truy cập',
+ '<b>Public</b> là thư mục chia sẻ sẵn cho mọi người trong mạng.',
+ 'public = ["bai_giang.pdf", "mau_don.docx"]\nrieng = ["luong.xlsx"]\nprint("mọi người thấy:", public)\nprint("chỉ chủ máy thấy:", rieng)',
+ 'Tài liệu nhạy cảm như bảng lương không nên đặt trong Public.'))
+after(S,'Chia sẻ máy in trong LAN',EXP(c,T,'Ví dụ: hàng đợi in của máy in dùng chung',
+ 'Máy in dùng chung nhận lệnh từ nhiều máy và <b>xếp hàng đợi</b>.',
+ 'from collections import deque\nhang = deque()\nfor may, tep in [("A", "bai1"), ("B", "bai2"), ("C", "bai3")]:\n    hang.append((may, tep))\nwhile hang:\n    print("in:", hang.popleft())',
+ 'Lệnh in đến trước được in trước (FIFO): nhiều máy dùng chung một máy in mà không lẫn.'))
+after(S,'Tường lửa (firewall)',EXP(c,T,'Ví dụ: tường lửa lọc theo luật',
+ '<b>Tường lửa</b> lọc gói tin ra/vào theo <b>luật</b>.',
+ 'luat = {80: "cho phép", 443: "cho phép", 23: "chặn"}\nfor cong in [80, 23, 9999]:\n    print("cổng", cong, "->", luat.get(cong, "chặn (mặc định)"))',
+ 'Gói đến cổng 80 và 443 đi qua; cổng 23 và cổng chưa có luật bị chặn.'))
+after(S,'Tường lửa không làm gì?',EXP(c,T,'Ví dụ: tường lửa không chống được lừa đảo',
+ 'Tường lửa <b>không</b> thay thế diệt virus và không ngăn người dùng tự nhấp vào liên kết lừa đảo.',
+ 'goi = {"cong": 443, "noi_dung": "link lừa đảo"}\nluat_cho_phep = {80, 443}\nprint("tường lửa cho qua:", goi["cong"] in luat_cho_phep)\nprint("nhưng nội dung là:", goi["noi_dung"])',
+ 'Gói đi qua cổng hợp lệ nên bị cho qua dù nội dung độc hại: cần thêm diệt virus và cảnh giác của người dùng.'))
+after(S,'Workgroup và domain',EXP(c,T,'Ví dụ: workgroup ngang hàng, domain quản lí tập trung',
+ '<b>Workgroup</b>: mỗi máy tự quản tài khoản (nhỏ); <b>domain</b>: một máy chủ quản lí tài khoản tập trung (lớn).',
+ 'for n in [5, 500]:\n    print(n, "máy ->", "workgroup" if n <= 20 else "domain")',
+ 'Vài máy dùng workgroup cho đơn giản; hàng trăm máy cần domain để quản lí tài khoản tại một nơi.'))
+after(S,'An toàn thông tin cá nhân',EXP(c,T,'Ví dụ: mật khẩu mạnh hay yếu',
+ 'Mật khẩu mạnh <b>dài</b>, có chữ hoa, chữ thường, số, kí tự đặc biệt.',
+ 'def manh(s):\n    return len(s) >= 8 and any(c.isupper() for c in s) and any(c.isdigit() for c in s) and any(not c.isalnum() for c in s)\nfor s in ["12345678", "An2k!9xz", "abcdefgh"]:\n    print(s, "->", "mạnh" if manh(s) else "yếu")',
+ 'Chỉ "An2k!9xz" có đủ độ dài và nhiều loại kí tự nên được coi là mạnh.'))
+after(S,'Xác thực hai yếu tố (2FA)',EXP(c,T,'Ví dụ: 2FA cần cả hai yếu tố',
+ '<b>2FA</b>: cần mật khẩu <b>và</b> mã xác thực thứ hai.',
+ 'def dang_nhap(mat_khau_dung, ma_dung):\n    return mat_khau_dung and ma_dung\nprint(dang_nhap(True, False))\nprint(dang_nhap(False, True))\nprint(dang_nhap(True, True))',
+ 'Chỉ đúng cả hai mới vào được; lộ mật khẩu vẫn chưa đủ để kẻ xấu đăng nhập.'))
+after(S,'Sao lưu đúng cách',EXP(c,T,'Ví dụ: quy tắc sao lưu 3-2-1',
+ 'Quy tắc <b>3-2-1</b>: 3 bản sao, 2 loại phương tiện, 1 bản để ở nơi khác.',
+ 'ban_sao = [("máy", "ổ cứng"), ("ổ ngoài", "ổ cứng ngoài"), ("đám mây", "cloud")]\nprint("số bản:", len(ban_sao))\nprint("số loại phương tiện:", len({p for _, p in ban_sao}))\nprint("có bản ngoài nơi làm việc:", any(n == "đám mây" for n, _ in ban_sao))',
+ 'Đủ 3 bản, 3 loại phương tiện và 1 bản đám mây: một sự cố (cháy, mất cắp) không làm mất hết dữ liệu.'))
+
 mkdeck('m4a.html','Mạng 4A · Chia sẻ tài nguyên và an toàn mạng',S)

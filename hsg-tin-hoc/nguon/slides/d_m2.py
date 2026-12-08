@@ -22,4 +22,44 @@ S+=END(c,B,['<b>Giao thức</b> = quy tắc chung; dữ liệu truyền theo <b>
  [('<b>SMTP</b>.',),('<b>POP3 / IMAP</b>.',),('<b>DNS</b>.',),('<b>ping</b> (ICMP).',),('<b>tên@tên_miền</b>.',)],
  [('Mức 1. Kể ba giao thức và nhiệm vụ.',),('Mức 1. Phân tích địa chỉ hocsinh@vnu.edu.vn.',),('Mức 2. Vì sao dữ liệu chia thành gói?',),('Mức 2. Phân biệt MAC và IP.',),('Mức 3 (HSG). Mô tả đầy đủ các bước khi gõ vnu.edu.vn, nêu giao thức ở mỗi bước.',),('Mức 3 (HSG). Máy ping được 8.8.8.8 nhưng không vào được vnu.edu.vn: nghi ngờ gì?',)],
  [('IP, TCP, DNS.',),('tên tài khoản hocsinh; tên miền vnu.edu.vn.',),('Nhiều cuộc truyền xen kẽ.',),('MAC trong một mạng; IP giữa các mạng.',),('DNS, TCP, HTTP, nhận HTML, tải CSS/ảnh.',),('Lỗi DNS (ping IP được là mạng thông).',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Giao thức mạng là gì?',EXP(c,T,'Ví dụ: hai bên phải dùng chung giao thức',
+ '<b>Giao thức</b> là tập quy tắc để các máy hiểu nhau khi trao đổi dữ liệu.',
+ 'def gui(giao_thuc):\n    return {"A": "xin chào"}[giao_thuc]\ndef nhan(giao_thuc):\n    return "hiểu" if giao_thuc == "A" else "không hiểu"\nprint(nhan("A"))\nprint(nhan("B"))',
+ 'Cùng giao thức thì hiểu nhau; khác giao thức thì không hiểu: vì vậy Internet dùng giao thức chuẩn như TCP/IP.'))
+after(S,'IP và TCP',EXP(c,T,'Ví dụ: IP định tuyến, TCP chia gói và ráp lại',
+ '<b>IP</b> lo địa chỉ và chọn đường; <b>TCP</b> chia dữ liệu thành gói, đánh số và <b>ráp lại đúng thứ tự</b>.',
+ 'import random\ndu_lieu = "XIN CHAO"\ngoi = [(i, ch) for i, ch in enumerate(du_lieu)]\nrandom.seed(1)\nrandom.shuffle(goi)      # các gói đến lẫn lộn\nprint("đến lẫn lộn:", "".join(ch for _, ch in goi))\ngoi.sort()               # TCP sắp theo số thứ tự\nprint("sau khi ráp:", "".join(ch for _, ch in goi))',
+ 'Các gói đến không theo thứ tự; nhờ số thứ tự, TCP ráp lại đúng "XIN CHAO".'))
+after(S,'Địa chỉ MAC và địa chỉ IP',EXP(c,T,'Ví dụ: MAC cố định, IP thay đổi theo mạng',
+ '<b>MAC</b> gắn với card mạng (gần như cố định); <b>IP</b> gán theo từng mạng nên <b>đổi khi chuyển mạng</b>.',
+ 'may = {"mac": "AA:BB:CC:00:11:22", "ip": "192.168.1.10"}\nprint("ở nhà   :", may["mac"], may["ip"])\nmay["ip"] = "10.0.0.5"     # sang mạng trường\nprint("ở trường:", may["mac"], may["ip"])',
+ 'Đổi mạng thì IP đổi nhưng MAC vẫn giữ nguyên.'))
+after(S,'DNS: hệ thống tên miền',EXP(c,T,'Ví dụ: DNS đổi tên miền thành IP',
+ '<b>DNS</b> đổi <b>tên miền</b> (dễ nhớ) thành <b>địa chỉ IP</b> (máy cần).',
+ 'dns = {"tinhoc.edu.vn": "203.0.113.7"}\nten = "tinhoc.edu.vn"\nprint(ten, "->", dns[ten])',
+ 'Người dùng chỉ nhớ tên miền, DNS tra ra IP để trình duyệt kết nối.'))
+after(S,'HTTP và HTTPS',EXP(c,T,'Ví dụ: HTTP gửi chữ rõ, HTTPS mã hoá',
+ '<b>HTTPS</b> là HTTP có mã hoá: người nghe lén chỉ thấy dữ liệu đã mã hoá.',
+ 'mk = "matkhau123"\nhttp = mk\nhttps = "".join(chr(ord(c) + 3) for c in mk)   # mô phỏng mã hoá đơn giản\nprint("HTTP  lộ  :", http)\nprint("HTTPS thấy:", https)',
+ 'Người nghe lén trên HTTP đọc được mật khẩu; trên HTTPS chỉ thấy chuỗi đã mã hoá.'))
+after(S,'Thư điện tử: SMTP, POP3, IMAP',EXP(c,T,'Ví dụ: SMTP gửi, POP3/IMAP nhận',
+ '<b>SMTP</b> dùng để <b>gửi</b> thư; <b>POP3</b> và <b>IMAP</b> dùng để <b>nhận</b>/đọc thư.',
+ 'giao_thuc = {"SMTP": "gửi", "POP3": "nhận (tải về)", "IMAP": "nhận (giữ trên máy chủ)"}\nfor g, v in giao_thuc.items():\n    print(g, "->", v)',
+ 'IMAP giữ thư trên máy chủ nên xem được ở nhiều thiết bị; POP3 thường tải về một máy.'))
+after(S,'Lệnh ping và giao thức ICMP',EXP(c,T,'Ví dụ: ping đo thời gian phản hồi',
+ 'Lệnh <b>ping</b> (dùng giao thức <b>ICMP</b>) kiểm tra máy đích có đáp lại không và mất bao lâu.',
+ 'phan_hoi = {"192.168.1.1": 2, "8.8.8.8": 25, "10.9.9.9": None}\nfor ip, ms in phan_hoi.items():\n    print(ip, "-> trả lời sau", ms, "ms" if ms else "KHÔNG có phản hồi")',
+ 'Máy gần (2 ms) nhanh hơn máy xa (25 ms); không có phản hồi nghĩa là máy tắt, sai địa chỉ hoặc bị chặn.',fs=18))
+after(S,'Từ gõ URL đến thấy trang: thứ tự chuẩn',EXP(c,T,'Ví dụ: thứ tự các bước khi mở một trang',
+ 'Thứ tự chuẩn: <b>DNS → TCP/IP → HTTP → hiển thị</b>.',
+ 'buoc = ["gõ URL", "DNS tra IP", "TCP kết nối máy chủ", "gửi yêu cầu HTTP", "nhận HTML", "dựng trang"]\nfor i, b in enumerate(buoc, 1):\n    print(i, b)',
+ 'Phải biết IP (DNS) rồi mới kết nối (TCP) và hỏi trang (HTTP); đảo thứ tự là sai.'))
+after(S,'Các dịch vụ Internet thường gặp',EXP(c,T,'Ví dụ: dịch vụ nào dùng giao thức nào',
+ 'Mỗi dịch vụ Internet dùng một giao thức quen thuộc.',
+ 'dich_vu = {"xem web": "HTTP/HTTPS", "thư điện tử": "SMTP, POP3, IMAP", "truyền tệp": "FTP", "tìm địa chỉ": "DNS"}\nfor d, g in dich_vu.items():\n    print(d, "->", g)',
+ 'Bảng đối chiếu dịch vụ – giao thức là kiến thức thường hỏi trong đề.'))
+
 mkdeck('m2.html','Mạng 2 · Giao thức và dịch vụ',S)

@@ -222,6 +222,13 @@ HS006 | Hạnh </pre></div><div class="key">Cẩn thận: nếu truy vấn con c
 <section class="s q_c4b"><div class="hd"><span class="k">SQL 4B · 2</span><h1>JOIN hay truy vấn con?</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Tình huống</th><th>Nên dùng</th></tr><tr><td>Cần hiển thị <b>cột của nhiều bảng</b></td><td><b>JOIN</b></td></tr><tr><td>Chỉ cần <b>lọc theo</b> một tập giá trị hoặc một con số</td><td><b>Truy vấn con</b> (IN, so sánh)</td></tr><tr><td>So sánh với <b>trung bình / lớn nhất</b> của chính bảng</td><td><b>Truy vấn con</b></td></tr><tr><td>“Chưa từng …”</td><td><b>NOT IN</b> hoặc <b>LEFT JOIN … IS NULL</b></td></tr><tr><td>Cần số lượng theo nhóm rồi tìm lớn nhất</td><td>Truy vấn con trong <b>FROM</b></td></tr></table><div class="key">Nhiều bài làm được bằng cả hai cách; chọn cách <b>dễ viết đúng</b>.</div></div></div></section>
 
+<section class="s q_c4b"><div class="hd"><span class="k">SQL 4B · Ví dụ</span><h1>Ví dụ: truy vấn con và JOIN cho cùng kết quả</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Truy vấn con dùng khi chỉ cần <b>lọc</b> theo kết quả của truy vấn khác; JOIN khi cần <b>lấy cột</b> từ bảng kia.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Truy vấn con tìm các MaKT có lượt thuê ≥ 6 giờ, truy vấn ngoài lấy tên: chỉ cần cột TenKT nên không cần JOIN.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT TenKT FROM KhachThue
+WHERE MaKT IN (SELECT MaKT FROM LuotThue WHERE SoGio &gt;= 6)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">TenKT
+-----
+Bình 
+Hà   </pre></div></div></div></section>
+
 <section class="s q_c4b"><div class="hd"><span class="k">SQL 4B · 3</span><h1>Truy vấn con trong FROM: bảng tạm</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Nhóm xong rồi mới tìm lớn nhất</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Câu hỏi: “mã khách có <b>tổng giờ thuê lớn nhất</b>”.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Không thể viết <code>MAX(SUM(…))</code>. Cách làm: nhóm trước thành <b>bảng tạm t</b>, rồi lấy MAX trên t.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Truy vấn con trong FROM <b>phải có bí danh</b>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(14px*var(--z,1))">SELECT MaKT, TongGio
 FROM (SELECT MaKT, SUM(SoGio) AS TongGio

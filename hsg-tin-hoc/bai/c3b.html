@@ -180,6 +180,15 @@ K005 | 8      </pre></div><div class="key">5 khách → 5 dòng.</div></div></di
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 1</span><h1>Cơ chế gom nhóm: nhìn từng bước</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Ba bước trong đầu</h3><ol style="gap:6px"><li>Lấy các dòng của bảng (sau WHERE).</li><li><b>Gom</b> các dòng có cùng giá trị cột trong GROUP BY.</li><li>Với <b>mỗi nhóm</b>, tính SUM/COUNT/… và ghi một dòng.</li></ol></div></div><div class="col"><table><tr><th>MaKT</th><th>Các SoGio trong nhóm</th><th>SUM</th></tr><tr><td>K001</td><td>3, 3, 4, 1</td><td><b>11</b></td></tr><tr><td>K002</td><td>2, 6, 4</td><td><b>12</b></td></tr><tr><td>K003</td><td>5, 2</td><td><b>7</b></td></tr><tr><td>K004</td><td>2, 2</td><td><b>4</b></td></tr><tr><td>K005</td><td>8</td><td><b>8</b></td></tr></table><div class="key">Kiểm tra: kết quả chạy thật ở slide trước trùng với bảng này.</div></div></div></section>
 
+<section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · Ví dụ</span><h1>Ví dụ: số lượt và tổng giờ của mỗi khách</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">GROUP BY <b>gom</b> các dòng cùng giá trị thành nhóm rồi tính hàm tổng hợp <b>trong từng nhóm</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Mỗi khách một dòng: K001 có 4 lượt, tổng 11 giờ. Số dòng kết quả bằng số nhóm (5 khách), không phải số dòng bảng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT MaKT, COUNT(*) AS SoLuot, SUM(SoGio) AS TongGio FROM LuotThue GROUP BY MaKT</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaKT | SoLuot | TongGio
+-----+--------+--------
+K001 | 4      | 11     
+K002 | 3      | 12     
+K003 | 2      | 7      
+K004 | 2      | 4      
+K005 | 1      | 8      </pre></div></div></div></section>
+
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 1</span><h1>Đếm số lượt thuê mỗi loại phương tiện</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Nhóm + xếp hạng</h3><p style="margin:0 0 8px">“Hiển thị loại phương tiện và số lượt thuê, xếp giảm dần theo SoLuot”.</p><p style="margin:0 0 8px"><b>ORDER BY</b> dùng được <b>bí danh</b> SoLuot.</p></div><pre class="code" style="font-size:calc(17px*var(--z,1))">SELECT p.LoaiPT, COUNT(*) AS SoLuot
 FROM LuotThue l
@@ -200,6 +209,15 @@ FROM LuotThue GROUP BY MaKT;
 -- GROUP BY cũng không có hàm
 SELECT MaKT, Tram, SUM(SoGio)
 FROM LuotThue GROUP BY MaKT;</pre><div class="key">Muốn lấy thêm cột → đưa vào <b>GROUP BY</b> hoặc bọc bằng <b>MIN/MAX</b>.</div></div></div></section>
+
+<section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · Ví dụ</span><h1>Ví dụ: cột trong SELECT phải là cột gom nhóm hoặc hàm tổng hợp</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Khi có GROUP BY, mỗi cột trong SELECT hoặc <b>nằm trong GROUP BY</b> hoặc <b>nằm trong hàm tổng hợp</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> MaKT (cột gom nhóm) và MAX(SoGio) (hàm tổng hợp) đều hợp lệ. Thêm cột như NgayThue vào SELECT thì không xác định được lấy ngày nào của nhóm.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT MaKT, MAX(SoGio) AS LauNhat FROM LuotThue GROUP BY MaKT</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaKT | LauNhat
+-----+--------
+K001 | 4      
+K002 | 6      
+K003 | 5      
+K004 | 2      
+K005 | 8      </pre></div></div></div></section>
 
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 2</span><h1>HAVING: lọc nhóm</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Lọc sau khi gom</h3><p style="margin:0 0 8px"><b>HAVING</b> lọc <b>các nhóm</b> sau khi đã tính hàm tổng hợp.</p><p style="margin:0 0 8px">“Khách có tổng từ 8 giờ trở lên” → điều kiện trên <b>SUM</b> → phải ở <b>HAVING</b>.</p></div><pre class="code" style="font-size:calc(22px*var(--z,1))">SELECT MaKT, SUM(SoGio) AS TongGio
@@ -223,6 +241,13 @@ K002 | 3     </pre></div><div class="key">Đáp án chạy thật: K001 (4 lư�
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 2</span><h1>WHERE và HAVING</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th></th><th>WHERE</th><th>HAVING</th></tr><tr><td><b>Lọc cái gì?</b></td><td>từng <b>dòng</b></td><td>từng <b>nhóm</b></td></tr><tr><td><b>Thời điểm</b></td><td><b>trước</b> GROUP BY</td><td><b>sau</b> GROUP BY</td></tr><tr><td><b>Dùng hàm tổng hợp?</b></td><td><b>không</b></td><td><b>có</b></td></tr><tr><td><b>Ví dụ</b></td><td><code>WHERE Tram='DN01'</code></td><td><code>HAVING SUM(SoGio)&gt;=5</code></td></tr></table><div class="key">Điều kiện trên <b>từng lượt thuê</b> (trạm, năm, loại) → WHERE. Điều kiện trên <b>tổng, số lượng, trung bình</b> → HAVING.</div></div></div></section>
 
+<section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · Ví dụ</span><h1>Ví dụ: HAVING lọc nhóm</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>WHERE</b> lọc <b>dòng</b> trước khi gom; <b>HAVING</b> lọc <b>nhóm</b> sau khi gom (có thể dùng hàm tổng hợp).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ các nhóm có tổng giờ ≥ 8 được giữ (K001, K002, K005); K003 và K004 bị loại. Điều kiện dùng SUM nên phải để trong HAVING, không để WHERE.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT MaKT, SUM(SoGio) AS TongGio FROM LuotThue GROUP BY MaKT HAVING SUM(SoGio) &gt;= 8</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaKT | TongGio
+-----+--------
+K001 | 11     
+K002 | 12     
+K005 | 8      </pre></div></div></div></section>
+
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 2</span><h1>Kết hợp WHERE và HAVING</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Hai tầng lọc</h3><p style="margin:0 0 8px">Đề: “tổng giờ thuê tại trạm DN01 trong năm 2026, chỉ lấy khách có tổng từ 6 giờ trở lên”.</p><p style="margin:0 0 8px"><b>WHERE</b> lọc từng lượt (trạm, năm); <b>HAVING</b> lọc tổng.</p></div><pre class="code" style="font-size:calc(17px*var(--z,1))">SELECT MaKT, SUM(SoGio) AS TongGio
 FROM LuotThue
@@ -241,6 +266,13 @@ GROUP BY MaKT
 HAVING SUM(SoGio) &gt;= 5
 ORDER BY T DESC
 LIMIT 3;</pre><div class="key">Vì <b>SELECT chạy sau WHERE và HAVING</b>, bí danh đặt ở SELECT thường <b>không dùng được trong WHERE</b>; nhưng <b>ORDER BY dùng được</b>.</div></div></div></section>
+
+<section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · Ví dụ</span><h1>Ví dụ: WHERE chạy trước GROUP BY, HAVING chạy sau</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Thứ tự thực hiện: <b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Bước 1 WHERE loại các lượt dưới 3 giờ; bước 2 gom nhóm; bước 3 HAVING giữ nhóm ≥ 8; cuối cùng ORDER BY dùng được bí danh TongGio vì SELECT đã chạy trước nó.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">SELECT MaKT, SUM(SoGio) AS TongGio FROM LuotThue WHERE SoGio &gt;= 3 GROUP BY MaKT HAVING SUM(SoGio) &gt;= 8 ORDER BY TongGio DESC</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:20px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">MaKT | TongGio
+-----+--------
+K002 | 10     
+K001 | 10     
+K005 | 8      </pre></div></div></div></section>
 
 <section class="s q_c3b"><div class="hd"><span class="k">SQL 3B · 3</span><h1>Xếp theo tổng giảm dần rồi lấy</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Mẫu chuẩn</h3><p style="margin:0 0 8px">Mẫu quen thuộc của đề: <b>GROUP BY → HAVING → ORDER BY … DESC</b>.</p></div><pre class="code" style="font-size:calc(19px*var(--z,1))">SELECT MaKT, SUM(SoGio) AS TongGio

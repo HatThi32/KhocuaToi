@@ -33,4 +33,56 @@ S+=END(c,B,['Mạng: máy + thiết bị + đường truyền + giao thức; <b>
  [('<b>Router</b>.',),('<b>Modem quang</b>.',),('<b>Mọi cổng</b>.',),('~<b>100 m</b>.',),('<b>Cáp quang</b>.',)],
  [('Mức 1. Kể tên và chức năng 4 thiết bị mạng.',),('Mức 1. Phân biệt LAN và WAN, cho ví dụ.',),('Mức 2. Vì sao văn phòng 50 máy nên dùng switch thay hub?',),('Mức 2. Chọn đường truyền: tai nghe 2 m; hai toà nhà 300 m; phòng máy.',),('Mức 3 (HSG). Sơ đồ 2 phòng máy mỗi phòng 30 máy + switch, nối router Wi-Fi: phân tích miền xung đột nếu thay switch bằng hub.',),('Mức 3 (HSG). Giải thích vì sao cáp quang không nối trực tiếp từng máy tính vào switch.',)],
  [('NIC, switch, router, modem.',),('LAN phòng máy; WAN Internet.',),('Mỗi cổng một miền xung đột.',),('Bluetooth; cáp quang; cáp xoắn.',),('Mỗi phòng thành một miền xung đột lớn, nguy cơ xung đột tăng.',),('Máy dùng tín hiệu điện, cần bộ chuyển đổi quang – điện.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Mạng máy tính là gì?',EXP(c,T,'Ví dụ: hai máy trao đổi dữ liệu qua mạng',
+ '<b>Mạng máy tính</b> là nhóm máy tính và thiết bị <b>kết nối với nhau</b> để trao đổi dữ liệu và <b>chia sẻ tài nguyên</b>.',
+ 'may = {"A": ["in", "tep1"], "B": [], "C": []}   # máy A có máy in và tệp 1\nfor ten in ["B", "C"]:\n    # khi nối mạng, B và C dùng được tài nguyên của A\n    may[ten] = may["A"][:]\n    print(ten, "dùng được:", may[ten])',
+ 'Khi nối mạng, B và C cùng dùng được máy in và tệp của A mà không cần mua thêm: chia sẻ tài nguyên là lợi ích chính.'))
+after(S,'LAN và WAN',EXP(c,T,'Ví dụ: phân loại mạng theo phạm vi',
+ '<b>LAN</b> trong phạm vi nhỏ (phòng, toà nhà); <b>WAN</b> phạm vi rộng (tỉnh, quốc gia, thế giới).',
+ 'def loai(km):\n    if km <= 1: return "LAN"\n    if km <= 50: return "MAN"\n    return "WAN"\nfor km in [0.1, 20, 800]:\n    print(km, "km ->", loai(km))',
+ 'Phòng máy 0,1 km là LAN, một thành phố 20 km là MAN, nối hai tỉnh 800 km là WAN (Internet là WAN lớn nhất).'))
+after(S,'Đường truyền có dây',EXP(c,T,'Ví dụ: chọn đường truyền có dây theo khoảng cách',
+ 'Cáp xoắn đôi dùng ở LAN (≤ 100 m); <b>cáp quang</b> truyền xa và nhanh hơn, ít nhiễu.',
+ 'def chon(m):\n    return "cáp xoắn đôi" if m <= 100 else "cáp quang"\nfor m in [30, 100, 2000]:\n    print(m, "m ->", chon(m))',
+ 'Trong phòng máy dùng cáp xoắn đôi; từ 100 m trở lên (giữa hai toà nhà) phải dùng cáp quang.'))
+after(S,'Đường truyền không dây',EXP(c,T,'Ví dụ: Wi-Fi tiện lợi nhưng suy giảm theo khoảng cách',
+ 'Truyền <b>không dây</b> (Wi-Fi, Bluetooth, 4G/5G) tiện di chuyển nhưng tín hiệu <b>yếu dần</b> theo khoảng cách và vật cản.',
+ 'for m in [2, 10, 30]:\n    tin_hieu = max(0, 100 - 3 * m)\n    print(m, "m: tín hiệu", tin_hieu, "%")',
+ 'Càng xa router tín hiệu càng yếu; dây dẫn thì ổn định hơn nên máy chủ thường nối dây.'))
+after(S,'Chọn đường truyền theo tình huống',EXP(c,T,'Ví dụ: chọn đường truyền theo tình huống',
+ 'Chọn đường truyền theo <b>yêu cầu</b>: ổn định cao → có dây; di động → không dây; khoảng cách xa → cáp quang.',
+ 'tinh_huong = {"máy chủ phòng server": "có dây", "điện thoại học sinh": "không dây", "nối hai toà nhà 500 m": "cáp quang"}\nfor k, v in tinh_huong.items():\n    print(k, "->", v)',
+ 'Mỗi tình huống nhấn mạnh một yêu cầu khác nhau (ổn định, di động, khoảng cách) nên chọn đường truyền khác nhau.'))
+after(S,'Card mạng (NIC) và modem',EXP(c,T,'Ví dụ: vai trò của NIC và modem',
+ '<b>Card mạng (NIC)</b> giúp máy tính kết nối vào mạng, mỗi NIC có <b>địa chỉ MAC</b>; <b>modem</b> chuyển tín hiệu giữa mạng nhà và nhà cung cấp.',
+ 'import uuid\nmac = uuid.getnode()\nprint("có địa chỉ MAC dạng số:", isinstance(mac, int))\nprint(":".join(f"{(mac >> (8*i)) & 255:02x}" for i in range(5, -1, -1)).count(":"), "dấu : (6 cặp hex)")',
+ 'Địa chỉ MAC gồm 6 cặp hex ngăn bằng 5 dấu hai chấm, gắn với card mạng (NIC).'))
+after(S,'Hub và switch',EXP(c,T,'Ví dụ: hub phát cho tất cả, switch chỉ gửi đúng cổng',
+ '<b>Hub</b> gửi dữ liệu ra <b>mọi cổng</b>; <b>switch</b> học địa chỉ MAC và chỉ gửi tới <b>đúng cổng</b> đích.',
+ 'cong = {"A": 1, "B": 2, "C": 3}\ndef hub(den):\n    return [m for m in cong if m != "A"]\ndef switch(den):\n    return [den]\nprint("hub    A->B:", hub("B"))\nprint("switch A->B:", switch("B"))',
+ 'Hub đưa dữ liệu tới cả B và C (C nhận thừa, dễ nghẽn); switch chỉ gửi tới B nên mạng nhanh và an toàn hơn.'))
+after(S,'So sánh hub và switch',EXP(c,T,'Ví dụ: số máy nhận gói tin',
+ 'Switch giảm lưu lượng thừa so với hub.',
+ 'n = 8\nprint("hub: số máy nhận mỗi gói =", n - 1)\nprint("switch: số máy nhận mỗi gói =", 1)',
+ 'Với 8 máy, mỗi gói qua hub làm 7 máy phải xử lí còn qua switch chỉ 1 máy; càng nhiều máy hiệu quả của switch càng rõ.'))
+after(S,'Router: chọn đường giữa các mạng',EXP(c,T,'Ví dụ: router chọn mạng đích',
+ '<b>Router</b> nối <b>các mạng khác nhau</b> và chọn đường đi cho gói tin dựa trên địa chỉ IP.',
+ 'import ipaddress\nbang = {"192.168.1.0/24": "cổng LAN", "0.0.0.0/0": "ra Internet"}\nfor dia_chi in ["192.168.1.7", "8.8.8.8"]:\n    for mang, cong in bang.items():\n        if mang != "0.0.0.0/0" and ipaddress.ip_address(dia_chi) in ipaddress.ip_network(mang):\n            print(dia_chi, "->", cong); break\n    else:\n        print(dia_chi, "->", bang["0.0.0.0/0"])',
+ 'Địa chỉ nằm trong mạng 192.168.1.0/24 thì ở lại LAN; địa chỉ lạ thì router đẩy ra Internet qua tuyến mặc định.',fs=16))
+after(S,'Repeater và Access Point',EXP(c,T,'Ví dụ: khuếch đại tín hiệu và phát Wi-Fi',
+ '<b>Repeater</b> khuếch đại tín hiệu để đi xa hơn; <b>Access Point</b> phát Wi-Fi cho thiết bị không dây.',
+ 'tin_hieu = 30\nfor chang in range(3):\n    tin_hieu -= 10\n    print("sau chặng", chang + 1, ":", tin_hieu)\ntin_hieu = 100   # repeater khuếch đại\nprint("sau repeater:", tin_hieu)',
+ 'Tín hiệu yếu dần qua mỗi đoạn dây; repeater làm lại tín hiệu mạnh để đi tiếp.'))
+after(S,'Cấu trúc hình sao và phân cấp',EXP(c,T,'Ví dụ: hình sao – một máy hỏng không ảnh hưởng máy khác',
+ 'Cấu trúc <b>hình sao</b>: mọi máy nối vào thiết bị trung tâm; hỏng một máy thì <b>các máy khác vẫn chạy</b>, hỏng trung tâm thì cả mạng ngừng.',
+ 'may = ["A", "B", "C", "D"]\nhong = "C"\nprint("hỏng", hong, "-> còn chạy:", [m for m in may if m != hong])\nprint("hỏng switch trung tâm -> còn chạy:", [])',
+ 'Dễ phát hiện và sửa lỗi từng máy; điểm yếu duy nhất là thiết bị trung tâm.'))
+after(S,'Tình huống: chọn thiết bị',EXP(c,T,'Ví dụ: chọn thiết bị theo yêu cầu',
+ 'Đọc yêu cầu của đề, nối với <b>vai trò</b> của từng thiết bị.',
+ 'vai_tro = {"nối nhiều máy trong LAN": "switch", "nối LAN với Internet": "router", "phát Wi-Fi": "access point", "kéo dài tín hiệu": "repeater"}\nfor y, tb in vai_tro.items():\n    print(y, "->", tb)',
+ 'Mỗi yêu cầu ứng với đúng một thiết bị: bảng này là thứ cần thuộc để trả lời câu hỏi chọn thiết bị.'))
+
 mkdeck('m1.html','Mạng 1 · Thiết bị và cấu trúc mạng',S)
