@@ -23,4 +23,44 @@ S+=END(c,B,['Giao tiếp mạng: thuận tiện nhưng <b>thiếu phi ngôn ng�
  [('<b>Ghi nguồn</b>.',),('<b>Mục đích, đồng ý, cần thiết</b>.',),('<b>Nguồn mở</b>.',),('<b>Thiếu phi ngôn ngữ</b>.',),('<b>Kiểm chứng và ghi chú AI</b>.',)],
  [('Mức 1. Kể 2 ưu điểm và 2 nhược điểm giao tiếp trên mạng.',),('Mức 1. Trích dẫn hợp lệ gồm gì?',),('Mức 2. Phân biệt giấy phép nguồn mở và thương mại.',),('Mức 2. Quản trị CSDL trường học cần chú ý gì?',),('Mức 3 (HSG). Dùng mã GPL vào sản phẩm thương mại: hợp lệ không?',),('Mức 3 (HSG). Nêu 3 quy tắc khi dùng AI làm bài.',)],
  [('Ưu: thuận tiện, mở rộng; nhược: thiếu phi ngôn ngữ, lộ riêng tư.',),('Đoạn ngắn, có nguồn đầy đủ.',),('Nguồn mở cho sửa, phân phối; thương mại thì không.',),('Quyền tối thiểu, bảo vệ dữ liệu, sao lưu.',),('Phải tuân thủ điều kiện giấy phép; không tự ý.',),('Kiểm chứng, ghi nguồn, không nộp nguyên văn.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Giao tiếp trong không gian mạng',EXP(c,T,'Ví dụ: kiểm tra nội dung trước khi đăng',
+ 'Trước khi đăng: kiểm tra <b>có xúc phạm ai không</b> và <b>có thông tin cá nhân của người khác không</b>.',
+ 'def nen_dang(xuc_pham, co_sdt_nguoi_khac):\n    return not xuc_pham and not co_sdt_nguoi_khac\nprint(nen_dang(False, False))\nprint(nen_dang(True, False))\nprint(nen_dang(False, True))',
+ 'Chỉ đăng khi cả hai điều kiện đều an toàn; vi phạm một điều là không nên đăng.'))
+after(S,'Hiểu sai tin nhắn',EXP(c,T,'Ví dụ: cùng câu chữ, hiểu khác nhau',
+ 'Tin nhắn thiếu giọng điệu, nét mặt nên dễ <b>hiểu sai</b>; hãy hỏi lại.',
+ 'tin = "Ừ."\ncach_hieu = {"thân thiện": "đồng ý", "bực": "cụt ngủn, khó chịu"}\nfor g, y in cach_hieu.items():\n    print(repr(tin), "với giọng", g, "->", y)',
+ 'Một chữ "Ừ." có thể là đồng ý hoặc khó chịu; cần hỏi lại thay vì suy diễn.'))
+after(S,'Tính nhân văn trên mạng',EXP(c,T,'Ví dụ: ứng xử văn minh trên mạng',
+ 'Ứng xử <b>văn minh</b>: tôn trọng, không lan truyền tin chưa kiểm chứng.',
+ 'hanh_dong = {"bình luận lịch sự": True, "chia sẻ tin chưa kiểm chứng": False, "chế giễu bạn": False}\nfor h, tot in hanh_dong.items():\n    print(h, "->", "nên" if tot else "không nên")',
+ 'Hai hành động sai đều có thể gây hại cho người khác dù chỉ là một cú nhấp chuột.'))
+after(S,'Khi bạn bị công kích trên mạng',EXP(c,T,'Ví dụ: các bước khi bị công kích',
+ 'Khi bị công kích: <b>không đáp trả</b>, <b>lưu bằng chứng</b>, <b>chặn/báo cáo</b>, <b>báo người lớn</b>.',
+ 'for i, b in enumerate(["không đáp trả", "chụp màn hình lưu bằng chứng", "chặn và báo cáo tài khoản", "báo thầy cô hoặc người thân"], 1):\n    print(i, b)',
+ 'Lưu bằng chứng trước khi xoá giúp việc xử lí về sau có căn cứ.'))
+after(S,'Bản quyền và trung thực',EXP(c,T,'Ví dụ: trích dẫn nguồn',
+ 'Dùng tác phẩm của người khác phải <b>ghi nguồn</b> và tuân thủ giấy phép.',
+ 'noi_dung = "Python là ngôn ngữ lập trình bậc cao."\nnguon = "Nguyễn A, Giáo trình Python, 2024"\nprint("Trích dẫn:", noi_dung, "(" + nguon + ")")',
+ 'Câu trích kèm nguồn là trung thực; để nguyên câu mà không ghi nguồn là sao chép.'))
+after(S,'Giấy phép phần mềm và mã nguồn',EXP(c,T,'Ví dụ: phần mềm thương mại và nguồn mở',
+ '<b>Phần mềm thương mại</b>: trả phí, không xem mã; <b>nguồn mở</b>: xem, sửa, phân phối theo giấy phép.',
+ 'pm = {"thương mại": {"trả phí": True, "xem mã nguồn": False}, "nguồn mở": {"trả phí": False, "xem mã nguồn": True}}\nfor loai, d in pm.items():\n    print(loai, d)',
+ 'Nguồn mở cho xem mã nhưng vẫn phải tuân thủ giấy phép (không phải muốn làm gì cũng được).'))
+after(S,'“Công khai trên mạng” có nghĩa là được dùng?',EXP(c,T,'Ví dụ: công khai không có nghĩa là tự do sử dụng',
+ 'Tác phẩm đăng công khai vẫn <b>có bản quyền</b>; muốn dùng phải xem <b>giấy phép</b>.',
+ 'giay_phep = {"ảnh A": "CC BY (ghi tên tác giả)", "ảnh B": "bản quyền, cần xin phép"}\nfor a, g in giay_phep.items():\n    print(a, "->", g)',
+ 'Cả hai ảnh đều thấy trên mạng nhưng điều kiện dùng khác nhau; luôn kiểm tra giấy phép.'))
+after(S,'Dữ liệu cá nhân',EXP(c,T,'Ví dụ: dữ liệu cá nhân nhạy cảm',
+ '<b>Dữ liệu cá nhân</b>: họ tên, số điện thoại, địa chỉ, ảnh, tài khoản…; cần <b>bảo vệ</b> và chỉ chia sẻ khi cần.',
+ 'ho_so = {"ho_ten": "An", "so_dien_thoai": "0905123456", "so_thich": "đọc sách"}\nnhay_cam = {"so_dien_thoai"}\nprint({k: ("***" if k in nhay_cam else v) for k, v in ho_so.items()})',
+ 'Chỉ trường nhạy cảm bị che; chia sẻ công khai thì ẩn thông tin dễ bị lợi dụng.'))
+after(S,'Dùng AI sinh nội dung có trách nhiệm',EXP(c,T,'Ví dụ: kiểm tra nội dung do AI sinh ra',
+ 'Nội dung AI sinh ra cần <b>kiểm chứng</b> và <b>ghi rõ</b> có dùng AI.',
+ 'cau_ai = "Hà Nội là thủ đô của Việt Nam."\nda_kiem_chung = True\nghi_ro_dung_ai = True\nprint("dùng được:", da_kiem_chung and ghi_ro_dung_ai)',
+ 'Chỉ dùng khi đã kiểm chứng thông tin và ghi rõ nguồn AI; AI có thể bịa thông tin.'))
+
 mkdeck('n2.html','Nghề 2 · Đạo đức, pháp luật, bản quyền',S)

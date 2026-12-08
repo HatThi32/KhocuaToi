@@ -26,4 +26,32 @@ S+=END(c,B,['3 tập: <b>huấn luyện / kiểm định / kiểm tra</b>.','Hu�
  [('<b>FP</b>.',),('<b>FN</b>.',),('<b>Recall</b>.',),('<b>Chia trước</b>.',),('<b>Quá khớp</b>.',)],
  [('Mức 1. Viết công thức precision và recall.',),('Mức 1. Vì sao cần tập kiểm tra riêng?',),('Mức 2. TP=40, FP=10, FN=20, TN=30: tính 4 chỉ số.',),('Mức 2. Nêu 3 cách giảm quá khớp.',),('Mức 3 (HSG). Dữ liệu 95% âm, mô hình đoán toàn âm: kết luận?',),('Mức 3 (HSG). Vì sao chuẩn hoá cả tập trước khi chia gây lạc quan?',)],
  [('P = TP/(TP+FP); R = TP/(TP+FN).',),('Đánh giá trên dữ liệu chưa thấy.',),('0,70; 0,80; 0,667; F1 ≈ 0,727.',),('Thêm dữ liệu, đơn giản hoá, kiểm định chéo.',),('Accuracy 95%, recall 0: vô dụng.',),('Thông tin tập kiểm tra ảnh hưởng huấn luyện.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Vì sao phải chia dữ liệu?',EXP(c,T,'Ví dụ: chia dữ liệu huấn luyện và kiểm tra',
+ 'Chia dữ liệu: <b>huấn luyện</b> (để học) và <b>kiểm tra</b> (để đánh giá trên dữ liệu <b>chưa thấy</b>).',
+ 'import random\nrandom.seed(0)\ndl = list(range(10))\nrandom.shuffle(dl)\nhuan_luyen, kiem_tra = dl[:8], dl[8:]\nprint(len(huan_luyen), len(kiem_tra))\nprint("giao nhau:", set(huan_luyen) & set(kiem_tra))',
+ 'Hai tập không giao nhau: mô hình không được "nhìn trước" đề kiểm tra nên điểm đánh giá đáng tin.'))
+after(S,'Quá khớp và chưa khớp',EXP(c,T,'Ví dụ: học thuộc lòng là quá khớp',
+ '<b>Quá khớp</b>: tốt trên dữ liệu huấn luyện nhưng <b>kém trên dữ liệu mới</b>. <b>Chưa khớp</b>: kém ở cả hai.',
+ 'hl = {1: "a", 2: "b", 3: "c"}            # học thuộc lòng\nkt = {4: "a", 5: "b"}\nhl_dung = sum(hl.get(k) == v for k, v in hl.items()) / len(hl)\nkt_dung = sum(hl.get(k) == v for k, v in kt.items()) / len(kt)\nprint("trên dữ liệu học:", hl_dung)\nprint("trên dữ liệu mới:", kt_dung)',
+ 'Học thuộc lòng được 100% trên dữ liệu học nhưng 0% trên dữ liệu mới: đó là dấu hiệu quá khớp.'))
+after(S,'Rò rỉ dữ liệu',EXP(c,T,'Ví dụ: rò rỉ làm điểm số đẹp giả',
+ '<b>Rò rỉ dữ liệu</b>: thông tin của tập kiểm tra lọt vào lúc huấn luyện làm điểm số <b>cao giả</b>.',
+ 'dl = [1, 2, 3, 4, 5]\nkiem_tra = [4, 5]\nhuan_luyen_dung = [1, 2, 3]\nhuan_luyen_ro = dl            # lẫn cả tập kiểm tra\nprint("sạch :", [x in huan_luyen_dung for x in kiem_tra])\nprint("rò rỉ:", [x in huan_luyen_ro for x in kiem_tra])',
+ 'Khi rò rỉ, mô hình "đã thấy" đề kiểm tra nên điểm gần tuyệt đối nhưng không phản ánh năng lực thật.'))
+after(S,'Ma trận nhầm lẫn',EXP(c,T,'Ví dụ: lập ma trận nhầm lẫn',
+ 'Ma trận nhầm lẫn đếm <b>TP, FP, FN, TN</b>.',
+ 'that = [1, 1, 0, 0, 1, 0, 1, 0]\ndoan = [1, 0, 0, 1, 1, 0, 1, 0]\ntp = sum(t == 1 and d == 1 for t, d in zip(that, doan))\nfp = sum(t == 0 and d == 1 for t, d in zip(that, doan))\nfn = sum(t == 1 and d == 0 for t, d in zip(that, doan))\ntn = sum(t == 0 and d == 0 for t, d in zip(that, doan))\nprint("TP =", tp, "FP =", fp, "FN =", fn, "TN =", tn)',
+ 'TP là đoán đúng dương, FP đoán dương sai, FN bỏ sót, TN đoán đúng âm; bốn số cộng bằng 8 mẫu.'))
+after(S,'Bốn chỉ số',EXP(c,T,'Ví dụ: Accuracy, Precision, Recall, F1',
+ 'Accuracy = (TP+TN)/tổng; Precision = TP/(TP+FP); Recall = TP/(TP+FN); F1 là trung bình điều hoà của Precision và Recall.',
+ 'tp, fp, fn, tn = 3, 1, 1, 3\nacc = (tp + tn) / (tp + fp + fn + tn)\nprec = tp / (tp + fp)\nrec = tp / (tp + fn)\nf1 = 2 * prec * rec / (prec + rec)\nprint(acc, prec, rec, f1)',
+ 'Với TP=3, FP=1, FN=1, TN=3 cả bốn chỉ số đều bằng 0,75.'))
+after(S,'Chọn chỉ số theo bài toán',EXP(c,T,'Ví dụ: dữ liệu mất cân bằng làm Accuracy đánh lừa',
+ 'Khi một lớp rất hiếm, <b>Accuracy</b> có thể cao giả; cần <b>Recall/Precision/F1</b>.',
+ 'that = [0] * 95 + [1] * 5\ndoan = [0] * 100          # luôn đoán "không bệnh"\nacc = sum(t == d for t, d in zip(that, doan)) / 100\ntp = sum(t == 1 and d == 1 for t, d in zip(that, doan))\nrecall = tp / sum(that)\nprint("accuracy =", acc, "recall =", recall)',
+ 'Luôn đoán "không bệnh" cũng đúng 95% nhưng bỏ sót hết người bệnh (recall = 0): với bài toán y tế phải chọn Recall.'))
+
 mkdeck('a3.html','AI 3 · Đánh giá mô hình, quá khớp',S)

@@ -22,4 +22,40 @@ S+=END(c,B,['Quản trị: <b>mạng, CSDL, hệ thống</b>; sửa chữa bảo
  [('<b>Quản trị mạng</b>.',),('<b>Quản trị CSDL</b>.',),('<b>Front-end</b>.',),('<b>Tester</b>.',),('<b>Kĩ sư AI</b>.',)],
  [('Mức 1. Kể 3 nhóm nghề trong CNTT.',),('Mức 1. UI/UX quan tâm điều gì?',),('Mức 2. Phân biệt front-end và back-end.',),('Mức 2. Chứng chỉ có vai trò gì?',),('Mức 3 (HSG). Em thích tìm quy luật số liệu: nghề nào, cần kĩ năng gì?',),('Mức 3 (HSG). Vì sao nhu cầu quản trị mạng tăng?',)],
  [('Quản trị, phát triển, dữ liệu/AI/an toàn.',),('Sự thuận tiện, dễ hiểu, dễ dùng.',),('Front-end: giao diện; back-end: máy chủ, CSDL.',),('Xác nhận năng lực, hỗ trợ tìm việc.',),('Phân tích dữ liệu: SQL, thống kê, trực quan.',),('IoT tăng và tấn công tinh vi hơn.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Nhóm nghề quản trị',EXP(c,T,'Ví dụ: việc nào thuộc nghề quản trị',
+ 'Nhóm <b>quản trị</b>: quản trị mạng, quản trị hệ thống, quản trị CSDL.',
+ 'viec = {"cấp tài khoản cho nhân viên": "quản trị hệ thống", "sao lưu và tối ưu bảng dữ liệu": "quản trị CSDL", "theo dõi đường truyền, cấu hình router": "quản trị mạng"}\nfor v, n in viec.items():\n    print(v, "->", n)',
+ 'Mỗi việc gắn với đối tượng quản lí khác nhau: tài khoản, dữ liệu, hay mạng.'))
+after(S,'Vì sao quản trị mạng được cần nhiều?',EXP(c,T,'Ví dụ: số thiết bị tăng thì nhu cầu quản trị tăng',
+ 'Số thiết bị kết nối tăng nhanh nên cần nhiều người <b>quản trị và bảo vệ</b> mạng.',
+ 'thiet_bi = {2020: 10, 2023: 25, 2026: 60}   # số thiết bị mỗi gia đình/cơ quan (ví dụ)\nfor nam, n in thiet_bi.items():\n    print(nam, n, "thiết bị")\nprint("tăng", thiet_bi[2026] / thiet_bi[2020], "lần")',
+ 'Số lượng thiết bị tăng gấp nhiều lần, kéo theo nhu cầu quản trị mạng. (Số liệu ví dụ minh hoạ.)'))
+after(S,'Nhóm phát triển phần mềm',EXP(c,T,'Ví dụ: vai trò trong nhóm phát triển phần mềm',
+ 'Nhóm phát triển: <b>phân tích yêu cầu</b>, <b>thiết kế</b>, <b>lập trình</b>, <b>kiểm thử</b>.',
+ 'vai_tro = {"hỏi khách cần gì": "phân tích yêu cầu", "vẽ cấu trúc, giao diện": "thiết kế", "viết mã": "lập trình", "tìm lỗi": "kiểm thử"}\nfor v, r in vai_tro.items():\n    print(v, "->", r)',
+ 'Mỗi giai đoạn do một vai trò chính phụ trách, nhưng các vai trò phối hợp chặt chẽ.'))
+after(S,'Kiểm thử không chứng minh',EXP(c,T,'Ví dụ: kiểm thử qua vẫn có thể còn lỗi',
+ 'Kiểm thử chỉ <b>tìm ra lỗi</b>, không chứng minh <b>hết lỗi</b>.',
+ 'def gap_doi(x):\n    return x * 2 if x != 7 else 0   # lỗi chỉ xuất hiện khi x = 7\nca = [1, 2, 3, 10]\nprint("qua hết ca:", all(gap_doi(x) == 2 * x for x in ca))\nprint("nhưng gap_doi(7) =", gap_doi(7))',
+ 'Bốn ca kiểm thử đều đạt nhưng hàm vẫn sai với x = 7: vì thế cần chọn ca biên và ca đặc biệt.'))
+after(S,'Dữ liệu, AI và an toàn thông tin',EXP(c,T,'Ví dụ: nhóm nghề dữ liệu, AI, an toàn thông tin',
+ 'Nhóm nghề: <b>kĩ sư dữ liệu</b>, <b>nhà khoa học dữ liệu</b>, <b>kĩ sư AI</b>, <b>chuyên gia an toàn thông tin</b>.',
+ 'viec = {"xây đường ống dữ liệu": "kĩ sư dữ liệu", "tìm quy luật trong dữ liệu": "nhà khoa học dữ liệu", "huấn luyện mô hình": "kĩ sư AI", "phát hiện và chặn tấn công": "an toàn thông tin"}\nfor v, n in viec.items():\n    print(v, "->", n)',
+ 'Mỗi nghề có sản phẩm khác nhau: đường ống dữ liệu, quy luật, mô hình, hay hệ thống phòng thủ.'))
+after(S,'Nhận diện nhanh: việc',EXP(c,T,'Ví dụ: nối việc với nghề',
+ 'Cách làm: tìm <b>từ khoá</b> trong mô tả việc để suy ra nghề.',
+ 'tu_khoa = {"mạng": "quản trị mạng", "mã": "lập trình viên", "dữ liệu": "khoa học dữ liệu", "tấn công": "an toàn thông tin"}\nmo_ta = "phân tích dữ liệu bán hàng để dự báo"\nfor k, n in tu_khoa.items():\n    if k in mo_ta:\n        print("từ khoá", k, "->", n)',
+ 'Từ khoá "dữ liệu" trong mô tả dẫn tới nghề khoa học dữ liệu.'))
+after(S,'Chọn nghề và phát triển nghề nghiệp',EXP(c,T,'Ví dụ: chọn nghề theo sở thích và năng lực',
+ 'Chọn nghề dựa trên <b>sở thích</b>, <b>năng lực</b>, <b>nhu cầu xã hội</b>.',
+ 'diem = {"lập trình": 8, "dữ liệu": 9, "mạng": 6}\nbest = max(diem, key=diem.get)\nprint("hướng phù hợp nhất:", best, "(điểm", diem[best], ")")',
+ 'Chọn theo điểm tổng hợp của sở thích và năng lực (ví dụ minh hoạ) để cân nhắc, không phải quyết định cuối cùng.'))
+after(S,'Xu hướng nhân lực',EXP(c,T,'Ví dụ: kĩ năng cần cho nhân lực CNTT',
+ 'Xu hướng: cần cả <b>kĩ năng chuyên môn</b> và <b>kĩ năng mềm</b>, học tập suốt đời.',
+ 'ky_nang = {"chuyên môn": ["Python", "SQL", "mạng"], "mềm": ["làm việc nhóm", "giao tiếp", "tự học"]}\nfor loai, ds in ky_nang.items():\n    print(loai, ":", ", ".join(ds))',
+ 'Chỉ giỏi chuyên môn là chưa đủ: kĩ năng mềm và tự học quyết định khả năng thích ứng.'))
+
 mkdeck('n1.html','Nghề 1 · Nghề nghiệp trong ngành CNTT',S)

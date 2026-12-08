@@ -24,4 +24,48 @@ S+=END(c,B,['AI ≠ tự động hoá: AI <b>học / suy luận / nhận thức 
  [('<b>1950</b>.',),('<b>Hội thảo Dartmouth 1956</b>.',),('<b>Nhận thức</b>.',),('<b>AI hẹp</b>.',),('<b>Ảo giác</b>.',)],
  [('Mức 1. Ấm tự ngắt điện có phải AI không?',),('Mức 1. Kể 3 lĩnh vực ứng dụng AI.',),('Mức 2. Chẩn đoán y tế dùng khả năng nào? Vì sao?',),('Mức 2. Vì sao nhận mặt kém với một nhóm người?',),('Mức 3 (HSG). Phân biệt AI tạo sinh và chatbot theo kịch bản.',),('Mức 3 (HSG). Nêu 3 nguyên tắc dùng AI tạo sinh khi làm bài.',)],
  [('Không: tự động hoá.',),('Y tế, giáo dục, tài chính.',),('Suy luận: vận dụng tri thức để kết luận.',),('Dữ liệu huấn luyện thiên lệch.',),('Tạo sinh sinh nội dung mới; kịch bản chỉ chọn câu có sẵn.',),('Kiểm chứng, ghi nguồn, bảo vệ dữ liệu cá nhân.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'AI khác tự động hoá ở đâu?',EXP(c,T,'Ví dụ: quy tắc cố định và học từ dữ liệu',
+ '<b>Tự động hoá</b> làm theo quy tắc <b>cố định</b>; <b>AI</b> <b>học từ dữ liệu</b> nên xử lí được trường hợp chưa có quy tắc.',
+ 'def tu_dong(nhiet_do):\n    return "bật quạt" if nhiet_do > 30 else "tắt quạt"\nprint(tu_dong(35), tu_dong(20))\n\n# AI học ngưỡng từ dữ liệu\nmau = [(22, "tắt"), (25, "tắt"), (32, "bật"), (36, "bật")]\nnguong = (max(t for t, v in mau if v == "tắt") + min(t for t, v in mau if v == "bật")) / 2\nprint("ngưỡng học được:", nguong)',
+ 'Quy tắc 30 độ do con người viết sẵn; ở ví dụ sau, ngưỡng 28,5 được rút ra từ dữ liệu: đó là điểm khác nhau cốt lõi.'))
+after(S,'Mốc lịch sử',EXP(c,T,'Ví dụ: sắp xếp các mốc lịch sử AI',
+ 'Các mốc chính: <b>1956</b> thuật ngữ AI, <b>1997</b> Deep Blue thắng cờ vua, <b>2016</b> AlphaGo thắng cờ vây, <b>2022</b> AI tạo sinh phổ biến.',
+ 'moc = {2016: "AlphaGo", 1956: "thuật ngữ AI", 2022: "AI tạo sinh", 1997: "Deep Blue"}\nfor nam in sorted(moc):\n    print(nam, moc[nam])',
+ 'Sắp theo năm cho thấy tiến trình: từ khái niệm, đến thắng cờ vua, cờ vây, rồi AI tạo sinh.'))
+after(S,'Năm khả năng đặc trưng của AI',EXP(c,T,'Ví dụ: nhận diện khả năng của AI',
+ 'Năm khả năng: <b>nhận thức, học, suy luận, hành động, ngôn ngữ</b>.',
+ 'viec = {"nhận ra mặt người": "nhận thức", "gợi ý phim theo sở thích": "học", "dịch văn bản": "ngôn ngữ", "xe tự lái rẽ phải": "hành động"}\nfor v, k in viec.items():\n    print(v, "->", k)',
+ 'Mỗi ví dụ nhấn một khả năng chính; một hệ thống thực tế thường kết hợp nhiều khả năng.'))
+after(S,'Phân biệt khi một ví dụ có nhiều khả năng',EXP(c,T,'Ví dụ: một ví dụ nhiều khả năng',
+ 'Khi một ví dụ có nhiều khả năng, chọn khả năng <b>nổi bật nhất</b> theo đề.',
+ 'tro_ly = {"nghe giọng nói": "nhận thức", "hiểu câu hỏi": "ngôn ngữ", "đặt báo thức": "hành động"}\nprint("khả năng xuất hiện:", sorted(set(tro_ly.values())))\nprint("đề hỏi khả năng ngôn ngữ ->", [k for k, v in tro_ly.items() if v == "ngôn ngữ"])',
+ 'Trợ lí ảo có cả ba khả năng; đề hỏi "ngôn ngữ" thì chỉ chọn bước hiểu câu hỏi.'))
+after(S,'AI hẹp và AI tổng quát',EXP(c,T,'Ví dụ: AI hẹp chỉ làm tốt một việc',
+ '<b>AI hẹp</b> chỉ giải quyết <b>một nhiệm vụ</b>; <b>AI tổng quát</b> làm được nhiều việc như người (hiện chưa có).',
+ 'ai_hep = {"cờ vây": True, "dịch": False, "lái xe": False}\nprint("AI cờ vây dịch được không?", ai_hep["dịch"])',
+ 'Mọi AI đang dùng hiện nay đều là AI hẹp: giỏi cờ vây nhưng không tự dịch hay lái xe được.'))
+after(S,'AI tạo sinh (Generative AI)',EXP(c,T,'Ví dụ: AI tạo sinh sinh ra nội dung mới',
+ '<b>AI tạo sinh</b> tạo <b>nội dung mới</b> (văn bản, ảnh, âm thanh) dựa trên mẫu đã học.',
+ 'import random\nrandom.seed(3)\nmau = {"Hôm": ["nay"], "nay": ["trời", "em"], "trời": ["đẹp"], "em": ["học"], "học": ["Tin"]}\ntu = "Hôm"\nout = [tu]\nwhile tu in mau and len(out) < 5:\n    tu = random.choice(mau[tu]); out.append(tu)\nprint(" ".join(out))',
+ 'Mô hình chọn từ tiếp theo theo mẫu đã học nên câu sinh ra có thể khác nhau mỗi lần: AI tạo sinh thật phức tạp hơn nhưng cùng ý tưởng.'))
+after(S,'Ứng dụng theo lĩnh vực',EXP(c,T,'Ví dụ: ứng dụng AI theo lĩnh vực',
+ 'AI ứng dụng trong y tế, giáo dục, giao thông, tài chính…',
+ 'ung_dung = {"y tế": "đọc ảnh X-quang", "giáo dục": "gợi ý bài tập", "giao thông": "xe tự lái", "tài chính": "phát hiện gian lận"}\nfor l, u in ung_dung.items():\n    print(l, "->", u)',
+ 'Mỗi lĩnh vực có một ứng dụng tiêu biểu để nhớ.'))
+after(S,'Hệ chuyên gia và học máy',EXP(c,T,'Ví dụ: hệ chuyên gia dùng luật, học máy học từ dữ liệu',
+ '<b>Hệ chuyên gia</b> dùng <b>luật do chuyên gia viết</b>; <b>học máy</b> tự <b>rút luật từ dữ liệu</b>.',
+ 'def he_chuyen_gia(sot, ho):\n    return "cúm" if sot and ho else "bình thường"\nprint(he_chuyen_gia(True, True))\nprint(he_chuyen_gia(True, False))',
+ 'Luật "sốt và ho → cúm" do con người viết; muốn thêm bệnh phải viết thêm luật. Học máy thì cần dữ liệu có nhãn.'))
+after(S,'Thiên lệch dữ liệu',EXP(c,T,'Ví dụ: dữ liệu lệch cho kết quả lệch',
+ 'Nếu dữ liệu học <b>thiên lệch</b> thì mô hình cũng thiên lệch.',
+ 'du_lieu = ["nam"] * 90 + ["nu"] * 10\nprint("tỉ lệ nam trong dữ liệu:", du_lieu.count("nam") / len(du_lieu))\nprint("mô hình đoán 1 người bất kì là:", max(set(du_lieu), key=du_lieu.count))',
+ 'Dữ liệu 90% nam khiến mô hình luôn đoán "nam": công bằng cần dữ liệu đại diện đủ các nhóm.'))
+after(S,'Quyền riêng tư, trách nhiệm, việc làm',EXP(c,T,'Ví dụ: che bớt dữ liệu cá nhân',
+ 'Bảo vệ <b>quyền riêng tư</b>: chỉ thu thập cần thiết và <b>ẩn danh</b> dữ liệu.',
+ 'sdt = "0905123456"\nan = sdt[:3] + "*" * 4 + sdt[-3:]\nprint(an)',
+ 'Chỉ giữ vài số đầu và cuối; người đọc không suy ra được số điện thoại thật.'))
+
 mkdeck('a1.html','AI 1 · Khái niệm, ứng dụng, đạo đức',S)

@@ -28,4 +28,24 @@ S+=END(c,B,['<b>3V</b>: khối lượng, tốc độ, đa dạng.','Làm sạch:
  [('<b>Khối lượng, tốc độ, đa dạng</b>.',),('<b>Trung vị</b>.',),('<b>20</b>.',),('<b>≈ 0,421</b>.',),('<b>Tăng n 100 lần</b>.',)],
  [('Mức 1. Làm sạch dữ liệu gồm gì?',),('Mức 1. Vì sao dùng mô phỏng?',),('Mức 2. Min-max cho 5, 15, 25.',),('Mức 2. Pearson với y = 2x + 1?',),('Mức 3 (HSG). Ước lượng π: viết công thức và nói sai số.',),('Mức 3 (HSG). Vì sao 23 người đã gần 50% trùng sinh?',)],
  [('Thiếu, trùng, sai định dạng.',),('Rẻ, an toàn, lặp lại.',),('0; 0,5; 1.',),('+1.',),('4·trong/tổng; sai số ∝ 1/√n.',),('Có 253 cặp người; xác suất khác nhau giảm nhanh.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Dữ liệu lớn và 3V',EXP(c,T,'Ví dụ: ba chữ V của dữ liệu lớn',
+ 'Dữ liệu lớn có <b>3V</b>: <b>Volume</b> (khối lượng), <b>Velocity</b> (tốc độ), <b>Variety</b> (đa dạng).',
+ 'vi_du = {"1 tỉ giao dịch mỗi ngày": "Volume", "tin nhắn đến liên tục theo giây": "Velocity", "văn bản, ảnh, video, cảm biến": "Variety"}\nfor v, k in vi_du.items():\n    print(v, "->", k)',
+ 'Mỗi ví dụ nhấn một chữ V: lượng, tốc độ, hay sự đa dạng của dữ liệu.'))
+after(S,'Quy trình khoa học dữ liệu',EXP(c,T,'Ví dụ: các bước của quy trình',
+ 'Quy trình: <b>thu thập → làm sạch → khám phá → mô hình → đánh giá → triển khai</b>.',
+ 'buoc = ["thu thập", "làm sạch", "khám phá", "xây mô hình", "đánh giá", "triển khai"]\nfor i, b in enumerate(buoc, 1):\n    print(i, b)',
+ 'Làm sạch đứng trước mô hình: dữ liệu bẩn đưa vào mô hình thì kết quả cũng sai.'))
+after(S,'Làm sạch dữ liệu',EXP(c,T,'Ví dụ: làm sạch dữ liệu',
+ 'Làm sạch: xử lí <b>giá trị thiếu</b>, <b>trùng lặp</b>, <b>ngoại lai</b>, sai định dạng.',
+ 'du_lieu = [8, None, 9, 9, 120, 7]\nbo_thieu = [x for x in du_lieu if x is not None]\nbo_trung = sorted(set(bo_thieu))\nsach = [x for x in bo_trung if x <= 10]\nprint(bo_thieu)\nprint(bo_trung)\nprint(sach)',
+ 'Bỏ giá trị thiếu (None), bỏ trùng, rồi loại 120 (điểm > 10 là ngoại lai/sai) còn [7, 8, 9].'))
+after(S,'Vì sao dùng mô phỏng?',EXP(c,T,'Ví dụ: mô phỏng tung đồng xu',
+ '<b>Mô phỏng</b> dùng máy tính chạy thử khi thí nghiệm thật quá đắt, nguy hiểm hoặc lâu.',
+ 'import random\nrandom.seed(5)\nn = 10000\nngua = sum(random.random() < 0.5 for _ in range(n))\nprint("tung", n, "lần, ngửa:", ngua, "tỉ lệ", ngua / n)',
+ 'Tung 10 000 lần chỉ mất vài miligiây; tỉ lệ ngửa xấp xỉ 0,5: mô phỏng cho kết quả gần đúng nhanh và rẻ.'))
+
 mkdeck('a4.html','AI 4 · Khoa học dữ liệu và mô phỏng',S)

@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -157,29 +163,87 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 1</span><h1>Giao tiếp trong không gian mạng</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Ưu và nhược điểm</h3><table><tr><th>Ưu điểm</th><th>Nhược điểm</th></tr><tr><td>thuận tiện, nhanh</td><td><b>thiếu tín hiệu phi ngôn ngữ</b> (nét mặt, giọng điệu)</td></tr><tr><td><b>mở rộng quan hệ</b>, gặp người cùng sở thích</td><td><b>nguy cơ lộ bảo mật và riêng tư</b></td></tr><tr><td>công cụ đa dạng</td><td>thiếu kết nối cá nhân chặt chẽ; <b>phụ thuộc kĩ thuật</b></td></tr></table></div></div><div class="col"><div class="key">Văn bản thiếu giọng điệu → <b>dễ hiểu sai</b>; hãy diễn đạt rõ ràng.</div></div></div></section>
 
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: kiểm tra nội dung trước khi đăng</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Trước khi đăng: kiểm tra <b>có xúc phạm ai không</b> và <b>có thông tin cá nhân của người khác không</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ đăng khi cả hai điều kiện đều an toàn; vi phạm một điều là không nên đăng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">def nen_dang(xuc_pham, co_sdt_nguoi_khac):
+    return not xuc_pham and not co_sdt_nguoi_khac
+print(nen_dang(False, False))
+print(nen_dang(True, False))
+print(nen_dang(False, True))</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">True
+False
+False</pre></div></div></div></section>
+
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 1</span><h1>Hiểu sai tin nhắn</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Cách phòng tránh</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Hiểu sai <b>xảy ra cả khi nhắn văn bản bằng tiếng mẹ đẻ</b>, không riêng ngoại ngữ hay video.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Diễn đạt <b>rõ ràng</b>, dùng biểu tượng cảm xúc khi phù hợp, hỏi lại khi chưa chắc.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Tin nhắn “đã viết bằng chữ” <b>vẫn có thể bị hiểu sai</b>.</p></div></div><div class="col"><div class="key">Không bao giờ nói “văn bản thì không thể hiểu sai”.</div></div></div></section>
+
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: cùng câu chữ, hiểu khác nhau</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Tin nhắn thiếu giọng điệu, nét mặt nên dễ <b>hiểu sai</b>; hãy hỏi lại.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Một chữ "Ừ." có thể là đồng ý hoặc khó chịu; cần hỏi lại thay vì suy diễn.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">tin = "Ừ."
+cach_hieu = {"thân thiện": "đồng ý", "bực": "cụt ngủn, khó chịu"}
+for g, y in cach_hieu.items():
+    print(repr(tin), "với giọng", g, "-&gt;", y)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">'Ừ.' với giọng thân thiện -&gt; đồng ý
+'Ừ.' với giọng bực -&gt; cụt ngủn, khó chịu</pre></div></div></div></section>
 
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 2</span><h1>Tính nhân văn trên mạng</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Hành vi đúng</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Phản hồi ý kiến trái chiều một cách tôn trọng</b>; <b>kiểm chứng tin</b> trước khi chia sẻ.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Tôn trọng <b>danh dự</b> và <b>quyền riêng tư</b> của người khác: đăng ảnh bạn phải <b>xin phép</b>.</p></div></div><div class="col"><table><tr><th>Hành vi</th><th>Đánh giá</th></tr><tr><td>Chia sẻ ngay tin giật gân</td><td><b>Sai</b></td></tr><tr><td>Bình luận mỉa mai để câu lượt xem</td><td><b>Sai</b></td></tr><tr><td>Đăng ảnh bạn chưa hỏi ý kiến “cho vui”</td><td><b>Sai</b></td></tr><tr><td>Kiểm chứng rồi mới chia sẻ</td><td><b>Đúng</b></td></tr></table></div></div></section>
 
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: ứng xử văn minh trên mạng</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Ứng xử <b>văn minh</b>: tôn trọng, không lan truyền tin chưa kiểm chứng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Hai hành động sai đều có thể gây hại cho người khác dù chỉ là một cú nhấp chuột.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">hanh_dong = {"bình luận lịch sự": True, "chia sẻ tin chưa kiểm chứng": False, "chế giễu bạn": False}
+for h, tot in hanh_dong.items():
+    print(h, "-&gt;", "nên" if tot else "không nên")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">bình luận lịch sự -&gt; nên
+chia sẻ tin chưa kiểm chứng -&gt; không nên
+chế giễu bạn -&gt; không nên</pre></div></div></div></section>
+
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 2</span><h1>Khi bạn bị công kích trên mạng</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Cách ứng xử</h3><ol style="gap:6px"><li><b>Không công kích</b> lại, không chia sẻ, không “thích” bài công kích.</li><li><b>Nhắn tin động viên</b> bạn.</li><li><b>Báo người có trách nhiệm</b> (thầy cô, quản trị nền tảng).</li></ol></div></div><div class="col"><div class="key">Không tiếp tay cho hành vi tiêu cực: im lặng và “thích” bài công kích cũng là sai.</div></div></div></section>
+
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: các bước khi bị công kích</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Khi bị công kích: <b>không đáp trả</b>, <b>lưu bằng chứng</b>, <b>chặn/báo cáo</b>, <b>báo người lớn</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Lưu bằng chứng trước khi xoá giúp việc xử lí về sau có căn cứ.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">for i, b in enumerate(["không đáp trả", "chụp màn hình lưu bằng chứng", "chặn và báo cáo tài khoản", "báo thầy cô hoặc người thân"], 1):
+    print(i, b)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">1 không đáp trả
+2 chụp màn hình lưu bằng chứng
+3 chặn và báo cáo tài khoản
+4 báo thầy cô hoặc người thân</pre></div></div></div></section>
 
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 3</span><h1>Bản quyền và trung thực</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Quyền tác giả</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Nội dung số (bài viết, ảnh, mã nguồn) được <b>bảo hộ bản quyền</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Vi phạm</b>: sao chép bài có bản quyền, <b>bỏ tên tác giả</b>, đăng như của mình; dùng ảnh bất kì tìm trên mạng.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Hợp lệ</b>: trích dẫn <b>đoạn ngắn kèm nguồn đầy đủ</b>; chia sẻ <b>liên kết</b> tới bài gốc; dùng ảnh có giấy phép <b>Creative Commons</b> và ghi nguồn.</p></div></div><div class="col"><table><tr><th>Hành vi</th><th>Kết luận</th></tr><tr><td>Chia sẻ link bài gốc</td><td>hợp lệ</td></tr><tr><td>Ảnh CC + ghi nguồn</td><td>hợp lệ</td></tr><tr><td>Trích ngắn có nguồn</td><td>hợp lệ</td></tr><tr><td>Xoá tên tác giả rồi đăng</td><td><b>vi phạm</b></td></tr></table></div></div></section>
 
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: trích dẫn nguồn</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Dùng tác phẩm của người khác phải <b>ghi nguồn</b> và tuân thủ giấy phép.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Câu trích kèm nguồn là trung thực; để nguyên câu mà không ghi nguồn là sao chép.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">noi_dung = "Python là ngôn ngữ lập trình bậc cao."
+nguon = "Nguyễn A, Giáo trình Python, 2024"
+print("Trích dẫn:", noi_dung, "(" + nguon + ")")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">Trích dẫn: Python là ngôn ngữ lập trình bậc cao. (Nguyễn A, Giáo trình Python, 2024)</pre></div></div></div></section>
+
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 3</span><h1>Giấy phép phần mềm và mã nguồn</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Các loại giấy phép</h3><table><tr><th>Loại</th><th>Cho phép</th></tr><tr><td><b>Thương mại, độc quyền</b></td><td>dùng theo điều khoản; <b>không</b> tự sửa, phân phối lại</td></tr><tr><td><b>Nguồn mở</b> (MIT, GPL)</td><td><b>dùng, sửa đổi, phân phối lại</b> mã nguồn theo điều kiện giấy phép</td></tr><tr><td><b>Dùng thử</b></td><td>giới hạn thời gian</td></tr></table></div></div><div class="col"><div class="key">Sao chép mã giấy phép hạn chế vào sản phẩm thương mại: <b>vi phạm bản quyền</b> dù đổi tên biến.</div></div></div></section>
+
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: phần mềm thương mại và nguồn mở</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>Phần mềm thương mại</b>: trả phí, không xem mã; <b>nguồn mở</b>: xem, sửa, phân phối theo giấy phép.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Nguồn mở cho xem mã nhưng vẫn phải tuân thủ giấy phép (không phải muốn làm gì cũng được).</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">pm = {"thương mại": {"trả phí": True, "xem mã nguồn": False}, "nguồn mở": {"trả phí": False, "xem mã nguồn": True}}
+for loai, d in pm.items():
+    print(loai, d)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">thương mại {'trả phí': True, 'xem mã nguồn': False}
+nguồn mở {'trả phí': False, 'xem mã nguồn': True}</pre></div></div></div></section>
 
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 3</span><h1>“Công khai trên mạng” có nghĩa là được dùng?</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Hiểu đúng</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mã nguồn công khai <b>vẫn được bảo hộ</b>; phải <b>tuân thủ giấy phép</b> của tác giả.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Không hợp lệ chỉ vì <b>sản phẩm chưa có người mua</b> hay vì <b>đổi tên biến</b>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Trung thực: <b>ghi rõ nguồn tài liệu, mã và ảnh</b> đã dùng; không nhận công sức của cả nhóm về mình.</p></div></div><div class="col"><div class="key"><b>Công khai ≠ miễn phí dùng</b> không điều kiện.</div></div></div></section>
 
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: công khai không có nghĩa là tự do sử dụng</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Tác phẩm đăng công khai vẫn <b>có bản quyền</b>; muốn dùng phải xem <b>giấy phép</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Cả hai ảnh đều thấy trên mạng nhưng điều kiện dùng khác nhau; luôn kiểm tra giấy phép.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">giay_phep = {"ảnh A": "CC BY (ghi tên tác giả)", "ảnh B": "bản quyền, cần xin phép"}
+for a, g in giay_phep.items():
+    print(a, "-&gt;", g)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">ảnh A -&gt; CC BY (ghi tên tác giả)
+ảnh B -&gt; bản quyền, cần xin phép</pre></div></div></div></section>
+
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 4</span><h1>Dữ liệu cá nhân</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Thu thập hợp pháp</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Nguyên tắc: <b>mục đích rõ</b>, <b>có sự đồng ý</b>, <b>mức cần thiết</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Không thu càng nhiều càng tốt; không thông báo sau; <b>không bán</b> cho bên thứ ba.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Người quản trị dữ liệu: <b>bảo vệ thông tin cá nhân, cấp quyền tối thiểu</b>, vẫn phải <b>sao lưu</b>.</p></div></div><div class="col"><table><tr><th>Hành vi</th><th>Đúng?</th></tr><tr><td>Chia sẻ điểm học sinh cho bên quảng cáo</td><td><b>Sai</b></td></tr><tr><td>Cấp toàn quyền cho mọi giáo viên</td><td><b>Sai</b> (quyền tối thiểu)</td></tr><tr><td>Đăng công khai dữ liệu khách hàng</td><td><b>Sai</b></td></tr><tr><td>Dùng đúng mục đích, bảo mật</td><td><b>Đúng</b></td></tr></table></div></div></section>
 
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: dữ liệu cá nhân nhạy cảm</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>Dữ liệu cá nhân</b>: họ tên, số điện thoại, địa chỉ, ảnh, tài khoản…; cần <b>bảo vệ</b> và chỉ chia sẻ khi cần.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ trường nhạy cảm bị che; chia sẻ công khai thì ẩn thông tin dễ bị lợi dụng.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">ho_so = {"ho_ten": "An", "so_dien_thoai": "0905123456", "so_thich": "đọc sách"}
+nhay_cam = {"so_dien_thoai"}
+print({k: ("***" if k in nhay_cam else v) for k, v in ho_so.items()})</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">{'ho_ten': 'An', 'so_dien_thoai': '***', 'so_thich': 'đọc sách'}</pre></div></div></div></section>
+
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 5</span><h1>Dùng AI sinh nội dung có trách nhiệm</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Biện pháp giảm rủi ro</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Kiểm chứng</b> với nguồn tin cậy; <b>ghi rõ phần có AI hỗ trợ</b> khi nộp bài.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Không sao chép nguyên văn rồi nộp như của mình; không tin tuyệt đối.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Không đưa dữ liệu cá nhân nhạy cảm vào công cụ AI.</p></div></div><div class="col"><div class="key">AI có thể <b>sai</b> và <b>bịa</b>; người dùng chịu trách nhiệm cuối cùng.</div></div></div></section>
+
+<section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · Ví dụ</span><h1>Ví dụ: kiểm tra nội dung do AI sinh ra</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Nội dung AI sinh ra cần <b>kiểm chứng</b> và <b>ghi rõ</b> có dùng AI.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Chỉ dùng khi đã kiểm chứng thông tin và ghi rõ nguồn AI; AI có thể bịa thông tin.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">cau_ai = "Hà Nội là thủ đô của Việt Nam."
+da_kiem_chung = True
+ghi_ro_dung_ai = True
+print("dùng được:", da_kiem_chung and ghi_ro_dung_ai)</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">dùng được: True</pre></div></div></div></section>
 
 <section class="s q_n2"><div class="hd"><span class="k">NGHỀ 2 · 6</span><h1>Tự kiểm tra 1: hành vi vi phạm</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Câu hỏi</h3><p style="margin:0 0 8px">Hành vi nào vi phạm: chia sẻ link bài gốc; dùng ảnh Creative Commons ghi nguồn; trích đoạn ngắn có nguồn; sao chép bài, bỏ tên tác giả rồi đăng như của mình?</p></div></div><div class="col"><div class="card"><h3>Đáp án và giải thích từng bước</h3><p style="margin:0 0 8px">Chỉ hành vi <b>cuối</b> là vi phạm đạo đức và pháp luật.</p></div></div></div></section>

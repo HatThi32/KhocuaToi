@@ -27,4 +27,36 @@ S+=END(c,B,['Có nhãn → <b>có giám sát</b>; không nhãn → <b>không gi�
  [('<b>Có giám sát</b>.',),('<b>Tăng cường</b>.',),('<b>Không giám sát</b>.',),('<b>Hồi quy</b>.',),('<b>Đa số k láng giềng</b>.',)],
  [('Mức 1. Phân biệt đặc trưng và nhãn.',),('Mức 1. Lọc thư rác là phân loại hay hồi quy?',),('Mức 2. k-NN với k = 3 cho (4,4) ra nhãn gì?',),('Mức 2. Tính tâm mới của 3 điểm (1,1),(2,2),(1,3).',),('Mức 3 (HSG). Vì sao k = 1 dễ quá khớp?',),('Mức 3 (HSG). Hồi quy x=1..4, y=2,4,6,8: w, b?',)],
  [('Đặc trưng = đầu vào; nhãn = đáp án.',),('Phân loại.',),('B (hai trong ba láng giềng là B).',),('(1,33; 2,00).',),('Một điểm nhiễu quyết định.',),(RUN("xs=[1,2,3,4];ys=[2,4,6,8]\nmx=2.5;my=5\nw=sum((x-mx)*(y-my) for x,y in zip(xs,ys))/sum((x-mx)**2 for x in xs)\nprint('w =',w,'b =',my-w*mx)"),)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Học máy là gì?',EXP(c,T,'Ví dụ: máy học quy luật từ dữ liệu',
+ '<b>Học máy</b>: máy <b>tự rút ra quy luật từ dữ liệu</b> thay vì được viết quy tắc cố định.',
+ 'x = [1, 2, 3, 4]\ny = [2, 4, 6, 8]\n# học hệ số k trong y = k * x\nk = sum(a * b for a, b in zip(x, y)) / sum(a * a for a in x)\nprint("k học được =", k)\nprint("dự đoán x = 10:", k * 10)',
+ 'Chưa ai bảo "y gấp đôi x" nhưng máy tìm ra k = 2 từ dữ liệu rồi dự đoán đúng 20.'))
+after(S,'Ba kiểu học',EXP(c,T,'Ví dụ: ba kiểu học',
+ 'Học <b>có giám sát</b> (có nhãn), <b>không giám sát</b> (không nhãn), <b>tăng cường</b> (thưởng/phạt).',
+ 'kieu = {"phân loại thư rác (có nhãn)": "có giám sát", "gom khách hàng thành nhóm": "không giám sát", "robot học đi bằng thưởng": "tăng cường"}\nfor v, k in kieu.items():\n    print(v, "->", k)',
+ 'Dấu hiệu nhận biết: có nhãn → có giám sát; chỉ có dữ liệu thô → không giám sát; có phần thưởng → tăng cường.'))
+after(S,'Phân loại hay hồi quy?',EXP(c,T,'Ví dụ: đầu ra là nhãn hay là số?',
+ '<b>Phân loại</b>: đầu ra là <b>nhãn</b> (rời rạc); <b>hồi quy</b>: đầu ra là <b>số liên tục</b>.',
+ 'bai_toan = {"thư là rác hay không": "nhãn", "giá nhà (triệu đồng)": "số", "loại hoa": "nhãn", "nhiệt độ ngày mai": "số"}\nfor b, d in bai_toan.items():\n    print(b, "->", "phân loại" if d == "nhãn" else "hồi quy")',
+ 'Chỉ cần hỏi "đầu ra là gì?": nhãn thì phân loại, số thì hồi quy.'))
+after(S,'k-NN: bỏ phiếu theo láng giềng',EXP(c,T,'Ví dụ: k-NN bỏ phiếu',
+ '<b>k-NN</b>: tìm <b>k điểm gần nhất</b> rồi <b>bỏ phiếu</b> lấy nhãn nhiều nhất.',
+ 'import math\ndu_lieu = [((1, 1), "đỏ"), ((2, 1), "đỏ"), ((4, 5), "xanh"), ((5, 5), "xanh"), ((3, 3), "đỏ")]\np = (3.6, 4)\nds = sorted(du_lieu, key=lambda d: math.dist(d[0], p))\nfor d in ds[:3]:\n    print(d, round(math.dist(d[0], p), 2))\nnhan = [n for _, n in ds[:3]]\nprint("k = 3 ->", max(set(nhan), key=nhan.count))',
+ 'Ba láng giềng gần nhất gồm hai "xanh" và một "đỏ", nên điểm mới được xếp "xanh".'))
+after(S,'Chọn k thế nào?',EXP(c,T,'Ví dụ: k khác nhau cho kết quả khác',
+ 'Chọn <b>k lẻ</b> để tránh hoà; k quá nhỏ dễ bị nhiễu, k quá lớn làm mờ ranh giới.',
+ 'import math\nd = [((1,1),"đỏ"),((2,1),"đỏ"),((4,5),"xanh"),((5,5),"xanh"),((3,3),"đỏ")]\np = (3.6, 4)\nds = sorted(d, key=lambda x: math.dist(x[0], p))\nfor k in (1, 3, 5):\n    nhan = [n for _, n in ds[:k]]\n    print("k =", k, "->", max(set(nhan), key=nhan.count))',
+ 'k = 1 theo láng giềng gần nhất (xanh); k = 5 là cả tập dữ liệu nên chỉ còn đa số "đỏ": kết quả đổi theo k.'))
+after(S,'Hồi quy tuyến tính',EXP(c,T,'Ví dụ: hồi quy tuyến tính đơn giản',
+ '<b>Hồi quy tuyến tính</b> tìm đường thẳng <b>y = a·x + b</b> khớp dữ liệu nhất để dự đoán số.',
+ 'x = [50, 60, 70, 80]        # diện tích m2\ny = [1.5, 1.8, 2.1, 2.4]    # giá tỉ đồng\nn = len(x)\nmx, my = sum(x) / n, sum(y) / n\na = sum((u - mx) * (v - my) for u, v in zip(x, y)) / sum((u - mx) ** 2 for u in x)\nb = my - a * mx\nprint("y =", round(a, 3), "* x +", round(b, 3))\nprint("dự đoán 100 m2:", round(a * 100 + b, 2), "tỉ")',
+ 'Mỗi m² tăng thêm 0,03 tỉ; từ đường thẳng này dự đoán nhà 100 m² giá 3,0 tỉ.'))
+after(S,'k-means: phân cụm không nhãn',EXP(c,T,'Ví dụ: k-means gom nhóm',
+ '<b>k-means</b> gom dữ liệu <b>không nhãn</b> thành k cụm bằng cách lặp: gán điểm về tâm gần nhất rồi tính lại tâm.',
+ 'import math\npts = [1, 2, 3, 10, 11, 12]\ntam = [1, 12]\nfor _ in range(2):\n    cum = {0: [], 1: []}\n    for p in pts:\n        cum[0 if abs(p - tam[0]) <= abs(p - tam[1]) else 1].append(p)\n    tam = [sum(cum[i]) / len(cum[i]) for i in (0, 1)]\n    print(cum, tam)',
+ 'Hai cụm {1,2,3} và {10,11,12} hình thành sau một lượt; các tâm 2 và 11 không đổi nên thuật toán hội tụ.'))
+
 mkdeck('a2.html','AI 2 · Học máy cơ bản',S)
