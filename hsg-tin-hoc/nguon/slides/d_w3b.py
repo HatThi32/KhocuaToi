@@ -39,4 +39,55 @@ S+=END(c,B,['<b>p</b> thẻ; <b>.c</b> lớp; <b>#i</b> id; <b>[a]</b> thuộc t
  [('Dấu <b>.</b>.',),('Dấu <b>#</b>.',),('<b>&gt;</b>.',),('<b>:hover</b>.',),('<b>::first-line</b>.',)],
  [('Mức 1. Viết quy tắc cho mọi p chữ xanh.',),('Mức 1. Viết quy tắc cho class .note nền vàng.',),('Mức 2. Chọn li đầu tiên của ul.',),('Mức 2. Chọn em nằm trong p của #menu.',),('Mức 3 (HSG). Trên trang mẫu, viết bộ chọn chỉ chọn li có class note và nêu số phần tử.',),('Mức 3 (HSG). Phân biệt ul li, ul &gt; li, ul + li.',)],
  [('<code>p{color:blue}</code>.',),('<code>.note{background:yellow}</code>.',),('<code>ul li:first-child</code>.',),('<code>#menu p em</code>.',),('<code>li.note</code> → 1 phần tử.',),('Hậu duệ; con trực tiếp; kề sau ul.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+PAGE='<h2 id="tieude">Tiêu đề</h2>\n<ul><li>Một</li><li class="dac">Hai</li><li>Ba</li></ul>\n<p>Đoạn <em>nhấn</em></p>'
+def HL(sel): return sel+'{background:#FFE0B2;outline:3px solid #E53935}'
+after(S,'Bộ chọn thẻ (type selector)',EXW(c,T,'Ví dụ: bộ chọn thẻ li',
+ 'Bộ chọn <b>thẻ</b> viết tên thẻ: chọn <b>mọi</b> phần tử thẻ đó.',PAGE,HL('li'),
+ 'Cả ba li bị tô (ô cam, viền đỏ), còn h2 và p thì không. Bộ chọn thẻ không phân biệt lớp hay id.',h=190))
+after(S,'Bộ chọn lớp (.tên)',EXW(c,T,'Ví dụ: bộ chọn lớp .dac',
+ 'Bộ chọn <b>lớp</b> viết <b>dấu chấm + tên lớp</b>: chọn mọi phần tử có class đó.',PAGE,HL('.dac'),
+ 'Chỉ li "Hai" (có class="dac") bị tô. Hai li còn lại cùng thẻ li nhưng không có class nên không bị chọn.',h=190))
+after(S,'Bộ chọn id (#tên)',EXW(c,T,'Ví dụ: bộ chọn id #tieude',
+ 'Bộ chọn <b>id</b> viết <b>dấu #</b> + tên id: chọn đúng <b>một</b> phần tử.',PAGE,HL('#tieude'),
+ 'Chỉ h2 có id="tieude" bị tô. Mỗi id chỉ xuất hiện một lần trong trang nên bộ chọn id luôn nhắm đúng một phần tử.',h=190))
+after(S,'Bộ chọn theo thuộc tính',EXW(c,T,'Ví dụ: chọn theo thuộc tính',
+ 'Bộ chọn <b>thuộc tính</b> viết trong ngoặc vuông: <b>input[type="text"]</b>.',
+ '<input type="text" value="ô text"><br><input type="password" value="mk"><br><input type="text" value="ô text 2">',HL('input[type="text"]'),
+ 'Hai ô type="text" bị tô, ô password thì không: bộ chọn phân biệt các input theo giá trị thuộc tính type.',h=130))
+after(S,'Hậu duệ (dấu cách)',EXW(c,T,'Ví dụ: .a p chọn p ở mọi cấp',
+ '<b>A B</b> (có dấu cách): chọn B nằm trong A ở <b>mọi cấp</b> con cháu.',
+ '<div class="a"><p>p con trực tiếp</p><span><p>p cháu</p></span></div>\n<p>p ngoài</p>',HL('.a p'),
+ 'Cả hai p trong khung .a bị tô (con và cháu); p ngoài div thì không.',h=180))
+after(S,'Con trực tiếp (&gt;)',EXW(c,T,'Ví dụ: .a > p chỉ chọn con trực tiếp',
+ '<b>A &gt; B</b>: chọn B là con <b>trực tiếp</b> của A, không chọn cháu.',
+ '<div class="a"><p>p con trực tiếp</p><span><p>p cháu</p></span></div>',HL('.a > p'),
+ 'Chỉ "p con trực tiếp" bị tô; "p cháu" nằm trong span nên không phải con trực tiếp của .a.',h=130))
+after(S,'Anh em kề sau (+)',EXW(c,T,'Ví dụ: h3 + p chỉ chọn p đứng ngay sau h3',
+ '<b>A + B</b>: chọn B đứng <b>liền ngay sau</b> A (cùng cha).',
+ '<h3>Tiêu đề</h3>\n<p>p ngay sau h3</p>\n<p>p thứ hai</p>',HL('h3 + p'),
+ 'Chỉ p đầu tiên bị tô vì chỉ nó đứng liền sau h3; p thứ hai không liền kề.',h=140))
+after(S,'Anh em phía sau (~)',EXW(c,T,'Ví dụ: h3 ~ p chọn mọi p cùng cấp phía sau',
+ '<b>A ~ B</b>: chọn <b>mọi</b> B cùng cấp đứng sau A (không cần liền kề).',
+ '<h3>Tiêu đề</h3>\n<p>p thứ nhất</p>\n<p>p thứ hai</p>',HL('h3 ~ p'),
+ 'Cả hai p bị tô. So với dấu +: dấu ~ lấy tất cả anh em phía sau, dấu + chỉ lấy một người liền kề.',h=140))
+after(S,'Nhóm bộ chọn (dấu phẩy)',EXW(c,T,'Ví dụ: h2, em dùng chung một kiểu',
+ 'Dấu <b>phẩy</b> nghĩa là "<b>hoặc</b>": áp dụng cùng một kiểu cho nhiều bộ chọn.',PAGE,HL('h2, em'),
+ 'Cả h2 và em cùng bị tô nhờ một quy tắc "h2, em". Không cần viết hai quy tắc giống nhau.',h=190))
+after(S,'Lớp giả :nth-child',EXW(c,T,'Ví dụ: li:nth-child(2)',
+ '<b>:nth-child(n)</b> chọn phần tử là con <b>thứ n</b> của cha.',PAGE,HL('li:nth-child(2)'),
+ 'Chỉ li thứ hai bị tô. Đếm vị trí trong cha bắt đầu từ 1.',h=190))
+after(S,'Lớp giả (pseudo-class)',EXW(c,T,'Ví dụ: lớp giả theo vị trí và trạng thái',
+ '<b>Lớp giả</b> (một dấu :) chọn theo <b>trạng thái hoặc vị trí</b>: :hover, :first-child, :focus.',
+ '<ul><li>Một (first-child)</li><li>Hai</li><li>Ba</li></ul>\n<a href="#" class="n">Rê chuột vào đây</a>',
+ 'li:first-child{background:#C8E6C9}\n.n:hover{background:#FFE0B2;color:#C62828}',
+ 'li đầu tiên có nền xanh lá. Khi rê chuột vào liên kết thì nền chuyển cam (:hover chỉ có hiệu lực lúc rê).',h=180))
+after(S,'Phần tử giả (pseudo-element)',EXW(c,T,'Ví dụ: ::first-letter và ::first-line',
+ '<b>Phần tử giả</b> (hai dấu ::) chọn một <b>phần</b> của phần tử: chữ cái đầu, dòng đầu.',
+ '<p>Tin học giúp chúng ta giải quyết bài toán bằng máy tính. Đây là dòng thứ hai của đoạn.</p>',
+ 'p{width:260px}\np::first-letter{font-size:36px;color:#C62828}\np::first-line{font-weight:bold}',
+ 'Chữ T đầu tiên to và đỏ; cả dòng đầu in đậm. Chúng chỉ là một PHẦN của thẻ p, không phải phần tử riêng trong HTML.',h=160))
+
 mkdeck('w3b.html','CSS 3B · Bộ chọn',S)

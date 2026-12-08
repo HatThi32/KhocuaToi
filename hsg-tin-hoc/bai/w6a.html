@@ -145,6 +145,12 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 .title-s h1{color:#fff;text-shadow:0 3px 0 #0006}
 .chip{background:var(--ac2);color:#1b1b1b;box-shadow:0 2px 0 #0004}
 #nav{background:linear-gradient(90deg,#0B2545,#13315c)}
+.xb{background:#fff;border:3px solid var(--ac);border-radius:10px;padding:6px 10px}.xc{font-weight:800;color:var(--ac);font-size:calc(19px*var(--z,1));margin-bottom:4px}.xn{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:1.4em;text-align:center;margin-right:6px}.xr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.xr .res,.xr pre{margin:0;box-sizing:border-box}.xr pre.code{padding:6px 12px}.xr .res{padding:4px 10px}.xr .bwin iframe{height:54px!important}.xr .bwin{border-width:2px}.xr .res{border-left-width:8px;padding:2px 8px}.xr .bwin .tab{padding:0 6px}.xr .bwin .tab span{font-size:13px;padding:1px 8px}.xr .res .lab{font-size:12px;padding:0 8px}.xr .res{display:flex;flex-direction:column;align-items:flex-start}.xr .res .bwin{width:100%}.xr pre{font-size:calc(15px*var(--z,1))!important}.cmdb{background:linear-gradient(90deg,#FFE0A3,#FFD27A);border:2px solid #E6A100;border-radius:10px;padding:.35em .9em;font-weight:800;color:#1B1B1B;margin-bottom:10px}
+.syn{white-space:pre-wrap;background:#fff;border:3px solid #1E5FB4;border-radius:6px;padding:.5em .85em;font-family:"Be Vietnam Pro",Arial,sans-serif;font-weight:800;color:#111;margin-bottom:10px;overflow-wrap:anywhere}
+.cmdb{font-size:calc(25px*var(--z,1))}.atu b{background:none!important;box-shadow:none!important;padding:0!important}.sx-t{color:#C00000}.sx-a{color:#00A650}.sx-v{color:#0070C0}
+.atn{font-weight:800;margin:6px 0 4px}
+.atu{list-style:square;padding-left:1.2em;margin:0;display:flex;flex-direction:column;gap:4px}
+.atu li{line-height:1.3}.atu .sub{list-style:disc;padding-left:1.2em;margin:3px 0 0}
 </style>
 
 <div id="wrap">
@@ -166,10 +172,37 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
 └── anh/
     └── logo.png</pre><div class="key">Trang chủ <b>index.html</b>; tệp chia theo <b>css/, anh/, js/</b>; dùng đường dẫn <b>tương đối</b>.</div></div></div></section>
 
+<section class="s q_w6a"><div class="hd"><span class="k">WEB 6A · Ví dụ</span><h1>Ví dụ: sơ đồ trang và thư mục</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>Sơ đồ website</b> cho biết có những trang nào và nối với nhau ra sao; mỗi trang một tệp trong thư mục có tổ chức.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Kết quả đọc như thư mục: trang chủ ở gốc, mỗi trang con thụt vào. Từ sơ đồ này viết menu chung và liên kết (href) cho mỗi trang.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">cay = {"index.html": ["gioithieu.html", "baihoc.html", "lienhe.html"], "baihoc.html": ["bai1.html", "bai2.html"]}
+def in_cay(t, thut=0):
+    print("  " * thut + t)
+    for con in cay.get(t, []):
+        in_cay(con, thut + 1)
+in_cay("index.html")</pre><div class="res"><span class="lab">Kết quả khi chạy</span><pre style="font-family:JetBrains Mono,Consolas,monospace;font-size:22px;line-height:1.45;margin:0;white-space:pre-wrap;color:#0B2545;font-weight:600">index.html
+  gioithieu.html
+  baihoc.html
+    bai1.html
+    bai2.html
+  lienhe.html</pre></div></div></div></section>
+
 <section class="s q_w6a"><div class="hd"><span class="k">WEB 6A · 2</span><h1>Một tệp CSS dùng chung</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mọi trang cùng nối <b>một tệp CSS ngoài</b> (style.css) bằng thẻ <b>link</b> đặt trong <b>head</b>, để toàn website có giao diện thống nhất.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Khi cần đổi màu hay phông chữ, ta <b>sửa một nơi, cả website đổi theo</b>. Cách này giảm lặp mã, tiết kiệm công bảo trì so với viết CSS riêng trong từng trang.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Thứ tự ưu tiên nếu có nhiều nguồn: style trong thẻ mạnh hơn CSS nội bộ, CSS nội bộ và CSS ngoài ngang nhau nên rule viết sau sẽ thắng.</p></div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;head&gt;
   &lt;link rel="stylesheet" href="css/style.css"&gt;
 &lt;/head&gt;</pre><div class="key">Thẻ <b>link</b> nằm trong <b>head</b>; <b>sửa một tệp</b> đổi cả website.</div></div></div></section>
+
+<section class="s q_w6a"><div class="hd"><span class="k">WEB 6A · Ví dụ</span><h1>Ví dụ: hai trang dùng chung một CSS</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Mọi trang nhúng cùng một tệp <b>style.css</b> bằng thẻ <b>link</b> nên giao diện thống nhất và chỉ sửa một nơi.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Mọi trang có h2 xanh gạch chân giống hệt nhau; nếu đổi màu trong style.css, tất cả các trang đổi theo.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;style&gt;
+h2{color:#1565C0;border-bottom:3px solid #1565C0}
+p{font-size:18px}
+&lt;/style&gt;
+&lt;!-- trang1.html và trang2.html đều có: --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;h2&gt;Tiêu đề trang&lt;/h2&gt;
+&lt;p&gt;Nội dung&lt;/p&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}h2{color:#1565C0;border-bottom:3px solid #1565C0}
+p{font-size:18px}&lt;/style&gt;&lt;!-- trang1.html và trang2.html đều có: --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;h2&gt;Tiêu đề trang&lt;/h2&gt;
+&lt;p&gt;Nội dung&lt;/p&gt;" style="width:100%;height:110px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
 
 <section class="s q_w6a"><div class="hd"><span class="k">WEB 6A · 2</span><h1>Bố cục trang phổ biến</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Bố cục trang phổ biến chia thành các vùng bằng <b>thẻ ngữ nghĩa</b>: <b>header</b> (đầu trang), <b>nav</b> (menu), <b>main</b> (nội dung), <b>aside</b> (thanh bên), <b>footer</b> (chân trang).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Muốn chia nội dung thành hai cột (main và aside) dùng <b>Flexbox</b> với <code>display: flex</code> trên phần tử bao. Để trang dùng tốt trên điện thoại, dùng <b>@media</b> chuyển các cột thành xếp dọc khi màn hình hẹp.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Việc dùng thẻ ngữ nghĩa giúp mã dễ đọc, hỗ trợ tìm kiếm và người dùng trình đọc màn hình.</p></div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">&lt;header&gt;…&lt;/header&gt;
@@ -179,6 +212,26 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
   &lt;aside&gt;…&lt;/aside&gt;
 &lt;/div&gt;
 &lt;footer&gt;…&lt;/footer&gt;</pre><div class="key">Chia cột bằng <b>Flexbox</b>; đáp ứng điện thoại bằng <b>@media</b>.</div></div></div></section>
+
+<section class="s q_w6a"><div class="hd"><span class="k">WEB 6A · Ví dụ</span><h1>Ví dụ: bố cục trang phổ biến</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Bố cục phổ biến: đầu trang, menu, nội dung chính, chân trang.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Bốn vùng xếp từ trên xuống, mỗi vùng một nhiệm vụ rõ ràng; dùng thẻ ngữ nghĩa giúp máy tìm kiếm hiểu cấu trúc.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">&lt;style&gt;
+header,nav,main,footer{display:block;padding:5px;margin:2px}
+header{background:#1565C0;color:white}
+nav{background:#BBDEFB}
+main{background:#F5F5F5;height:30px}
+footer{background:#455A64;color:white}
+&lt;/style&gt;
+&lt;header&gt;Tên website&lt;/header&gt;
+&lt;nav&gt;Menu&lt;/nav&gt;
+&lt;main&gt;Nội dung chính&lt;/main&gt;
+&lt;footer&gt;Liên hệ&lt;/footer&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}header,nav,main,footer{display:block;padding:5px;margin:2px}
+header{background:#1565C0;color:white}
+nav{background:#BBDEFB}
+main{background:#F5F5F5;height:30px}
+footer{background:#455A64;color:white}&lt;/style&gt;&lt;header&gt;Tên website&lt;/header&gt;
+&lt;nav&gt;Menu&lt;/nav&gt;
+&lt;main&gt;Nội dung chính&lt;/main&gt;
+&lt;footer&gt;Liên hệ&lt;/footer&gt;" style="width:100%;height:170px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
 
 <section class="s q_w6a"><div class="hd"><span class="k">WEB 6A · 3</span><h1>Kiểm thử website</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Kiểm thử</b> là bước rà soát website để phát hiện và sửa lỗi trước khi xuất bản.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Các nội dung cần kiểm tra: <b>liên kết</b> không hỏng (không có lỗi 404); <b>hiển thị</b> đúng trên nhiều trình duyệt (Chrome, Firefox, Edge); đúng trên nhiều <b>thiết bị</b> (máy tính, máy tính bảng, điện thoại); <b>chính tả</b>; ảnh tải được; tốc độ tải trang.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Công cụ dành cho nhà phát triển (DevTools, mở bằng phím <b>F12</b>) cho phép xem cấu trúc HTML, CSS, thông báo lỗi và mô phỏng màn hình điện thoại.</p></div><div class="key">DevTools mở bằng <b>F12</b>; kiểm thử trên <b>nhiều trình duyệt và thiết bị</b>.</div></div><div class="col"><div class="card"><h3>Danh sách kiểm tra</h3><table><tr><th>Nội dung</th><th>Kiểm tra gì</th></tr><tr><td>Liên kết</td><td>không bị 404</td></tr><tr><td>Trình duyệt</td><td>hiển thị đúng</td></tr><tr><td>Thiết bị</td><td>đáp ứng màn hình</td></tr><tr><td>Tốc độ</td><td>ảnh nhẹ, tải nhanh</td></tr></table></div></div></div></section>

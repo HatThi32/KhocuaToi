@@ -167,8 +167,38 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
   &lt;li&gt;Vở&lt;/li&gt;
 &lt;/ul&gt;</pre><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;ul&gt;&lt;li&gt;Bút&lt;/li&gt;&lt;li&gt;Thước&lt;/li&gt;&lt;li&gt;Vở&lt;/li&gt;&lt;/ul&gt;" style="width:100%;height:110px;border:0;display:block;background:#fff"></iframe></div><div class="key">Thứ tự <b>không</b> quan trọng → <b>ul</b>; mỗi mục là <b>li</b>.</div></div></div></section>
 
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: danh sách không thứ tự</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>ul</b> là danh sách <b>không thứ tự</b>; mỗi mục viết trong một thẻ <b>li</b> và có dấu chấm đầu dòng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Ba thẻ li cho ba dòng, mỗi dòng có dấu chấm tròn. Đổi thứ tự các li thì danh sách vẫn đúng nghĩa vì không có số thứ tự.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;ul&gt;
+  &lt;li&gt;Python&lt;/li&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;SQL&lt;/li&gt;
+&lt;/ul&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;ul&gt;
+  &lt;li&gt;Python&lt;/li&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;SQL&lt;/li&gt;
+&lt;/ul&gt;" style="width:100%;height:150px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
+
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 1</span><h1>Danh sách có thứ tự: ol – li</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>&lt;ol&gt;</b> (ordered list) là danh sách <b>có thứ tự</b>: các mục li được <b>đánh số tự động</b> 1, 2, 3…</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Thuộc tính <code>type</code> đổi kiểu đánh số: <code>1</code> (số), <code>a</code>, <code>A</code> (chữ cái), <code>i</code>, <code>I</code> (số La Mã). Thuộc tính <code>start</code> chọn số bắt đầu, ví dụ <code>start="5"</code> bắt đầu từ 5.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Dùng ol khi <b>thứ tự quan trọng</b>: các bước thực hiện, bảng xếp hạng. Muốn chấm tròn thì dùng ul.</p></div><div class="key"><b>ol</b> khi thứ tự quan trọng; <b>type</b> đổi kiểu số, <b>start</b> chọn số bắt đầu.</div></div><div class="col"><div class="card"><h3>Thuộc tính của ol</h3><table><tr><th>Thuộc tính</th><th>Tác dụng</th></tr><tr><td>type="1"</td><td>1, 2, 3 (mặc định)</td></tr><tr><td>type="a"</td><td>a, b, c</td></tr><tr><td>type="I"</td><td>I, II, III</td></tr><tr><td>start="5"</td><td>bắt đầu từ 5</td></tr></table></div><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;ol type=&quot;a&quot; start=&quot;3&quot;&gt;&lt;li&gt;Mục c&lt;/li&gt;&lt;li&gt;Mục d&lt;/li&gt;&lt;/ol&gt;" style="width:100%;height:100px;border:0;display:block;background:#fff"></iframe></div></div></div></section>
+
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: danh sách có thứ tự</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>ol</b> đánh số tự động 1, 2, 3…; thuộc tính <b>type</b> đổi kiểu đánh số (a, A, i, I).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Danh sách đầu tự đánh số 1, 2, 3; danh sách sau có type="A" nên đánh A, B. Không phải gõ số bằng tay.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">&lt;ol&gt;
+  &lt;li&gt;Mở trình duyệt&lt;/li&gt;
+  &lt;li&gt;Gõ địa chỉ&lt;/li&gt;
+  &lt;li&gt;Nhấn Enter&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol type="A"&gt;
+  &lt;li&gt;Mục A&lt;/li&gt;
+  &lt;li&gt;Mục B&lt;/li&gt;
+&lt;/ol&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;ol&gt;
+  &lt;li&gt;Mở trình duyệt&lt;/li&gt;
+  &lt;li&gt;Gõ địa chỉ&lt;/li&gt;
+  &lt;li&gt;Nhấn Enter&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol type=&quot;A&quot;&gt;
+  &lt;li&gt;Mục A&lt;/li&gt;
+  &lt;li&gt;Mục B&lt;/li&gt;
+&lt;/ol&gt;" style="width:100%;height:200px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
 
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 1</span><h1>Danh sách lồng nhau</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Danh sách lồng nhau</b> là danh sách có mục con: đặt <b>một ul hoặc ol bên trong thẻ li</b> của mục cha.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Quy tắc quan trọng: danh sách con nằm <b>trong li</b> của mục cha, <b>không</b> đặt trực tiếp trong ul cha. Viết sai sẽ làm cây HTML không hợp lệ dù trình duyệt vẫn hiển thị.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mỗi cấp thụt vào và đổi kiểu dấu đầu dòng tự động. Có thể lồng nhiều cấp và trộn ul với ol.</p></div></div><div class="col"><pre class="code" style="font-size:calc(17px*var(--z,1))">&lt;ul&gt;
@@ -181,6 +211,25 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
   &lt;li&gt;Python&lt;/li&gt;
 &lt;/ul&gt;</pre><div class="key">Danh sách con đặt <b>trong thẻ li</b> của mục cha, không đặt thẳng trong ul cha.</div></div></div></section>
 
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: danh sách lồng nhau</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Muốn tạo danh sách con, đặt một <b>ul hoặc ol bên TRONG một thẻ li</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Python và HTML thụt vào và có dấu chấm khác (hình tròn rỗng) vì chúng nằm trong ul con, ul con nằm trong li "Ngôn ngữ".</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">&lt;ul&gt;
+  &lt;li&gt;Ngôn ngữ
+    &lt;ul&gt;
+      &lt;li&gt;Python&lt;/li&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Phần mềm&lt;/li&gt;
+&lt;/ul&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;ul&gt;
+  &lt;li&gt;Ngôn ngữ
+    &lt;ul&gt;
+      &lt;li&gt;Python&lt;/li&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Phần mềm&lt;/li&gt;
+&lt;/ul&gt;" style="width:100%;height:170px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
+
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 1</span><h1>Danh sách làm menu điều hướng</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Menu của website thường được viết dưới dạng <b>ul</b>, mỗi <b>li</b> chứa một <b>liên kết a</b>, đặt trong thẻ ngữ nghĩa <b>nav</b>.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Cách làm này đúng ngữ nghĩa: menu thực chất là một danh sách các liên kết. Sau đó CSS bỏ dấu chấm bằng <code>list-style: none</code> và xếp ngang bằng <code>display: flex</code> hoặc <code>inline-block</code>.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Lợi ích: mã HTML rõ ràng, trình đọc màn hình đọc đúng là “danh sách 3 mục”, và đổi giao diện chỉ cần sửa CSS.</p></div></div><div class="col"><pre class="code" style="font-size:calc(17px*var(--z,1))">&lt;nav&gt;
   &lt;ul&gt;
@@ -189,6 +238,22 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
   &lt;/ul&gt;
 &lt;/nav&gt;</pre><div class="key">Menu = <b>nav &gt; ul &gt; li &gt; a</b>; CSS biến thành thanh ngang.</div></div></div></section>
 
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: danh sách thành menu ngang</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Menu của website thường là một <b>ul</b> các liên kết, dùng CSS để xếp <b>ngang</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Nhờ <b>list-style:none</b> mất dấu chấm và <b>display:inline-block</b> các li nằm trên một hàng: cùng thẻ ul/li nhưng giao diện thành menu.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">&lt;style&gt;
+ul{list-style:none;padding:0;margin:0}
+li{display:inline-block;margin-right:14px}
+&lt;/style&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Trang chủ&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Bài học&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Liên hệ&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}ul{list-style:none;padding:0;margin:0}
+li{display:inline-block;margin-right:14px}&lt;/style&gt;&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Trang chủ&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Bài học&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Liên hệ&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;" style="width:100%;height:110px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
+
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 2</span><h1>Bảng: table, tr, th, td</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>Bảng</b> trong HTML được dựng theo <b>từng hàng</b>: <b>table</b> bao toàn bộ, mỗi hàng là <b>tr</b> (table row), trong hàng có các ô <b>th</b> (ô tiêu đề) hoặc <b>td</b> (ô dữ liệu).</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Thẻ <b>th</b> mặc định in đậm và căn giữa, dùng cho tiêu đề cột hoặc hàng. Thẻ <b>td</b> chứa dữ liệu. HTML <b>không có thẻ cột</b>: số cột được suy ra từ số ô trong hàng.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Bảng chỉ dùng để trình bày <b>dữ liệu dạng bảng</b>, không dùng để dàn trang. Có thể thêm <code>caption</code> để đặt tên bảng, <code>thead</code>, <code>tbody</code> để nhóm các hàng.</p></div></div><div class="col"><pre class="code" style="font-size:calc(19px*var(--z,1))">&lt;table&gt;
   &lt;tr&gt;&lt;th&gt;Môn&lt;/th&gt;&lt;th&gt;Điểm&lt;/th&gt;&lt;/tr&gt;
@@ -196,8 +261,30 @@ pre.code{background:linear-gradient(160deg,#0E1A2E,#16253F);border-left:10px sol
   &lt;tr&gt;&lt;td&gt;Toán&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;</pre><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;th&gt;Môn&lt;/th&gt;&lt;th&gt;Điểm&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Tin&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Toán&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="width:100%;height:110px;border:0;display:block;background:#fff"></iframe></div><div class="key">Bảng dựng <b>theo hàng</b>: <b>tr</b> chứa <b>th</b>/<b>td</b>; số cột = số ô trong hàng.</div></div></div></section>
 
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: bảng hai hàng ba cột</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Bảng xây từng <b>hàng</b>: <b>table</b> › <b>tr</b> (hàng) › <b>th</b> (ô tiêu đề) hoặc <b>td</b> (ô dữ liệu).</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Có 2 thẻ tr nên 2 hàng; mỗi hàng 3 ô nên 3 cột. Ô th (tiêu đề) mặc định đậm và căn giữa, ô td bình thường.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Tên&lt;/th&gt;&lt;th&gt;Toán&lt;/th&gt;&lt;th&gt;Tin&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;Tên&lt;/th&gt;&lt;th&gt;Toán&lt;/th&gt;&lt;th&gt;Tin&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;" style="width:100%;height:120px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
+
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 2</span><h1>Các thẻ của bảng</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th>Thẻ</th><th>Ý nghĩa</th><th>Ghi chú</th></tr><tr><td><code>&lt;table&gt;</code></td><td>bảng</td><td>thuộc tính border chỉ để minh hoạ</td></tr><tr><td><code>&lt;caption&gt;</code></td><td>tiêu đề của bảng</td><td>đặt ngay sau table</td></tr><tr><td><code>&lt;tr&gt;</code></td><td>một <b>hàng</b></td><td>chứa các th, td</td></tr><tr><td><code>&lt;th&gt;</code></td><td>ô <b>tiêu đề</b></td><td>đậm, căn giữa mặc định</td></tr><tr><td><code>&lt;td&gt;</code></td><td>ô <b>dữ liệu</b></td><td>nội dung của bảng</td></tr><tr><td><code>&lt;thead&gt; &lt;tbody&gt; &lt;tfoot&gt;</code></td><td>nhóm hàng đầu, thân, cuối</td><td>giúp cấu trúc rõ ràng</td></tr></table><div class="key">Ô <b>tiêu đề</b> dùng <b>th</b>; ô <b>dữ liệu</b> dùng <b>td</b>; <b>hàng</b> là <b>tr</b>; <b>tiêu đề bảng</b> là <b>caption</b>.</div></div></div></section>
+
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: caption và không có thẻ "cột"</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>caption</b> là tiêu đề của bảng. HTML <b>không có thẻ cột</b>: cột chỉ là các ô cùng vị trí ở các hàng.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Dòng "Điểm kiểm tra" nằm trên bảng nhờ caption. Cột "Điểm" gồm các ô thứ hai của mỗi hàng; số cột do hàng nhiều ô nhất quyết định.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;table border="1"&gt;
+  &lt;caption&gt;Điểm kiểm tra&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Tên&lt;/th&gt;&lt;th&gt;Điểm&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Bình&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;caption&gt;Điểm kiểm tra&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Tên&lt;/th&gt;&lt;th&gt;Điểm&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Bình&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;" style="width:100%;height:160px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
 
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 2</span><h1>Định dạng bảng bằng CSS</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Bảng HTML mặc định không có viền. Ta dùng CSS để đặt <b>viền</b>, <b>khoảng đệm</b> và <b>gộp viền</b> cho gọn.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Đặt <code>border: 1px solid #888</code> cho <b>td, th</b> để mỗi ô có viền; nhưng viền của các ô kề nhau tạo thành <b>viền đôi</b>. Thuộc tính <code>border-collapse: collapse</code> đặt cho <b>table</b> sẽ gộp hai viền thành một.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><code>padding</code> tạo khoảng đệm trong ô cho dễ đọc; <code>text-align</code> căn chữ trong ô; <code>background-color</code> tô nền hàng tiêu đề.</p></div></div><div class="col"><pre class="code" style="font-size:calc(19px*var(--z,1))">table { border-collapse: collapse; }
@@ -206,13 +293,47 @@ th, td {
   padding: 8px;
 }</pre><div class="key"><b>border-collapse: collapse</b> gộp viền ô thành <b>một đường</b>; viền đặt cho <b>td, th</b>.</div></div></div></section>
 
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: kẻ khung và tô màu bằng CSS</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Thay thuộc tính cũ border bằng CSS: <b>border</b>, <b>border-collapse</b>, <b>padding</b>, <b>background</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> <b>border-collapse: collapse</b> gộp hai khung liền nhau thành một đường; <b>padding</b> tạo khoảng thở trong ô; th được tô nền xanh.</div></div><div class="col"><pre class="code" style="font-size:calc(18px*var(--z,1))">&lt;style&gt;
+table{border-collapse:collapse}
+th,td{border:1px solid #333;padding:6px 14px}
+th{background:#BBDEFB}
+&lt;/style&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Tên&lt;/th&gt;&lt;th&gt;Điểm&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}table{border-collapse:collapse}
+th,td{border:1px solid #333;padding:6px 14px}
+th{background:#BBDEFB}&lt;/style&gt;&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Tên&lt;/th&gt;&lt;th&gt;Điểm&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;An&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;" style="width:100%;height:120px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
+
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 3</span><h1>colspan: gộp ô theo chiều ngang</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>colspan="n"</b> làm một ô <b>chiếm n cột</b> liên tiếp trên cùng hàng.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Khi một ô dùng colspan="2" thì <b>hàng đó phải viết ít thẻ hơn</b>: ô gộp tính là một thẻ nhưng chiếm hai cột, nên tổng (số ô + phần gộp thêm) bằng số cột của bảng.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Ví dụ hàng tiêu đề chung cho cả bảng 3 cột chỉ cần <b>một</b> thẻ th với <code>colspan="3"</code>.</p></div></div><div class="col"><pre class="code" style="font-size:calc(19px*var(--z,1))">&lt;tr&gt;&lt;th colspan="3"&gt;BẢNG ĐIỂM&lt;/th&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;</pre><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;th colspan=&quot;3&quot;&gt;BẢNG ĐIỂM&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="width:100%;height:100px;border:0;display:block;background:#fff"></iframe></div><div class="key"><b>colspan="2"</b> chiếm <b>2 cột</b>; hàng đó cần <b>ít thẻ hơn</b> số cột.</div></div></div></section>
 
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: colspan gộp 3 cột</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>colspan="3"</b> làm một ô chiếm <b>3 cột</b> nằm ngang, nên hàng đó chỉ cần <b>1 thẻ td</b>.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Hàng 1 chỉ viết 1 thẻ td mà trải hết 3 cột; hàng 2 cần đủ 3 thẻ td. Tổng "ô lưới" mỗi hàng đều bằng 3.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;td colspan="3"&gt;Tiêu đề chiếm 3 cột&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;Tiêu đề chiếm 3 cột&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;" style="width:100%;height:120px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
+
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 3</span><h1>rowspan: gộp ô theo chiều dọc</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Định nghĩa</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))"><b>rowspan="n"</b> làm một ô <b>chiếm n hàng</b> liên tiếp trong cùng cột.</p></div><div class="card"><h3>Giải thích chi tiết</h3><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Ô dùng rowspan <b>chiếm chỗ ở hàng dưới</b>, vì vậy ở các hàng bị chiếm ta <b>không viết thẻ cho vị trí đó</b>. Quên điều này làm các ô bị đẩy sang phải và bảng lệch cột.</p><p style="margin:0 0 8px;font-size:calc(20px*var(--z,1))">Mẹo: <b>vẽ lưới</b> số hàng × số cột, tô các ô bị gộp rồi mới đếm số thẻ cần viết ở mỗi hàng.</p></div></div><div class="col"><pre class="code" style="font-size:calc(19px*var(--z,1))">&lt;tr&gt;&lt;td rowspan="2"&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;D&lt;/td&gt;&lt;td&gt;E&lt;/td&gt;&lt;/tr&gt;</pre><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;A&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;D&lt;/td&gt;&lt;td&gt;E&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="width:100%;height:100px;border:0;display:block;background:#fff"></iframe></div><div class="key">Ô <b>rowspan</b> chiếm chỗ hàng dưới → hàng dưới <b>viết ít thẻ hơn</b>.</div></div></div></section>
+
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: rowspan gộp 2 hàng</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px"><b>rowspan="2"</b> làm một ô chiếm <b>2 hàng</b>; hàng dưới viết <b>ít thẻ td hơn</b> một thẻ.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Ô "Nhóm 1" cao hai hàng. Hàng 2 chỉ có 1 thẻ td (Bình) vì cột 1 của hàng 2 đã bị ô "Nhóm 1" chiếm.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;td rowspan="2"&gt;Nhóm 1&lt;/td&gt;&lt;td&gt;An&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Bình&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Nhóm 1&lt;/td&gt;&lt;td&gt;An&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Bình&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;" style="width:100%;height:110px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
 
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 3</span><h1>Bảng kết hợp rowspan và colspan</h1></div>
 <div class="bd g2"><div class="col"><div class="card"><h3>Đọc đoạn mã</h3><pre class="code" style="font-size:calc(17px*var(--z,1))">&lt;table border="1"&gt;
@@ -226,6 +347,17 @@ th, td {
   &lt;tr&gt;&lt;td&gt;Tin&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;Toán&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;" style="width:100%;height:250px;border:0;display:block;background:#fff"></iframe></div><div class="key">Ô <b>“Môn”</b> gộp <b>2 hàng</b>; ô <b>“Điểm”</b> gộp <b>2 cột</b>.</div></div></div></section>
+
+<section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · Ví dụ</span><h1>Ví dụ: vừa rowspan vừa colspan</h1></div>
+<div class="bd g2"><div class="col"><div class="card"><h3>Khái niệm cần hiểu</h3><p style="margin:0 0 8px">Khi có cả hai, <b>vẽ lưới hàng × cột</b> rồi tô các ô bị gộp trước khi đếm thẻ td.</p></div><div class="key"><b>Từ ví dụ rút ra:</b> Bảng có 3 cột, 3 hàng. Số thẻ td: hàng 1 có 1; hàng 2 có 3; hàng 3 chỉ có 2 (cột 1 đã bị "Sáng" chiếm). Tổng 6 thẻ td, dù lưới có 9 ô.</div></div><div class="col"><pre class="code" style="font-size:calc(20px*var(--z,1))">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;td colspan="3"&gt;Lịch&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan="2"&gt;Sáng&lt;/td&gt;&lt;td&gt;Toán&lt;/td&gt;&lt;td&gt;Tin&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Văn&lt;/td&gt;&lt;td&gt;Anh&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><div class="res"><span class="lab">Kết quả hiển thị</span><div class="bwin"><div class="tab"><span>trang-mau.html</span></div><iframe sandbox srcdoc="&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;style&gt;body{font:20px/1.4 &quot;Be Vietnam Pro&quot;,Arial,sans-serif;margin:10px 14px;color:#111}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;td colspan=&quot;3&quot;&gt;Lịch&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Sáng&lt;/td&gt;&lt;td&gt;Toán&lt;/td&gt;&lt;td&gt;Tin&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Văn&lt;/td&gt;&lt;td&gt;Anh&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;" style="width:100%;height:150px;border:0;display:block;background:#fff"></iframe></div></div></div></div></section>
 
 <section class="s q_w1b"><div class="hd"><span class="k">WEB 1B · 3</span><h1>Vẽ lưới để đếm: bảng trên là 3 cột × 4 hàng</h1></div>
 <div class="bd g1"><div class="col"><table><tr><th></th><th>cột 1</th><th>cột 2</th><th>cột 3</th></tr><tr><td><b>hàng 1</b></td><td><b>Môn</b> (rowspan 2)</td><td><b>Điểm</b> (colspan 2)</td><td>← (thuộc Điểm)</td></tr><tr><td><b>hàng 2</b></td><td>↑ (thuộc Môn)</td><td>GK</td><td>CK</td></tr><tr><td><b>hàng 3</b></td><td>Tin</td><td>9</td><td>8</td></tr><tr><td><b>hàng 4</b></td><td>Toán</td><td>7</td><td>8</td></tr></table><div class="key">Hàng 1 có <b>2</b> thẻ (Môn, Điểm); hàng 2 có <b>2</b> thẻ (GK, CK); hàng 3 và 4 có <b>3</b> thẻ td. Tổng diện tích = <b>12 ô lưới</b> = 3 × 4.</div></div></div></section>

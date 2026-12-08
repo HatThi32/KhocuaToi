@@ -81,4 +81,49 @@ S+=END(c,B,['<b>ul</b>: chấm đầu dòng; <b>ol</b>: đánh số; mục là <
  [('<b>th</b>.',),('<b>ol</b>.',),('<b>caption</b>.',),('<b>colspan</b>.',),('<b>1</b> thẻ.',)],
  [('Mức 1. Viết danh sách các bước nấu mì (4 bước) bằng ol.',),('Mức 1. Viết bảng 3 hàng × 2 cột điểm Toán, Văn, Anh.',),('Mức 2. Danh sách lồng: Phần cứng (CPU, RAM) và Phần mềm (Hệ điều hành, Ứng dụng).',),('Mức 2. Bảng thời khoá biểu 3 cột, có một ô colspan="3" làm tiêu đề.',),('Mức 3 (HSG). Viết bảng 4 hàng × 3 cột có ô A rowspan="3" ở cột 1 và ô B colspan="2" ở hàng 4.',),('Mức 3 (HSG). Cho đoạn mã bảng cho trước, tính diện tích lưới và số thẻ mỗi hàng; chỉ ra thẻ td dư thừa.',)],
  [('<code>&lt;ol&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ol&gt;</code> (4 thẻ li).',),('3 tr, mỗi tr 2 td.',),('<code>ul &gt; li &gt; ul &gt; li</code>.',),('<code>&lt;tr&gt;&lt;th colspan="3"&gt;…&lt;/th&gt;&lt;/tr&gt;</code>.',),('Hàng 1: A + 2 ô; hàng 2, 3: 2 ô mỗi hàng; hàng 4: A đã chiếm nên chỉ viết B (colspan 2).',),('Vẽ lưới 3 bước như slide “Cách đếm số thẻ td”.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+after(S,'Danh sách không thứ tự: ul – li',EXW(c,T,'Ví dụ: danh sách không thứ tự',
+ '<b>ul</b> là danh sách <b>không thứ tự</b>; mỗi mục viết trong một thẻ <b>li</b> và có dấu chấm đầu dòng.',
+ '<ul>\n  <li>Python</li>\n  <li>HTML</li>\n  <li>SQL</li>\n</ul>','',
+ 'Ba thẻ li cho ba dòng, mỗi dòng có dấu chấm tròn. Đổi thứ tự các li thì danh sách vẫn đúng nghĩa vì không có số thứ tự.',h=150))
+after(S,'Danh sách có thứ tự: ol – li',EXW(c,T,'Ví dụ: danh sách có thứ tự',
+ '<b>ol</b> đánh số tự động 1, 2, 3…; thuộc tính <b>type</b> đổi kiểu đánh số (a, A, i, I).',
+ '<ol>\n  <li>Mở trình duyệt</li>\n  <li>Gõ địa chỉ</li>\n  <li>Nhấn Enter</li>\n</ol>\n<ol type="A">\n  <li>Mục A</li>\n  <li>Mục B</li>\n</ol>','',
+ 'Danh sách đầu tự đánh số 1, 2, 3; danh sách sau có type="A" nên đánh A, B. Không phải gõ số bằng tay.',h=200))
+after(S,'Danh sách lồng nhau',EXW(c,T,'Ví dụ: danh sách lồng nhau',
+ 'Muốn tạo danh sách con, đặt một <b>ul hoặc ol bên TRONG một thẻ li</b>.',
+ '<ul>\n  <li>Ngôn ngữ\n    <ul>\n      <li>Python</li>\n      <li>HTML</li>\n    </ul>\n  </li>\n  <li>Phần mềm</li>\n</ul>','',
+ 'Python và HTML thụt vào và có dấu chấm khác (hình tròn rỗng) vì chúng nằm trong ul con, ul con nằm trong li "Ngôn ngữ".',h=170))
+after(S,'Danh sách làm menu điều hướng',EXW(c,T,'Ví dụ: danh sách thành menu ngang',
+ 'Menu của website thường là một <b>ul</b> các liên kết, dùng CSS để xếp <b>ngang</b>.',
+ '<ul>\n  <li><a href="#">Trang chủ</a></li>\n  <li><a href="#">Bài học</a></li>\n  <li><a href="#">Liên hệ</a></li>\n</ul>',
+ 'ul{list-style:none;padding:0;margin:0}\nli{display:inline-block;margin-right:14px}',
+ 'Nhờ <b>list-style:none</b> mất dấu chấm và <b>display:inline-block</b> các li nằm trên một hàng: cùng thẻ ul/li nhưng giao diện thành menu.',h=110))
+after(S,'Bảng: table, tr, th, td',EXW(c,T,'Ví dụ: bảng hai hàng ba cột',
+ 'Bảng xây từng <b>hàng</b>: <b>table</b> › <b>tr</b> (hàng) › <b>th</b> (ô tiêu đề) hoặc <b>td</b> (ô dữ liệu).',
+ '<table border="1">\n  <tr><th>Tên</th><th>Toán</th><th>Tin</th></tr>\n  <tr><td>An</td><td>8</td><td>9</td></tr>\n</table>','',
+ 'Có 2 thẻ tr nên 2 hàng; mỗi hàng 3 ô nên 3 cột. Ô th (tiêu đề) mặc định đậm và căn giữa, ô td bình thường.',h=120))
+after(S,'Các thẻ của bảng',EXW(c,T,'Ví dụ: caption và không có thẻ "cột"',
+ '<b>caption</b> là tiêu đề của bảng. HTML <b>không có thẻ cột</b>: cột chỉ là các ô cùng vị trí ở các hàng.',
+ '<table border="1">\n  <caption>Điểm kiểm tra</caption>\n  <tr><th>Tên</th><th>Điểm</th></tr>\n  <tr><td>An</td><td>9</td></tr>\n  <tr><td>Bình</td><td>8</td></tr>\n</table>','',
+ 'Dòng "Điểm kiểm tra" nằm trên bảng nhờ caption. Cột "Điểm" gồm các ô thứ hai của mỗi hàng; số cột do hàng nhiều ô nhất quyết định.',h=160))
+after(S,'Định dạng bảng bằng CSS',EXW(c,T,'Ví dụ: kẻ khung và tô màu bằng CSS',
+ 'Thay thuộc tính cũ border bằng CSS: <b>border</b>, <b>border-collapse</b>, <b>padding</b>, <b>background</b>.',
+ '<table>\n  <tr><th>Tên</th><th>Điểm</th></tr>\n  <tr><td>An</td><td>9</td></tr>\n</table>',
+ 'table{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px 14px}\nth{background:#BBDEFB}',
+ '<b>border-collapse: collapse</b> gộp hai khung liền nhau thành một đường; <b>padding</b> tạo khoảng thở trong ô; th được tô nền xanh.',h=120))
+after(S,'colspan: gộp ô theo chiều ngang',EXW(c,T,'Ví dụ: colspan gộp 3 cột',
+ '<b>colspan="3"</b> làm một ô chiếm <b>3 cột</b> nằm ngang, nên hàng đó chỉ cần <b>1 thẻ td</b>.',
+ '<table border="1">\n  <tr><td colspan="3">Tiêu đề chiếm 3 cột</td></tr>\n  <tr><td>A</td><td>B</td><td>C</td></tr>\n</table>','',
+ 'Hàng 1 chỉ viết 1 thẻ td mà trải hết 3 cột; hàng 2 cần đủ 3 thẻ td. Tổng "ô lưới" mỗi hàng đều bằng 3.',h=120))
+after(S,'rowspan: gộp ô theo chiều dọc',EXW(c,T,'Ví dụ: rowspan gộp 2 hàng',
+ '<b>rowspan="2"</b> làm một ô chiếm <b>2 hàng</b>; hàng dưới viết <b>ít thẻ td hơn</b> một thẻ.',
+ '<table border="1">\n  <tr><td rowspan="2">Nhóm 1</td><td>An</td></tr>\n  <tr><td>Bình</td></tr>\n</table>','',
+ 'Ô "Nhóm 1" cao hai hàng. Hàng 2 chỉ có 1 thẻ td (Bình) vì cột 1 của hàng 2 đã bị ô "Nhóm 1" chiếm.',h=110))
+after(S,'Bảng kết hợp rowspan và colspan',EXW(c,T,'Ví dụ: vừa rowspan vừa colspan',
+ 'Khi có cả hai, <b>vẽ lưới hàng × cột</b> rồi tô các ô bị gộp trước khi đếm thẻ td.',
+ '<table border="1">\n  <tr><td colspan="3">Lịch</td></tr>\n  <tr><td rowspan="2">Sáng</td><td>Toán</td><td>Tin</td></tr>\n  <tr><td>Văn</td><td>Anh</td></tr>\n</table>','',
+ 'Bảng có 3 cột, 3 hàng. Số thẻ td: hàng 1 có 1; hàng 2 có 3; hàng 3 chỉ có 2 (cột 1 đã bị "Sáng" chiếm). Tổng 6 thẻ td, dù lưới có 9 ô.',h=150))
+
 mkdeck('w1b.html','Web 1B · Danh sách và bảng',S)

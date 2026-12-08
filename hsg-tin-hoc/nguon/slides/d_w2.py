@@ -75,4 +75,53 @@ S+=END(c,B,['<b>form</b> có <b>action</b>, <b>method</b> (GET lên URL, POST kh
  [('<b>required</b>.',),('<b>Cùng name</b>.',),('<b>password</b>.',),('<b>POST</b>.',),('<b>textarea</b>.',)],
  [('Mức 1. Viết form có ô Tên, ô Email và nút Gửi.',),('Mức 1. Thêm nhóm radio giới tính.',),('Mức 2. Thêm select chọn lớp và textarea nhận xét.',),('Mức 2. Gắn label for cho mọi ô.',),('Mức 3 (HSG). Cho form có 4 ô với readonly, disabled, required, không name; liệt kê trường được gửi.',),('Mức 3 (HSG). Giải thích vì sao mật khẩu không nên gửi bằng GET.',)],
  [('<code>form</code> + 2 <code>input</code> + <code>submit</code>.',),('Hai <code>radio</code> cùng <code>name</code>.',),('<code>select/option</code>, <code>textarea</code>.',),('<code>for</code> = <code>id</code>.',),('Chỉ trường có name và không disabled được gửi.',),('Hiện trên URL, lưu lịch sử trình duyệt.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+after(S,'Biểu mẫu là gì?',EXW(c,T,'Ví dụ: biểu mẫu đơn giản',
+ '<b>Biểu mẫu (form)</b> cho người dùng nhập dữ liệu rồi gửi về máy chủ.',
+ '<form action="/gui" method="post">\n  <input type="text" name="ten">\n  <input type="submit" value="Gửi">\n</form>','',
+ 'Có một ô nhập và nút Gửi. Bấm Gửi thì trình duyệt gửi dữ liệu tới địa chỉ action ("/gui") bằng phương thức method ("post").',h=90))
+after(S,'GET và POST',EXP(c,T,'Ví dụ: GET đưa dữ liệu lên thanh địa chỉ',
+ '<b>GET</b> nối dữ liệu vào địa chỉ (ai cũng thấy); <b>POST</b> gửi trong phần thân (không hiện trên địa chỉ).',
+ 'from urllib.parse import urlencode\ndl = {"ten": "An", "mk": "123"}\nprint("GET :", "/dangnhap?" + urlencode(dl))\nprint("POST: /dangnhap  (dữ liệu nằm trong thân, không hiện)")',
+ 'Với GET, mật khẩu hiện ngay trên thanh địa chỉ nên rất không an toàn. Mật khẩu và dữ liệu quan trọng phải dùng POST.',
+ note=['urlencode ghép dữ liệu thành dạng tên=giá_trị giống trình duyệt.']))
+after(S,'Thẻ input và thuộc tính type',EXW(c,T,'Ví dụ: cùng thẻ input, khác type',
+ 'Thẻ <b>input</b> đổi hình dạng theo thuộc tính <b>type</b>: text, password, checkbox, radio, submit…',
+ '<input type="text" value="chữ thường"><br>\n<input type="password" value="matkhau"><br>\n<input type="checkbox"> Đồng ý<br>\n<input type="submit" value="Gửi">','',
+ 'type="password" che chữ thành dấu chấm; checkbox là ô vuông; submit là nút bấm. Chỉ đổi type là đổi hẳn kiểu ô nhập.',h=170))
+after(S,'Bảng các kiểu input hay gặp',EXW(c,T,'Ví dụ: email, number, date, reset',
+ 'Các type khác: <b>email</b>, <b>number</b>, <b>date</b>, <b>reset</b> (xoá về ban đầu).',
+ 'Email: <input type="email" placeholder="a@b.com"><br>\nSố: <input type="number" value="5" min="0"><br>\nNgày: <input type="date"><br>\n<input type="reset" value="Xoá hết">','',
+ 'Ô number có nút tăng/giảm, ô date có lịch chọn, email kiểm tra có chứa @. Reset đưa các ô về giá trị ban đầu.',h=170))
+after(S,'Thuộc tính name, id, value',EXP(c,T,'Ví dụ: dữ liệu được gửi đi theo name',
+ 'Dữ liệu gửi đi theo <b>name</b>, không theo <b>id</b>. <b>value</b> là giá trị được gửi.',
+ 'o_nhap = [\n    {"name": "hoten", "id": "u", "value": "An"},\n    {"name": None, "id": "p", "value": "123"},\n]\ngui = {o["name"]: o["value"] for o in o_nhap if o["name"]}\nprint(gui)',
+ 'Ô thứ hai không có name nên <b>không được gửi</b>, dù có id và value. id chỉ dùng để nối với label hoặc CSS/JS.'))
+after(S,'Thẻ label và thuộc tính for',EXW(c,T,'Ví dụ: bấm nhãn thì vào ô nhập',
+ '<b>label for="u"</b> gắn nhãn với ô nhập có <b>id="u"</b>: bấm vào nhãn thì con trỏ nhảy vào ô.',
+ '<label for="u">Họ tên:</label>\n<input type="text" id="u" name="hoten">','',
+ 'Giá trị for phải <b>trùng với id</b> (không phải name). Nhờ vậy bấm chữ "Họ tên:" cũng chọn được ô; với checkbox rất tiện vì vùng bấm to hơn.',h=80))
+after(S,'Nút radio: chọn một',EXW(c,T,'Ví dụ: radio cùng name chỉ chọn một',
+ 'Các <b>radio</b> có <b>cùng name</b> tạo thành nhóm: chỉ chọn được <b>một</b> trong nhóm.',
+ 'Giới tính:\n<input type="radio" name="gt" value="nam"> Nam\n<input type="radio" name="gt" value="nu"> Nữ','',
+ 'Bấm Nam rồi bấm Nữ: Nam tự bỏ chọn. Nếu hai radio khác name thì chọn được cả hai. Giá trị gửi đi là value của nút đang chọn.',h=80))
+after(S,'Hộp kiểm checkbox: chọn nhiều',EXW(c,T,'Ví dụ: checkbox chọn nhiều',
+ '<b>checkbox</b> cho chọn <b>nhiều</b> mục cùng lúc; mỗi ô độc lập.',
+ 'Sở thích:\n<input type="checkbox" name="st" value="doc" checked> Đọc sách\n<input type="checkbox" name="st" value="bong"> Bóng đá','',
+ '<b>checked</b> làm ô "Đọc sách" được chọn sẵn. Có thể chọn cả hai, khác với radio.',h=80))
+after(S,'Danh sách thả xuống: select và option',EXW(c,T,'Ví dụ: select và option',
+ '<b>select</b> là danh sách thả xuống; mỗi lựa chọn là một <b>option</b>.',
+ '<select name="lop">\n  <option value="a">12A</option>\n  <option value="b" selected>12B</option>\n  <option value="c">12C</option>\n</select>','',
+ 'Hiện sẵn 12B vì có <b>selected</b>. Nếu chọn 12C thì giá trị gửi đi là value="c", không phải chữ 12C.',h=80))
+after(S,'Ô nhập nhiều dòng: textarea',EXW(c,T,'Ví dụ: textarea nhiều dòng',
+ '<b>textarea</b> là ô nhập <b>nhiều dòng</b>; kích thước đặt bằng <b>rows</b> và <b>cols</b>; nội dung nằm giữa hai thẻ.',
+ '<textarea name="nx" rows="3" cols="30">Gõ nhận xét vào đây</textarea>','',
+ 'Ô cao 3 dòng, rộng 30 cột. Khác input, textarea có thẻ đóng và dữ liệu mặc định viết giữa thẻ mở và thẻ đóng.',h=110))
+after(S,'required, readonly, disabled',EXP(c,T,'Ví dụ: ô nào được gửi đi?',
+ '<b>required</b> bắt buộc nhập; <b>readonly</b> không sửa được nhưng <b>vẫn gửi</b>; <b>disabled</b> không sửa và <b>không gửi</b>.',
+ 'o = [("a", "readonly", "1"), ("b", "disabled", "2"), ("c", "binh thuong", "3")]\nfor ten, kieu, gt in o:\n    gui = kieu != "disabled"\n    print(ten, kieu, "-> gửi" if gui else "-> KHÔNG gửi")',
+ 'Chỉ ô <b>disabled</b> bị loại khỏi dữ liệu gửi đi. Câu hay ra đề: readonly vẫn gửi, disabled không gửi.',
+ note=['Đoạn Python mô phỏng cách trình duyệt chọn ô để gửi.']))
+
 mkdeck('w2.html','Web 2 · Biểu mẫu trong HTML',S)

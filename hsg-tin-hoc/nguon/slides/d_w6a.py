@@ -52,4 +52,22 @@ S+=END(c,B,['Quy trình: <b>mục tiêu → thiết kế → xây dựng → ki�
  [('<b>Kiểm thử</b>.',),('<b>link</b>.',),('<b>Google Sites</b>.',),('<b>index.html</b>.',),('<b>F12</b>.',)],
  [('Mức 1. Vẽ sơ đồ 3 trang và liên kết giữa chúng.',),('Mức 1. Viết dòng nối css/style.css.',),('Mức 2. Lập danh sách kiểm thử 5 mục.',),('Mức 2. So sánh viết mã và dùng Google Sites.',),('Mức 3 (HSG). Giải thích vì sao dùng một CSS chung giảm chi phí bảo trì.',),('Mức 3 (HSG). Tìm 3 lỗi có thể xảy ra khi xuất bản mà không có ở máy cục bộ.',)],
  [('Trang chủ ↔ 2 trang con.',),('<code>&lt;link rel="stylesheet" href="css/style.css"&gt;</code>.',),('Liên kết, trình duyệt, thiết bị, chính tả, tốc độ.',),('Mã linh hoạt; Sites nhanh, ít tuỳ biến.',),('Sửa một tệp đổi cả site.',),('Đường dẫn tuyệt đối, tên tệp hoa/thường, thiếu tệp tải lên.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Sơ đồ website và tổ chức thư mục',EXP(c,T,'Ví dụ: sơ đồ trang và thư mục',
+ '<b>Sơ đồ website</b> cho biết có những trang nào và nối với nhau ra sao; mỗi trang một tệp trong thư mục có tổ chức.',
+ 'cay = {"index.html": ["gioithieu.html", "baihoc.html", "lienhe.html"], "baihoc.html": ["bai1.html", "bai2.html"]}\ndef in_cay(t, thut=0):\n    print("  " * thut + t)\n    for con in cay.get(t, []):\n        in_cay(con, thut + 1)\nin_cay("index.html")',
+ 'Kết quả đọc như thư mục: trang chủ ở gốc, mỗi trang con thụt vào. Từ sơ đồ này viết menu chung và liên kết (href) cho mỗi trang.'))
+after(S,'Một tệp CSS dùng chung',EXW(c,T,'Ví dụ: hai trang dùng chung một CSS',
+ 'Mọi trang nhúng cùng một tệp <b>style.css</b> bằng thẻ <b>link</b> nên giao diện thống nhất và chỉ sửa một nơi.',
+ '<!-- trang1.html và trang2.html đều có: -->\n<link rel="stylesheet" href="style.css">\n<h2>Tiêu đề trang</h2>\n<p>Nội dung</p>',
+ 'h2{color:#1565C0;border-bottom:3px solid #1565C0}\np{font-size:18px}',
+ 'Mọi trang có h2 xanh gạch chân giống hệt nhau; nếu đổi màu trong style.css, tất cả các trang đổi theo.',h=110))
+after(S,'Bố cục trang phổ biến',EXW(c,T,'Ví dụ: bố cục trang phổ biến',
+ 'Bố cục phổ biến: đầu trang, menu, nội dung chính, chân trang.',
+ '<header>Tên website</header>\n<nav>Menu</nav>\n<main>Nội dung chính</main>\n<footer>Liên hệ</footer>',
+ 'header,nav,main,footer{display:block;padding:5px;margin:2px}\nheader{background:#1565C0;color:white}\nnav{background:#BBDEFB}\nmain{background:#F5F5F5;height:30px}\nfooter{background:#455A64;color:white}',
+ 'Bốn vùng xếp từ trên xuống, mỗi vùng một nhiệm vụ rõ ràng; dùng thẻ ngữ nghĩa giúp máy tìm kiếm hiểu cấu trúc.',h=170))
+
 mkdeck('w6a.html','Web 6A · Quy trình thiết kế và xuất bản website',S)

@@ -97,4 +97,42 @@ S+=END(c,B,['Trọng số SGK: <b>id 100, class/lớp giả/thuộc tính 10, th
  [('<b>100</b>.',),('<b>10</b>.',),('<b>12</b>.',),('<b>!important</b>.',),('Quy tắc <b>sau</b>.',)],
  [('Mức 1. Tính trọng số của .menu li a.',),('Mức 1. p, .x, #y: sắp theo mạnh dần.',),('Mức 2. #a p và .b p: bộ chọn nào thắng?',),('Mức 2. Có style trong thẻ và #id: màu nào?',),('Mức 3 (HSG). Ba quy tắc: div p:first-child, .box p, #m p. Tính trọng số và chọn kết quả.',),('Mức 3 (HSG). Giải thích vì sao thêm !important vào mọi nơi là thói quen xấu.',)],
  [('10 + 1 + 1 = <b>12</b>.',),('p &lt; .x &lt; #y.',),('#a p = 101 thắng .b p = 11.',),('style trong thẻ.',),('div p:first-child = 1+1+10 = 12; .box p = 11; #m p = 101 → <b>#m p</b> thắng.',),('Khó bảo trì, dễ xung đột.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Xung đột quy tắc và mức ưu tiên',EXW(c,T,'Ví dụ: ba quy tắc cùng chọn một thẻ p',
+ 'Khi nhiều quy tắc đặt giá trị khác nhau cho cùng thuộc tính của một phần tử, trình duyệt chọn theo <b>mức ưu tiên</b>.',
+ '<p id="b" class="a">Chữ này màu gì?</p>',
+ 'p{color:black}\n.a{color:red}\n#b{color:blue}',
+ 'Chữ xanh: quy tắc #b (id) thắng .a (lớp) và p (thẻ), dù viết ở dưới cùng hay không. Bộ chọn mạnh hơn thì thắng.',h=80))
+after(S,'Trọng số của bộ chọn',EXP(c,T,'Ví dụ: tính trọng số bằng chương trình',
+ '<b>id = 100, lớp/thuộc tính/lớp giả = 10, thẻ/phần tử giả = 1</b>; cộng dồn rồi so sánh.',
+ 'def trong_so(a, b, c):\n    return 100 * a + 10 * b + c\n\nprint("p       :", trong_so(0, 0, 1))\nprint(".a      :", trong_so(0, 1, 0))\nprint("#b      :", trong_so(1, 0, 0))\nprint("ul li a :", trong_so(0, 0, 3))',
+ 'Chỉ cần đếm ba loại thành phần (số id, số lớp, số thẻ). #b = 100 mạnh hơn .a = 10 và cả ul li a = 3.',
+ note=['Đối số a, b, c lần lượt là số id, số lớp và số thẻ trong bộ chọn.']))
+after(S,'Công thức tính trọng số bộ chọn tổ hợp',EXP(c,T,'Ví dụ: tính "div #menu .item a:hover"',
+ 'Với bộ chọn tổ hợp, <b>đếm</b> số id (a), số lớp + thuộc tính + lớp giả (b), số thẻ + phần tử giả (c).',
+ 'a = 1        # #menu\nb = 2        # .item và :hover\nc = 2        # div và a\nprint("điểm =", 100*a + 10*b + c)',
+ '1 id, 2 lớp (lớp .item và lớp giả :hover), 2 thẻ (div, a) cho 100 + 20 + 2 = <b>122</b>. Dấu cách, &gt;, +, ~ không có điểm.'))
+after(S,'Cùng trọng số: quy tắc viết sau thắng',EXW(c,T,'Ví dụ: bằng điểm thì viết sau thắng',
+ 'Nếu trọng số <b>bằng nhau</b> thì quy tắc <b>viết sau</b> thắng.',
+ '<p class="a b">Chữ này màu gì?</p>',
+ '.a{color:red}\n.b{color:blue}',
+ 'Hai lớp cùng 10 điểm nên quy tắc .b (viết sau) thắng: chữ xanh. Đổi thứ tự hai dòng thì chữ thành đỏ; thứ tự class trong thẻ không quan trọng.',h=80))
+after(S,'Thuộc tính style trong thẻ',EXW(c,T,'Ví dụ: style trong thẻ thắng id',
+ 'Thuộc tính <b>style</b> trong thẻ có mức ưu tiên cao hơn mọi bộ chọn (trừ !important).',
+ '<p id="b" style="color:green">Chữ này màu gì?</p>',
+ '#b{color:blue}',
+ 'Chữ xanh lá: style trong thẻ thắng #b (100 điểm). Muốn id thắng phải thêm !important.',h=80))
+after(S,'Khai báo !important',EXW(c,T,'Ví dụ: !important thắng cả style trong thẻ',
+ '<b>!important</b> ở tầng cao nhất: thắng cả style trong thẻ và bộ chọn id.',
+ '<p id="b" style="color:green">Chữ này màu gì?</p>',
+ 'p{color:red !important}\n#b{color:blue}',
+ 'Chữ đỏ dù p chỉ có 1 điểm: !important đứng đầu thang ưu tiên. Vì thế không nên lạm dụng.',h=80))
+after(S,'Kế thừa: khi không có quy tắc trực tiếp',EXW(c,T,'Ví dụ: kế thừa yếu nhất',
+ 'Giá trị <b>kế thừa</b> yếu nhất: chỉ dùng khi phần tử <b>không có quy tắc riêng</b> nào.',
+ '<div>Chữ trong div <span>span (kế thừa)</span> <b>b (có quy tắc riêng)</b></div>',
+ 'div{color:blue}\nb{color:red}',
+ 'span không có quy tắc nên kế thừa xanh từ div; b có quy tắc riêng (đỏ) nên không nhận giá trị kế thừa, dù bộ chọn b chỉ có 1 điểm.',h=90))
+
 mkdeck('w4.html','CSS 4 · Mức ưu tiên của bộ chọn',S)

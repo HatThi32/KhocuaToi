@@ -83,4 +83,54 @@ S+=END(c,B,['<b>display:flex</b> trên cha; <b>justify-content</b> = trục chí
  [('<b>justify-content</b>.',),('<b>fixed</b> / sticky.',),('<b>fixed</b>.',),('<b>32px</b>.',),('Màn hình <b>≤ 600px</b>.',)],
  [('Mức 1. Viết quy tắc xếp ba div ngang.',),('Mức 1. Căn giữa các item theo trục chính.',),('Mức 2. Thanh menu luôn ở đầu màn hình.',),('Mức 2. Chữ 1.2rem là bao nhiêu px khi html 16px?',),('Mức 3 (HSG). Dùng flex để căn giữa một hộp cả ngang lẫn dọc trong khung cao 300px.',),('Mức 3 (HSG). Viết @media để chuyển 3 cột thành 1 cột khi ≤ 600px.',)],
  [('<code>display:flex</code>.',),('<code>justify-content:center</code>.',),('<code>position:fixed; top:0</code>.',),('19.2px.',),('<code>display:flex; justify-content:center; align-items:center; height:300px</code>.',),('<code>@media (max-width:600px){.f{flex-direction:column}}</code>.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+FX='.hop{display:flex;border:2px solid #333;height:100px}\n.hop div{background:#BBDEFB;border:1px solid #1565C0;padding:6px;margin:3px}'
+BOX='<div class="hop"><div>1</div><div>2</div><div>3</div></div>'
+after(S,'Flexbox: bật bố cục linh hoạt',EXW(c,T,'Ví dụ: display:flex xếp con thành hàng ngang',
+ 'Đặt <b>display:flex</b> cho vùng chứa: các phần tử con xếp thành <b>một hàng ngang</b>.',
+ BOX,FX,'Ba ô 1, 2, 3 nằm cạnh nhau. Nếu bỏ display:flex thì ba div tự xếp dọc (thẻ khối).',h=130))
+after(S,'justify-content: căn theo TRỤC CHÍNH',EXW(c,T,'Ví dụ: justify-content: space-between',
+ '<b>justify-content</b> căn các con theo <b>trục chính</b> (mặc định là chiều ngang).',
+ BOX,FX+'\n.hop{justify-content:space-between}','Ô 1 dính trái, ô 3 dính phải, ô 2 ở giữa: khoảng trống chia đều <b>giữa</b> các ô. Thử center để dồn vào giữa.',h=130))
+after(S,'align-items: căn theo TRỤC PHỤ',EXW(c,T,'Ví dụ: align-items: center',
+ '<b>align-items</b> căn các con theo <b>trục phụ</b> (vuông góc trục chính; mặc định là chiều dọc).',
+ BOX,FX+'\n.hop{align-items:center}','Các ô nằm giữa chiều cao của khung (trước đó dồn lên đầu). Chiều ngang không đổi vì align-items tác động trục phụ.',h=130))
+after(S,'flex-direction và flex-wrap',EXW(c,T,'Ví dụ: flex-direction: column',
+ '<b>flex-direction: column</b> đổi trục chính thành <b>dọc</b>; khi đó justify-content căn dọc, align-items căn ngang.',
+ '<div class="hop"><div>1</div><div>2</div><div>3</div></div>',
+ '.hop{display:flex;flex-direction:column;justify-content:space-between;align-items:center;border:2px solid #333;height:150px}\n.hop div{background:#BBDEFB;border:1px solid #1565C0;padding:4px;margin:2px}',
+ 'Ba ô xếp dọc, cách đều theo chiều dọc (justify-content), và đều nằm giữa theo chiều ngang (align-items): hai thuộc tính đã đổi vai trò.',h=190))
+after(S,'Ứng dụng: menu ngang bằng Flexbox',EXW(c,T,'Ví dụ: menu ngang bằng flex',
+ 'Menu chỉ cần <b>ul</b> đặt <b>display:flex</b>; dùng <b>gap</b> để cách đều.',
+ '<ul class="menu"><li>Trang chủ</li><li>Bài học</li><li>Liên hệ</li></ul>',
+ '.menu{display:flex;gap:16px;list-style:none;padding:8px;margin:0;background:#1565C0;color:white}',
+ 'Ba mục nằm ngang trên nền xanh. Không cần float hay inline-block: một dòng display:flex là đủ.',h=80))
+after(S,'Thuộc tính position',EXW(c,T,'Ví dụ: relative dịch khỏi chỗ gốc',
+ '<b>position: relative</b> dịch phần tử so với <b>chỗ gốc</b> của nó nhưng vẫn chiếm chỗ cũ trong dòng.',
+ '<p>Dòng trên</p><p class="d">Dòng giữa (bị dịch)</p><p>Dòng dưới</p>',
+ 'p{margin:2px;background:#E3F2FD}\n.d{position:relative;left:40px;top:6px;background:#FFE0B2}',
+ 'Dòng giữa lệch sang phải 40px nhưng dòng dưới vẫn ở yên: chỗ gốc của nó vẫn được giữ.',h=140))
+after(S,'absolute: mốc là tổ tiên đã định vị',EXW(c,T,'Ví dụ: absolute theo tổ tiên có position',
+ '<b>position: absolute</b> đặt theo <b>tổ tiên gần nhất có position</b> khác static; phần tử đó không còn chiếm chỗ.',
+ '<div class="cha">Khung cha (relative)<span class="con">Góc phải</span></div>',
+ '.cha{position:relative;height:90px;border:2px solid #333;padding:4px}\n.con{position:absolute;right:6px;bottom:6px;background:#FFE0B2;padding:4px}',
+ 'Nhãn nằm ở góc dưới phải của khung cha vì cha có position: relative. Nếu cha không có position, nhãn lấy mốc là cả trang.',h=130))
+after(S,'fixed và sticky',EXW(c,T,'Ví dụ: sticky dính khi cuộn',
+ '<b>fixed</b> đứng yên theo cửa sổ; <b>sticky</b> trôi theo trang rồi <b>dính</b> ở mép khi cuộn tới.',
+ '<div class="v"><h4>Tiêu đề dính</h4><p>Nhiều đoạn nội dung…</p><p>…</p><p>…</p><p>…</p><p>…</p><p>…</p></div>',
+ '.v{height:100px;overflow:auto;border:1px solid #333}\nh4{position:sticky;top:0;background:#FFF59D;margin:0;padding:4px}',
+ 'Cuộn trong khung: tiêu đề vàng luôn dính ở mép trên. Khác fixed ở chỗ sticky chỉ dính trong phạm vi khung cha.',h=130))
+after(S,'Đơn vị tương đối cho giao diện co giãn',EXW(c,T,'Ví dụ: % và rem co giãn',
+ 'Đơn vị <b>%</b>, <b>em</b>, <b>rem</b>, <b>vw</b> co giãn theo màn hình hoặc cỡ chữ, khác với <b>px</b> cố định.',
+ '<div class="a">width 50%</div>\n<div class="b">width 200px</div>',
+ 'div{background:#BBDEFB;margin:4px 0;padding:4px}\n.a{width:50%}\n.b{width:200px}',
+ 'Thu nhỏ cửa sổ: hộp 50% nhỏ theo, hộp 200px giữ nguyên. Với giao diện đáp ứng ta ưu tiên đơn vị tương đối.',h=110))
+after(S,'@media: giao diện đáp ứng',EXW(c,T,'Ví dụ: @media chỉ áp dụng khi màn hình hẹp',
+ '<b>@media (max-width: 600px) {…}</b> chỉ có hiệu lực khi khung nhìn <b>rộng không quá 600px</b>.',
+ '<div class="m">Nền xanh nếu khung rộng &gt; 300px, nền cam nếu ≤ 300px</div>',
+ '.m{background:#C8E6C9;padding:8px}\n@media (max-width:300px){.m{background:#FFCC80}}',
+ 'Khung demo rộng hơn 300px nên chữ nền xanh. Thu hẹp dưới 300px thì điều kiện đúng và nền chuyển cam (cùng cách điện thoại nhận bố cục riêng).',h=100))
+
 mkdeck('w5b.html','CSS 5B · Flexbox, position, @media',S)

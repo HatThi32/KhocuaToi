@@ -85,4 +85,47 @@ S+=END(c,B,['CSS <b>tách</b> nội dung và trình bày.','Ba cách nhúng: <b>
  [('<b>External</b> (link).',),('<b>background-color</b>.',),('<b>text-indent</b>.',),('<b>#FF0000</b>.',),('Dấu <b>;</b>.',)],
  [('Mức 1. Viết quy tắc cho h1 chữ xanh dương, căn giữa.',),('Mức 1. Viết thẻ link nối tệp style.css.',),('Mức 2. Đoạn văn căn đều, thụt 2em, giãn dòng 1.6.',),('Mức 2. Tiêu đề nền #1565C0, chữ trắng, đệm 8px.',),('Mức 3 (HSG). Cho body {color:blue} p {color:green} h1 {color:red}: màu của h1, p, h2, em trong p?',),('Mức 3 (HSG). Hai quy tắc h1 cùng bộ chọn (đỏ, căn giữa) rồi (căn trái): kết quả?',)],
  [('<code>h1{color:blue;text-align:center}</code>.',),('<code>&lt;link rel="stylesheet" href="style.css"&gt;</code>.',),('<code>text-align:justify; text-indent:2em; line-height:1.6</code>.',),('<code>background-color; color; padding</code>.',),('h1 đỏ; p xanh lá; h2 xanh dương (kế thừa); em xanh lá (kế thừa từ p).',),('Đỏ, căn trái.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+after(S,'Ba cách nhúng CSS vào trang HTML',EXW(c,T,'Ví dụ: ba cách nhúng cho kết quả giống nhau',
+ 'Ba cách nhúng: thuộc tính <b>style</b> trong thẻ, thẻ <b>&lt;style&gt;</b> trong head, tệp <b>.css</b> ngoài dùng thẻ link.',
+ '<p style="color:red">Cách 1: style trong thẻ</p>\n<style>p.b{color:red}</style>\n<p class="b">Cách 2: thẻ style trong head</p>\n<!-- Cách 3: <link rel="stylesheet" href="s.css"> -->','',
+ 'Hai dòng đầu đều đỏ. Cách 1 chỉ tác động một thẻ; cách 2 tác động cả trang; cách 3 dùng chung cho nhiều trang (sửa một nơi, cả website đổi).',h=110))
+after(S,'Cú pháp một quy tắc CSS',EXW(c,T,'Ví dụ: đọc một quy tắc CSS',
+ 'Quy tắc: <b>bộ chọn { thuộc tính: giá trị; }</b>. Bộ chọn trả lời "áp dụng cho phần tử nào?", trong { } trả lời "áp dụng kiểu gì?".',
+ '<h2>Tiêu đề</h2>\n<p>Đoạn văn một.</p>\n<p>Đoạn văn hai.</p>',
+ 'p {\n  color: blue;\n  font-size: 24px;\n}',
+ 'Bộ chọn <b>p</b> chọn mọi thẻ p, nên cả hai đoạn đổi sang xanh và cỡ 24px; h2 không bị ảnh hưởng.',h=160))
+after(S,'Kế thừa trong CSS',EXW(c,T,'Ví dụ: màu chữ được kế thừa, khung thì không',
+ 'Thuộc tính về chữ (color, font…) được phần tử con <b>kế thừa</b>; thuộc tính khung (border, margin…) thì <b>không</b>.',
+ '<div>Chữ trong div <span>và chữ trong span</span></div>',
+ 'div{color:green;border:2px solid #333;padding:6px}',
+ 'Chữ trong span cũng xanh lá (kế thừa color từ div). Nhưng span không có khung riêng: border không truyền xuống con.',h=90))
+after(S,'Thứ tự cuối cùng (cascading)',EXW(c,T,'Ví dụ: hai quy tắc cùng chọn p, viết sau thắng',
+ 'Khi hai quy tắc <b>cùng độ mạnh</b> đặt giá trị khác nhau cho một thuộc tính, quy tắc <b>viết sau</b> thắng.',
+ '<p>Đoạn này màu gì?</p>',
+ 'p{color:red}\np{color:blue}',
+ 'Kết quả xanh vì quy tắc xanh nằm dưới. Đổi thứ tự hai dòng thì kết quả đổi thành đỏ.',h=80))
+after(S,'Các thuộc tính định dạng văn bản',EXW(c,T,'Ví dụ: thuộc tính định dạng văn bản',
+ '<b>font-family</b> phông chữ, <b>font-size</b> cỡ chữ, <b>font-weight</b> đậm, <b>text-align</b> căn lề, <b>text-decoration</b> gạch chân/gạch ngang.',
+ '<p class="a">Căn giữa, in đậm, cỡ 26px</p>\n<p class="b">Gạch ngang, nghiêng</p>',
+ '.a{text-align:center;font-weight:bold;font-size:26px}\n.b{text-decoration:line-through;font-style:italic}',
+ 'Mỗi thuộc tính tác động một khía cạnh của chữ; thêm nhiều thuộc tính cách nhau bằng dấu chấm phẩy.',h=120))
+after(S,'Đơn vị độ dài trong CSS',EXW(c,T,'Ví dụ: px, em và %',
+ '<b>px</b> là cỡ tuyệt đối; <b>em</b> tính theo cỡ chữ của phần tử cha; <b>%</b> tính theo kích thước phần tử cha.',
+ '<div class="cha">Cha 20px\n  <p class="a">con 2em = 40px</p>\n  <p class="b">con 50% chiều rộng cha</p>\n</div>',
+ '.cha{font-size:20px;width:300px;border:1px solid #333}\n.a{font-size:2em;margin:0}\n.b{width:50%;background:#BBDEFB;margin:0}',
+ 'Chữ con 1 to gấp đôi cỡ cha (2em); nền xanh con 2 chỉ rộng bằng nửa khung cha. Cùng giá trị nhưng đơn vị khác nhau cho kết quả khác nhau.',h=190))
+after(S,'Biểu diễn màu trong CSS',EXW(c,T,'Ví dụ: ba cách viết cùng một màu đỏ',
+ 'Màu viết bằng <b>tên</b> (red), <b>mã hex</b> (#FF0000) hoặc <b>rgb(255,0,0)</b>.',
+ '<p class="a">Tên: red</p>\n<p class="b">Hex: #FF0000</p>\n<p class="c">RGB: rgb(255,0,0)</p>',
+ '.a{color:red}\n.b{color:#FF0000}\n.c{color:rgb(255,0,0)}',
+ 'Ba dòng đỏ giống hệt nhau: ba cách viết khác nhau của cùng một màu. Hex gồm 3 cặp (R, G, B) từ 00 đến FF.',h=140))
+after(S,'Màu chữ và màu nền',EXW(c,T,'Ví dụ: color và background-color',
+ '<b>color</b> đổi màu <b>chữ</b>; <b>background-color</b> đổi màu <b>nền</b> của phần tử.',
+ '<p class="a">Chữ trắng, nền xanh đậm</p>\n<p class="b">Chữ đỏ, nền vàng nhạt</p>',
+ '.a{color:white;background-color:#1565C0;padding:6px}\n.b{color:#C62828;background-color:#FFF9C4;padding:6px}',
+ 'Hai thuộc tính độc lập: đổi color không đổi nền và ngược lại. Cần giữ tương phản để dễ đọc.',h=120))
+
 mkdeck('w3a.html','CSS 3A · Nhúng, cú pháp, văn bản, màu',S)

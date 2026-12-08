@@ -74,4 +74,42 @@ S+=END(c,B,['Hộp: <b>content → padding → border → margin</b>.','<b>borde
  [('<b>content</b>.',),('<b>padding</b>.',),('100+20+2 = <b>122</b>.',),('<b>40</b> px.',),('<b>display: none</b>.',)],
  [('Mức 1. Viết quy tắc viền đứt 1px xám cho .hop.',),('Mức 1. Căn giữa khối rộng 400px.',),('Mức 2. Tính tổng chiều rộng content-box: width 150, padding 5, border 3.',),('Mức 2. Đặt border-box cho mọi phần tử.',),('Mức 3 (HSG). Hai khối lề 25 và 35: khoảng cách? Nếu một khối nằm ngang?',),('Mức 3 (HSG). Vì sao span width:100px không đổi?',)],
  [('<code>.hop{border:1px dashed gray}</code>.',),('<code>width:400px; margin:0 auto</code>.',),('150+10+6 = <b>166</b>.',),('<code>*{box-sizing:border-box}</code>.',),('<b>35</b>; lề ngang không gộp.',),('span là inline nên width không có tác dụng.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+
+BX='.k{background:#BBDEFB;width:120px;padding:15px;border:5px solid #1565C0;margin:12px;text-align:center}'
+after(S,'Mô hình hộp (box model)',EXW(c,T,'Ví dụ: bốn vùng của một hộp',
+ 'Mỗi phần tử là một hộp: <b>content</b> → <b>padding</b> (đệm) → <b>border</b> (viền) → <b>margin</b> (lề ngoài).',
+ '<div class="k">Nội dung</div>',BX,
+ 'Nền xanh gồm cả content và padding (đệm có màu nền); viền đậm là border; khoảng trắng quanh viền là margin (trong suốt, không có màu nền).',h=140))
+after(S,'Thuộc tính border',EXW(c,T,'Ví dụ: border kiểu, độ dày, màu',
+ 'Viết tắt <b>border: độ dày kiểu màu</b>; kiểu thường dùng: solid, dashed, dotted.',
+ '<p class="a">solid</p><p class="b">dashed</p><p class="c">dotted đỏ</p>',
+ 'p{margin:6px;padding:4px}\n.a{border:2px solid #333}\n.b{border:3px dashed #1565C0}\n.c{border:4px dotted #C62828}',
+ 'Cùng thuộc tính border nhưng ba giá trị khác nhau cho ba kiểu viền. Có thể đặt riêng từng cạnh: border-bottom, border-left…',h=170))
+after(S,'padding và margin: cách viết tắt',EXW(c,T,'Ví dụ: 1, 2, 4 giá trị',
+ '<b>1 giá trị</b>: cả 4 cạnh. <b>2 giá trị</b>: trên/dưới rồi trái/phải. <b>4 giá trị</b>: trên – phải – dưới – trái (theo kim đồng hồ).',
+ '<div class="a">padding: 10px</div>\n<div class="b">padding: 4px 30px</div>\n<div class="c">padding: 2px 4px 20px 40px</div>',
+ 'div{background:#C8E6C9;margin:6px 0;border:1px solid #333}\n.a{padding:10px}\n.b{padding:4px 30px}\n.c{padding:2px 4px 20px 40px}',
+ 'Hộp b: lề trên/dưới nhỏ (4px), trái/phải lớn (30px). Hộp c: đáy dày (20px) và trái dày (40px), đúng thứ tự trên – phải – dưới – trái.',h=190))
+after(S,'Kích thước hộp: content-box và border-box',EXP(c,T,'Ví dụ: chiều rộng chiếm chỗ của hai kiểu box-sizing',
+ 'Mặc định (<b>content-box</b>): chiếm chỗ = width + 2×padding + 2×border. Với <b>border-box</b>: width đã gồm cả padding và border.',
+ 'width, padding, border = 300, 20, 5\nprint("content-box:", width + 2*padding + 2*border)\nprint("border-box :", width)',
+ 'Cùng width: 300px mà content-box chiếm <b>350px</b> còn border-box chiếm đúng <b>300px</b>. Vì vậy hay đặt * { box-sizing: border-box }.'))
+after(S,'Tính kích thước hộp: ví dụ có lời giải',EXW(c,T,'Ví dụ: hai hộp cùng width, khác box-sizing',
+ 'Hai hộp đều width:200px, padding:20px, border:5px nhưng khác <b>box-sizing</b>.',
+ '<div class="a">content-box</div>\n<div class="b">border-box</div>',
+ 'div{width:200px;padding:20px;border:5px solid #1565C0;background:#BBDEFB;margin:6px 0}\n.b{box-sizing:border-box}',
+ 'Hộp trên to hơn (250px), hộp dưới đúng 200px. Cùng một số width nhưng cách tính khác nhau cho kích thước nhìn thấy khác nhau.',h=190))
+after(S,'Gộp lề dọc (margin collapsing)',EXW(c,T,'Ví dụ: margin dọc của hai khối bị gộp',
+ 'Margin <b>trên/dưới</b> của hai khối liền kề không cộng dồn mà <b>gộp</b>: lấy giá trị <b>lớn hơn</b>.',
+ '<div class="a">Khối 1 (margin-bottom 30px)</div>\n<div class="b">Khối 2 (margin-top 20px)</div>',
+ 'div{background:#C8E6C9;border:1px solid #333}\n.a{margin-bottom:30px}\n.b{margin-top:20px}',
+ 'Khoảng cách giữa hai khối là <b>30px</b> (không phải 50px): lấy margin lớn hơn. Lề trái/phải thì không bị gộp.',h=150))
+after(S,'Kiểu hiển thị: block, inline, inline-block, none',EXW(c,T,'Ví dụ: block, inline, inline-block, none',
+ '<b>block</b> độc chiếm dòng, <b>inline</b> nằm trong dòng (không đặt được width), <b>inline-block</b> nằm trong dòng nhưng đặt được kích thước, <b>none</b> ẩn hẳn.',
+ '<span class="a">inline</span><span class="b">inline-block</span><span class="c">ẨN</span><span class="d">block</span>',
+ 'span{background:#FFE0B2;margin:2px;border:1px solid #333}\n.a{width:100px}\n.b{display:inline-block;width:100px}\n.c{display:none}\n.d{display:block}',
+ 'inline bỏ qua width (vẫn co theo chữ); inline-block nhận width 100px; phần tử none biến mất, không chiếm chỗ; block xuống dòng riêng.',h=130))
+
 mkdeck('w5a.html','CSS 5A · Mô hình hộp và hiển thị',S)

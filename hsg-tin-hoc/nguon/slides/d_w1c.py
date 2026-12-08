@@ -82,4 +82,53 @@ S+=END(c,B,['Thẻ <b>a href</b> tạo liên kết; ra ngoài dùng <b>tuyệt �
  [('<b>a</b>.',),('<b>href</b>.',),('<b>alt</b>.',),('<b>controls</b>.',),('<b>iframe</b>.',)],
  [('Mức 1. Tạo liên kết mở trang Google trong tab mới.',),('Mức 1. Chèn ảnh logo.png rộng 120px có alt.',),('Mức 2. Viết mục lục 3 liên kết nhảy tới 3 mục trong cùng trang.',),('Mức 2. Chèn video có hai định dạng mp4, webm và poster.',),('Mức 3 (HSG). Cây thư mục có a/x.html, a/b/y.html, z.html; viết href từ y.html tới x.html, z.html.',),('Mức 3 (HSG). Giải thích vì sao ảnh không hiện dù đã viết img và cách kiểm tra.',)],
  [('<code>target="_blank"</code>.',),('<code>&lt;img src="logo.png" alt="…" width="120"&gt;</code>.',),('<code>href="#m1"</code> … <code>id="m1"</code>.',),('Hai <code>source</code> + <code>poster</code>.',),('Từ y.html: <b>../x.html</b>, <b>../../z.html</b>.',),('Sai src, sai hoa thường, tệp thiếu; xem alt.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+after(S,'Thẻ a và thuộc tính href',EXW(c,T,'Ví dụ: liên kết với href',
+ 'Thẻ <b>a</b> tạo liên kết; thuộc tính <b>href</b> là nơi liên kết dẫn tới, nội dung giữa hai thẻ là chữ người dùng bấm.',
+ '<a href="https://vi.wikipedia.org">Mở Wikipedia</a>\n<br>\n<a href="bai2.html">Sang bài 2</a>','',
+ 'Chữ trong thẻ a hiện màu xanh, gạch chân (là liên kết). Liên kết 1 dùng địa chỉ tuyệt đối (https://…), liên kết 2 dùng tương đối (bai2.html, cùng thư mục).',h=110))
+after(S,'Đường dẫn tương đối và tuyệt đối',EXP(c,T,'Ví dụ: ghép đường dẫn tương đối với trang hiện tại',
+ '<b>Đường dẫn tương đối</b> được hiểu từ vị trí trang đang mở; <b>tuyệt đối</b> là địa chỉ đầy đủ có https://.',
+ 'from urllib.parse import urljoin\ntrang = "https://truong.edu.vn/lop12/tin.html"\nprint(urljoin(trang, "anh/logo.png"))\nprint(urljoin(trang, "../index.html"))\nprint(urljoin(trang, "https://google.com"))',
+ 'Dòng 1: cùng thư mục lop12. Dòng 2: <b>../</b> lùi lên một thư mục. Dòng 3: địa chỉ tuyệt đối giữ nguyên, không phụ thuộc trang hiện tại.',
+ note=['urljoin làm đúng việc trình duyệt làm khi gặp href hoặc src.']))
+after(S,'Liên kết nội trang bằng #id',EXW(c,T,'Ví dụ: nhảy tới phần tử có id',
+ '<b>href="#muc2"</b> nhảy tới phần tử có <b>id="muc2"</b> <b>trong cùng trang</b>.',
+ '<a href="#cuoi">Xuống cuối trang</a>\n<div style="height:80px">Nhiều nội dung...</div>\n<h3 id="cuoi">Đây là mục cuối</h3>','',
+ 'Bấm liên kết, trang cuộn tới phần tử có id="cuoi". Dấu # báo hiệu đích nằm trong trang này; id phải khớp tên (không có #).',h=190))
+after(S,'target="_blank" và liên kết trên hình ảnh',EXW(c,T,'Ví dụ: liên kết bọc quanh ảnh',
+ '<b>target="_blank"</b> mở trong tab mới; đặt thẻ <b>img</b> bên trong thẻ <b>a</b> thì ảnh trở thành liên kết.',
+ '<a href="https://example.com" target="_blank">\n  <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%2770%27%3E%3Crect width=%27120%27 height=%2770%27 fill=%27%2390CAF9%27/%3E%3Ccircle cx=%2760%27 cy=%2735%27 r=%2720%27 fill=%27%23FFB300%27/%3E%3C/svg%3E" alt="Ảnh minh hoạ" width="120">\n</a>','',
+ 'Bấm vào ảnh cũng mở trang đích trong tab mới. Ảnh nằm trong thẻ a, không phải ngược lại.',h=120))
+after(S,'Các loại liên kết khác',EXW(c,T,'Ví dụ: liên kết email và điện thoại',
+ 'Ngoài trang web, <b>href</b> còn dùng <b>mailto:</b> (gửi thư) và <b>tel:</b> (gọi điện).',
+ '<a href="mailto:thay@truong.edu.vn">Gửi thư cho thầy</a><br>\n<a href="tel:0123456789">Gọi 0123 456 789</a>','',
+ 'Hai liên kết trông như bình thường nhưng khi bấm sẽ mở ứng dụng thư hoặc quay số; phần đầu mailto: và tel: quyết định hành động.',h=100))
+after(S,'Chèn ảnh với img',EXW(c,T,'Ví dụ: img với src, alt, width',
+ '<b>img</b> là thẻ rỗng: <b>src</b> là nguồn ảnh, <b>alt</b> là chữ thay thế, <b>width/height</b> là kích thước.',
+ '<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%2770%27%3E%3Crect width=%27120%27 height=%2770%27 fill=%27%2390CAF9%27/%3E%3Ccircle cx=%2760%27 cy=%2735%27 r=%2720%27 fill=%27%23FFB300%27/%3E%3C/svg%3E" alt="Mặt trời" width="120">\n<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%2770%27%3E%3Crect width=%27120%27 height=%2770%27 fill=%27%2390CAF9%27/%3E%3Ccircle cx=%2760%27 cy=%2735%27 r=%2720%27 fill=%27%23FFB300%27/%3E%3C/svg%3E" alt="Mặt trời" width="240">','',
+ 'Cùng một ảnh, đổi width 120 thành 240 thì ảnh to gấp đôi (chiều cao tự tỉ lệ). Thẻ img không có thẻ đóng.',h=170))
+after(S,'Ảnh bị lỗi thì sao?',EXW(c,T,'Ví dụ: ảnh lỗi hiện chữ alt',
+ 'Khi ảnh không tải được, trình duyệt hiện văn bản trong <b>alt</b>; trình đọc màn hình cũng đọc alt.',
+ '<img src="khong-co.png" alt="Logo trường" width="120">','',
+ 'Tệp khong-co.png không tồn tại nên thay vì ảnh ta thấy chữ "Logo trường". Vì vậy luôn viết alt mô tả đúng nội dung ảnh.',h=100))
+after(S,'Âm thanh với audio',EXW(c,T,'Ví dụ: audio với controls',
+ '<b>audio</b> phát âm thanh; thuộc tính <b>controls</b> hiện thanh điều khiển. Không có <b>poster</b>.',
+ '<audio controls>\n  <source src="nhac.mp3" type="audio/mpeg">\n  Trình duyệt không hỗ trợ audio.\n</audio>','',
+ 'Có controls mới thấy nút phát/tạm dừng/âm lượng; bỏ controls thì không thấy gì. Chữ giữa hai thẻ chỉ hiện khi trình duyệt không hỗ trợ audio.',h=90))
+after(S,'Video với video',EXW(c,T,'Ví dụ: video với width, controls, poster',
+ '<b>video</b> giống audio nhưng có thêm <b>width</b>, <b>height</b>, <b>poster</b> (ảnh bìa hiện trước khi phát).',
+ '<video controls width="240" poster="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%2770%27%3E%3Crect width=%27120%27 height=%2770%27 fill=%27%2390CAF9%27/%3E%3Ccircle cx=%2760%27 cy=%2735%27 r=%2720%27 fill=%27%23FFB300%27/%3E%3C/svg%3E">\n  <source src="bai.mp4" type="video/mp4">\n</video>','',
+ 'Khung video rộng 240px, hiện ảnh bìa poster và thanh điều khiển. autoplay tự chạy, loop lặp lại.',h=190))
+after(S,'Thẻ source và các thuộc tính phương tiện',EXP(c,T,'Ví dụ: chọn nguồn phù hợp trong nhiều thẻ source',
+ 'Nhiều thẻ <b>source</b> cho nhiều định dạng; trình duyệt dùng nguồn <b>đầu tiên</b> mà nó hỗ trợ.',
+ 'ho_tro = ["mp4", "webm"]\nnguon = ["ogv", "webm", "mp4"]\nfor n in nguon:\n    if n in ho_tro:\n        print("dùng", n)\n        break\nelse:\n    print("không có nguồn phù hợp")',
+ 'Trình duyệt duyệt từ trên xuống, gặp định dạng hỗ trợ đầu tiên (webm) thì dừng, không xét tiếp mp4.',
+ note=['Đoạn Python mô phỏng cách trình duyệt chọn thẻ source.']))
+after(S,'Nhúng trang khác với iframe',EXW(c,T,'Ví dụ: iframe nhúng một trang con',
+ '<b>iframe</b> nhúng một trang web khác vào khung trong trang hiện tại.',
+ '<iframe width="260" height="80" srcdoc="<h3>Trang con</h3><p>Nằm trong khung</p>"></iframe>\n<p>Chữ này thuộc trang cha.</p>','',
+ 'Khung iframe có nội dung riêng ("Trang con"), tách biệt với trang cha. Dùng thuộc tính src để trỏ tới địa chỉ trang cần nhúng.',h=150))
+
 mkdeck('w1c.html','Web 1C · Liên kết, ảnh, âm thanh, video',S)

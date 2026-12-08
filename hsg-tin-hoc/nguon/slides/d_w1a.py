@@ -119,4 +119,68 @@ S+=END(c,B,['Web là <b>dịch vụ trên Internet</b>; trình duyệt gửi yê
  [('Trên <b>thanh tab</b> của trình duyệt.',),('<b>body</b>.',),('H<b>&lt;sub&gt;</b>2<b>&lt;/sub&gt;</b>O.',),('Không tìm thấy tài nguyên.',),('<b>&lt;nav&gt;</b>.',)],
  [('Mức 1. Viết trang HTML có tiêu đề h1 “Lớp 12A1”, một đoạn giới thiệu và một đường kẻ ngang.',),('Mức 1. Viết đoạn văn có chữ “Tin học” đậm, “Python” nghiêng.',),('Mức 2. Viết bố cục có header, nav, main, aside, footer đúng ngữ nghĩa.',),('Mức 2. Tạo mục lục: ba liên kết nhảy tới ba tiêu đề h2 trong cùng trang.',),('Mức 3 (HSG). Phát hiện 3 lỗi trong đoạn: <code>&lt;html&gt;&lt;body&gt;&lt;h1&gt;A&lt;/h1&gt;&lt;p id="x"&gt;B&lt;b&gt;C&lt;/p&gt;&lt;/b&gt;&lt;p id="x"&gt;D&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</code>.',),('Mức 3 (HSG). Giải thích vì sao khi gõ tinhoc.edu.vn trình duyệt có thể gửi nhiều yêu cầu HTTP, và vai trò của DNS.',)],
  [('Khung: h1, p, hr.',),('<code>&lt;b&gt;Tin học&lt;/b&gt;, &lt;i&gt;Python&lt;/i&gt;</code>.',),('<code>&lt;header&gt;&lt;nav&gt;&lt;main&gt;&lt;aside&gt;&lt;footer&gt;</code>.',),('<code>&lt;a href="#m1"&gt;</code> … <code>&lt;h2 id="m1"&gt;</code>.',),('Lỗi: thiếu DOCTYPE/head; <b>lồng sai b và p</b>; <b>trùng id="x"</b>.',),('DNS trả IP; trình duyệt xin HTML rồi xin thêm CSS, ảnh, script.',)],hper=2)
+exec(open('lib8.py',encoding='utf-8').read())
+T=B+' · Ví dụ'
+after(S,'Internet và World Wide Web',EXP(c,T,'Ví dụ: một địa chỉ web gồm những phần nào?',
+ 'Mỗi trang web có một <b>địa chỉ URL</b>. Địa chỉ gồm <b>giao thức</b>, <b>tên miền</b> và <b>đường dẫn</b> tới tệp.',
+ 'from urllib.parse import urlparse\nurl = "https://truong.edu.vn/lop12/tin.html"\nu = urlparse(url)\nprint("giao thức :", u.scheme)\nprint("tên miền  :", u.netloc)\nprint("đường dẫn :", u.path)',
+ 'Máy tách đúng ba phần: <b>https</b> (cách trao đổi), <b>truong.edu.vn</b> (máy chủ nào), <b>/lop12/tin.html</b> (tệp nào trên máy chủ đó).',
+ note=['urlparse tách địa chỉ giống cách trình duyệt đọc nó.']))
+after(S,'DNS: đổi tên miền',EXP(c,T,'Ví dụ: DNS tra tên miền ra địa chỉ IP',
+ '<b>DNS</b> giống danh bạ: người dùng nhớ <b>tên miền</b>, máy tính cần <b>địa chỉ IP</b>, DNS đổi từ tên sang số.',
+ 'dns = {"truong.edu.vn": "203.113.10.5", "google.com": "142.250.1.1"}\nfor ten in ["truong.edu.vn", "google.com", "khong-co.vn"]:\n    print(ten, "->", dns.get(ten, "không tìm thấy"))',
+ 'Tên có trong bảng thì ra địa chỉ IP; tên không có thì <b>không tìm thấy</b> và trình duyệt báo lỗi không mở được trang.',
+ note=['Từ điển dns mô phỏng bảng tra của máy chủ DNS.']))
+after(S,'HTTP và HTTPS',EXP(c,T,'Ví dụ: yêu cầu và phản hồi HTTP',
+ 'Trình duyệt gửi <b>yêu cầu</b> (request), máy chủ trả <b>phản hồi</b> (response) kèm <b>mã trạng thái</b>. <b>HTTPS</b> là HTTP có mã hoá.',
+ 'ma = {200: "OK: thành công", 301: "chuyển hướng", 404: "không tìm thấy trang", 500: "lỗi ở máy chủ"}\nprint("GET /lop12/tin.html HTTP/1.1")\nfor k in (200, 404, 500):\n    print(k, ma[k])\nprint("https://".startswith("https"), "-> mã hoá")',
+ 'Mã bắt đầu bằng <b>2</b> là thành công, <b>4</b> lỗi do người dùng/địa chỉ sai, <b>5</b> lỗi ở máy chủ. Có chữ <b>s</b> trong https nghĩa là dữ liệu được mã hoá.'))
+after(S,'Phần tử, thẻ và thuộc tính',EXW(c,T,'Ví dụ: phần tử, thẻ và thuộc tính',
+ 'Một <b>phần tử</b> gồm <b>thẻ mở</b>, <b>nội dung</b>, <b>thẻ đóng</b>. <b>Thuộc tính</b> nằm trong thẻ mở, dạng tên="giá trị".',
+ '<a href="https://example.com" target="_blank">Trang chủ</a>','',
+ 'Thẻ <b>a</b> là loại phần tử (liên kết). <b>href</b> cho biết đi đâu, <b>target="_blank"</b> mở tab mới. Chữ "Trang chủ" là <b>nội dung</b> giữa thẻ mở và thẻ đóng; trình duyệt hiển thị nội dung, không hiển thị các thẻ.',h=110))
+after(S,'Cấu trúc tối thiểu của một tài liệu HTML',EXW(c,T,'Ví dụ: tài liệu HTML tối thiểu',
+ 'Một tài liệu gồm <b>&lt;!DOCTYPE html&gt;</b>, thẻ <b>html</b> bao ngoài, trong đó có <b>head</b> và <b>body</b>.',
+ '<!DOCTYPE html>\n<html>\n<head><title>Trang của em</title></head>\n<body>\n<h1>Xin chào</h1>\n</body>\n</html>','',
+ 'Trình duyệt chỉ vẽ phần trong <b>body</b> (chữ "Xin chào"). Chữ trong <b>title</b> không hiện trong trang mà hiện trên <b>thanh tab</b> (tab ở khung trình duyệt).',h=120))
+after(S,'Cái gì đặt ở head, cái gì đặt ở body?',EXW(c,T,'Ví dụ: head không hiển thị, body hiển thị',
+ '<b>head</b> chứa thông tin <b>về</b> trang; <b>body</b> chứa nội dung người dùng <b>nhìn thấy</b>.',
+ '<head><title>Bí mật</title><meta charset="utf-8"></head>\n<body><p>Chỉ đoạn này hiện ra.</p></body>','',
+ 'Dù viết chữ "Bí mật" trong head nhưng trang không hiện nó. Muốn một dòng chữ hiện ra trong trang thì phải đặt trong body.',h=100))
+after(S,'Lồng thẻ đúng thứ tự',EXW(c,T,'Ví dụ: lồng thẻ đúng thứ tự',
+ 'Thẻ mở sau phải được <b>đóng trước</b>: &lt;b&gt;&lt;i&gt;chữ&lt;/i&gt;&lt;/b&gt;.',
+ '<p><b><i>Đúng: đóng i trước, b sau</i></b></p>\n<p><b>Sai:<i>đóng b trước i</b></i></p>','',
+ 'Dòng đúng hiện đậm và nghiêng. Dòng sai trông gần giống nhưng thẻ bị đóng chéo nên trình duyệt phải tự đoán để sửa; cách này không bảo đảm, nên luôn đóng đúng thứ tự.',h=130))
+after(S,'Tiêu đề h1 – h6 và đoạn văn p',EXW(c,T,'Ví dụ: sáu mức tiêu đề',
+ '<b>h1</b> là tiêu đề lớn nhất, <b>h6</b> nhỏ nhất; <b>p</b> là đoạn văn.',
+ '<h1>h1 lớn nhất</h1>\n<h3>h3 vừa</h3>\n<h6>h6 nhỏ nhất</h6>\n<p>Đây là một đoạn văn.</p>','',
+ 'Số càng nhỏ chữ càng to. Mỗi tiêu đề và mỗi đoạn p tự xuống dòng riêng (là thẻ khối).',h=190))
+after(S,'Xuống dòng và đường kẻ: br, hr',EXW(c,T,'Ví dụ: br xuống dòng, hr kẻ ngang',
+ '<b>br</b> xuống dòng, <b>hr</b> kẻ đường ngang; cả hai là <b>thẻ rỗng</b> (không có thẻ đóng).',
+ '<p>Dòng một<br>Dòng hai<br>Dòng ba</p>\n<hr>\n<p>Đoạn bên dưới đường kẻ</p>','',
+ 'Ba dòng nằm trong cùng một đoạn p nhờ br. Hai thẻ br và hr không có nội dung nên không có thẻ đóng.',h=170))
+after(S,'Các thẻ định dạng chữ',EXW(c,T,'Ví dụ: đậm, nghiêng, chỉ số trên, chỉ số dưới',
+ '<b>b/strong</b> đậm, <b>i/em</b> nghiêng, <b>sup</b> chỉ số trên, <b>sub</b> chỉ số dưới.',
+ '<p>Đậm: <b>quan trọng</b></p>\n<p>Nghiêng: <i>nhấn nhẹ</i></p>\n<p>x<sup>2</sup> và H<sub>2</sub>O</p>','',
+ 'sup nâng chữ lên (x²), sub hạ chữ xuống (H₂O). Dùng đúng thẻ vì đề thi hay hỏi cách viết x² hay H₂O.',h=160))
+after(S,'Khoảng trắng và kí tự đặc biệt',EXW(c,T,'Ví dụ: nhiều dấu cách chỉ hiện một',
+ 'Nhiều dấu cách hoặc xuống dòng liên tiếp trong mã HTML chỉ được hiểu là <b>một dấu cách</b>. Muốn hiện kí tự đặc biệt dùng <b>thực thể</b>.',
+ '<p>A        B\n\n\nC</p>\n<p>3 &lt; 5 và A&nbsp;&nbsp;&nbsp;B</p>','',
+ 'Dòng 1 (dù gõ nhiều cách) chỉ ra "A B C". Dòng 2: &amp;lt; hiện dấu &lt;, &amp;nbsp; giữ khoảng trắng.',h=130))
+after(S,'Thẻ khối và thẻ nội tuyến',EXW(c,T,'Ví dụ: div độc chiếm dòng, span nằm trong dòng',
+ '<b>Thẻ khối</b> (div, p, h1) xuống dòng riêng và chiếm cả chiều ngang; <b>thẻ nội tuyến</b> (span, a, b) nằm trong dòng.',
+ '<div>Khối 1</div><div>Khối 2</div>\n<span>Dòng 1</span><span>Dòng 2</span>',
+ 'div,span{border:2px solid #E53935;margin:2px}',
+ 'Hai div (khung đỏ) nằm trên hai dòng; hai span nằm cạnh nhau trên cùng một dòng.',h=140))
+after(S,'Thẻ ngữ nghĩa trong HTML5',EXW(c,T,'Ví dụ: header, nav, main, footer',
+ '<b>Thẻ ngữ nghĩa</b> nói rõ vai trò của từng vùng: header (đầu trang), nav (menu), main (nội dung chính), footer (chân trang).',
+ '<header>Đầu trang</header>\n<nav>Menu</nav>\n<main>Nội dung chính</main>\n<footer>Chân trang</footer>',
+ 'header,nav,main,footer{display:block;border:2px solid #1565C0;padding:4px;margin:3px}',
+ 'Cả bốn đều hiện như khối. Khác với div, tên thẻ cho biết vùng đó dùng để làm gì (máy tìm kiếm và trình đọc màn hình hiểu cấu trúc trang).',h=190))
+after(S,'Thuộc tính id và class',EXW(c,T,'Ví dụ: id là duy nhất, class dùng chung',
+ '<b>id</b> định danh <b>một</b> phần tử (không trùng); <b>class</b> đặt cho <b>nhiều</b> phần tử cùng kiểu.',
+ '<p class="do">Đoạn 1 (class do)</p>\n<p class="do">Đoạn 2 (class do)</p>\n<p id="xanh">Đoạn 3 (id xanh)</p>',
+ '.do{color:#C62828}\n#xanh{color:#1565C0}',
+ 'Hai đoạn cùng class "do" cùng đỏ; id "xanh" chỉ có một phần tử và hiện xanh.',h=140))
+
 mkdeck('w1a.html','Web 1A · World Wide Web và cấu trúc HTML',S)
