@@ -7,7 +7,7 @@ function LU(){if(!LEARN.u)LEARN.u={};return LEARN.u}
 function uState(id){const x=LU()[id];if(!x)return{k:'new',t:'Chưa học'};if(x.level==='good')return{k:'good',t:'Đã nắm'};if(x.level==='mid')return{k:'mid',t:'Hiểu một phần'};if(x.level==='weak')return{k:'weak',t:'Cần học lại'};return{k:'new',t:'Đang học'}}
 function openUnit(id){const bk=UNI?UNI.bk:(view==='exam'&&EX?1:0);if(!UNI)keepY();UNI={bk,id,page:0,quiz:null,saved:false,chk:(LU()[id]&&LU()[id].chk)||[]};draw();window.scrollTo(0,0)}
 function closeUnit(){UNI=null;draw();restY()}
-function unitPages(id){const u=UNITS.u[id],p=[{k:'intro'}];u.secs.forEach(s=>p.push({k:'sec',s}));p.push({k:'quiz'},{k:'done'});return p}
+function unitPages(id){const u=UNITS.u[id],p=[{k:'intro'}];u.secs.forEach((s,i)=>p.push({k:'sec',s,i}));p.push({k:'quiz'},{k:'done'});return p}
 function unitQuiz(id){const tags=UNITS.u[id].tags;let pool=Q.filter(q=>q.type==='mcq'&&!q.ext&&q.tags.some(t=>tags.indexOf(t)>=0));
  pool=shuffle(pool,Math.random);const out=[],cl={};
  for(const lv of [1,2,3,2,3]){const q=pool.find(x=>!cl[x.cl]&&out.indexOf(x)<0&&x.level===lv);if(q){cl[q.cl]=1;out.push(q)}}
@@ -50,6 +50,17 @@ function vUnit(){
   if(s.sql){card.append(h('pre',{class:'code',text:s.sql.q}),h('p',{class:'note',text:'Kết quả khi chạy trên bảng KhachHang, DonHang (ví dụ):'}),resTable(s.sql.res))}
   if(s.cmp)card.append(h('p',{class:'lab',text:s.cmp.t}),resTable({cols:s.cmp.cols,rows:s.cmp.rows}));
   if(s.html){card.append(h('p',{class:'note',text:'Ví dụ trực quan:'}),h('pre',{class:'code',text:(s.html.css?'<style>\n'+s.html.css.replace(/\}/g,'}\n').trim()+'\n</style>\n':'')+s.html.body}),h('p',{class:'note',text:'Kết quả hiển thị:'}),liveEl(s.html))}
+  const cs=(typeof CASES!=='undefined'&&CASES[id+':'+pg.i])||[];
+  if(cs.length){card.append(h('h4',{class:'cs-h',text:'Giảng chi tiết từng trường hợp ('+cs.length+')'}));
+   cs.forEach((c,n)=>{const b=h('div',{class:'case'},h('div',{class:'case-t',text:'Trường hợp '+(n+1)+': '+c.t}));
+    (c.p||[]).forEach(t=>b.append(h('p',{text:t})));
+    if(c.code){b.append(h('pre',{class:'code',text:c.code}));if(c.inp)b.append(h('p',{class:'note',text:'Dữ liệu nhập vào: '+c.inp.replace(/\n/g,' ↵ ')}));if(c.out!=null&&c.out!=='')b.append(h('p',{class:'note',text:'Kết quả khi chạy:'}),h('pre',{class:'code out',text:c.out}))}
+    if(c.sql)b.append(h('pre',{class:'code',text:c.sql.q}),h('p',{class:'note',text:'Kết quả khi chạy (bảng ví dụ KhachHang, SanPham, DonHang):'}),resTable(c.sql.res));
+    if(c.html)b.append(h('pre',{class:'code',text:(c.html.css?'<style>\n'+c.html.css.replace(/\}/g,'}\n').trim()+'\n</style>\n':'')+c.html.body}),h('p',{class:'note',text:'Kết quả hiển thị:'}),liveEl(c.html));
+    if(c.steps&&c.steps.length)b.append(h('p',{class:'lab',text:'Giải thích từng bước'}),h('ol',{class:'cs-steps'},c.steps.map(t=>h('li',{text:t}))));
+    if(c.why)(Array.isArray(c.why)?c.why:[c.why]).forEach(t=>b.append(h('p',{class:'cs-why'},h('b',{text:'Vì sao: '}),t)));
+    if(c.err)b.append(h('div',{class:'cs-err'},h('b',{text:'Lỗi hay gặp: '}),Array.isArray(c.err)?c.err.join(' · '):c.err));
+    card.append(b)})}
   if(s.ex&&s.ex.length){const bx=h('div',{class:'exbox'},h('p',{class:'lab',text:'Bài tập nhanh'}));s.ex.forEach((e,i)=>bx.append(h('div',{class:'exq'},h('p',{text:(i+1)+'. '+e[0]}),h('details',null,h('summary',{text:'Xem đáp án'}),h('p',{class:'exa',text:e[1]})))));card.append(bx)}}
  else if(pg.k==='quiz'){
   if(!UNI.quiz){UNI.quiz={qs:unitQuiz(id),i:0,st:{},counted:{},ok:0,n:0}}

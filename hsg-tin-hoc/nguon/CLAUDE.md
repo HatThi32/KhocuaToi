@@ -57,3 +57,6 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 - Lịch sử theo TỪNG CÂU: `STAT.qh[id]=[lượt,lượt đúng,6 kết quả gần nhất '1'/'0',ngày (dnum),đáp án sai gần nhất]`, `STAT.day['yyyy-mm-dd']=[lượt,đúng]`. `STAT.wrong` luôn suy ra từ qh (`inBook`): câu ra khỏi sổ khi đúng 2 lần liên tiếp. `migrate()` đổi dữ liệu cũ (chỉ giữ được danh sách câu sai, số lượt cũ vào `STAT.legacy`).
 - Mọi tỉ lệ tính theo số câu khác nhau, kết quả mới nhất mỗi câu (`tally`, `SK()` có cache, xoá cache trong `save()`). Đúng/Sai chỉ tính đúng khi đủ các ý; câu bỏ trống khi thi không ghi vào qh. `STAT.topic/tag/hh` vẫn là số lượt (dùng cho tiến bộ sau khi học).
 - `syState()` cắt bớt để ô Google Sheets < 50.000 ký tự (bỏ chi tiết đề cũ, rồi câu đã vững lâu nhất). Test: `tests/t14.js`. (t12, tsync cũ đã lỗi thời do hộp giới thiệu thi thử.)
+
+## Giảng chi tiết từng trường hợp (cases)
+- `nguon/gen/cases/{lib,c_web,c_py,c_py2,c_rest}.py`: mỗi phần của bài học có danh sách "trường hợp" (tiêu đề, giải thích, mã/HTML/SQL, giải thích từng bước, vì sao, lỗi hay gặp). Kết quả Python chạy thật, SQL chạy sqlite thật. Dựng: `cd gen/cases && python3 build_cases.py` (ghi `nguon/cases.js`) rồi `python3 build.py`. Khoá `unit:chỉ số phần`. Hiển thị trong `learnui.js` (trước "Bài tập nhanh"). Kiểm thử: `tests/t15.js` (chạy lâu, ~15 phút).
