@@ -131,7 +131,7 @@
           <li>Menu <b>Tiện ích mở rộng → Apps Script</b>.</li>
           <li>Xóa hết mã có sẵn, dán mã máy chủ: <button class="btn primary sm" id="copyServer" type="button">📋 Sao chép mã máy chủ</button>
             <a class="small" href="server.js" target="_blank">(xem mã)</a></li>
-          <li>Ở dòng <code>MAT_KHAU_GIAO_VIEN = '...'</code>, đổi thành <b>mật khẩu của thầy/cô</b>. Bấm <b>Lưu</b> 💾.</li>
+          <li><b>Không cần sửa gì trong mã.</b> Bấm <b>Lưu</b> 💾.</li>
           <li>Bấm <b>Triển khai → Tùy chọn triển khai mới</b> → biểu tượng ⚙ chọn <b>Ứng dụng web</b>.<br>
             <i>Thực thi với tư cách:</i> <b>Tôi</b> · <i>Người có quyền truy cập:</i> <b>Bất kỳ ai</b> → <b>Triển khai</b>.</li>
           <li>Google hỏi cấp quyền: chọn tài khoản → <b>Nâng cao</b> → <b>Đi tới … (không an toàn)</b> → <b>Cho phép</b>
@@ -143,6 +143,7 @@
         <form id="setupForm">
           <label>URL ứng dụng web <input id="setupUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
           <label>Mật khẩu giáo viên <input id="setupPw" type="password" autocomplete="current-password"></label>
+          <p class="muted small">Lần đầu kết nối: mật khẩu thầy/cô gõ ở đây sẽ trở thành mật khẩu giáo viên. Đổi mật khẩu sau trong trang “Bài kiểm tra của tôi”.</p>
           <div id="setupMsg" class="alert" hidden></div>
           <button class="btn primary" type="submit">Kết nối</button>
         </form>

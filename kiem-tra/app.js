@@ -752,7 +752,12 @@
     if (!server || server === 'demo') { msg.className = 'alert error'; msg.textContent = 'URL không đúng. URL đúng có dạng https://script.google.com/macros/s/…/exec'; return; }
     try {
       const p = await api(server, 'ping', {});
-      if (p.needPassword) throw new ApiError('Máy chủ chạy được nhưng chưa đổi mật khẩu. Hãy sửa dòng MAT_KHAU_GIAO_VIEN, Lưu, rồi Triển khai → Quản lý các bản triển khai → ✎ → Phiên bản mới → Triển khai.');
+      if (p.needPassword) {
+        // Lần đầu kết nối: mật khẩu vừa gõ trở thành mật khẩu giáo viên
+        if (pw.length < 4) throw new ApiError('Lần đầu kết nối: hãy gõ mật khẩu giáo viên muốn dùng (ít nhất 4 ký tự).');
+        if (!(await confirmBox(`<p>Máy chủ chưa có mật khẩu. Đặt mật khẩu giáo viên là mật khẩu vừa gõ?</p><p class="muted small">Hãy ghi nhớ mật khẩu này. Quên mật khẩu: trong Apps Script chọn hàm <b>xoaMatKhau</b> → Chạy.</p>`, 'Đặt mật khẩu'))) { msg.hidden = true; return; }
+        await api(server, 'setPassword', { newPassword: pw });
+      }
       await api(server, 'login', { password: pw });
       T = { server, pw };
       LS.set('kt_teacher', T);
@@ -775,12 +780,32 @@
     return base + '?de=' + code + (fixed ? '' : '&sv=' + encodeURIComponent(serverParam(T.server)));
   }
 
+  async function changePassword() {
+    const p = confirmBox(`<h2>Đổi mật khẩu giáo viên</h2>
+      <label>Mật khẩu hiện tại <input type="password" id="cpOld" autocomplete="current-password"></label>
+      <label>Mật khẩu mới (ít nhất 4 ký tự) <input type="password" id="cpNew" autocomplete="new-password"></label>
+      <label>Gõ lại mật khẩu mới <input type="password" id="cpNew2" autocomplete="new-password"></label>`, 'Đổi mật khẩu');
+    const v = {};
+    ['cpOld', 'cpNew', 'cpNew2'].forEach((id) => { const el = $(id); if (el) el.oninput = () => (v[id] = el.value); });
+    if ($('cpOld')) $('cpOld').focus();
+    if (!(await p)) return;
+    const oldPw = v.cpOld || '', np = v.cpNew || '';
+    if (np.length < 4) return toast('Mật khẩu mới cần ít nhất 4 ký tự.', true);
+    if (np !== (v.cpNew2 || '')) return toast('Hai lần gõ mật khẩu mới không giống nhau.', true);
+    try {
+      await api(T.server, 'setPassword', { password: oldPw, newPassword: np });
+      T.pw = np; LS.set('kt_teacher', T);
+      toast('Đã đổi mật khẩu.');
+    } catch (e) { toast(e.message, true, 6000); }
+  }
+
   async function openList() {
     show('v-list');
     $('serverInfo').innerHTML = T.server === 'demo'
       ? '🧪 Đang ở <b>chế độ dùng thử</b> (dữ liệu chỉ nằm trong trình duyệt này, học sinh ở máy khác không vào được). <a href="#" id="toSetup">Kết nối máy chủ thật</a>'
-      : `Máy chủ: Google Apps Script của thầy/cô · <a href="#" id="toSetup">Đổi máy chủ / đăng xuất</a>`;
+      : `Máy chủ: Google Apps Script của thầy/cô · <a href="#" id="changePw">Đổi mật khẩu</a> · <a href="#" id="toSetup">Đổi máy chủ / đăng xuất</a>`;
     $('toSetup').onclick = (e) => { e.preventDefault(); showSetup(); };
+    if ($('changePw')) $('changePw').onclick = (e) => { e.preventDefault(); changePassword(); };
     $('testList').innerHTML = '<p class="muted">Đang tải…</p>';
     try {
       const r = await teacherApi('listTests');

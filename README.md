@@ -70,6 +70,7 @@ Cho học sinh làm bài kiểm tra trực tuyến — **miễn phí, không qu�
 
 Dữ liệu lưu trong **Google Sheets của chính giáo viên** qua Google Apps Script (mã `kiem-tra/server.js`).
 Cài đặt một lần khoảng 5 phút — làm theo hướng dẫn trên trang (mục Giáo viên) hoặc phần đầu file `server.js`.
+Không cần sửa gì trong mã: mật khẩu giáo viên đặt ngay trên trang khi kết nối lần đầu, đổi được trong trang. Quên mật khẩu: trong Apps Script chạy hàm `xoaMatKhau`.
 Có chế độ **Dùng thử trên máy này** để xem trước mà không cần cài đặt.
 
 Kiểm thử máy chủ: `node --test kiem-tra/tests/server.test.js`.

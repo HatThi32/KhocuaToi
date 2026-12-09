@@ -9,21 +9,24 @@
  *   1. Vào https://sheets.new tạo một Google Sheets mới (đặt tên tùy ý, ví dụ "Kiểm tra online").
  *   2. Menu Tiện ích mở rộng (Extensions) → Apps Script.
  *   3. Xóa hết nội dung có sẵn, dán TOÀN BỘ đoạn mã này vào.
- *   4. Đổi mật khẩu ở dòng MAT_KHAU_GIAO_VIEN bên dưới (chỉ thầy/cô biết).
- *   5. Bấm Lưu (biểu tượng đĩa mềm).
- *   6. Bấm Triển khai (Deploy) → Tùy chọn triển khai mới (New deployment)
+ *      KHÔNG cần sửa gì trong mã. Mật khẩu giáo viên được đặt trên trang web ở bước 7.
+ *   4. Bấm Lưu (biểu tượng đĩa mềm).
+ *   5. Bấm Triển khai (Deploy) → Tùy chọn triển khai mới (New deployment)
  *      → bánh răng chọn "Ứng dụng web" (Web app)
  *      → Thực thi với tư cách (Execute as): "Tôi" (Me)
  *      → Người có quyền truy cập (Who has access): "Bất kỳ ai" (Anyone)
  *      → Triển khai → Cấp quyền truy cập (chọn tài khoản → Nâng cao → Đi tới … → Cho phép).
- *   7. Sao chép "URL ứng dụng web" (kết thúc bằng /exec) và dán vào trang Kiểm tra online.
+ *   6. Sao chép "URL ứng dụng web" (kết thúc bằng /exec) và dán vào trang Kiểm tra online.
+ *   7. Gõ mật khẩu giáo viên muốn dùng rồi bấm Kết nối: lần đầu, mật khẩu này được đặt luôn.
+ *      Đổi mật khẩu: trên trang, mục Giáo viên → "Đổi mật khẩu".
+ *
+ *  QUÊN MẬT KHẨU: trong Apps Script, ở ô chọn hàm phía trên chọn "xoaMatKhau" → bấm Chạy (Run).
+ *  Sau đó vào trang Kiểm tra online, bấm Kết nối với mật khẩu mới.
  *
  *  Khi sửa mã này về sau: Triển khai → Quản lý các bản triển khai → sửa (bút chì)
  *  → Phiên bản: "Phiên bản mới" → Triển khai (giữ nguyên URL cũ).
  * ============================================================================
  */
-
-var MAT_KHAU_GIAO_VIEN = 'doi-mat-khau-nay';   // <-- ĐỔI MẬT KHẨU Ở ĐÂY
 
 /* ------------------------- Phần lõi (không cần sửa) ------------------------- */
 var KT = (function () {
@@ -233,11 +236,18 @@ var KT = (function () {
     };
   }
 
+  function getPw(opt) { return (opt.pw && opt.pw.get()) || ''; }
   function requireTeacher(p, opt) {
     if (opt.demo) return;
-    var pw = opt.password;
-    if (!pw || pw === 'doi-mat-khau-nay') throw err('Máy chủ chưa đặt mật khẩu. Hãy đổi dòng MAT_KHAU_GIAO_VIEN trong Apps Script rồi triển khai lại (Phiên bản mới).');
+    var pw = getPw(opt);
+    if (!pw) throw err('Máy chủ chưa có mật khẩu. Hãy gõ mật khẩu rồi bấm Kết nối trên trang Kiểm tra online để đặt mật khẩu.');
     if (String(p.password || '') !== pw) throw err('Sai mật khẩu giáo viên.');
+  }
+  function checkNewPw(v) {
+    v = String(v == null ? '' : v);
+    if (v.length < 4) throw err('Mật khẩu cần ít nhất 4 ký tự.');
+    if (v.length > 100) throw err('Mật khẩu quá dài.');
+    return v;
   }
 
   // ---------- Xử lý yêu cầu ----------
@@ -248,7 +258,7 @@ var KT = (function () {
     var test, att, list;
     switch (action) {
       case 'ping':
-        return { ok: true, version: VERSION, serverNow: now, needPassword: !opt.demo && (!opt.password || opt.password === 'doi-mat-khau-nay') };
+        return { ok: true, version: VERSION, serverNow: now, needPassword: !opt.demo && !getPw(opt) };
 
       // ===== Học sinh =====
       case 'getTest': {
@@ -328,6 +338,16 @@ var KT = (function () {
       case 'login':
         requireTeacher(p, opt);
         return { ok: true };
+      case 'setPassword': {
+        // Lần đầu (chưa có mật khẩu): đặt luôn. Về sau: phải đúng mật khẩu cũ.
+        if (opt.demo) return { ok: true };
+        var np = checkNewPw(p.newPassword);
+        return store.withLock(function () {
+          if (getPw(opt)) requireTeacher(p, opt);
+          opt.pw.set(np);
+          return { ok: true };
+        });
+      }
       case 'listTests': {
         requireTeacher(p, opt);
         var all = store.listAttemptsAll();
@@ -632,6 +652,12 @@ var SheetStore = (function () {
   return store;
 })();
 
+/* ------------------------- Mật khẩu giáo viên (lưu trong Thuộc tính tập lệnh) ------------------------- */
+var PwStore = {
+  get: function () { return PropertiesService.getScriptProperties().getProperty('KT_MAT_KHAU') || ''; },
+  set: function (v) { PropertiesService.getScriptProperties().setProperty('KT_MAT_KHAU', v); },
+};
+
 /* ------------------------- Điểm vào của ứng dụng web ------------------------- */
 function respond_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -639,16 +665,21 @@ function respond_(obj) {
 function doPost(e) {
   var body = {};
   try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return respond_({ ok: false, error: 'Dữ liệu gửi lên không hợp lệ.' }); }
-  return respond_(KT.handle(body.action, body, SheetStore, { password: MAT_KHAU_GIAO_VIEN }));
+  return respond_(KT.handle(body.action, body, SheetStore, { pw: PwStore }));
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === 'ping' || p.action === 'getTest') return respond_(KT.handle(p.action, p, SheetStore, { password: MAT_KHAU_GIAO_VIEN }));
+  if (p.action === 'ping' || p.action === 'getTest') return respond_(KT.handle(p.action, p, SheetStore, { pw: PwStore }));
   return HtmlService.createHtmlOutput('<meta charset="utf-8"><h2>Máy chủ Kiểm tra online đang chạy ✔</h2><p>Hãy sao chép địa chỉ trang này (kết thúc bằng /exec) và dán vào mục <b>Kết nối máy chủ</b> trên trang Kiểm tra online.</p>');
 }
 // Chạy hàm này một lần trong trình soạn thảo Apps Script nếu muốn kiểm tra quyền truy cập.
 function kiemTra() {
   SheetStore.listTests();
-  Logger.log('Máy chủ hoạt động bình thường. Mật khẩu đã đặt: ' + (MAT_KHAU_GIAO_VIEN && MAT_KHAU_GIAO_VIEN !== 'doi-mat-khau-nay' ? 'Có' : 'CHƯA — hãy đổi MAT_KHAU_GIAO_VIEN'));
+  Logger.log('Máy chủ hoạt động bình thường. Mật khẩu giáo viên: ' + (PwStore.get() ? 'đã đặt' : 'chưa đặt (đặt trên trang Kiểm tra online, bấm Kết nối)'));
+}
+// Quên mật khẩu: chọn hàm này ở thanh trên rồi bấm Chạy. Sau đó đặt mật khẩu mới trên trang Kiểm tra online.
+function xoaMatKhau() {
+  PropertiesService.getScriptProperties().deleteProperty('KT_MAT_KHAU');
+  Logger.log('Đã xóa mật khẩu. Vào trang Kiểm tra online, gõ mật khẩu mới và bấm Kết nối.');
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = { KT: KT };

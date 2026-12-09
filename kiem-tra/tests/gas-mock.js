@@ -74,6 +74,7 @@ function makeGas() {
     sheets,
   };
   const cache = new Map();
+  const props = new Map();
   let lockHeld = false;
   const ctx = {
     SpreadsheetApp: { getActiveSpreadsheet: () => ss },
@@ -93,6 +94,13 @@ function makeGas() {
     ContentService: {
       MimeType: { JSON: 'json' },
       createTextOutput: (s) => ({ content: s, setMimeType() { return this; } }),
+    },
+    PropertiesService: {
+      getScriptProperties: () => ({
+        getProperty: (k) => (props.has(k) ? props.get(k) : null),
+        setProperty: (k, v) => { props.set(k, String(v)); },
+        deleteProperty: (k) => props.delete(k),
+      }),
     },
     HtmlService: { createHtmlOutput: (s) => ({ content: s }) },
     Logger: { log: () => {} },

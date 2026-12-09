@@ -32,7 +32,6 @@ Câu 1. Viết gì đó.`;
 
 function setup() {
   const g = makeGas();
-  vm(g, `MAT_KHAU_GIAO_VIEN = ${JSON.stringify(PW)};`);
   let clock = Date.UTC(2026, 11, 8, 2, 0, 0);
   // đồng hồ giả: thay Date.now trong ngữ cảnh
   g.ctx.__now = () => clock;
@@ -41,6 +40,7 @@ function setup() {
     const e = { postData: { contents: JSON.stringify(Object.assign({ action }, data || {})) } };
     return JSON.parse(g.ctx.doPost(e).content);
   };
+  assert.ok(call('setPassword', { newPassword: PW }).ok);
   return { g, call, tick: (ms) => (clock += ms), now: () => clock };
 }
 function vm(g, code) { require('vm').runInContext(code, g.ctx); }
@@ -184,11 +184,24 @@ test('chấm câu trả lời ngắn', () => {
   assert.ok(m('-1', '-1'));
 });
 
-test('mật khẩu mặc định bị từ chối', () => {
+test('đặt và đổi mật khẩu trên trang, không cần sửa mã', () => {
   const g = makeGas();
-  const r = JSON.parse(g.ctx.doPost({ postData: { contents: JSON.stringify({ action: 'listTests', password: 'doi-mat-khau-nay' }) } }).content);
+  const call = (action, data) => JSON.parse(g.ctx.doPost({ postData: { contents: JSON.stringify(Object.assign({ action }, data || {})) } }).content);
+  assert.equal(call('ping').needPassword, true);
+  const r = call('listTests', { password: '' });
   assert.equal(r.ok, false);
-  assert.match(r.error, /chưa đặt mật khẩu/);
-  const p = JSON.parse(g.ctx.doPost({ postData: { contents: '{"action":"ping"}' } }).content);
-  assert.equal(p.needPassword, true);
+  assert.match(r.error, /chưa có mật khẩu/);
+  assert.equal(call('setPassword', { newPassword: '12' }).ok, false);
+  assert.ok(call('setPassword', { newPassword: 'mk-dau-tien' }).ok);
+  assert.equal(call('ping').needPassword, false);
+  assert.ok(call('login', { password: 'mk-dau-tien' }).ok);
+  // Đã có mật khẩu: người khác không đặt đè được
+  assert.equal(call('setPassword', { newPassword: 'hack1234' }).ok, false);
+  assert.equal(call('setPassword', { password: 'sai', newPassword: 'hack1234' }).ok, false);
+  assert.ok(call('setPassword', { password: 'mk-dau-tien', newPassword: 'mk-moi' }).ok);
+  assert.equal(call('login', { password: 'mk-dau-tien' }).ok, false);
+  assert.ok(call('login', { password: 'mk-moi' }).ok);
+  // Quên mật khẩu: chạy xoaMatKhau trong Apps Script
+  g.ctx.xoaMatKhau();
+  assert.equal(call('ping').needPassword, true);
 });
