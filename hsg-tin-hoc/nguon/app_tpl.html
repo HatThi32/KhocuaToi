@@ -253,7 +253,7 @@ function renderQ(q,st,o){o=o||{};const reveal=!!o.reveal;const box=h('div');
 /* ---------- khung ứng dụng ---------- */
 const app=document.getElementById('app');
 let view=LS.get('hsg.view','exam');if(['exam','learn','prac','stat','review','bank'].indexOf(view)<0)view='exam';
-const NAV=[['exam','Đề thi thử'],['learn','Học theo chủ đề'],['prac','Luyện theo chủ đề'],['stat','Sổ lỗi & tiến độ'],['review','Ôn tập theo lỗi sai'],['bank','Ngân hàng']];
+const NAV=[['exam','Đề thi thử'],['learn','Học theo chủ đề'],['prac','Luyện theo chủ đề'],['stat','Sổ lỗi & tiến độ'],['review','Ôn tập theo lỗi sai'],['bank','Ngân hàng'],['kt','Bài kiểm tra']];
 let EX=null,PR=null,BK={topic:'all',type:'all',level:'all',s:''};
 let RETY=null;const keepY=()=>{RETY=window.scrollY};const restY=()=>{if(RETY!=null){const y=RETY;RETY=null;[0,120,400].forEach(d=>setTimeout(()=>window.scrollTo(0,y),d))}else window.scrollTo(0,0)};
 function go(v){LSN=null;UNI=null;view=v;LS.set('hsg.view',v);draw();window.scrollTo(0,0)}
@@ -261,7 +261,12 @@ function draw(){if(!(typeof EX!=="undefined"&&EX&&!EX.done&&view==="exam"))fsOff
  const y=window.scrollY;
  app.replaceChildren(
   h('header',null,h('div',{class:'bar'},h('div',{class:'brand'},h('img',{src:'icons/icon-192.png',alt:'',width:'34',height:'34',style:'border-radius:8px;vertical-align:middle;margin-right:8px'}),'Luyện HSG Tin học',h('small',{text:'THPT · KNTT · KHMT và Tin học ứng dụng'})),h('nav',{'aria-label':'Chức năng'},NAV.map(([k,t])=>h('button',{type:'button','aria-current':view===k?'true':'false',text:t,onclick:()=>go(k)}))))),
-  h('div',{class:'wrap'},h('main',null,LSN?vLesson():UNI?vUnit():view==='learn'?vLearn():view==='exam'?vExam():view==='prac'?vPrac():view==='stat'?vStat():view==='review'?vReview():vBank())));window.scrollTo(0,y)}
+  h('div',{class:'wrap'},h('main',null,LSN?vLesson():UNI?vUnit():view==='learn'?vLearn():view==='exam'?vExam():view==='prac'?vPrac():view==='stat'?vStat():view==='review'?vReview():view==='kt'?vKt():vBank())));window.scrollTo(0,y)}
+/* ---------- BÀI KIỂM TRA CỦA GIÁO VIÊN (trang kiem-tra nhúng chung vào app) ---------- */
+function vKt(){
+ const fr=h('iframe',{src:'../kiem-tra/?embed=1',title:'Bài kiểm tra',style:'width:100%;height:calc(100vh - 150px);min-height:560px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff',allow:'fullscreen'});
+ return h('div',null,h('h2',{text:'Bài kiểm tra của thầy cô'}),h('p',{class:'lead',text:'Nhập mã bài kiểm tra (6 ký tự) do giáo viên cung cấp để làm bài ngay trong ứng dụng này. Đề có thể được tạo từ file Word hoặc file PDF.'}),fr,
+  h('p',{class:'note'},'Nếu khung bên trên không hiển thị tốt, ',h('a',{href:'../kiem-tra/',target:'_blank',rel:'noopener',text:'mở trang Kiểm tra ở cửa sổ riêng'}),'.'))}
 /* ---------- ÔN TẬP THEO LỖI SAI ---------- */
 const LESSONS=/*LESSONS*/{};
 let LEARN=LS.get('hsg.learn',{tags:{},log:[]});if(!LEARN.tags)LEARN={tags:{},log:[]};

@@ -1025,6 +1025,47 @@ Câu 1. Em hãy nêu một việc làm cụ thể để tiết kiệm điện �
     } catch (err) { toast('Không đọc được file: ' + err.message, true, 6000); }
   });
 
+  // ---- Mở đề từ file PDF: câu hỏi được cắt thành ảnh (giữ công thức, hình), ảnh nén JPEG để nhẹ khi lưu ----
+  function shrinkImages(text, maxW, q) {
+    const re = /!\[([^\]]*)\]\((data:image\/png;base64,[A-Za-z0-9+/=]+)\)/g;
+    const found = []; let m;
+    while ((m = re.exec(text))) found.push({ full: m[0], alt: m[1], src: m[2] });
+    return Promise.all(found.map((f) => new Promise((res) => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, maxW / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        res([f.full, '![' + f.alt + '](' + c.toDataURL('image/jpeg', q) + ')']);
+      };
+      img.onerror = () => res([f.full, f.full]);
+      img.src = f.src;
+    }))).then((pairs) => { let t = text; pairs.forEach((p) => { t = t.split(p[0]).join(p[1]); }); return t; });
+  }
+  $('fPdf').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if ($('fSource').value.trim() && !(await confirmBox('<p>Thay nội dung hiện tại bằng nội dung file PDF?</p>', 'Thay'))) return;
+    toast('Đang đọc file PDF…', false, 60000);
+    try {
+      const r = await window.XaoDePdf.pdfToSource(await f.arrayBuffer(), {
+        base: '../xao-de/vendor/pdfjs/',
+        onProgress: (m) => toast(m, false, 60000),
+      });
+      const text = await shrinkImages(r.text, 900, 0.72);
+      $('fSource').value = text;
+      if (!$('fTitle').value.trim()) {
+        const m = r.meta || {};
+        $('fTitle').value = [m.examName, m.subjectText ? 'Môn ' + m.subjectText : ''].filter(Boolean).join(' – ') || f.name.replace(/\.pdf$/i, '');
+      }
+      if (r.meta && r.meta.time) $('fDuration').value = r.meta.time;
+      preview();
+      if (r.warnings && r.warnings.length) toast(r.warnings[0], false, 7000); else toast('Đã đọc xong file PDF. Hãy xem lại phần Xem trước và đáp án.');
+    } catch (err) { toast('Không đọc được file PDF: ' + err.message, true, 7000); }
+  });
+
   function collectTest() {
     preview();
     return {

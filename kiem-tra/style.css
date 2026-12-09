@@ -240,3 +240,6 @@ table.res tr.doing td { color: var(--muted); font-style: italic; }
   header.top nav a:last-child { display: none; }
   .brand strong { white-space: nowrap; font-size: 1rem; }
 }
+
+/* nhúng vào ứng dụng Luyện HSG */
+html.embed #topbar{display:none}

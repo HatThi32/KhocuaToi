@@ -19,6 +19,7 @@
   <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
+  <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
   <header class="top" id="topbar">
     <div class="wrap">
       <a class="brand" href="./" id="brandLink"><img src="../assets/images/logo.png" alt=""><strong>Kiểm tra online</strong></a>
@@ -214,6 +215,7 @@
             <h2>Nội dung đề</h2>
             <div class="spacer"></div>
             <label class="btn ghost sm file">📄 Mở file Word<input type="file" id="fDocx" accept=".docx" hidden></label>
+            <label class="btn ghost sm file">📕 Mở file PDF<input type="file" id="fPdf" accept=".pdf,application/pdf" hidden></label>
             <button class="btn ghost sm" type="button" id="fSample">Đề mẫu</button>
           </div>
           <textarea id="fSource" rows="22" spellcheck="false" placeholder="Dán đề vào đây hoặc bấm “Mở file Word”. Bấm “Đề mẫu” để xem cách viết."></textarea>
@@ -294,6 +296,7 @@ Câu 1. Nội dung…</pre>
   <script src="../xao-de/xlsx.js"></script>
   <script src="../xao-de/mathtype.js"></script>
   <script src="../xao-de/docx-reader.js"></script>
+  <script src="../xao-de/pdf-import.js"></script>
   <script src="vendor/qrcode.js"></script>
   <script src="server.js"></script>
   <script src="app.js"></script>
