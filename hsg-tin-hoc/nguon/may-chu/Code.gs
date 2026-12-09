@@ -6,6 +6,12 @@
 const SH_HS = 'HocSinh';   // tài khoản
 const SH_KQ = 'KetQua';    // kết quả
 
+/* Lớp luôn là chuỗi: Google Sheets hay tự đổi "10/1" thành ngày, "12" thành số */
+function lopStr(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, Session.getScriptTimeZone(), 'd/M');
+  return String(v).trim();
+}
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   [[SH_HS, ['user','hoten','lop','salt','hash','ngaytao']],
@@ -60,8 +66,9 @@ function handle(r) {
       if (!String(r.name || '').trim()) return { ok: false, error: 'Hãy nhập họ tên' };
       if (findRow(hs, u)) return { ok: false, error: 'Tên đăng nhập đã có người dùng' };
       const salt = Utilities.getUuid().slice(0, 8), hash = sha(salt + '|' + r.p);
-      hs.appendRow([u, String(r.name).trim(), String(r.lop || '').trim(), salt, hash, new Date()]);
-      return { ok: true, token: tokenFor(u, hash), name: String(r.name).trim(), lop: String(r.lop || '').trim(), state: null };
+      hs.getRange(hs.getLastRow() + 1, 3).setNumberFormat('@');
+      hs.appendRow([u, String(r.name).trim(), lopStr(r.lop), salt, hash, new Date()]);
+      return { ok: true, token: tokenFor(u, hash), name: String(r.name).trim(), lop: lopStr(r.lop), state: null };
     }
     if (a === 'login') {
       const u = norm(r.u), f = findRow(hs, u);
@@ -71,7 +78,7 @@ function handle(r) {
       const k = findRow(kq, u);
       let state = null;
       if (k && k.vals[6]) { try { state = JSON.parse(k.vals[6]); } catch (e) {} }
-      return { ok: true, token: tokenFor(u, h), name: f.vals[1], lop: f.vals[2], state: state };
+      return { ok: true, token: tokenFor(u, h), name: f.vals[1], lop: lopStr(f.vals[2]), state: state };
     }
     if (a === 'save') {
       const u = norm(r.u), f = findRow(hs, u);
@@ -90,7 +97,7 @@ function handle(r) {
       const list = [];
       for (let i = 1; i < hv.length; i++) {
         const u = norm(hv[i][0]), m = map[u] || {};
-        list.push({ u: u, name: hv[i][1], lop: hv[i][2], t: m.t ? new Date(m.t).getTime() : 0, sum: m.sum || null });
+        list.push({ u: u, name: hv[i][1], lop: lopStr(hv[i][2]), t: m.t ? new Date(m.t).getTime() : 0, sum: m.sum || null });
       }
       return { ok: true, list: list };
     }
@@ -106,8 +113,8 @@ function handle(r) {
         const pass = String(x.p || '');
         const salt = Utilities.getUuid().slice(0, 8), f = findRow(hs, u);
         const hash = sha(salt + '|' + pass);
-        if (f) { hs.getRange(f.row, 2, 1, 4).setValues([[x.name || f.vals[1], x.lop || f.vals[2], salt, hash]]); res.push(u + ' (cập nhật)'); }
-        else { hs.appendRow([u, x.name || u, x.lop || '', salt, hash, new Date()]); res.push(u + ' (mới)'); }
+        if (f) { hs.getRange(f.row, 3).setNumberFormat('@'); hs.getRange(f.row, 2, 1, 4).setValues([[x.name || f.vals[1], x.lop ? lopStr(x.lop) : lopStr(f.vals[2]), salt, hash]]); res.push(u + ' (cập nhật)'); }
+        else { hs.getRange(hs.getLastRow() + 1, 3).setNumberFormat('@'); hs.appendRow([u, x.name || u, lopStr(x.lop), salt, hash, new Date()]); res.push(u + ' (mới)'); }
       });
       return { ok: true, done: res };
     }

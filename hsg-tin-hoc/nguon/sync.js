@@ -8,10 +8,11 @@ function syPost(body,beacon){
  if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(SY.url,new Blob([s],{type:'text/plain;charset=utf-8'})))return Promise.resolve({ok:true,beacon:true})}catch(e){}}
  return fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:s,keepalive:!!beacon}).then(r=>r.json())}
 /* ---- tóm tắt kết quả để giáo viên thống kê ---- */
+function syLop(v){if(v==null)return'';v=String(v).trim();const m=/^(\d{4})-(\d{2})-(\d{2})T/.exec(v);if(m){const d=new Date(v);return d.getDate()+'/'+(d.getMonth()+1)}return v}
 function syPct(c,n){return n?Math.round(100*c/n):0}
 function sySummary(){
  const T=tally(()=>true);const topics={};Object.keys(TOPIC).forEach(k=>{const r=tally(q=>q.topic===k);if(r.done)topics[k]=[r.done,r.corr]});
- const ex=STAT.exams.map(e=>[e.ts?new Date(e.ts).toLocaleDateString('vi-VN'):e.date,e.score,e.total]);
+ const ex=STAT.exams.map(e=>[e.ts?new Date(e.ts).toLocaleDateString('vi-VN'):e.date,e.score,e.total,e.ok==null?null:e.ok,e.nq==null?null:e.nq]);
  const pcts=ex.map(e=>e[2]?100*e[1]/e[2]:0);const avg=pcts.length?Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length):null;
  const M=SK();const weak=Object.keys(M).map(k=>[k,M[k].done,M[k].corr]).filter(x=>x[1]>=3).sort((a,b)=>a[2]/a[1]-b[2]/b[1]||b[1]-a[1]).slice(0,6);
  return{n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
@@ -78,7 +79,7 @@ function syAdmin(a,extra){return syPost(Object.assign({a,ap:SY.ap},extra||{})).c
 const dayMs=864e5;
 function syAgo(t){if(!t)return'Chưa vào';const d=Date.now()-t;if(d<6e4)return'Vừa xong';if(d<36e5)return Math.floor(d/6e4)+' phút trước';if(d<dayMs)return Math.floor(d/36e5)+' giờ trước';return Math.floor(d/dayMs)+' ngày trước'}
 function syRows(){
- let L=(SY.list||[]).map(x=>{const s=x.sum||{};return{u:x.u,name:x.name,lop:x.lop,t:x.t,n:s.n||0,pc:s.n?syPct(s.c,s.n):-1,ex:s.ex||0,avg:s.avg==null?-1:s.avg,sum:s}});
+ let L=(SY.list||[]).map(x=>{const s=x.sum||{};const le=(s.exams||[]).slice(-1)[0];return{u:x.u,name:x.name,lop:syLop(x.lop),t:x.t,last:le?(le[2]?Math.round(100*le[1]/le[2]):-1):-1,lastTxt:le?(le[1]+'/'+le[2]):'',n:s.n||0,pc:s.n?syPct(s.c,s.n):-1,ex:s.ex||0,avg:s.avg==null?-1:s.avg,sum:s}});
  if(SY.lop!=='all')L=L.filter(x=>x.lop===SY.lop);if(SY.q)L=L.filter(x=>(x.name+x.u).toLowerCase().indexOf(SY.q.toLowerCase())>=0);
  const k=SY.sort.k,d=SY.sort.d;L.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k],'vi'):a[k]-b[k])*d);return L}
 function syCsv(L){
@@ -88,12 +89,12 @@ function syCsv(L){
  return '\ufeff'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n')}
 function syDetail(x){
  const s=x.sum||{};const box=h('div',{class:'card',style:'margin-top:14px'});
- box.append(h('h3',{text:x.name+' ('+x.u+(x.lop?' · lớp '+x.lop:'')+')'}),h('p',{class:'note',text:'Hoạt động gần nhất: '+syAgo(x.t)+(x.t?' · '+new Date(x.t).toLocaleString('vi-VN'):'')}));
+ box.append(h('h3',{text:x.name+' ('+x.u+(syLop(x.lop)?' · lớp '+syLop(x.lop):'')+')'}),h('p',{class:'note',text:'Hoạt động gần nhất: '+syAgo(x.t)+(x.t?' · '+new Date(x.t).toLocaleString('vi-VN'):'')}));
  if(!x.sum){box.append(h('p',{text:'Học sinh chưa có dữ liệu luyện tập.'}))}else{
   const tk=Object.keys(s.topics||{});
   box.append(h('h4',{text:'Tỉ lệ đúng theo chủ đề'}),h('div',{class:'bars'},tk.length?tk.map(k=>{const t=s.topics[k],r=syPct(t[1],t[0]);return h('div',{class:'brow'},h('span',{text:TOPIC[k]||k}),h('div',{class:'tr'},h('div',{class:'fl',style:'width:'+r+'%'})),h('span',{text:r+'% ('+t[1]+'/'+t[0]+')'}))}):h('p',{class:'note',text:'Chưa làm câu nào.'})));
   box.append(h('h4',{text:'Điểm các đề thi thử gần đây'}));
-  box.append((s.exams&&s.exams.length)?h('div',{class:'tw'},h('table',{class:'t'},h('thead',null,h('tr',null,['Ngày','Điểm','Tối đa','%'].map(c=>h('th',{text:c})))),h('tbody',null,s.exams.slice().reverse().map(e=>h('tr',null,h('td',{text:e[0]}),h('td',{text:String(e[1])}),h('td',{text:String(e[2])}),h('td',{text:e[2]?Math.round(100*e[1]/e[2])+'%':'—'})))))):h('p',{class:'note',text:'Chưa thi thử.'}));
+  box.append((s.exams&&s.exams.length)?h('div',{class:'tw'},h('table',{class:'t'},h('thead',null,h('tr',null,['Ngày','Điểm','Tối đa','% điểm','Câu đúng hẳn'].map(c=>h('th',{text:c})))),h('tbody',null,s.exams.slice().reverse().map(e=>h('tr',null,h('td',{text:e[0]}),h('td',{text:String(e[1])}),h('td',{text:String(e[2])}),h('td',{text:e[2]?Math.round(100*e[1]/e[2])+'%':'—'}),h('td',{text:e[3]==null?'—':e[3]+'/'+e[4]})))))):h('p',{class:'note',text:'Chưa thi thử.'}));
   box.append(h('h4',{text:'Dạng bài yếu nhất'}));
   box.append((s.weak&&s.weak.length)?h('ul',null,s.weak.map(w=>{const g=w[0],hasL=(typeof gidOf==='function')&&((typeof DEEP!=='undefined'&&DEEP[gidOf(g)])||(typeof LESSONS!=='undefined'&&LESSONS[g]));const back=()=>{SY.adminView='app'};return h('li',{style:'margin:6px 0'},h('b',{text:tagName(g)}),' – đúng '+w[2]+'/'+w[1]+' ('+syPct(w[2],w[1])+'%) ',hasL?h('button',{class:'btn sec sm',type:'button',text:'Học',onclick:()=>{back();view='review';LS.set('hsg.view','review');openLesson(gidOf(g),'review')}}):null,' ',h('button',{class:'btn sm',type:'button',text:'Luyện tập',onclick:()=>{const ids=drillIds(g);if(!ids.length)return;back();startPractice(ids,'review');go('prac')}}))})):h('p',{class:'note',text:'Chưa đủ dữ liệu.'}));
   const dk=Object.keys(s.dk||{});box.append(h('p',{text:'Câu đã vững: '+(s.master||0)+'/'+(s.tot||0)+' · Câu đang trong sổ lỗi: '+(s.wrong||0)+' · Dạng bài đã học: '+(s.learned||0)+(dk.length?' · Đã mở slide: '+dk.map(k=>k+'×'+s.dk[k]).join(', '):'')}))}
@@ -102,7 +103,7 @@ function syDetail(x){
  return box}
 function syReload(){SY.busy=true;draw();syAdmin('admin_list').then(r=>{SY.busy=false;if(r.ok)SY.list=r.list;else SY.info=r.error;draw()})}
 function syTeacher(){
- const L=syRows(),all=SY.list||[];const lops=Array.from(new Set(all.map(x=>x.lop).filter(Boolean))).sort();
+ const L=syRows(),all=SY.list||[];const lops=Array.from(new Set(all.map(x=>syLop(x.lop)).filter(Boolean))).sort();
  const act=all.filter(x=>x.t&&Date.now()-x.t<7*dayMs).length;
  const withN=L.filter(x=>x.n>0),avgPc=withN.length?Math.round(withN.reduce((a,x)=>a+x.pc,0)/withN.length):0;
  const withE=L.filter(x=>x.avg>=0),avgEx=withE.length?Math.round(withE.reduce((a,x)=>a+x.avg,0)/withE.length):0;
@@ -116,7 +117,7 @@ function syTeacher(){
    SY.info?h('div',{class:'sy-ok',text:SY.info}):null,
    h('div',{class:'sy-kpi'},h('div',null,h('b',{text:String(all.length)}),'học sinh có tài khoản'),h('div',null,h('b',{text:String(act)}),'hoạt động trong 7 ngày'),h('div',null,h('b',{text:avgPc+'%'}),'đúng trung bình (luyện tập)'),h('div',null,h('b',{text:avgEx+'%'}),'điểm đề thi thử trung bình')),
    h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-bottom:10px'},h('input',{type:'search',placeholder:'Tìm theo tên…',style:'max-width:240px',value:SY.q,oninput:e=>{SY.q=e.target.value;clearTimeout(SY.qt);SY.qt=setTimeout(draw,250)}}),lopSel,h('button',{class:'btn sec sm',type:'button',text:'Tải bảng thống kê (CSV)',onclick:()=>{const b=new Blob([syCsv(L)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='thong-ke-doi-tuyen.csv';document.body.append(a);a.click();a.remove()}})),
-   h('div',{class:'tw'},h('table',null,h('thead',null,h('tr',null,th('name','Họ tên'),th('lop','Lớp'),th('n','Số câu đã làm'),th('pc','% đúng'),th('ex','Đề thi thử'),th('avg','Điểm đề TB'),th('t','Gần nhất'))),h('tbody',null,L.length?L.map(x=>h('tr',{class:SY.sel===x.u?'sel':'',onclick:()=>{SY.sel=SY.sel===x.u?null:x.u;SY.del=null;draw()}},h('td',{text:x.name}),h('td',{text:x.lop||'—'}),h('td',{text:String(x.n)}),h('td',{class:x.pc>=0&&x.pc<50?'sy-low':x.pc>=75?'sy-hi':'',text:x.pc<0?'—':x.pc+'%'}),h('td',{text:String(x.ex)}),h('td',{class:x.avg>=0&&x.avg<50?'sy-low':x.avg>=75?'sy-hi':'',text:x.avg<0?'—':x.avg+'%'}),h('td',{class:x.t&&Date.now()-x.t>7*dayMs?'sy-low':'',text:syAgo(x.t)}))):h('tr',null,h('td',{colspan:7,text:'Chưa có học sinh nào.'}))))),
+   h('div',{class:'tw'},h('table',null,h('thead',null,h('tr',null,th('name','Họ tên'),th('lop','Lớp'),th('n','Số câu đã làm'),th('pc','% câu đúng (luyện+thi)'),th('ex','Số đề thi'),th('last','Đề gần nhất'),th('avg','Điểm đề TB'),th('t','Hoạt động'))),h('tbody',null,L.length?L.map(x=>h('tr',{class:SY.sel===x.u?'sel':'',onclick:()=>{SY.sel=SY.sel===x.u?null:x.u;SY.del=null;draw()}},h('td',{text:x.name}),h('td',{text:x.lop||''}),h('td',{text:String(x.n)}),h('td',{class:x.pc>=0&&x.pc<50?'sy-low':x.pc>=75?'sy-hi':'',text:x.pc<0?'—':x.pc+'%'}),h('td',{text:String(x.ex)}),h('td',{class:x.last>=0&&x.last<50?'sy-low':x.last>=75?'sy-hi':'',text:x.last<0?'—':x.lastTxt+' ('+x.last+'%)'}),h('td',{class:x.avg>=0&&x.avg<50?'sy-low':x.avg>=75?'sy-hi':'',text:x.avg<0?'—':x.avg+'%'}),h('td',{class:x.t&&Date.now()-x.t>7*dayMs?'sy-low':'',text:syAgo(x.t)}))):h('tr',null,h('td',{colspan:8,text:'Chưa có học sinh nào.'}))))),
    SY.sel?syDetail(L.find(x=>x.u===SY.sel)||all.find(x=>x.u===SY.sel)):null,
    h('div',{class:'card',style:'margin-top:18px'},h('h3',{text:'Thêm nhiều học sinh cùng lúc'}),h('p',{class:'note',text:'Dùng khi muốn tự tạo tài khoản cho các em (các em cũng có thể tự tạo bằng mã đội tuyển).'}),ta,h('div',{style:'margin-top:10px'},h('button',{class:'btn sm',type:'button',text:'Tạo tài khoản',onclick:()=>{const list=ta.value.split('\n').map(s=>s.split(',').map(x=>x.trim())).filter(a=>a[0]).map(a=>({u:a[0],name:a[1],lop:a[2],p:a[3]||'123456'}));if(!list.length)return;syAdmin('admin_add',{list}).then(r=>{SY.info=r.ok?'Đã xử lí '+r.done.length+' tài khoản':(r.error||'Lỗi');syReload()})}}))))))}
 function syTeacherOut(){SY.adminOn=false;SY.adminView='app';SY.ap='';SY.list=null;SY.sel=null;SY.tab='login';SY.err='';draw()}

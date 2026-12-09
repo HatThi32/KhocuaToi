@@ -466,11 +466,11 @@ function examRun(){
   h('div',{class:'row',style:'justify-content:space-between'},h('button',{class:'btn sec',type:'button',disabled:EX.i===0,text:'Câu trước',onclick:()=>{EX.i--;draw()}}),
    EX.i<n-1?h('button',{class:'btn',type:'button',text:'Câu sau',onclick:()=>{EX.i++;draw()}}):h('button',{class:'btn',type:'button',text:'Nộp bài',onclick:()=>{if(cnt<n&&!EX.confirm){EX.confirm=true;draw()}else submit()}})),
   EX.confirm?h('div',{class:'warn',style:'margin-top:12px'},'Còn '+(n-cnt)+' câu chưa trả lời. ',h('button',{class:'btn sm',type:'button',text:'Nộp bài luôn',onclick:submit}),' ',h('button',{class:'btn sec sm',type:'button',text:'Quay lại làm tiếp',onclick:()=>{EX.confirm=false;draw()}})):null)}
-function submit(){if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.used=EX.dur-Math.max(EX.left,0);let sc=0;const per={};
+function submit(){if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.used=EX.dur-Math.max(EX.left,0);let sc=0,okN=0;const per={};
  EX.qs.forEach(q=>{const s=EX.st[q.id];let pts,max,ok;
   if(q.type==='mcq'){ok=mcqOk(q,s);pts=ok?CURF.mc:0;max=CURF.mc;if(hasAns(q,s))record(q,ok,s.sel)}else{const c=tfCount(q,s);pts=dsPoints(c);max=CURF.dsMax;ok=c===q.items.length;if(hasAns(q,s))record(q,ok,tfSel(q,s))}
-  sc+=pts;const p=per[q.topic]=per[q.topic]||{pts:0,max:0};p.pts+=pts;p.max+=max});
- EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=false;draw();window.scrollTo(0,0)}
+  if(ok)okN++;sc+=pts;const p=per[q.topic]=per[q.topic]||{pts:0,max:0};p.pts+=pts;p.max+=max});
+ EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=false;draw();window.scrollTo(0,0)}
 function openOld(x){const fk=x.fk||(x.total===20?'nb':'dn');const qs=x.ids.map(i=>BYID[i]).filter(Boolean);CURF=FMT[fk];EX={fk,F:FMT[fk],seed:x.seed,hard:x.hard,qs,st:x.st||{},done:true,used:x.used||0,score:x.score,per:x.per||{},review:false};qs.forEach(q=>{EX.st[q.id]=EX.st[q.id]||{}});draw();window.scrollTo(0,0)}
 function f2(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 function examResult(){
@@ -533,7 +533,7 @@ function vStat(){
  const kp=(v,l,s)=>h('div',{class:'kpi'},h('div',{class:'kv',text:v}),h('div',{class:'kl',text:l}),s?h('div',{class:'ks',text:s}):null);
  root.append(h('div',{class:'kpis'},
   kp(T.done+'/'+T.tot,'Câu đã làm (khác nhau)',pct(T.done,T.tot)+'% ngân hàng · '+T.att+' lượt làm'),
-  kp(T.acc==null?'—':Math.round(100*T.acc)+'%','Tỉ lệ đúng','kết quả mới nhất của mỗi câu: '+T.corr+'/'+T.done),
+  kp(T.acc==null?'—':Math.round(100*T.acc)+'%','Tỉ lệ đúng','luyện tập + thi, tính theo kết quả mới nhất của mỗi câu: '+T.corr+'/'+T.done+'. Điểm đề thi (thang 10, đúng/sai tính từng ý) có thể cao hơn vì không phải mọi câu đều đúng hẳn.'),
   kp(String(T.master),'Câu đã vững','đúng liên tiếp ít nhất 2 lần'),
   kp(String(T.book),'Câu trong sổ lỗi','cần ôn lại'),
   kp(String(streak),'Ngày liên tiếp có luyện',Object.keys(days).length+' ngày có hoạt động')));
