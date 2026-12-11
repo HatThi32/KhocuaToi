@@ -404,7 +404,7 @@ function buildExam(seed,hard,fk){
  const myKey=seed+'|'+(hard?1:0)+'|'+(fk||'dn');const PREV=[];
  (STAT.exams||[]).slice(-12).forEach(x=>{if(x.ids)PREV.push(new Set(x.ids))});
  Object.keys(STAT.exSave||{}).forEach(k=>{if(k!==myKey)PREV.push(new Set(STAT.exSave[k]))});
- const OV=PREV.map(()=>0);
+ const OV=PREV.map(()=>0);const XS=new Set(STAT.xseen||[]);(STAT.exams||[]).forEach(x=>(x.ids||[]).forEach(i=>XS.add(i)));const wasX=q=>XS.has(q.id);
  const blocked=q=>PREV.some((p,j)=>p.has(q.id)&&OV[j]>=2);
  const commit=q=>PREV.forEach((p,j)=>{if(p.has(q.id))OV[j]++});
  const lvKey=q=>hard?-q.level:(q.level===3?1:0);
@@ -412,12 +412,12 @@ function buildExam(seed,hard,fk){
   const base=Q.filter(q=>q.topic===tp&&q.type==='mcq'&&!q.ext);
   const take=(arr,k)=>{const pool=shuffle(arr,rnd);const out=[];const nh=hard?k:Math.ceil(k*0.3);let hp=0;
    while(out.length<k&&pool.length){const wantHi=hard||hp<nh;let bi=-1,bs=1e9;
-    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
+    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+(wasX(q)?3000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
     const q=pool.splice(bi,1)[0];commit(q);out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;if(q.level===3)hp++}
    return out};
   take(base,n).forEach(q=>{mc.push(q);used.add(q.id)})});
 const tfT=FMT[fk||'dn'].tfT;const tf=[];
- tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);pool.sort((x,y)=>(blocked(x)?1:0)-(blocked(y)?1:0));const q=pool[0];if(q){commit(q);tf.push(q);used.add(q.id)}});
+ tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);pool.sort((x,y)=>((blocked(x)?2:0)+(wasX(x)?1:0))-((blocked(y)?2:0)+(wasX(y)?1:0)));const q=pool[0];if(q){commit(q);tf.push(q);used.add(q.id)}});
  return mc.concat(tf)}
 function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 let tick=null;
@@ -476,7 +476,9 @@ function submit(){if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.use
  EX.qs.forEach(q=>{const s=EX.st[q.id];let pts,max,ok;
   if(q.type==='mcq'){ok=mcqOk(q,s);pts=ok?CURF.mc:0;max=CURF.mc;if(hasAns(q,s))record(q,ok,s.sel)}else{const c=tfCount(q,s);pts=dsPoints(c);max=CURF.dsMax;ok=c===q.items.length;if(hasAns(q,s))record(q,ok,tfSel(q,s))}
   if(ok)okN++;sc+=pts;const p=per[q.topic]=per[q.topic]||{pts:0,max:0};p.pts+=pts;p.max+=max});
- EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=true;draw();window.scrollTo(0,0)}
+ EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});STAT.xseen=Array.from(new Set((STAT.xseen||[]).concat(EX.qs.map(q=>q.id)))).slice(-700);if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=true;draw();window.scrollTo(0,0)}
+function examQ(x){if(x.ok!=null&&x.nq)return[x.ok,x.nq];if(!x.ids||!x.st)return null;let ok=0,n=0;x.ids.forEach(i=>{const q=BYID[i];if(!q)return;n++;const st=x.st[i]||{};if(q.type==='mcq'?mcqOk(q,st):tfCount(q,st)===q.items.length)ok++});return n?[ok,n]:null}
+function examQAll(){let ok=0,n=0;(STAT.exams||[]).forEach(x=>{const r=examQ(x);if(r){ok+=r[0];n+=r[1]}});return[ok,n]}
 function openOld(x){const fk=x.fk||(x.total===20?'nb':'dn');const qs=x.ids.map(i=>BYID[i]).filter(Boolean);CURF=FMT[fk];EX={fk,F:FMT[fk],seed:x.seed,hard:x.hard,qs,st:x.st||{},done:true,used:x.used||0,score:x.score,per:x.per||{},review:false};qs.forEach(q=>{EX.st[q.id]=EX.st[q.id]||{}});draw();window.scrollTo(0,0)}
 function f2(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 function examResult(){
@@ -534,6 +536,8 @@ function vStat(){
  const root=h('div',null,h('h2',{text:'Sổ lỗi và tiến độ'}),h('p',{class:'lead',text:(typeof SY!=='undefined'&&SY.user)?'Kết quả được lưu vào tài khoản của em, đăng nhập ở thiết bị nào cũng thấy; giáo viên theo dõi được quá trình rèn luyện của em.':'Số liệu lưu trong trình duyệt này, chỉ mình bạn thấy. Mở bằng thiết bị hoặc trình duyệt khác sẽ không có.'}));
  if(!T.done&&!STAT.exams.length){root.append(h('div',{class:'card'},'Chưa có dữ liệu. Làm vài câu ở mục Luyện theo chủ đề hoặc một đề thi thử để bắt đầu.'));
   if(STAT.legacy)root.append(h('p',{class:'note',text:'Trước khi nâng cấp bạn đã làm '+STAT.legacy.n+' lượt (đúng '+STAT.legacy.c+'). Phiên bản mới chỉ tính từ các lần làm sau này vì số liệu cũ không ghi lại từng câu.'}));return root}
+ if(STAT.exams.length){const lx=STAT.exams[STAT.exams.length-1],lr=examQ(lx),ar=examQAll(),pp=(a)=>a&&a[1]?Math.round(100*a[0]/a[1])+'% ('+a[0]+'/'+a[1]+' câu)':'chưa có dữ liệu';
+  root.append(h('div',{class:'card'},h('h3',{text:'Kết quả các đề thi thử'}),h('p',{text:'Đề gần nhất: '+f2(lx.score)+'/'+lx.total+' điểm · câu đúng hẳn '+pp(lr)}),h('p',{text:'Tất cả '+STAT.exams.length+' lần thi: câu đúng hẳn '+pp(ar)}),h('p',{class:'note',text:'Câu đúng/sai chỉ tính là đúng hẳn khi đúng cả 4 ý; điểm đề thi tính theo từng ý nên có thể cao hơn tỉ lệ câu đúng hẳn.'})))}
  /* tổng quan */
  const days=STAT.day||{};let streak=0;const dd=new Date();if(!days[dayKey(dd)])dd.setDate(dd.getDate()-1);while(days[dayKey(dd)]){streak++;dd.setDate(dd.getDate()-1)}
  const kp=(v,l,s)=>h('div',{class:'kpi'},h('div',{class:'kv',text:v}),h('div',{class:'kl',text:l}),s?h('div',{class:'ks',text:s}):null);

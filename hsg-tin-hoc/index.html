@@ -604,10 +604,10 @@ function syLop(v){if(v==null)return'';v=String(v).trim();const m=/^(\d{4})-(\d{2
 function syPct(c,n){return n?Math.round(100*c/n):0}
 function sySummary(){
  const T=tally(()=>true);const topics={};Object.keys(TOPIC).forEach(k=>{const r=tally(q=>q.topic===k);if(r.done)topics[k]=[r.done,r.corr]});
- const ex=STAT.exams.map(e=>[e.ts?new Date(e.ts).toLocaleDateString('vi-VN'):e.date,e.score,e.total,e.ok==null?null:e.ok,e.nq==null?null:e.nq]);
+ const ex=STAT.exams.map(e=>{const r=examQ(e);return[e.ts?new Date(e.ts).toLocaleDateString('vi-VN'):e.date,e.score,e.total,r?r[0]:null,r?r[1]:null]});const qa=examQAll();let ta=0,tc=0;for(const k in(STAT.topic||{})){ta+=STAT.topic[k].n;tc+=STAT.topic[k].c}
  const pcts=ex.map(e=>e[2]?100*e[1]/e[2]:0);const avg=pcts.length?Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length):null;
  const M=SK();const weak=Object.keys(M).map(k=>[k,M[k].done,M[k].corr]).filter(x=>x[1]>=3).sort((a,b)=>a[2]/a[1]-b[2]/b[1]||b[1]-a[1]).slice(0,6);
- return{n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
+ return{eok:qa[0],enq:qa[1],ta,tc,n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
 function syState(){
  /* Ô lưu trên Google Sheets giới hạn 50.000 kí tự: nếu dữ liệu quá lớn thì bỏ bớt phần chi tiết cũ của các đề thi, rồi đến các câu đã vững lâu nhất */
  const S=Object.assign({},STAT,{exams:STAT.exams.map(e=>Object.assign({},e)),qh:Object.assign({},STAT.qh||{})});
@@ -671,7 +671,7 @@ function syAdmin(a,extra){return syPost(Object.assign({a,ap:SY.ap},extra||{})).c
 const dayMs=864e5;
 function syAgo(t){if(!t)return'Chưa vào';const d=Date.now()-t;if(d<6e4)return'Vừa xong';if(d<36e5)return Math.floor(d/6e4)+' phút trước';if(d<dayMs)return Math.floor(d/36e5)+' giờ trước';return Math.floor(d/dayMs)+' ngày trước'}
 function syRows(){
- let L=(SY.list||[]).map(x=>{const s=x.sum||{};const le=(s.exams||[]).slice(-1)[0];return{u:x.u,name:x.name,lop:syLop(x.lop),t:x.t,last:le?(le[2]?Math.round(100*le[1]/le[2]):-1):-1,lastTxt:le?(le[1]+'/'+le[2]):'',n:s.n||0,pc:s.n?syPct(s.c,s.n):-1,ex:s.ex||0,avg:s.avg==null?-1:s.avg,sum:s}});
+ let L=(SY.list||[]).map(x=>{const s=x.sum||{};const le=(s.exams||[]).slice(-1)[0];return{u:x.u,name:x.name,lop:syLop(x.lop),t:x.t,last:le?(le[2]?Math.round(100*le[1]/le[2]):-1):-1,lastTxt:le?(le[1]+'/'+le[2]):'',n:s.n||0,pc:s.ta?syPct(s.tc,s.ta):(s.n?syPct(s.c,s.n):-1),lq:le&&le[4]?Math.round(100*le[3]/le[4]):-1,lqTxt:le&&le[4]?le[3]+'/'+le[4]:'',aq:s.enq?Math.round(100*s.eok/s.enq):-1,aqTxt:s.enq?s.eok+'/'+s.enq:'',ex:s.ex||0,avg:s.avg==null?-1:s.avg,sum:s}});
  if(SY.lop!=='all')L=L.filter(x=>x.lop===SY.lop);if(SY.q)L=L.filter(x=>(x.name+x.u).toLowerCase().indexOf(SY.q.toLowerCase())>=0);
  const k=SY.sort.k,d=SY.sort.d;L.sort((a,b)=>(typeof a[k]==='string'?a[k].localeCompare(b[k],'vi'):a[k]-b[k])*d);return L}
 function syCsv(L){
@@ -709,7 +709,7 @@ function syTeacher(){
    SY.info?h('div',{class:'sy-ok',text:SY.info}):null,
    h('div',{class:'sy-kpi'},h('div',null,h('b',{text:String(all.length)}),'học sinh có tài khoản'),h('div',null,h('b',{text:String(act)}),'hoạt động trong 7 ngày'),h('div',null,h('b',{text:avgPc+'%'}),'đúng trung bình (luyện tập)'),h('div',null,h('b',{text:avgEx+'%'}),'điểm đề thi thử trung bình')),
    h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-bottom:10px'},h('input',{type:'search',placeholder:'Tìm theo tên…',style:'max-width:240px',value:SY.q,oninput:e=>{SY.q=e.target.value;clearTimeout(SY.qt);SY.qt=setTimeout(draw,250)}}),lopSel,h('button',{class:'btn sec sm',type:'button',text:'Tải bảng thống kê (CSV)',onclick:()=>{const b=new Blob([syCsv(L)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='thong-ke-doi-tuyen.csv';document.body.append(a);a.click();a.remove()}})),
-   h('div',{class:'tw sy-tw'},h('table',{class:'sy-t'},h('thead',null,h('tr',null,th('name','Họ tên'),th('lop','Lớp'),th('n','Số câu'),th('pc','% đúng'),th('ex','Số đề'),th('last','Đề gần nhất'),th('avg','Điểm TB'),th('t','Hoạt động'))),h('tbody',null,L.length?L.map(x=>h('tr',{class:SY.sel===x.u?'sel':'',onclick:()=>{SY.sel=SY.sel===x.u?null:x.u;SY.del=null;draw()}},h('td',{text:x.name}),h('td',{text:x.lop||''}),h('td',{text:String(x.n)}),h('td',{class:x.pc>=0&&x.pc<50?'sy-low':x.pc>=75?'sy-hi':'',text:x.pc<0?'—':x.pc+'%'}),h('td',{text:String(x.ex)}),h('td',{class:x.last>=0&&x.last<50?'sy-low':x.last>=75?'sy-hi':'',text:x.last<0?'—':x.lastTxt+' ('+x.last+'%)'}),h('td',{class:x.avg>=0&&x.avg<50?'sy-low':x.avg>=75?'sy-hi':'',text:x.avg<0?'—':x.avg+'%'}),h('td',{class:x.t&&Date.now()-x.t>7*dayMs?'sy-low':'',text:syAgo(x.t)}))):h('tr',null,h('td',{colspan:8,text:'Chưa có học sinh nào.'}))))),
+   h('div',{class:'tw sy-tw'},h('table',{class:'sy-t'},h('thead',null,h('tr',null,th('name','Họ tên'),th('lop','Lớp'),th('n','Số câu'),th('pc','% đúng mọi lượt làm'),th('ex','Số đề'),th('last','Điểm đề gần nhất'),th('lq','Câu đúng đề gần nhất'),th('aq','Câu đúng mọi đề'),th('avg','Điểm TB'),th('t','Hoạt động'))),h('tbody',null,L.length?L.map(x=>h('tr',{class:SY.sel===x.u?'sel':'',onclick:()=>{SY.sel=SY.sel===x.u?null:x.u;SY.del=null;draw()}},h('td',{text:x.name}),h('td',{text:x.lop||''}),h('td',{text:String(x.n)}),h('td',{class:x.pc>=0&&x.pc<50?'sy-low':x.pc>=75?'sy-hi':'',text:x.pc<0?'—':x.pc+'%'}),h('td',{text:String(x.ex)}),h('td',{class:x.last>=0&&x.last<50?'sy-low':x.last>=75?'sy-hi':'',text:x.last<0?'—':x.lastTxt+' ('+x.last+'%)'}),h('td',{class:x.lq>=0&&x.lq<50?'sy-low':x.lq>=75?'sy-hi':'',text:x.lq<0?'—':x.lqTxt+' ('+x.lq+'%)'}),h('td',{class:x.aq>=0&&x.aq<50?'sy-low':x.aq>=75?'sy-hi':'',text:x.aq<0?'—':x.aqTxt+' ('+x.aq+'%)'}),h('td',{class:x.avg>=0&&x.avg<50?'sy-low':x.avg>=75?'sy-hi':'',text:x.avg<0?'—':x.avg+'%'}),h('td',{class:x.t&&Date.now()-x.t>7*dayMs?'sy-low':'',text:syAgo(x.t)}))):h('tr',null,h('td',{colspan:10,text:'Chưa có học sinh nào.'}))))),
    SY.sel?syDetail(L.find(x=>x.u===SY.sel)||all.find(x=>x.u===SY.sel)):null,
    h('div',{class:'card',style:'margin-top:18px'},h('h3',{text:'Thêm nhiều học sinh cùng lúc'}),h('p',{class:'note',text:'Dùng khi muốn tự tạo tài khoản cho các em (các em cũng có thể tự tạo bằng mã đội tuyển).'}),ta,h('div',{style:'margin-top:10px'},h('button',{class:'btn sm',type:'button',text:'Tạo tài khoản',onclick:()=>{const list=ta.value.split('\n').map(s=>s.split(',').map(x=>x.trim())).filter(a=>a[0]).map(a=>({u:a[0],name:a[1],lop:a[2],p:a[3]||'123456'}));if(!list.length)return;syAdmin('admin_add',{list}).then(r=>{SY.info=r.ok?'Đã xử lí '+r.done.length+' tài khoản':(r.error||'Lỗi');syReload()})}}))))))}
 function syTeacherOut(){SY.adminOn=false;SY.adminView='app';SY.ap='';SY.list=null;SY.sel=null;SY.tab='login';SY.err='';draw()}
@@ -738,7 +738,7 @@ function buildExam(seed,hard,fk){
  const myKey=seed+'|'+(hard?1:0)+'|'+(fk||'dn');const PREV=[];
  (STAT.exams||[]).slice(-12).forEach(x=>{if(x.ids)PREV.push(new Set(x.ids))});
  Object.keys(STAT.exSave||{}).forEach(k=>{if(k!==myKey)PREV.push(new Set(STAT.exSave[k]))});
- const OV=PREV.map(()=>0);
+ const OV=PREV.map(()=>0);const XS=new Set(STAT.xseen||[]);(STAT.exams||[]).forEach(x=>(x.ids||[]).forEach(i=>XS.add(i)));const wasX=q=>XS.has(q.id);
  const blocked=q=>PREV.some((p,j)=>p.has(q.id)&&OV[j]>=2);
  const commit=q=>PREV.forEach((p,j)=>{if(p.has(q.id))OV[j]++});
  const lvKey=q=>hard?-q.level:(q.level===3?1:0);
@@ -746,12 +746,12 @@ function buildExam(seed,hard,fk){
   const base=Q.filter(q=>q.topic===tp&&q.type==='mcq'&&!q.ext);
   const take=(arr,k)=>{const pool=shuffle(arr,rnd);const out=[];const nh=hard?k:Math.ceil(k*0.3);let hp=0;
    while(out.length<k&&pool.length){const wantHi=hard||hp<nh;let bi=-1,bs=1e9;
-    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
+    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+(wasX(q)?3000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
     const q=pool.splice(bi,1)[0];commit(q);out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;if(q.level===3)hp++}
    return out};
   take(base,n).forEach(q=>{mc.push(q);used.add(q.id)})});
 const tfT=FMT[fk||'dn'].tfT;const tf=[];
- tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);pool.sort((x,y)=>(blocked(x)?1:0)-(blocked(y)?1:0));const q=pool[0];if(q){commit(q);tf.push(q);used.add(q.id)}});
+ tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);pool.sort((x,y)=>((blocked(x)?2:0)+(wasX(x)?1:0))-((blocked(y)?2:0)+(wasX(y)?1:0)));const q=pool[0];if(q){commit(q);tf.push(q);used.add(q.id)}});
  return mc.concat(tf)}
 function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 let tick=null;
@@ -810,7 +810,9 @@ function submit(){if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.use
  EX.qs.forEach(q=>{const s=EX.st[q.id];let pts,max,ok;
   if(q.type==='mcq'){ok=mcqOk(q,s);pts=ok?CURF.mc:0;max=CURF.mc;if(hasAns(q,s))record(q,ok,s.sel)}else{const c=tfCount(q,s);pts=dsPoints(c);max=CURF.dsMax;ok=c===q.items.length;if(hasAns(q,s))record(q,ok,tfSel(q,s))}
   if(ok)okN++;sc+=pts;const p=per[q.topic]=per[q.topic]||{pts:0,max:0};p.pts+=pts;p.max+=max});
- EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=true;draw();window.scrollTo(0,0)}
+ EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});STAT.xseen=Array.from(new Set((STAT.xseen||[]).concat(EX.qs.map(q=>q.id)))).slice(-700);if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=true;draw();window.scrollTo(0,0)}
+function examQ(x){if(x.ok!=null&&x.nq)return[x.ok,x.nq];if(!x.ids||!x.st)return null;let ok=0,n=0;x.ids.forEach(i=>{const q=BYID[i];if(!q)return;n++;const st=x.st[i]||{};if(q.type==='mcq'?mcqOk(q,st):tfCount(q,st)===q.items.length)ok++});return n?[ok,n]:null}
+function examQAll(){let ok=0,n=0;(STAT.exams||[]).forEach(x=>{const r=examQ(x);if(r){ok+=r[0];n+=r[1]}});return[ok,n]}
 function openOld(x){const fk=x.fk||(x.total===20?'nb':'dn');const qs=x.ids.map(i=>BYID[i]).filter(Boolean);CURF=FMT[fk];EX={fk,F:FMT[fk],seed:x.seed,hard:x.hard,qs,st:x.st||{},done:true,used:x.used||0,score:x.score,per:x.per||{},review:false};qs.forEach(q=>{EX.st[q.id]=EX.st[q.id]||{}});draw();window.scrollTo(0,0)}
 function f2(x){return (Math.round(x*100)/100).toString().replace('.',',')}
 function examResult(){
@@ -868,6 +870,8 @@ function vStat(){
  const root=h('div',null,h('h2',{text:'Sổ lỗi và tiến độ'}),h('p',{class:'lead',text:(typeof SY!=='undefined'&&SY.user)?'Kết quả được lưu vào tài khoản của em, đăng nhập ở thiết bị nào cũng thấy; giáo viên theo dõi được quá trình rèn luyện của em.':'Số liệu lưu trong trình duyệt này, chỉ mình bạn thấy. Mở bằng thiết bị hoặc trình duyệt khác sẽ không có.'}));
  if(!T.done&&!STAT.exams.length){root.append(h('div',{class:'card'},'Chưa có dữ liệu. Làm vài câu ở mục Luyện theo chủ đề hoặc một đề thi thử để bắt đầu.'));
   if(STAT.legacy)root.append(h('p',{class:'note',text:'Trước khi nâng cấp bạn đã làm '+STAT.legacy.n+' lượt (đúng '+STAT.legacy.c+'). Phiên bản mới chỉ tính từ các lần làm sau này vì số liệu cũ không ghi lại từng câu.'}));return root}
+ if(STAT.exams.length){const lx=STAT.exams[STAT.exams.length-1],lr=examQ(lx),ar=examQAll(),pp=(a)=>a&&a[1]?Math.round(100*a[0]/a[1])+'% ('+a[0]+'/'+a[1]+' câu)':'chưa có dữ liệu';
+  root.append(h('div',{class:'card'},h('h3',{text:'Kết quả các đề thi thử'}),h('p',{text:'Đề gần nhất: '+f2(lx.score)+'/'+lx.total+' điểm · câu đúng hẳn '+pp(lr)}),h('p',{text:'Tất cả '+STAT.exams.length+' lần thi: câu đúng hẳn '+pp(ar)}),h('p',{class:'note',text:'Câu đúng/sai chỉ tính là đúng hẳn khi đúng cả 4 ý; điểm đề thi tính theo từng ý nên có thể cao hơn tỉ lệ câu đúng hẳn.'})))}
  /* tổng quan */
  const days=STAT.day||{};let streak=0;const dd=new Date();if(!days[dayKey(dd)])dd.setDate(dd.getDate()-1);while(days[dayKey(dd)]){streak++;dd.setDate(dd.getDate()-1)}
  const kp=(v,l,s)=>h('div',{class:'kpi'},h('div',{class:'kv',text:v}),h('div',{class:'kl',text:l}),s?h('div',{class:'ks',text:s}):null);
