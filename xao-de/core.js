@@ -109,10 +109,33 @@
   }
 
   // Tách dòng có nhiều phương án: "A. 1   B. 2   C. 3   D. 4"
+  // Nội dung phương án có thể trông giống nhãn ("B. C." – đáp án là chữ C.), nên tách lần lượt
+  // theo đúng thứ tự B → C → D, mỗi phương án phải có nội dung, ưu tiên chỗ cách bằng tab / nhiều dấu cách.
   function splitInlineOptions(line, upper) {
-    const letters = upper ? '[B-D]' : '[b-d]';
-    const re = new RegExp('\\s+(?=\\*?\\s*' + letters + '\\s*[.)]\\s)');
-    return line.split(re);
+    const first = line.match(upper ? /^\s*\*?\s*([A-D])\s*[.)]/ : /^\s*\*?\s*([a-d])\s*[.)]/);
+    if (!first) return [line];
+    const cands = [];
+    const re = new RegExp('(\\s+)(?=(\\*?\\s*(' + (upper ? '[B-D]' : '[b-d]') + ')\\s*[.)])(\\s|$))', 'g');
+    let m;
+    while ((m = re.exec(line))) {
+      cands.push({ at: m.index, start: m.index + m[1].length, labelEnd: m.index + m[1].length + m[2].length,
+        letter: m[3].toUpperCase(), strong: /\t| {2,}|\u00a0/.test(m[1]) });
+    }
+    if (!cands.length) return [line];
+    const anyStrong = cands.some((c) => c.strong);
+    const out = [];
+    let segStart = 0, labelEnd = first[0].length, code = first[1].toUpperCase().charCodeAt(0);
+    while (code < 68) {
+      const want = String.fromCharCode(code + 1);
+      const ok = (c) => c.letter === want && c.at >= labelEnd && line.slice(labelEnd, c.at).trim() !== '';
+      let pick = anyStrong ? cands.find((c) => c.strong && ok(c)) : null;
+      if (!pick) pick = cands.find(ok);
+      if (!pick) break;
+      out.push(line.slice(segStart, pick.at));
+      segStart = pick.start; labelEnd = pick.labelEnd; code++;
+    }
+    out.push(line.slice(segStart));
+    return out;
   }
 
   function parseTfAnswer(text) {

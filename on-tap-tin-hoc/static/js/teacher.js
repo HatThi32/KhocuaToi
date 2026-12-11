@@ -522,6 +522,7 @@ addRoute(/^\/teacher\/results\/(\d+)$/, async id => {
           <td class="row end">${x.status !== 'doing' ? `<button class="sm" data-v="${x.id}">Xem / sửa điểm</button>` : ''}<button class="sm danger" data-r="${x.id}" title="Xoá bài làm để học sinh làm lại">↺ Cho làm lại</button></td></tr>`).join('')}</table>`
         : '<p class="center muted">Chưa có học sinh nào làm bài.</p>'}</div>`);
     $('#rRef').onclick = draw;
+    $('#rRef').insertAdjacentHTML('beforebegin', '<span class="small muted" id="rLive">🟢 Tự cập nhật</span>');
     $('#rCsv').onclick = () => {
       const rows = [['Lớp', 'Họ tên', 'Điểm', 'Tối đa', 'Thang 10', 'Trạng thái', 'Nộp lúc']].concat(done.map(x =>
         [x.class_name, x.name, x.score, x.max_score, x.max_score ? Math.round(x.score / x.max_score * 100) / 10 : '', x.status === 'graded' ? 'Đã chấm' : 'Chờ chấm', x.submitted ? new Date(x.submitted * 1000).toLocaleString('vi-VN') : '']));
@@ -538,6 +539,14 @@ addRoute(/^\/teacher\/results\/(\d+)$/, async id => {
     });
   };
   await draw();
+  // Tự cập nhật mỗi 5 giây: học sinh nộp bài là điểm hiện ngay trên màn hình giáo viên
+  const here = location.hash;
+  const timer = setInterval(async () => {
+    if (location.hash !== here) return clearInterval(timer);
+    if (document.hidden || document.querySelector('.modal-bg')) return;
+    const y = window.scrollY;
+    try { await draw(); window.scrollTo(0, y); } catch (e) { /* mất mạng: thử lại lần sau */ }
+  }, 5000);
 });
 
 async function submissionDialog(subId, onChange) {

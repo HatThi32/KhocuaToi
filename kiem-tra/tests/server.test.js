@@ -205,3 +205,12 @@ test('đặt và đổi mật khẩu trên trang, không cần sửa mã', () =>
   g.ctx.xoaMatKhau();
   assert.equal(call('ping').needPassword, true);
 });
+
+test('phương án cùng dòng có nội dung giống nhãn ("B. C.") vẫn tách đúng 4 phương án', () => {
+  const opts = (src) => X.parseExam(src).sections[0].units[0].question.options.map((o) => o.text);
+  const want = ['3.', 'C.', 'c.', 'III.'];
+  assert.deepEqual(opts('Câu 1. Mục thứ ba?\nA. 3.    B. C.    C. c.    D. III.'), want);
+  assert.deepEqual(opts('Câu 1. Mục thứ ba?\nA. 3.\tB. C.\tC. c.\tD. III.'), want);
+  assert.deepEqual(opts('Câu 1. Mục thứ ba?\nA. 3. B. C. C. c. D. III.'), want);
+  assert.deepEqual(opts('Câu 1. Hỏi?\nA. 1   B. 2\nC. 3   D. 4'), ['1', '2', '3', '4']);
+});
