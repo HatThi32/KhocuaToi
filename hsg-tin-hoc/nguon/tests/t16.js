@@ -4,6 +4,6 @@ console.log(await p.$$eval('nav button',a=>a.map(x=>x.textContent.trim())));
 await p.locator('nav button',{hasText:/Thi thử|thi thử/}).first().click();await p.waitForTimeout(400);
 console.log((await p.locator('main').innerText()).slice(0,500));console.log(await p.$$eval('main button',a=>a.map(x=>x.textContent.trim()).slice(0,12)));
 await p.locator('main button',{hasText:/Bắt đầu/}).first().click();await p.waitForTimeout(800);console.log(await p.$$eval('main button',a=>a.map(x=>x.textContent.trim()).slice(0,8)));await p.locator('button:has-text("Bắt đầu làm bài")').last().click();await p.waitForTimeout(800);
-console.log((await p.locator('main').innerText()).slice(0,500));console.log(await p.$$eval('main button',a=>a.map(x=>x.textContent.trim()).slice(0,8)));await p.click('text=Nộp bài sớm');await p.waitForTimeout(200);console.log(await p.$eval('.warn',e=>e.textContent));
+console.log((await p.locator('main').innerText()).slice(0,500));console.log(await p.$$eval('main button',a=>a.map(x=>x.textContent.trim()).slice(0,8)));await p.click('text=Nộp bài');await p.waitForTimeout(200);console.log(await p.$eval('.warn',e=>e.textContent));
 await p.click('text=Chắc chắn, nộp bài');await p.waitForTimeout(500);
 console.log(await p.$$eval('main h2,main h3',a=>a.map(x=>x.textContent).slice(0,6)),'cards',await p.$$eval('.card',a=>a.length),errs);await b.close()})()

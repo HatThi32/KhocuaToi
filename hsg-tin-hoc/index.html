@@ -803,8 +803,8 @@ function examRun(){
   nav,
   h('div',{class:'card'},renderQ(q,EX.st[q.id],{n:EX.i+1,onChange:draw})),
   h('div',{class:'row',style:'justify-content:space-between'},h('button',{class:'btn sec',type:'button',disabled:EX.i===0,text:'Câu trước',onclick:()=>{EX.i--;draw()}}),
-   EX.i<n-1?h('button',{class:'btn',type:'button',text:'Câu sau',onclick:()=>{EX.i++;draw()}}):h('button',{class:'btn',type:'button',text:'Nộp bài',onclick:()=>{EX.confirm=true;draw()}})),
-  h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn sec sm',type:'button',text:'Nộp bài sớm',onclick:()=>{EX.confirm=true;draw()}})),
+   EX.i<n-1?h('button',{class:'btn',type:'button',text:'Câu sau',onclick:()=>{EX.i++;draw()}}):cnt>=n?h('button',{class:'btn',type:'button',text:'Nộp bài',onclick:()=>{EX.confirm=true;draw()}}):h('span',{class:'note',text:'Còn '+(n-cnt)+' câu chưa trả lời — làm hết các câu mới nộp được bài.'})),
+  cnt>=n&&EX.i<n-1?h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn sm',type:'button',text:'Nộp bài',onclick:()=>{EX.confirm=true;draw()}})):null,
   EX.confirm?h('div',{class:'warn',style:'margin-top:12px'},h('b',{text:'Em chắc chắn muốn nộp bài? '}),(n-cnt)?'Còn '+(n-cnt)+' câu chưa trả lời, các câu này tính 0 điểm. ':'Em đã trả lời hết các câu. ','Sau khi nộp, em sẽ xem được đáp án, lời giải và có thể học lại bài. ',h('button',{class:'btn sm',type:'button',text:'Chắc chắn, nộp bài',onclick:submit}),' ',h('button',{class:'btn sec sm',type:'button',text:'Quay lại làm tiếp',onclick:()=>{EX.confirm=false;draw()}})):null)}
 function submit(){if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.used=EX.dur-Math.max(EX.left,0);let sc=0,okN=0;const per={};
  EX.qs.forEach(q=>{const s=EX.st[q.id];let pts,max,ok;
