@@ -256,6 +256,9 @@ const app=document.getElementById('app');
 let view=LS.get('hsg.view','exam');if(['exam','learn','prac','stat','review','bank'].indexOf(view)<0)view='exam';
 const NAV=[['exam','Đề thi thử'],['learn','Học theo chủ đề'],['prac','Luyện theo chủ đề'],['stat','Sổ lỗi & tiến độ'],['review','Ôn tập theo lỗi sai'],['bank','Ngân hàng'],['kt','Bài kiểm tra']];
 let EX=null,PR=null,BK={topic:'all',type:'all',level:'all',s:''};
+/* Theo dõi thời gian học thật: chỉ cộng khi trang đang mở, đang xem và có thao tác trong 60 giây gần nhất */
+let LASTACT=Date.now(),TMC=0;['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(ev=>addEventListener(ev,()=>{LASTACT=Date.now()},{passive:true}));
+setInterval(()=>{if(document.hidden||Date.now()-LASTACT>60000)return;STAT.tm=STAT.tm||{p:0,e:0};const inEx=EX&&!EX.done&&view==='exam';STAT.tm[inEx?'e':'p']+=5;if(++TMC%6===0){LS.set('hsg.stat',STAT);if(typeof syMark==='function')syMark()}},5000);
 let RETY=null;const keepY=()=>{RETY=window.scrollY};const restY=()=>{if(RETY!=null){const y=RETY;RETY=null;[0,120,400].forEach(d=>setTimeout(()=>window.scrollTo(0,y),d))}else window.scrollTo(0,0)};
 function go(v){LSN=null;UNI=null;view=v;LS.set('hsg.view',v);draw();window.scrollTo(0,0)}
 function draw(){if(!(typeof EX!=="undefined"&&EX&&!EX.done&&view==="exam"))fsOff();
@@ -538,7 +541,7 @@ function vStat(){
  if(!T.done&&!STAT.exams.length){root.append(h('div',{class:'card'},'Chưa có dữ liệu. Làm vài câu ở mục Luyện theo chủ đề hoặc một đề thi thử để bắt đầu.'));
   if(STAT.legacy)root.append(h('p',{class:'note',text:'Trước khi nâng cấp bạn đã làm '+STAT.legacy.n+' lượt (đúng '+STAT.legacy.c+'). Phiên bản mới chỉ tính từ các lần làm sau này vì số liệu cũ không ghi lại từng câu.'}));return root}
  if(STAT.exams.length){const lx=STAT.exams[STAT.exams.length-1],lr=examQ(lx),ar=examQAll(),pp=(a)=>a&&a[1]?Math.round(100*a[0]/a[1])+'% ('+a[0]+'/'+a[1]+' câu)':'chưa có dữ liệu';
-  root.append(h('div',{class:'card'},h('h3',{text:'Kết quả các đề thi thử'}),h('p',{text:'Đề gần nhất: '+f2(lx.score)+'/'+lx.total+' điểm · câu đúng hẳn '+pp(lr)}),h('p',{text:'Tất cả '+STAT.exams.length+' lần thi: câu đúng hẳn '+pp(ar)}),h('p',{class:'note',text:'Câu đúng/sai chỉ tính là đúng hẳn khi đúng cả 4 ý; điểm đề thi tính theo từng ý nên có thể cao hơn tỉ lệ câu đúng hẳn.'})))}
+  root.append(h('div',{class:'card'},h('h3',{text:'Kết quả các đề thi thử'}),h('p',{text:'Đề gần nhất: '+f2(lx.score)+'/'+lx.total+' điểm · câu đúng hẳn '+pp(lr)}),h('p',{text:'Tất cả '+STAT.exams.length+' lần thi: câu đúng hẳn '+pp(ar)}),h('p',{text:'Thời gian đã học: luyện tập '+syDur((STAT.tm&&STAT.tm.p)||0)+' · giải đề '+syDur(STAT.exams.reduce((a,e)=>a+(e.used||0),0))}),h('p',{class:'note',text:'Câu đúng/sai chỉ tính là đúng hẳn khi đúng cả 4 ý; điểm đề thi tính theo từng ý nên có thể cao hơn tỉ lệ câu đúng hẳn.'})))}
  /* tổng quan */
  const days=STAT.day||{};let streak=0;const dd=new Date();if(!days[dayKey(dd)])dd.setDate(dd.getDate()-1);while(days[dayKey(dd)]){streak++;dd.setDate(dd.getDate()-1)}
  const kp=(v,l,s)=>h('div',{class:'kpi'},h('div',{class:'kv',text:v}),h('div',{class:'kl',text:l}),s?h('div',{class:'ks',text:s}):null);
