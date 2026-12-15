@@ -6,7 +6,8 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HSG Tin"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <style>
 .intro-ov{position:fixed;inset:0;z-index:9999;background:rgba(10,25,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .intro-box{background:var(--surface);color:var(--fg);border-radius:18px;max-width:460px;width:100%;padding:24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -105,7 +106,7 @@ select,input[type=search],input[type=number]{font:inherit;font-size:16px;padding
 @media (max-width:520px){.brow{grid-template-columns:90px 1fr auto}.score{font-size:36px}}
 @media (prefers-reduced-motion:no-preference){.brow .fl{transition:width .4s}}
 </style>
-<div id="app"></div>
+<div id="app"><div style="padding:48px 20px;text-align:center;font:600 18px system-ui,sans-serif;color:#0b6e8a">Đang tải ứng dụng…</div></div>
 <script>
 const BANK=/*DATA*/{};
 (function(){
