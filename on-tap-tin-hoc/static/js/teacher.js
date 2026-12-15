@@ -1,10 +1,17 @@
 /* ====== Giao diện giáo viên ====== */
 function teacherShell(active, inner) {
-  const tabs = [['bank', '📚 Ngân hàng câu hỏi'], ['sets', '📝 Bộ đề & kiểm tra'], ['students', '🎒 Học sinh'], ['curriculum', '🗂️ Chương trình'], ['settings', '⚙️ Cài đặt']];
-  return `<div class="topbar"><div class="in"><a class="brand" href="#/">💻 Ôn tập Tin học</a>
+  const tabs = [['bank', '📚 Ngân hàng câu hỏi'], ['sets', '📝 Bộ đề & kiểm tra'], ['students', '🎒 Học sinh'], ['tools', '🧰 Công cụ lớp học'],['curriculum', '🗂️ Chương trình'], ['settings', '⚙️ Cài đặt']];
+  return `<div class="topbar"><div class="in"><a class="brand" href="#/"><img src="/img/logo.svg" alt="">Ôn tập Tin học</a>
     ${tabs.map(([k, n]) => `<a class="tab ${k === active ? 'on' : ''}" href="#/teacher/${k}">${n}</a>`).join('')}
-    <span class="grow"></span><button class="sm" onclick="store.set('tToken',null);go('#/')">Đăng xuất</button></div></div>
+    <span class="grow"></span><button class="sm pri" onclick="liveRoomDialog()" title="Học sinh nhập mã 6 số để trả lời trên điện thoại/máy tính">📡 Mở phòng học</button><button class="sm" onclick="store.set('tToken',null);go('#/')">Đăng xuất</button>
+    <button class="sm" onclick="shutdownApp()" title="Tắt hẳn app trên máy này (học sinh sẽ không vào được nữa)">Tắt app</button></div></div>
     <div class="wrap">${inner}</div>`;
+}
+async function shutdownApp() {
+  if (!await confirmBox('Tắt app? Học sinh đang làm bài sẽ không gửi được bài nữa. Lần sau mở lại bằng biểu tượng <b>Ôn tập Tin học</b> trên Desktop.')) return;
+  try { await T('/api/shutdown', { method: 'POST', body: {} }); } catch { }
+  document.body.innerHTML = `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Bahnschrift,'Segoe UI',sans-serif;text-align:center;padding:20px">
+    <div><h1>Đã tắt app Ôn tập Tin học</h1><p style="color:#64748b">Có thể đóng tab này. Lần sau mở lại bằng biểu tượng <b>Ôn tập Tin học</b> trên Desktop.</p></div></div>`;
 }
 const needTeacher = () => { if (!store.get('tToken')) { go('#/teacher'); return false; } return true; };
 
@@ -264,12 +271,13 @@ addRoute(/^\/teacher\/sets$/, async () => {
   const sets = await T('/api/sets');
   app().innerHTML = teacherShell('sets', `
     <div class="row between"><h1>📝 Bộ đề & kiểm tra</h1>
-      <div class="row"><button onclick="newEmptySet()">➕ Bộ đề trống</button><button class="pri" onclick="matrixDialog()">🎯 Tạo đề theo ma trận</button></div></div>
+      <div class="row"><button onclick="liveRoomDialog()">📡 Mở phòng học trực tiếp</button><button onclick="newEmptySet()">➕ Bộ đề trống</button><a class="btn ok" href="#/teacher/exam-new">🧾 Kiểm tra từ đề Word/PDF</a><button class="pri" onclick="matrixDialog()">🎯 Tạo đề theo ma trận</button></div></div>
     <p class="muted">Mỗi bộ đề có thể dùng để: <b>kiểm tra</b> (học sinh làm bằng mã, chấm tự động), <b>trình chiếu</b> trên lớp, hoặc <b>giao luyện tập</b> ở nhà.</p>
     <div class="card scroll-x">${sets.length ? `<table class="list"><tr><th>Bộ đề</th><th>Loại</th><th>Số câu</th><th>Kiểm tra</th><th>Luyện tập</th><th></th></tr>
       ${sets.map(s => `<tr><td><a href="#/teacher/set/${s.id}"><b>${esc(s.title)}</b></a><div class="small muted">${s.grade ? 'Lớp ' + s.grade + ' · ' : ''}${fmtNum(s.max_score)} điểm · ${s.duration} phút</div></td>
         <td><span class="badge">${KIND_NAMES[s.kind] || ''}</span></td><td>${s.count}</td>
-        <td>${s.exam_open ? `<span class="badge g">Đang mở · ${esc(s.exam_code)}</span>` : '<span class="badge">Đóng</span>'}<div class="small muted">${s.submissions} bài nộp</div></td>
+        <td>${s.exam_open ? `<span class="badge g">Đang mở · ${esc(s.exam_code)}</span>` : s.exam_code ? '<span class="badge">Đã đóng</span>' : '<span class="muted small">Chưa mở</span>'}
+          ${s.exam_code ? `<div class="small"><a href="#/teacher/results/${s.id}">📊 ${s.submissions} bài nộp</a></div>` : ''}</td>
         <td>${s.practice ? '<span class="badge b">Đã giao</span>' : '–'}</td>
         <td class="row end"><a class="btn sm" href="#/teacher/set/${s.id}">Mở</a><button class="sm" onclick="presentDialog(${s.id})">📺 Trình chiếu</button><button class="sm" onclick="downloadPptx(${s.id}, this)" title="Tải bản trình chiếu PowerPoint">📊 PPTX</button></td></tr>`).join('')}</table>`
       : '<p class="center muted">Chưa có bộ đề nào. Bấm <b>🎯 Tạo đề theo ma trận</b> để app tự chọn câu từ ngân hàng.</p>'}</div>`);
@@ -359,30 +367,32 @@ addRoute(/^\/teacher\/set\/(\d+)$/, async id => {
   const draw = () => {
     const total = items.reduce((a, q) => a + (+q.points || 0), 0);
     app().innerHTML = teacherShell('sets', `
-      <div class="row between"><div><a href="#/teacher/sets" class="small">← Bộ đề</a><h1>${esc(s.title)}</h1></div>
-        <div class="row"><button onclick="printSet(${s.id})">🖨️ In đề</button><button onclick="presentDialog(${s.id})">📺 Trình chiếu</button>
-        <button onclick="downloadPptx(${s.id}, this)" title="Tải bản trình chiếu PowerPoint: bấm phương án để kiểm tra đúng/sai, bấm ĐÁP ÁN để xem lời giải">📊 PowerPoint</button>
-        <button class="danger" id="sDel">🗑 Xoá bộ đề</button></div></div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-        <div class="card"><h3>Thông tin</h3>
-          <div class="field"><label class="f">Tên</label><input id="sT" value="${esc(s.title)}"></div>
-          <div class="fields"><div><label class="f">Loại</label><select id="sK">${Object.entries(KIND_NAMES).map(([k, n]) => `<option value="${k}" ${s.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="row between" style="flex-wrap:wrap;gap:8px"><div><a href="#/teacher/sets" class="small">← Bộ đề & kiểm tra</a><h1 style="margin-bottom:0">${esc(s.title)}</h1>
+        <div class="small muted">${KIND_NAMES[s.kind] || ''}${s.grade ? ' · Lớp ' + s.grade : ''} · ${s.duration} phút · ${items.length} câu · ${fmtNum(total)} điểm</div></div>
+        <div class="row"><button class="sm" onclick="printSet(${s.id})">🖨️ In đề</button><button class="sm" onclick="presentDialog(${s.id})">📺 Trình chiếu</button>
+        <button class="sm" onclick="downloadPptx(${s.id}, this)" title="Tải bản trình chiếu PowerPoint: bấm phương án để kiểm tra đúng/sai, bấm ĐÁP ÁN để xem lời giải">📊 PowerPoint</button>
+        <button class="sm danger" id="sDel">🗑 Xoá</button></div></div>
+      <div class="card exam-panel" style="margin-top:12px">
+        <div class="row between" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">📝 Kiểm tra trực tuyến</h3>
+          ${s.exam_open ? '<span class="badge g">● Đang mở cho học sinh làm bài</span>' : '<span class="badge">Chưa mở</span>'}</div>
+        <div class="exam-grid">
+          <div class="exam-steps">
+            <div class="exam-step"><span class="num">1</span><div class="grow"><b>Cài đặt</b><div class="small muted">Giờ mở/đóng, giao lớp, số lượt, đảo câu, giám sát toàn màn hình, mỗi lần một câu…</div>${examInfoHTML(s)}</div><button id="sExamSet">⚙️ Cài đặt</button></div>
+            <div class="exam-step"><span class="num">2</span><div class="grow"><b>Làm thử</b><div class="small muted">Xem đề như học sinh thấy trước khi giao.</div></div><button id="sTry">🧪 Làm thử</button></div>
+            <div class="exam-step"><span class="num">3</span><div class="grow"><b>${s.exam_open ? 'Đang mở' : 'Mở bài kiểm tra'}</b><div class="small muted">${s.exam_open ? 'Bấm Đóng khi hết buổi kiểm tra để học sinh không vào làm nữa.' : 'App tạo mã bài để học sinh vào làm; bài được chấm ngay khi nộp.'}</div></div>
+              ${s.exam_open ? '<button class="danger" id="sClose">⏹ Đóng bài</button>' : '<button class="ok" id="sOpen">▶ Mở bài kiểm tra</button>'}</div>
+            <div class="exam-step"><span class="num">4</span><div class="grow"><b>Theo dõi & kết quả</b><div class="small muted">Xem ai đang làm, ai chưa vào, cộng giờ, thu bài, tải bảng điểm Excel.</div></div><a class="btn pri" href="#/teacher/results/${s.id}">📊 Mở</a></div>
+          </div>
+          ${s.exam_open ? `<div class="exam-code"><div class="small muted">Mã bài kiểm tra</div>
+            <div style="font-size:40px;font-weight:800;letter-spacing:6px;color:var(--pri)">${esc(s.exam_code)}</div><div id="sQR"></div></div>` : ''}
+        </div></div>
+      <div class="card" style="margin-top:14px"><h3>Thông tin bộ đề</h3>
+          <div class="fields"><div style="grid-column:span 2"><label class="f">Tên</label><input id="sT" value="${esc(s.title)}"></div>
+          <div><label class="f">Loại</label><select id="sK">${Object.entries(KIND_NAMES).map(([k, n]) => `<option value="${k}" ${s.kind === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
           <div><label class="f">Khối</label><select id="sG"><option value="">–</option>${[10, 11, 12].map(g => `<option ${s.grade == g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
           <div><label class="f">Thời gian (phút)</label><input id="sD" type="number" value="${s.duration}"></div></div>
-          <div style="margin-top:10px" class="stack">
-            <label class="row"><input type="checkbox" id="sP" ${s.practice ? 'checked' : ''}> Giao cho học sinh luyện tập ở nhà</label>
-            <label class="row"><input type="checkbox" id="sA" ${s.show_answers ? 'checked' : ''}> Cho học sinh xem đáp án sau khi nộp bài kiểm tra</label>
-            <label class="row"><input type="checkbox" id="sS" ${s.shuffle ? 'checked' : ''}> Đảo thứ tự câu hỏi khi kiểm tra</label></div>
-          <div class="row end" style="margin-top:12px"><button class="pri" id="sSave">💾 Lưu thông tin</button></div></div>
-        <div class="card"><h3>Kiểm tra trực tuyến</h3>
-          ${s.exam_open ? `<p>Đang mở. Học sinh vào trang chủ → <b>Làm bài kiểm tra</b> và nhập mã:</p>
-            <div class="center" style="font-size:44px;font-weight:800;letter-spacing:6px;color:var(--pri)">${esc(s.exam_code)}</div>
-            <p class="center small muted">Hoặc mở: <code>${esc(location.origin)}/#/exam/${esc(s.exam_code)}</code></p>
-            <div class="row end"><button class="danger" id="sClose">⏹ Đóng bài kiểm tra</button></div>`
-        : `<p class="muted">Chưa mở. Khi mở, app tạo một mã để học sinh vào làm bài; bài làm được chấm ngay khi nộp (tự luận chấm bằng AI).</p>
-            <div class="row end"><button class="ok" id="sOpen">▶ Mở bài kiểm tra</button></div>`}
-          <div class="row" style="margin-top:8px"><a class="btn" href="#/teacher/results/${s.id}">📊 Xem kết quả</a></div></div>
-      </div>
+          <div class="row between" style="margin-top:10px;flex-wrap:wrap"><label class="row"><input type="checkbox" id="sP" ${s.practice ? 'checked' : ''}> Giao cho học sinh luyện tập ở nhà</label>
+          <button class="pri" id="sSave">💾 Lưu thông tin</button></div></div>
       <div class="card" style="margin-top:14px"><div class="row between"><h3>Câu hỏi (${items.length} câu · ${fmtNum(total)} điểm)</h3>
         <div class="row"><button id="sAdd">➕ Thêm câu từ ngân hàng</button><button class="pri" id="sSaveQ" ${dirty ? '' : 'disabled'}>💾 Lưu danh sách câu</button></div></div>
         ${items.map((q, i) => `<div class="qcard">${qBadges(q, `<span class="badge">${esc(q.lesson_name || '')}</span><span class="grow"></span>
@@ -405,10 +415,17 @@ addRoute(/^\/teacher\/set\/(\d+)$/, async id => {
     };
     $('#sSaveQ').onclick = e => busy(e.target, async () => { await saveItems(); toast('Đã lưu'); });
     $('#sSave').onclick = e => busy(e.target, async () => {
-      await T('/api/sets/' + id, { method: 'PUT', body: { title: $('#sT').value, kind: $('#sK').value, grade: +$('#sG').value || null, duration: +$('#sD').value, practice: $('#sP').checked, show_answers: $('#sA').checked, shuffle: $('#sS').checked } });
-      Object.assign(s, { title: $('#sT').value, kind: $('#sK').value, grade: +$('#sG').value || null, duration: +$('#sD').value, practice: $('#sP').checked, show_answers: $('#sA').checked, shuffle: $('#sS').checked });
+      await T('/api/sets/' + id, { method: 'PUT', body: { title: $('#sT').value, kind: $('#sK').value, grade: +$('#sG').value || null, duration: +$('#sD').value, practice: $('#sP').checked } });
+      Object.assign(s, { title: $('#sT').value, kind: $('#sK').value, grade: +$('#sG').value || null, duration: +$('#sD').value, practice: $('#sP').checked });
       toast('Đã lưu'); draw();
     });
+    if ($('#sQR')) examQR($('#sQR'), s.exam_code);
+    $('#sExamSet').onclick = () => examSettingsDialog(s, draw);
+    $('#sTry').onclick = () => {
+      const meta = JSON.parse(s.meta || 'null') || {};
+      examTryOut({ title: s.title, meta: { sections: meta.sections || [], groups: meta.groups || {} }, points: null,
+        questions: items.map(q => ({ ...q, ...q.data, points: q.points })) });
+    };
     if ($('#sOpen')) $('#sOpen').onclick = e => busy(e.target, async () => {
       if (dirty) await saveItems();
       const r = await T(`/api/sets/${id}/exam`, { method: 'POST', body: { open: true } });
@@ -451,20 +468,7 @@ async function pickQuestions(exclude, grade, onPick) {
 }
 
 /* Tải bộ đề dạng PowerPoint (.pptx) có nút bấm chọn đáp án & hiện lời giải */
-function downloadPptx(id, btn) {
-  return busy(btn, async () => {
-    const r = await fetch(`/api/sets/${id}/pptx`, { headers: { Authorization: 'Bearer ' + store.get('tToken') } });
-    if (!r.ok) { let m = 'Không tạo được tệp PowerPoint'; try { m = (await r.json()).error || m; } catch { } throw new Error(m); }
-    const cd = r.headers.get('Content-Disposition') || '';
-    const m = cd.match(/filename\*=UTF-8''([^;]+)/);
-    const name = m ? decodeURIComponent(m[1]) : 'bo-de.pptx';
-    const url = URL.createObjectURL(await r.blob());
-    const a = Object.assign(document.createElement('a'), { href: url, download: name });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-    toast('Đã tải ' + name);
-  }, 'Đang tạo…');
-}
+function downloadPptx(id, btn) { return downloadAuth(`/api/sets/${id}/pptx`, btn, 'bo-de.pptx'); }
 
 async function printSet(id) {
   const s = await T('/api/sets/' + id);
@@ -496,57 +500,126 @@ async function printSet(id) {
   w.document.close();
 }
 
-/* ---------- Kết quả kiểm tra ---------- */
+/* ---------- Kết quả kiểm tra + theo dõi trực tiếp ---------- */
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const tShort = ts => ts ? new Date(ts * 1000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+const durTxt = sec => sec == null ? '' : `${Math.floor(sec / 60)}′${String(Math.round(sec % 60)).padStart(2, '0')}″`;
+/* Tải tệp từ API có đăng nhập giáo viên (Excel, PowerPoint…) */
+function downloadAuth(url, btn, fallbackName) {
+  return busy(btn, async () => {
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + store.get('tToken') } });
+    if (!r.ok) { let m = 'Không tải được tệp'; try { m = (await r.json()).error || m; } catch { } throw new Error(m); }
+    const m = (r.headers.get('Content-Disposition') || '').match(/filename\*=UTF-8''([^;]+)/);
+    const name = m ? decodeURIComponent(m[1]) : fallbackName;
+    const href = URL.createObjectURL(await r.blob());
+    const a = Object.assign(document.createElement('a'), { href, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 5000);
+    toast('Đã tải ' + name);
+  }, 'Đang tạo…');
+}
+
 addRoute(/^\/teacher\/results\/(\d+)$/, async id => {
   if (!needTeacher()) return;
   const s = await T('/api/sets/' + id);
+  let timer = null, auto = true, filter = '', tab = null, showCells = false;
+  onLeave(() => clearTimeout(timer));
   const draw = async () => {
-    const subs = await T(`/api/sets/${id}/submissions`);
-    const done = subs.filter(x => x.status !== 'doing');
-    const avg = done.length ? done.reduce((a, x) => a + (x.score || 0), 0) / done.length : null;
-    const maxS = s.questions.reduce((a, q) => a + q.points, 0);
-    app().innerHTML = teacherShell('sets', `<a class="small" href="#/teacher/set/${id}">← ${esc(s.title)}</a>
-      <div class="row between"><h1>📊 Kết quả: ${esc(s.title)}</h1><div class="row">
-        <button id="rRef">🔄 Làm mới</button><button id="rCsv">⬇️ Xuất Excel (CSV)</button></div></div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-        <div class="card center"><div class="muted small">Đã nộp</div><div style="font-size:28px;font-weight:800">${done.length}</div></div>
-        <div class="card center"><div class="muted small">Đang làm</div><div style="font-size:28px;font-weight:800">${subs.length - done.length}</div></div>
-        <div class="card center"><div class="muted small">Điểm trung bình</div><div style="font-size:28px;font-weight:800">${avg == null ? '–' : fmtNum(avg / maxS * 10)}<span class="small muted">/10</span></div></div>
-        <div class="card center"><div class="muted small">Chờ chấm tự luận</div><div style="font-size:28px;font-weight:800">${subs.filter(x => x.status === 'pending').length}</div></div>
+    clearTimeout(timer);
+    let subs, sc, miss;
+    try {
+      [subs, sc, miss] = await Promise.all([T(`/api/sets/${id}/submissions`), T(`/api/sets/${id}/scores`),
+        T(`/api/sets/${id}/missing`).catch(() => ({ classes: [], missing: [] }))]);
+    } catch (e) {
+      app().innerHTML = teacherShell('sets', `<a class="small" href="#/teacher/set/${id}">← Về bộ đề</a><div class="card center" style="margin-top:14px">
+        <h2>${e.status === 404 ? '⚠️ App trên máy đang chạy bản cũ' : '⚠️ ' + esc(e.message)}</h2>
+        ${e.status === 404 ? '<p>Bấm nút <b>Tắt app</b> ở góc trên bên phải, rồi mở lại app (biểu tượng trên Desktop hoặc <b>Chay app.bat</b>).</p>' : ''}</div>`);
+      return;
+    }
+    if (!location.hash.startsWith('#/teacher/results/' + id)) return;
+    const doing = subs.filter(x => x.status === 'doing');
+    const done = sc.rows.filter(x => x.parts);
+    const missing = miss.missing || [];
+    tab ||= doing.length ? 'doing' : 'done';
+    const avg = done.length ? done.reduce((a, x) => a + (x.max_score ? x.score / x.max_score * 10 : 0), 0) / done.length : null;
+    const keep = x => !filter || (x.name + ' ' + x.class_name).toLowerCase().includes(filter.toLowerCase());
+    const endTxt = x => x.end_by === 'auto' ? '<div class="small muted">tự thu khi hết giờ</div>' : x.end_by === 'teacher' ? '<div class="small muted">thầy cô thu bài</div>' : '';
+    const stBadge = x => ({ grading: '<span class="badge y">Đang chấm</span>', pending: '<span class="badge r">Chờ chấm tự luận</span>', graded: '<span class="badge g">Đã chấm</span>' }[x.status] || '');
+    const vio = n => n ? `<span class="badge ${n >= 3 ? 'r' : 'y'}">${n}</span>` : '<span class="muted">0</span>';
+    const multi = sc.parts.length > 1;
+    const cellCss = f => f == null ? '' : f >= 0.999 ? 'background:var(--ok-soft)' : f <= 0 ? 'background:var(--bad-soft)' : 'background:var(--warn-soft)';
+    const qLabel = q => `${q.no}${multi && q.roman !== 'I' ? '<sup>' + q.roman + '</sup>' : ''}`;
+
+    const doneTable = () => !done.length ? '<p class="center muted">Chưa có bài nộp.</p>' : `<div class="scroll-x"><table class="list res-table">
+      <tr><th>Lớp</th><th>Họ tên</th>${sc.parts.map(p => `<th>${p.label === 'Điểm' ? 'Điểm' : 'Điểm phần ' + p.roman}</th>`).join('')}<th>Tổng</th><th>Thang 10</th>
+        <th>Thoát màn hình</th><th>Bắt đầu</th><th>Kết thúc</th><th>Thời gian</th><th>Trạng thái</th>
+        ${showCells ? sc.questions.map(q => `<th class="center" title="Đáp án: ${esc(q.key)}">${qLabel(q)}</th>`).join('') : ''}<th></th></tr>
+      ${showCells ? `<tr class="key-row"><td colspan="${sc.parts.length + 9}" class="small"><b>Đáp án đúng</b></td>${sc.questions.map(q => `<td class="center small"><b>${esc(q.key)}</b></td>`).join('')}<td></td></tr>` : ''}
+      ${done.filter(keep).map(x => `<tr><td>${esc(x.class_name)}</td><td><b>${esc(x.name)}</b>${x.attempt > 1 ? `<div class="small muted">lượt ${x.attempt}</div>` : ''}</td>
+        ${x.parts.map(p => `<td>${fmtNum(p)}</td>`).join('')}<td><b>${fmtNum(x.score)}</b><span class="small muted">/${fmtNum(x.max_score)}</span></td>
+        <td><b>${x.max_score ? fmtNum(Math.round(x.score / x.max_score * 100) / 10) : ''}</b></td><td class="center">${vio(x.leaves)}</td>
+        <td class="small">${tShort(x.started)}</td><td class="small">${tShort(x.submitted)}${endTxt(x)}</td><td class="small">${durTxt(x.seconds)}</td><td>${stBadge(x)}</td>
+        ${showCells ? x.cells.map(c => `<td class="center small" style="${cellCss(c.f)}">${esc(c.a)}</td>`).join('') : ''}
+        <td class="row end" style="flex-wrap:nowrap"><button class="sm" data-v="${x.id}">Xem / sửa điểm</button><button class="sm danger" data-r="${x.id}" title="Xoá bài làm để học sinh làm lại">↺</button></td></tr>`).join('')}</table></div>`;
+
+    const doingTable = () => !doing.length ? '<p class="center muted">Không có học sinh nào đang làm bài.</p>' : `<div class="scroll-x"><table class="list">
+      <tr><th>Lớp</th><th>Họ tên</th><th>Tiến độ</th><th>Còn lại</th><th>Thoát màn hình</th><th>Bắt đầu</th><th></th></tr>
+      ${doing.filter(keep).map(x => `<tr><td>${esc(x.class_name)}</td><td><b>${esc(x.name)}</b> <span title="${x.online ? 'Máy còn kết nối' : 'Mất kết nối hơn 1 phút'}">${x.online ? '🟢' : '⚪'}</span></td>
+        <td style="min-width:140px"><div class="small">${x.answered}/${x.total} câu</div><div class="bar"><i style="width:${x.total ? x.answered / x.total * 100 : 0}%;background:var(--pri)"></i></div></td>
+        <td><b>${mmss(x.remaining)}</b>${x.extra ? `<div class="small muted">+${Math.round(x.extra / 60)} phút</div>` : ''}</td><td class="center">${vio(x.leaves)}</td><td class="small">${tShort(x.started)}</td>
+        <td class="row end" style="flex-wrap:nowrap"><button class="sm" data-ext="${x.id}">⏱ +5 phút</button><button class="sm" data-col="${x.id}">📥 Thu bài</button><button class="sm danger" data-r="${x.id}" title="Xoá bài làm để học sinh làm lại">↺</button></td></tr>`).join('')}</table></div>`;
+
+    const missTable = () => !miss.classes?.length ? '<p class="muted">Bài chưa giao cho lớp nào. Vào <b>⚙️ Cài đặt kiểm tra</b> trên trang bộ đề để chọn lớp, app sẽ đối chiếu danh sách lớp và cho biết em nào chưa vào làm.</p>'
+      : !missing.length ? '<p class="muted">Tất cả học sinh trong danh sách đã vào làm bài. 🎉</p>'
+      : miss.classes.map(c => { const l = missing.filter(m => m.class_name.replace(/\s+/g, '').toUpperCase() === c && keep(m)); return l.length ? `<p style="margin:6px 0"><b>${esc(c)}</b> (${l.length}): ${l.map(m => `<span class="badge${m.registered ? '' : ' r'}" title="${m.registered ? 'Đã có tài khoản' : 'Chưa tạo tài khoản học sinh'}" style="margin:2px">${esc(m.name)}</span>`).join(' ')}</p>` : ''; }).join('')
+        + '<p class="small muted">Tên màu đỏ: em chưa tạo tài khoản trên app (theo danh sách lớp thầy cô đã tải lên).</p>';
+
+    const tabs = [['doing', `🟡 Đang làm (${doing.length})`], ['done', `✅ Đã nộp (${done.length})`], ['miss', `⏳ Chưa vào làm (${miss.classes?.length ? missing.length : '–'})`]];
+    app().innerHTML = teacherShell('sets', `<a class="small" href="#/teacher/set/${id}">← Về bộ đề</a>
+      <div class="row between" style="flex-wrap:wrap;gap:8px"><div><h1 style="margin-bottom:2px">📊 ${esc(s.title)}</h1>
+        <div class="small muted">${s.exam_open ? `<span class="badge g">Đang mở</span> Mã bài <b>${esc(s.exam_code)}</b>` : '<span class="badge">Đã đóng</span>'}${miss.classes?.length ? ` · giao lớp <b>${miss.classes.map(esc).join(', ')}</b>` : ''} · ${s.duration} phút · ${s.questions.length} câu</div></div>
+        <div class="row"><button class="ok" id="rXlsx">⬇️ Tải bảng điểm Excel</button><button id="rAna">📈 Phổ điểm & phân tích câu</button></div></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:10px">
+        <div class="card center"><div class="muted small">Đang làm</div><div class="stat-big">${doing.length}<span class="small muted"> · ${doing.filter(x => x.online).length} 🟢</span></div></div>
+        <div class="card center"><div class="muted small">Đã nộp</div><div class="stat-big">${done.length}</div></div>
+        <div class="card center"><div class="muted small">Chưa vào làm</div><div class="stat-big">${miss.classes?.length ? missing.length : '–'}</div></div>
+        <div class="card center"><div class="muted small">Điểm trung bình</div><div class="stat-big">${avg == null ? '–' : fmtNum(Math.round(avg * 100) / 100)}<span class="small muted">/10</span></div></div>
+        <div class="card center"><div class="muted small">Chờ chấm tự luận</div><div class="stat-big">${done.filter(x => x.status === 'pending').length}</div></div>
       </div>
-      <div class="card scroll-x" style="margin-top:14px">${subs.length ? `<table class="list"><tr><th>Lớp</th><th>Họ tên</th><th>Trạng thái</th><th>Điểm</th><th>Thang 10</th><th>Nộp lúc</th><th></th></tr>
-        ${subs.map(x => `<tr><td>${esc(x.class_name)}</td><td>${esc(x.name)}</td>
-          <td>${{ doing: '<span class="badge y">Đang làm</span>', grading: '<span class="badge y">Đang chấm</span>', pending: '<span class="badge r">Chờ chấm</span>', graded: '<span class="badge g">Đã chấm</span>' }[x.status]}</td>
-          <td>${x.status === 'doing' ? '' : fmtNum(x.score) + '/' + fmtNum(x.max_score)}</td><td><b>${x.status === 'doing' || !x.max_score ? '' : fmtNum(x.score / x.max_score * 10)}</b></td>
-          <td class="small">${x.submitted ? new Date(x.submitted * 1000).toLocaleString('vi-VN') : ''}</td>
-          <td class="row end">${x.status !== 'doing' ? `<button class="sm" data-v="${x.id}">Xem / sửa điểm</button>` : ''}<button class="sm danger" data-r="${x.id}" title="Xoá bài làm để học sinh làm lại">↺ Cho làm lại</button></td></tr>`).join('')}</table>`
-        : '<p class="center muted">Chưa có học sinh nào làm bài.</p>'}</div>`);
+      <div class="card" style="margin-top:14px">
+        <div class="row between" style="flex-wrap:wrap;gap:8px">
+          <div class="pg-tabs" style="margin:0">${tabs.map(([k, n]) => `<button class="pg-tab ${tab === k ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div>
+          <div class="row">${tab === 'done' ? `<label class="row small"><input type="checkbox" id="rCells" ${showCells ? 'checked' : ''}> Hiện đáp án từng câu</label>` : ''}
+            <input id="rFind" placeholder="🔍 Tìm tên, lớp…" value="${esc(filter)}" style="max-width:200px">
+            <label class="row small" title="Tự cập nhật 10 giây một lần"><input type="checkbox" id="rAuto" ${auto ? 'checked' : ''}> Tự làm mới</label><button class="sm" id="rRef">🔄</button></div></div>
+        <div style="margin-top:10px">${tab === 'doing' ? doingTable() : tab === 'done' ? doneTable() : missTable()}</div></div>`);
     $('#rRef').onclick = draw;
-    $('#rRef').insertAdjacentHTML('beforebegin', '<span class="small muted" id="rLive">🟢 Tự cập nhật</span>');
-    $('#rCsv').onclick = () => {
-      const rows = [['Lớp', 'Họ tên', 'Điểm', 'Tối đa', 'Thang 10', 'Trạng thái', 'Nộp lúc']].concat(done.map(x =>
-        [x.class_name, x.name, x.score, x.max_score, x.max_score ? Math.round(x.score / x.max_score * 100) / 10 : '', x.status === 'graded' ? 'Đã chấm' : 'Chờ chấm', x.submitted ? new Date(x.submitted * 1000).toLocaleString('vi-VN') : '']));
-      const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = s.title.replace(/[\\/:*?"<>|]/g, '_') + '.csv';
-      a.click();
+    $('#rAuto').onchange = e => { auto = e.target.checked; draw(); };
+    if ($('#rCells')) $('#rCells').onchange = e => { showCells = e.target.checked; draw(); };
+    $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+    $('#rFind').oninput = e => {
+      filter = e.target.value; clearTimeout(timer);
+      timer = setTimeout(async () => { await draw(); const f = $('#rFind'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 300);
     };
+    $('#rAna').onclick = () => examAnalysisDialog(id, subs);
+    $('#rXlsx').onclick = e => downloadAuth(`/api/sets/${id}/export`, e.currentTarget, 'bang-diem.xlsx');
     $$('[data-v]').forEach(b => b.onclick = () => submissionDialog(+b.dataset.v, draw));
+    $$('[data-ext]').forEach(b => b.onclick = e => busy(e.currentTarget, async () => {
+      await T(`/api/submissions/${b.dataset.ext}/extend`, { method: 'POST', body: { minutes: 5 } }); toast('Đã cộng thêm 5 phút'); draw();
+    }));
+    $$('[data-col]').forEach(b => b.onclick = async () => {
+      if (!await confirmBox('Thu bài của học sinh này ngay? App chấm các câu em đã làm.')) return;
+      await T(`/api/submissions/${b.dataset.col}/collect`, { method: 'POST', body: {} }); toast('Đã thu bài'); draw();
+    });
     $$('[data-r]').forEach(b => b.onclick = async () => {
       if (!await confirmBox('Xoá bài làm này để học sinh làm lại từ đầu?')) return;
       await T('/api/submissions/' + b.dataset.r, { method: 'DELETE' }); draw();
     });
+    // đang có hộp thoại (xem bài, xác nhận) thì chờ, không vẽ lại đè lên
+    const tick = () => { if (document.querySelector('#modal')) timer = setTimeout(tick, 5000); else draw(); };
+    if (auto) timer = setTimeout(tick, doing.length ? 10000 : 30000);
   };
   await draw();
-  // Tự cập nhật mỗi 5 giây: học sinh nộp bài là điểm hiện ngay trên màn hình giáo viên
-  const here = location.hash;
-  const timer = setInterval(async () => {
-    if (location.hash !== here) return clearInterval(timer);
-    if (document.hidden || document.querySelector('.modal-bg')) return;
-    const y = window.scrollY;
-    try { await draw(); window.scrollTo(0, y); } catch (e) { /* mất mạng: thử lại lần sau */ }
-  }, 5000);
 });
 
 async function submissionDialog(subId, onChange) {
@@ -762,3 +835,13 @@ addRoute(/^\/teacher\/settings$/, async () => {
     store.set('tToken', r.token); toast('Đã đổi mật khẩu'); $('#pOld').value = $('#pNew').value = '';
   });
 });
+
+/* Tóm tắt cài đặt kiểm tra online trên trang bộ đề */
+function examInfoHTML(s) {
+  const m = JSON.parse(s.meta || 'null');
+  if (!m) return '';
+  const t = v => new Date(v * 1000).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+  const bits = [m.open_at ? 'mở ' + t(m.open_at) : '', m.close_at ? 'đóng ' + t(m.close_at) : '', m.attempts === 0 ? 'không giới hạn lượt' : (m.attempts || 1) + ' lượt',
+    m.classes?.length ? 'giao lớp ' + m.classes.join(', ') : '', s.shuffle ? 'đảo câu' : '', m.shuffle_options ? 'đảo phương án' : '', m.show_score ? 'xem điểm' : 'ẩn điểm', s.show_answers ? 'xem đáp án' : '', m.monitor !== false ? 'giám sát toàn màn hình' : (m.warn_leave ? 'đếm rời trang' : ''), m.one_per_page !== false ? 'mỗi lần một câu' : ''].filter(Boolean);
+  return `<div class="small muted" style="margin-top:6px">⚙️ ${bits.join(' · ')}</div>`;
+}

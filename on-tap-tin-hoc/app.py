@@ -17,6 +17,7 @@ import secrets
 import socket
 import sqlite3
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -31,6 +32,7 @@ import pptx_export
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.environ.get("DATA_DIR", os.path.join(BASE_DIR, "data"))
 DB_PATH = os.path.join(DATA_DIR, "app.db")
+UPLOAD_DIR = os.path.join(DATA_DIR, "uploads")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 TYPES = ["mcq", "tf", "short", "fill", "order", "match", "essay"]
@@ -98,6 +100,18 @@ def connect():
 def init_db():
     c = connect()
     c.executescript(SCHEMA)
+    # bổ sung cột cho bài kiểm tra online (dữ liệu cũ vẫn giữ nguyên)
+    for table, col, decl in (("sets", "meta", "TEXT"), ("submissions", "leaves", "INTEGER DEFAULT 0"),
+                             ("submissions", "attempt", "INTEGER DEFAULT 1"),
+                             ("questions", "core", "INTEGER DEFAULT 0"),
+                             ("submissions", "extra", "INTEGER DEFAULT 0"),   # giây giáo viên cộng thêm
+                             ("submissions", "end_by", "TEXT"),               # auto = hết giờ, teacher = GV thu bài
+                             ("submissions", "seen", "REAL")):                # lần cuối máy học sinh còn kết nối
+        if col not in [r[1] for r in c.execute(f"PRAGMA table_info({table})")]:
+            c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+    c.execute("""CREATE TABLE IF NOT EXISTS submission_history(id INTEGER PRIMARY KEY, set_id INTEGER,
+        student_id INTEGER, attempt INTEGER, answers TEXT, results TEXT, score REAL, max_score REAL, status TEXT,
+        started REAL, submitted REAL, leaves INTEGER)""")
     if not c.execute("SELECT 1 FROM topics LIMIT 1").fetchone():
         lesson_ids = {}
         for grade, topics in curriculum.CURRICULUM.items():
@@ -122,7 +136,8 @@ def init_db():
                            q.get("explanation", ""), "mẫu", time.time()))
     c.commit()
     sync_curriculum(c)
-    load_bank_files(c)
+    changed = load_bank_files(c)
+    apply_core_manifest(c, force=changed)
     c.commit()
     c.close()
 
@@ -194,7 +209,8 @@ def read_bank_file(path):
 def load_bank_files(c):
     """Nạp các bộ câu hỏi soạn sẵn trong thư mục question_bank (chỉ thêm câu chưa có)."""
     if not os.path.isdir(BANK_DIR):
-        return
+        return False
+    changed = False
     for fn in sorted(os.listdir(BANK_DIR)):
         if not fn.endswith(".py") or fn.startswith("_"):
             continue
@@ -234,8 +250,56 @@ def load_bank_files(c):
                            n["explanation"], "bộ soạn sẵn", time.time()))
                 added += 1
         set_setting(c, "bank:" + fn, stamp)
+        changed = True
         if added:
             print(f"Đã nạp {added} câu hỏi từ {fn}")
+    return changed
+
+
+CORE_FILE = os.path.join(BANK_DIR, "_trong_tam.py")
+
+
+def content_hash(content):
+    return hashlib.sha1((content or "").strip().encode("utf-8")).hexdigest()[:7]
+
+
+def apply_core_manifest(c, force=False):
+    """Đánh dấu 10 câu trọng tâm SGK của mỗi bài (cột core = thứ tự 1..10) và ẩn các câu bộ soạn sẵn
+    bị loại khi rà soát (trùng lặp, hỏi ngoài SGK). Chỉ chạy lại khi file danh sách hoặc bộ câu hỏi thay đổi."""
+    if not os.path.isfile(CORE_FILE):
+        return
+    stamp = str(os.path.getmtime(CORE_FILE))
+    if not force and get_setting(c, "bank:_trong_tam") == stamp:
+        return
+    ns = {}
+    try:
+        with open(CORE_FILE, encoding="utf-8") as f:
+            exec(compile(f.read(), CORE_FILE, "exec"), ns)
+    except Exception as e:  # noqa
+        print(f"Lỗi đọc _trong_tam.py: {e}")
+        return
+    core, drop = ns.get("CORE", {}), ns.get("DROP", {})
+    c.execute("UPDATE questions SET core=0 WHERE core<>0")
+    marked = hidden = 0
+    for key in set(core) | set(drop):
+        grade, num = key
+        r = c.execute("SELECT l.id FROM lessons l JOIN topics t ON t.id=l.topic_id WHERE t.grade=? "
+                      "AND (l.name LIKE ? OR l.name LIKE ?)", (grade, f"Bài {num}.%", f"Bài {num} %")).fetchone()
+        if not r:
+            continue
+        rank = {h: i + 1 for i, h in enumerate(str(core.get(key, "")).split())}
+        out = set(str(drop.get(key, "")).split())
+        for q in c.execute("SELECT id, content FROM questions WHERE lesson_id=? AND source='bộ soạn sẵn'",
+                           (r[0],)).fetchall():
+            h = content_hash(q["content"])
+            if h in rank:
+                c.execute("UPDATE questions SET core=? WHERE id=?", (rank[h], q["id"]))
+                marked += 1
+            elif h in out:
+                c.execute("UPDATE questions SET hidden=1 WHERE id=?", (q["id"],))
+                hidden += 1
+    set_setting(c, "bank:_trong_tam", stamp)
+    print(f"Câu trọng tâm SGK: đánh dấu {marked} câu, ẩn {hidden} câu ngoài SGK/trùng lặp")
 
 
 def get_setting(c, key, default=None):
@@ -356,6 +420,11 @@ def normalize_question(q):
         data = {"rubric": str(src.get("rubric", "") or "").strip(), "sample": str(src.get("sample", "") or "").strip()}
     if data is None:
         return None
+    # bài kiểm tra online: “lock” = không đảo phương án; “group” = câu thuộc nhóm dùng chung đoạn văn
+    if q.get("lock") or src.get("lock"):
+        data["lock"] = True
+    if q.get("group") or src.get("group"):
+        data["group"] = str(q.get("group") or src.get("group"))[:40]
     return {"type": t, "level": level, "content": content, "data": data, "explanation": expl}
 
 
@@ -641,6 +710,53 @@ Trả về DUY NHẤT JSON: {{"score": số thực từ 0 đến 1 là tỉ lệ
     return {"frac": round(frac, 3), "feedback": str(res.get("feedback", ""))}
 
 
+# ---------------------------------------------------------------- tự thay bản app cũ đang chạy ngầm
+def _code_version():
+    """Dấu phiên bản mã nguồn: đổi khi app.py được cập nhật (chép đè bản mới)."""
+    st = os.stat(os.path.abspath(__file__))
+    return f"{int(st.st_mtime)}-{st.st_size}"
+
+
+CODE_VERSION = _code_version()
+
+
+def stop_outdated(port):
+    """Cổng đang có app Ôn tập Tin học chạy sẵn?
+    - đúng bản hiện tại: trả về True (chỉ cần mở trình duyệt);
+    - bản cũ (thầy cô vừa cập nhật mã nguồn mà chưa tắt app): tắt bản cũ, trả về False để chạy bản mới;
+    - không có gì đang chạy: trả về False."""
+    import subprocess
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status", timeout=1.5) as r:
+            info = json.loads(r.read())
+    except Exception:
+        return False
+    if not isinstance(info, dict) or "setup_needed" not in info:
+        return False   # chương trình khác, không đụng tới
+    if info.get("version") == CODE_VERSION:
+        return True
+    if os.name != "nt":
+        return False
+    flags = 0x08000000  # CREATE_NO_WINDOW
+    try:
+        out = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True,
+                             creationflags=flags).stdout
+    except Exception:
+        return False
+    pids = {parts[4] for parts in (ln.split() for ln in out.splitlines())
+            if len(parts) >= 5 and parts[1].endswith(f":{port}") and parts[3].upper() == "LISTENING"}
+    for pid in pids:
+        if pid.isdigit() and int(pid) != os.getpid():
+            print(f"Tắt bản app cũ đang chạy (tiến trình {pid}) để chạy bản mới…")
+            subprocess.run(["taskkill", "/PID", pid, "/F"], capture_output=True, creationflags=flags)
+    for _ in range(20):
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=0.3).close()
+            time.sleep(0.25)
+        except OSError:
+            break
+    return False
+
 # ---------------------------------------------------------------- routing
 ROUTES = []
 
@@ -663,7 +779,7 @@ class Req:
                 n = int(environ.get("CONTENT_LENGTH") or 0)
             except ValueError:
                 n = 0
-            if n > 5_000_000:
+            if n > 30_000_000:   # đề Word có nhiều hình
                 raise HTTPError(413, "Dữ liệu quá lớn")
             raw = environ["wsgi.input"].read(n) if n else b""
             if raw:
@@ -692,7 +808,15 @@ def need(cond, msg, status=400):
 def status(req):
     c = req.c
     return {"setup_needed": not get_setting(c, "teacher_pw"), "ai_enabled": bool(ai_key(c)),
-            "school": get_setting(c, "school", ""), "role": req.role}
+            "school": get_setting(c, "school", ""), "role": req.role, "lan_ip": lan_ip(),
+            "version": CODE_VERSION}
+
+
+@route("POST", "/api/shutdown", "teacher")
+def shutdown(req):
+    """Tắt app (dùng khi app chạy ngầm, không có cửa sổ đen để đóng)."""
+    threading.Timer(0.6, lambda: os._exit(0)).start()
+    return {"ok": True}
 
 
 @route("POST", "/api/teacher/setup")
@@ -878,7 +1002,8 @@ def questions_list(req):
         where.append("q.level=?"); args.append(p["level"])
     if p.get("q"):
         where.append("q.content LIKE ?"); args.append(f"%{p['q']}%")
-    rows = req.c.execute(QSELECT + " WHERE " + " AND ".join(where) + " ORDER BY t.grade, l.topic_id, l.ord, q.id",
+    rows = req.c.execute(QSELECT + " WHERE " + " AND ".join(where) +
+                         " ORDER BY t.grade, l.topic_id, l.ord, (COALESCE(q.core,0)=0), q.core, q.id",
                          args).fetchall()
     return [load_q(r) for r in rows]
 
@@ -1029,6 +1154,8 @@ def set_fields(req):
         for it in req.get("items"):
             items.append({"qid": int(it["qid"]), "points": round(float(it.get("points") or 0), 3)})
         f["items"] = json.dumps(items)
+    if isinstance(req.get("meta"), dict):
+        f["meta"] = json.dumps(exam_meta_clean(req.get("meta")), ensure_ascii=False)
     return f
 
 
@@ -1146,6 +1273,165 @@ def set_exam(req, sid):
     return {"ok": True}
 
 
+# ---------------------------------------------------------------- kiểm tra online (đề Word/PDF của giáo viên)
+def exam_meta_clean(m):
+    """Cài đặt bài kiểm tra online lưu trong sets.meta."""
+    def ts(v):
+        try:
+            v = float(v)
+            return v if v > 0 else None
+        except (TypeError, ValueError):
+            return None
+    sections = [{"type": str(s.get("type", ""))[:10], "label": str(s.get("label", ""))[:200],
+                 "intro": str(s.get("intro", ""))[:3000]} for s in (m.get("sections") or []) if isinstance(s, dict)]
+    groups = {}
+    for k, g in (m.get("groups") or {}).items():
+        if isinstance(g, dict):
+            groups[str(k)[:40]] = {"title": str(g.get("title", ""))[:300], "passage": str(g.get("passage", ""))[:20000]}
+    return {
+        "online": True,
+        "note": str(m.get("note", "") or "")[:2000],
+        "open_at": ts(m.get("open_at")), "close_at": ts(m.get("close_at")),
+        "attempts": max(0, min(20, int(m.get("attempts") or 1))),
+        "shuffle_options": bool(m.get("shuffle_options")),
+        "show_score": m.get("show_score", True) is not False,
+        "warn_leave": m.get("warn_leave", True) is not False,
+        "monitor": m.get("monitor", True) is not False,
+        "one_per_page": m.get("one_per_page", True) is not False,
+        "scale10": m.get("scale10", True) is not False,
+        "source": str(m.get("source", "") or "")[:200000],
+        "classes": sorted({re.sub(r"\s+", "", str(x)).upper()[:40] for x in (m.get("classes") or []) if str(x).strip()}),
+        "sections": sections, "groups": groups,
+    }
+
+
+def set_meta(s):
+    try:
+        return json.loads(s.get("meta") or "null") or {}
+    except ValueError:
+        return {}
+
+
+def store_images(text):
+    """Ảnh nhúng dạng data:… trong đề → tệp trong data/uploads (đỡ nặng cơ sở dữ liệu)."""
+    import base64
+    import hashlib
+
+    def save(m):
+        ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
+        try:
+            raw = base64.b64decode(m.group(2))
+        except Exception:
+            return m.group(0)
+        name = hashlib.sha1(raw).hexdigest()[:24] + "." + ext
+        os.makedirs(UPLOAD_DIR, exist_ok=True)
+        full = os.path.join(UPLOAD_DIR, name)
+        if not os.path.exists(full):
+            with open(full, "wb") as f:
+                f.write(raw)
+        return "/uploads/" + name
+    return re.sub(r"data:image/(png|jpeg|jpg|gif|bmp|webp);base64,([A-Za-z0-9+/=\s]+)", save, str(text or ""))
+
+
+@route("POST", "/api/exam-import/create", "teacher")
+def exam_import_create(req):
+    """Tạo bài kiểm tra từ đề đã đọc (Word/PDF/văn bản) ở trình duyệt."""
+    c = req.c
+    title = str(req.get("title", "")).strip()
+    need(title, "Hãy đặt tên bài kiểm tra")
+    points = req.get("points") or {}
+    lesson_id = req.get("lesson_id") if req.get("save_bank") else None
+    if lesson_id:
+        need(c.execute("SELECT 1 FROM lessons WHERE id=?", (lesson_id,)).fetchone(), "Bài học không tồn tại")
+    items, bad = [], []
+    for i, q in enumerate(req.get("questions") or []):
+        if not isinstance(q, dict):
+            continue
+        q = json.loads(store_images(json.dumps(q, ensure_ascii=False)))
+        if q.get("type") == "short" and isinstance(q.get("answer"), str) and ";" in q["answer"]:
+            alts = [a.strip() for a in q["answer"].split(";") if a.strip()]
+            q["answer"], q["alternatives"] = alts[0], alts[1:]
+        nq = normalize_question(q)
+        if not nq:
+            bad.append(str(q.get("label") or f"Câu {i + 1}"))
+            continue
+        qid = c.execute("INSERT INTO questions(lesson_id,type,level,content,data,explanation,source,hidden,created)"
+                        " VALUES(?,?,?,?,?,?,?,?,?)",
+                        (lesson_id, nq["type"], nq["level"], nq["content"], json.dumps(nq["data"], ensure_ascii=False),
+                         nq["explanation"], "Đề kiểm tra: " + title, 0 if lesson_id else 1, time.time())).lastrowid
+        p = points.get(nq["type"])
+        items.append({"qid": qid, "points": round(float(p if p not in (None, "") else DEFAULT_POINTS[nq["type"]]), 3)})
+    need(items, "Đề chưa có câu hỏi hợp lệ" + (": " + ", ".join(bad[:10]) if bad else ""))
+    need(not bad, "Các câu sau chưa đủ đáp án/phương án, hãy sửa rồi tạo lại: " + ", ".join(bad[:15]))
+    meta = req.get("meta") if isinstance(req.get("meta"), dict) else {}
+    meta = json.loads(store_images(json.dumps(meta, ensure_ascii=False)))
+    req.body.update({"items": items, "meta": meta, "kind": req.get("kind") or "khac"})
+    sid = set_create(req)["id"]
+    code = set_exam(req, sid).get("code") if req.get("open") else None
+    return {"id": sid, "count": len(items), "code": code}
+
+
+@route("POST", r"/api/exam/([A-Za-z0-9]+)/leave", "student")
+def exam_leave(req, code):
+    s = exam_by_code(req.c, code)
+    req.c.execute("UPDATE submissions SET leaves=COALESCE(leaves,0)+1 WHERE set_id=? AND student_id=? AND status='doing'",
+                  (s["id"], req.uid))
+    return {"ok": True}
+
+
+@route("POST", r"/api/exam/([A-Za-z0-9]+)/retry", "student")
+def exam_retry(req, code):
+    """Làm lại (khi giáo viên cho nhiều lượt): bài cũ chuyển sang lịch sử, giữ điểm cao nhất ở bảng điểm."""
+    c = req.c
+    s = exam_by_code(c, code)
+    meta = set_meta(s)
+    sub = c.execute("SELECT * FROM submissions WHERE set_id=? AND student_id=?", (s["id"], req.uid)).fetchone()
+    need(sub and sub["status"] != "doing", "Bạn đang làm bài", 400)
+    limit = meta.get("attempts", 1)
+    need(limit == 0 or (sub["attempt"] or 1) < limit, "Bạn đã hết lượt làm bài", 403)
+    need(s["exam_open"], "Bài kiểm tra đang đóng", 403)
+    c.execute("INSERT INTO submission_history(set_id,student_id,attempt,answers,results,score,max_score,status,started,"
+              "submitted,leaves) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+              (s["id"], req.uid, sub["attempt"] or 1, sub["answers"], sub["results"], sub["score"], sub["max_score"],
+               sub["status"], sub["started"], sub["submitted"], sub["leaves"] or 0))
+    c.execute("UPDATE submissions SET status='doing', answers='{}', results=NULL, score=NULL, max_score=NULL, "
+              "started=?, submitted=NULL, leaves=0, extra=0, end_by=NULL, seen=NULL, attempt=COALESCE(attempt,1)+1 WHERE id=?", (time.time(), sub["id"]))
+    return {"ok": True}
+
+
+@route("GET", r"/api/sets/(\d+)/analysis", "teacher")
+def set_analysis(req, sid):
+    """Phân tích từng câu: tỉ lệ đúng, số học sinh chọn mỗi phương án."""
+    c = req.c
+    s = set_row(c, sid)
+    subs = [dict(r) for r in c.execute("SELECT answers, results FROM submissions WHERE set_id=? AND status!='doing'",
+                                       (sid,))]
+    out = []
+    for it, q in set_questions(c, s):
+        fr, picks, n = [], {}, 0
+        for sb in subs:
+            res = {r["qid"]: r for r in json.loads(sb["results"] or "[]")}.get(q["id"])
+            ans = json.loads(sb["answers"] or "{}").get(str(q["id"]))
+            if res:
+                fr.append(res["points"] / res["max"] if res["max"] else 0)
+            if ans is None or ans == "" or ans == []:
+                continue
+            n += 1
+            if q["type"] == "mcq":
+                picks[str(ans)] = picks.get(str(ans), 0) + 1
+            elif q["type"] == "tf" and isinstance(ans, list):
+                for i, a in enumerate(ans):
+                    if a is not None and bool(a) == bool(q["data"]["answers"][i] if i < len(q["data"]["answers"]) else False):
+                        picks[str(i)] = picks.get(str(i), 0) + 1
+            elif q["type"] in ("short",):
+                k = str(ans).strip()[:30]
+                picks[k] = picks.get(k, 0) + 1
+        out.append({"id": q["id"], "type": q["type"], "content": q["content"], "data": q["data"],
+                    "points": it["points"], "answered": n, "total": len(subs),
+                    "rate": round(sum(fr) / len(fr), 4) if fr else None, "picks": picks})
+    return out
+
+
 # ---------------------------------------------------------------- exams (học sinh làm bài)
 def grade_submission(c, s, answers, prev_results=None, use_ai=True):
     pairs = set_questions(c, s)
@@ -1189,9 +1475,65 @@ def exam_by_code(c, code):
     return set_row(c, r["id"])
 
 
+def exam_deadline(s, sub, meta=None):
+    """Hạn nộp của một bài làm: thời gian làm bài (và giờ đóng đề) + thời gian giáo viên cộng thêm."""
+    meta = set_meta(s) if meta is None else meta
+    end = sub["started"] + s["duration"] * 60
+    if meta.get("close_at"):
+        end = min(end, meta["close_at"])
+    return end + (sub["extra"] or 0)
+
+
+def finalize_submission(c, s, sub, end_by):
+    """Thu bài đang làm bằng các câu đã lưu tự động (hết giờ hoặc giáo viên thu bài)."""
+    if not c.execute("UPDATE submissions SET status='grading' WHERE id=? AND status='doing'", (sub["id"],)).rowcount:
+        return
+    c.commit()
+    answers = json.loads(sub["answers"] or "{}")
+    results, score, max_score, st = grade_submission(c, s, answers, use_ai=False)
+    c.execute("UPDATE submissions SET results=?, score=?, max_score=?, status=?, submitted=?, end_by=? WHERE id=?",
+              (json.dumps(results, ensure_ascii=False), score, max_score, st,
+               min(time.time(), exam_deadline(s, sub)), end_by, sub["id"]))
+    c.commit()
+
+
+EXAM_GRACE = 90   # giây chờ máy học sinh tự nộp trước khi máy chủ tự thu bài
+
+
+def finalize_expired(c, s, student_id=None):
+    """Học sinh tắt máy / mất mạng khi hết giờ: máy chủ tự thu bài bằng các câu đã lưu."""
+    meta = set_meta(s)
+    now = time.time()
+    q = "SELECT * FROM submissions WHERE set_id=? AND status='doing'" + (" AND student_id=?" if student_id else "")
+    for sub in c.execute(q, (s["id"], student_id) if student_id else (s["id"],)).fetchall():
+        if now > exam_deadline(s, sub, meta) + EXAM_GRACE:
+            finalize_submission(c, s, sub, "auto")
+
+
+def exam_class_ok(s, me, meta=None):
+    classes = (set_meta(s) if meta is None else meta).get("classes") or []
+    return not classes or re.sub(r"\s+", "", me["class_name"]).upper() in classes
+
+
+def answered_count(answers):
+    n = 0
+    for v in answers.values():
+        if v is None or v == "" or v == []:
+            continue
+        if isinstance(v, list) and all(x is None or x == "" for x in v):
+            continue
+        if isinstance(v, dict) and not any(x not in (None, "") for x in v.values()):
+            continue
+        n += 1
+    return n
+
+
 def submission_view(c, s, sub, reveal):
     out = {"id": sub["id"], "status": sub["status"], "score": sub["score"], "max_score": sub["max_score"],
            "submitted": sub["submitted"], "show_answers": bool(reveal)}
+    if set_meta(s) and not set_meta(s).get("show_score", True):
+        out.update(score=None, max_score=None, hidden_score=True, show_answers=False)
+        reveal = False
     if reveal and sub["results"]:
         res = {r["qid"]: r for r in json.loads(sub["results"])}
         answers = json.loads(sub["answers"] or "{}")
@@ -1204,31 +1546,86 @@ def submission_view(c, s, sub, reveal):
 def exam_get(req, code):
     c = req.c
     s = exam_by_code(c, code)
+    finalize_expired(c, s, req.uid)
     sub = c.execute("SELECT * FROM submissions WHERE set_id=? AND student_id=?", (s["id"], req.uid)).fetchone()
-    base = {"set": {"id": s["id"], "title": s["title"], "duration": s["duration"], "count": len(s["items"])},
+    meta = set_meta(s)
+    now = time.time()
+    base = {"set": {"id": s["id"], "title": s["title"], "duration": s["duration"], "count": len(s["items"]),
+                    "note": meta.get("note", ""), "warn_leave": meta.get("warn_leave", False),
+                    "open_at": meta.get("open_at"), "close_at": meta.get("close_at"),
+                    "attempts": meta.get("attempts", 1), "sections": meta.get("sections") or [],
+                    "groups": meta.get("groups") or {}, "online": bool(meta.get("online")),
+                    "scale10": meta.get("scale10", False),
+                    "monitor": meta.get("monitor", True) is not False,
+                    "one_per_page": meta.get("one_per_page", True) is not False},
             "student": student_info(c, req.uid)}
     if sub and sub["status"] != "doing":
-        return dict(base, submission=submission_view(c, s, sub, s["show_answers"]))
+        limit = meta.get("attempts", 1)
+        can_retry = bool(meta) and bool(s["exam_open"]) and (limit == 0 or (sub["attempt"] or 1) < limit) \
+            and not (meta.get("close_at") and now > meta["close_at"])
+        return dict(base, submission=submission_view(c, s, sub, s["show_answers"]),
+                    attempt=sub["attempt"] or 1, can_retry=can_retry)
     need(s["exam_open"], "Bài kiểm tra đang đóng", 403)
     if not sub:
+        need(exam_class_ok(s, base["student"], meta), "Bài kiểm tra này không giao cho lớp " +
+             base["student"]["class_name"] + ". Em hãy hỏi lại thầy cô mã bài.", 403)
+        if meta.get("open_at") and now < meta["open_at"]:
+            raise HTTPError(403, "Chưa đến giờ làm bài. Bài mở lúc " +
+                            time.strftime("%H:%M ngày %d/%m/%Y", time.localtime(meta["open_at"])))
+        if meta.get("close_at") and now > meta["close_at"]:
+            raise HTTPError(403, "Đã hết hạn làm bài")
         c.execute("INSERT INTO submissions(set_id,student_id,status,started,answers) VALUES(?,?,?,?,?)",
-                  (s["id"], req.uid, "doing", time.time(), "{}"))
+                  (s["id"], req.uid, "doing", now, "{}"))
         sub = c.execute("SELECT * FROM submissions WHERE set_id=? AND student_id=?", (s["id"], req.uid)).fetchone()
     pairs = set_questions(c, s)
-    seed = req.uid * 7919 + s["id"]
-    if s["shuffle"]:
-        random.Random(seed).shuffle(pairs)
-    remaining = s["duration"] * 60 - (time.time() - sub["started"])
+    seed = req.uid * 7919 + s["id"] + 104729 * ((sub["attempt"] or 1) - 1)
+    rng = random.Random(seed)
+    if s["shuffle"]:   # xáo trong từng phần (cùng dạng câu), giữ thứ tự Phần I → II → III; câu cùng nhóm đi liền nhau
+        by_type = {}
+        for p in pairs:
+            units = by_type.setdefault(p[1]["type"], [])
+            g = p[1]["data"].get("group")
+            if g and units and units[-1][0] == g:
+                units[-1][1].append(p)
+            else:
+                units.append((g, [p]))
+        pairs = []
+        for units in by_type.values():
+            rng.shuffle(units)
+            for _, ps in units:
+                pairs += ps
+    questions = []
+    for it, q in pairs:
+        pq = dict(public_question(q, seed=seed + q["id"]), points=it["points"], group=q["data"].get("group"))
+        if meta.get("shuffle_options") and not q["data"].get("lock") and q["type"] in ("mcq", "tf"):
+            key = "options" if q["type"] == "mcq" else "statements"
+            perm = list(range(len(pq[key])))
+            random.Random(seed * 31 + q["id"]).shuffle(perm)
+            pq[key] = [pq[key][i] for i in perm]
+            pq["perm"] = perm   # vị trí hiển thị → vị trí gốc (trình duyệt đổi lại trước khi lưu)
+        questions.append(pq)
+    c.execute("UPDATE submissions SET seen=? WHERE id=?", (now, sub["id"]))
+    remaining = exam_deadline(s, sub, meta) - now
     return dict(base, remaining=max(0, int(remaining)), saved=json.loads(sub["answers"] or "{}"),
-                questions=[dict(public_question(q, seed=seed + q["id"]), points=it["points"]) for it, q in pairs])
+                attempt=sub["attempt"] or 1, questions=questions)
 
 
 @route("POST", r"/api/exam/([A-Za-z0-9]+)/save", "student")
 def exam_save(req, code):
-    s = exam_by_code(req.c, code)
-    req.c.execute("UPDATE submissions SET answers=? WHERE set_id=? AND student_id=? AND status='doing'",
-                  (json.dumps(req.get("answers") or {}, ensure_ascii=False), s["id"], req.uid))
-    return {"ok": True}
+    """Lưu tự động (và báo máy chủ học sinh còn đang làm). Trả lại số giây còn lại: giáo viên có thể cộng giờ."""
+    c = req.c
+    s = exam_by_code(c, code)
+    sub = c.execute("SELECT * FROM submissions WHERE set_id=? AND student_id=?", (s["id"], req.uid)).fetchone()
+    if not sub or sub["status"] != "doing":
+        return {"ok": False, "closed": True}
+    now = time.time()
+    end = exam_deadline(s, sub)
+    if now <= end + 30 and isinstance(req.get("answers"), dict):
+        c.execute("UPDATE submissions SET answers=?, seen=? WHERE id=?",
+                  (json.dumps(req.get("answers"), ensure_ascii=False), now, sub["id"]))
+    else:
+        c.execute("UPDATE submissions SET seen=? WHERE id=?", (now, sub["id"]))
+    return {"ok": True, "remaining": max(0, int(end - now))}
 
 
 @route("POST", r"/api/exam/([A-Za-z0-9]+)/submit", "student")
@@ -1239,8 +1636,10 @@ def exam_submit(req, code):
     need(sub, "Bạn chưa bắt đầu làm bài này", 400)
     if sub["status"] != "doing":
         return submission_view(c, s, sub, s["show_answers"])
-    late = time.time() - sub["started"] > s["duration"] * 60 + 120
-    answers = req.get("answers") or {}
+    end = exam_deadline(s, sub)
+    late = time.time() > end + 60
+    # nộp quá muộn (sửa giờ máy, để treo trang…): chỉ tính các câu đã lưu trước khi hết giờ
+    answers = json.loads(sub["answers"] or "{}") if time.time() > end + 120 else (req.get("answers") or {})
     c.execute("UPDATE submissions SET status='grading', answers=? WHERE id=?",
               (json.dumps(answers, ensure_ascii=False), sub["id"]))
     c.commit()
@@ -1255,10 +1654,107 @@ def exam_submit(req, code):
 
 @route("GET", r"/api/sets/(\d+)/submissions", "teacher")
 def set_submissions(req, sid):
-    rows = req.c.execute("SELECT sb.id, sb.status, sb.score, sb.max_score, sb.started, sb.submitted, "
-                         "st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id "
-                         "WHERE sb.set_id=? ORDER BY st.class_name, st.name", (sid,)).fetchall()
-    return [dict(r) for r in rows]
+    c = req.c
+    s = set_row(c, sid)
+    finalize_expired(c, s)
+    meta = set_meta(s)
+    now = time.time()
+    rows = c.execute("SELECT sb.*, st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id "
+                     "WHERE sb.set_id=? ORDER BY st.class_name, st.name", (sid,)).fetchall()
+    out = []
+    for r in rows:
+        answers = json.loads(r["answers"] or "{}")
+        x = {k: r[k] for k in ("id", "status", "score", "max_score", "started", "submitted", "name", "class_name",
+                               "end_by")}
+        x.update(leaves=r["leaves"] or 0, attempt=r["attempt"] or 1, extra=r["extra"] or 0,
+                 answered=answered_count(answers), total=len(s["items"]))
+        if r["status"] == "doing":
+            x["remaining"] = max(0, int(exam_deadline(s, r, meta) - now))
+            x["online"] = bool(r["seen"] and now - r["seen"] < 75)
+        if r["results"]:
+            x["points"] = [round(p["points"], 3) for p in json.loads(r["results"])]
+        out.append(x)
+    return out
+
+
+@route("GET", r"/api/sets/(\d+)/missing", "teacher")
+def set_missing(req, sid):
+    """Học sinh của các lớp được giao (theo danh sách lớp và tài khoản đã đăng kí) chưa vào làm bài."""
+    c = req.c
+    s = set_row(c, sid)
+    classes = set_meta(s).get("classes") or []
+    if not classes:
+        return {"classes": [], "missing": []}
+    norm = lambda x: re.sub(r"\s+", "", x or "").upper()
+    done = {(norm(r["class_name"]), r["name"].lower()) for r in c.execute(
+        "SELECT st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id WHERE sb.set_id=?",
+        (sid,))}
+    names = {}
+    for r in c.execute("SELECT class_name, names FROM rosters"):
+        if norm(r["class_name"]) in classes:
+            for n in json.loads(r["names"] or "[]"):
+                names.setdefault((norm(r["class_name"]), n.lower()), {"class_name": r["class_name"], "name": n,
+                                                                     "registered": False})
+    for r in c.execute("SELECT name, class_name FROM students"):
+        if norm(r["class_name"]) in classes:
+            names.setdefault((norm(r["class_name"]), r["name"].lower()),
+                             {"class_name": r["class_name"], "name": r["name"]})["registered"] = True
+    missing = [v for k, v in names.items() if k not in done]
+    missing.sort(key=lambda v: (norm(v["class_name"]), v["name"].split()[-1].lower() if v["name"].split() else "",
+                                v["name"].lower()))
+    return {"classes": classes, "missing": missing}
+
+
+@route("POST", r"/api/submissions/(\d+)/extend", "teacher")
+def submission_extend(req, subid):
+    """Cộng thêm thời gian cho học sinh đang làm (máy hỏng, mất điện…)."""
+    c = req.c
+    sub = c.execute("SELECT * FROM submissions WHERE id=?", (subid,)).fetchone()
+    need(sub and sub["status"] == "doing", "Học sinh không còn đang làm bài", 400)
+    minutes = max(1, min(120, int(req.get("minutes") or 5)))
+    c.execute("UPDATE submissions SET extra=COALESCE(extra,0)+? WHERE id=?", (minutes * 60, subid))
+    return {"ok": True}
+
+
+@route("POST", r"/api/submissions/(\d+)/collect", "teacher")
+def submission_collect(req, subid):
+    """Giáo viên thu bài ngay (chấm các câu học sinh đã làm)."""
+    c = req.c
+    sub = c.execute("SELECT * FROM submissions WHERE id=?", (subid,)).fetchone()
+    need(sub and sub["status"] == "doing", "Học sinh không còn đang làm bài", 400)
+    finalize_submission(c, set_row(c, sub["set_id"]), sub, "teacher")
+    return {"ok": True}
+
+
+@route("GET", "/api/student/exams", "student")
+def student_exams(req):
+    """Các bài kiểm tra giao cho lớp của em (đang mở) và các bài em đã làm."""
+    c = req.c
+    me = student_info(c, req.uid)
+    mine = {r["set_id"]: r for r in c.execute("SELECT * FROM submissions WHERE student_id=?", (req.uid,))}
+    now = time.time()
+    out = []
+    for r in c.execute("SELECT * FROM sets WHERE exam_code IS NOT NULL ORDER BY id DESC").fetchall():
+        s = set_row(c, r["id"])
+        meta = set_meta(s)
+        sub = mine.get(s["id"])
+        if sub and sub["status"] == "doing":
+            finalize_expired(c, s, req.uid)
+            sub = c.execute("SELECT * FROM submissions WHERE id=?", (sub["id"],)).fetchone()
+        assigned = bool(meta.get("classes")) and exam_class_ok(s, me, meta)
+        if not sub and not (s["exam_open"] and assigned):
+            continue
+        if not sub and meta.get("close_at") and now > meta["close_at"]:
+            continue
+        x = {"code": s["exam_code"], "title": s["title"], "duration": s["duration"], "count": len(s["items"]),
+             "open": bool(s["exam_open"]), "open_at": meta.get("open_at"), "close_at": meta.get("close_at"),
+             "status": sub["status"] if sub else "new"}
+        if sub and sub["status"] not in ("doing", "grading") and meta.get("show_score", True) is not False:
+            x.update(score=sub["score"], max_score=sub["max_score"])
+        if sub:
+            x["submitted"] = sub["submitted"]
+        out.append(x)
+    return out
 
 
 @route("GET", r"/api/submissions/(\d+)", "teacher")
@@ -1319,6 +1815,247 @@ def submission_delete(req, subid):
     return {"ok": True}
 
 
+# ---------------------------------------------------------------- bảng điểm Excel (.xlsx, không cần thư viện ngoài)
+def _xlsx_col(i):
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def build_xlsx(sheet_name, rows, widths=None, freeze=None):
+    """rows: list các hàng; mỗi ô là giá trị hoặc (giá trị, kiểu): 1 tiêu đề, 2 xanh (đúng), 3 đỏ (sai),
+    4 vàng (đúng một phần), 5 đậm, 6 xám (dòng đáp án). Chuỗi luôn ghi dạng văn bản (lớp 10/07 không bị đổi thành ngày)."""
+    import io
+    import zipfile
+    from xml.sax.saxutils import escape
+
+    def cell(ref, v):
+        st = 0
+        if isinstance(v, tuple):
+            v, st = v
+        sa = f' s="{st}"' if st else ""
+        if v is None or v == "":
+            return f'<c r="{ref}"{sa}/>'
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            txt = escape(re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(v)))
+            return f'<c r="{ref}" t="inlineStr"{sa}><is><t xml:space="preserve">{txt}</t></is></c>'
+        return f'<c r="{ref}"{sa}><v>{v}</v></c>'
+
+    body = []
+    for ri, row in enumerate(rows, 1):
+        body.append(f'<row r="{ri}">' + "".join(cell(f"{_xlsx_col(ci)}{ri}", v) for ci, v in enumerate(row)) + "</row>")
+    cols = ""
+    if widths:
+        cols = "<cols>" + "".join(f'<col min="{i + 1}" max="{i + 1}" width="{w}" customWidth="1"/>'
+                                  for i, w in enumerate(widths)) + "</cols>"
+    pane = ""
+    if freeze:
+        r, cidx = freeze
+        pane = (f'<sheetViews><sheetView workbookViewId="0"><pane xSplit="{cidx}" ySplit="{r}" '
+                f'topLeftCell="{_xlsx_col(cidx)}{r + 1}" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>')
+    sheet = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+             '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+             f'{pane}{cols}<sheetData>{"".join(body)}</sheetData></worksheet>')
+    fills = ["FFDBEAFE", "FFD1FAE5", "FFFEE2E2", "FFFEF3C7", None, "FFF1F5F9"]
+    fill_xml = '<fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + "".join(
+        f'<fill><patternFill patternType="solid"><fgColor rgb="{f}"/></patternFill></fill>' for f in fills if f)
+    xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>']
+    fid = 2
+    for i, f in enumerate(fills, 1):
+        bold = i in (1, 5, 6)
+        xfs.append(f'<xf numFmtId="0" fontId="{1 if bold else 0}" fillId="{fid if f else 0}" borderId="1" '
+                   f'applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center" wrapText="{1 if i == 1 else 0}"/></xf>')
+        if f:
+            fid += 1
+    styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+              '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+              '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+              f'<fills count="{2 + sum(1 for f in fills if f)}">{fill_xml}</fills>'
+              '<borders count="2"><border/><border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right>'
+              '<top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom></border></borders>'
+              '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+              f'<cellXfs count="{len(xfs)}">{"".join(xfs)}</cellXfs>'
+              '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
+    name = escape(re.sub(r'[\\/?*\[\]:]', " ", sheet_name).strip()[:31] or "Bang diem")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml",
+                   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                   '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                   '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                   '<Default Extension="xml" ContentType="application/xml"/>'
+                   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+                   '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+                   '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+                   '</Types>')
+        z.writestr("_rels/.rels",
+                   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+                   '</Relationships>')
+        z.writestr("xl/workbook.xml",
+                   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                   '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                   'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                   f'<sheets><sheet name="{name}" sheetId="1" r:id="rId1"/></sheets></workbook>')
+        z.writestr("xl/_rels/workbook.xml.rels",
+                   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                   '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+                   '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+                   '</Relationships>')
+        z.writestr("xl/worksheets/sheet1.xml", sheet)
+        z.writestr("xl/styles.xml", styles)
+    return buf.getvalue()
+
+
+ROMAN_NUM = ["I", "II", "III", "IV", "V", "VI", "VII"]
+PAPER_ORDER = ["mcq", "tf", "short", "fill", "order", "match", "essay"]
+
+
+def exam_layout(c, s):
+    """Câu hỏi theo đúng thứ tự trên đề học sinh thấy (Phần I → II → III), kèm tên phần và số câu trong phần."""
+    meta = set_meta(s)
+    pairs = set_questions(c, s)
+    types = [t for t in PAPER_ORDER if any(q["type"] == t for _, q in pairs)]
+    secs = meta.get("sections") or []
+    parts, out = [], []
+    for pi, t in enumerate(types):
+        sec = next((x for x in secs if x.get("type") == t), None)
+        roman = ROMAN_NUM[pi] if pi < len(ROMAN_NUM) else str(pi + 1)
+        label = "Phần " + roman if (sec or len(types) > 1) else "Điểm"
+        parts.append({"type": t, "label": label, "roman": roman})
+        n = 0
+        for it, q in pairs:
+            if q["type"] == t:
+                n += 1
+                out.append({"it": it, "q": q, "part": pi, "no": n, "roman": roman})
+    return parts, out
+
+
+def answer_text(q, ans):
+    """Đáp án dạng chữ: A/B/C/D, Đ/S cho từng ý, nội dung trả lời ngắn…"""
+    t, d = q["type"], q["data"]
+    if ans is None or ans == "" or ans == []:
+        return ""
+    try:
+        if t == "mcq":
+            return "ABCDEFGH"[int(ans)]
+        if t == "tf":
+            if not isinstance(ans, list) or all(a is None or a == "" for a in ans):
+                return ""
+            return "".join("-" if a is None or a == "" else ("Đ" if a else "S") for a in ans)
+        if t == "fill":
+            return "; ".join(str(a or "") for a in ans) if isinstance(ans, list) else str(ans)
+        if t == "order":
+            items = d.get("items") or []
+            return " → ".join(str(items[i]).strip()[:20] if isinstance(i, int) and i < len(items) else str(i) for i in ans)
+        if t == "match":
+            return "; ".join(f"{k}-{v}" for k, v in (ans.items() if isinstance(ans, dict) else enumerate(ans)))
+    except (ValueError, TypeError, IndexError):
+        pass
+    return str(ans)[:300]
+
+
+def key_text(q):
+    t, d = q["type"], q["data"]
+    if t == "mcq":
+        return "ABCDEFGH"[d["answer"]]
+    if t == "tf":
+        return "".join("Đ" if a else "S" for a in d.get("answers", []))
+    if t == "short":
+        return str(d.get("answer", ""))
+    if t == "fill":
+        return "; ".join(map(str, d.get("blanks", [])))
+    return ""
+
+
+def fmt_time(ts):
+    return time.strftime("%H:%M:%S %d/%m/%Y", time.localtime(ts)) if ts else ""
+
+
+def fmt_dur(sec):
+    if sec is None or sec < 0:
+        return ""
+    sec = int(round(sec))
+    return f"{sec // 60} phút {sec % 60:02d} giây"
+
+
+def exam_score_rows(c, s):
+    """Dữ liệu bảng điểm dùng chung cho trang kết quả và tệp Excel."""
+    finalize_expired(c, s)
+    parts, layout = exam_layout(c, s)
+    rows = []
+    for r in c.execute("SELECT sb.*, st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id "
+                       "WHERE sb.set_id=? ORDER BY st.class_name, st.name", (s["id"],)).fetchall():
+        answers = json.loads(r["answers"] or "{}")
+        res = {x["qid"]: x for x in json.loads(r["results"] or "[]")}
+        ps = [0.0] * len(parts)
+        cells = []
+        for L in layout:
+            q = L["q"]
+            x = res.get(q["id"])
+            if x:
+                ps[L["part"]] += x["points"]
+            cells.append({"a": answer_text(q, answers.get(str(q["id"]))),
+                          "f": None if not x else (x["points"] / x["max"] if x["max"] else 0)})
+        done = r["status"] not in ("doing", "grading")
+        end = r["submitted"] if done else None
+        rows.append({"id": r["id"], "name": r["name"], "class_name": r["class_name"], "status": r["status"],
+                     "score": r["score"], "max_score": r["max_score"], "parts": [round(p, 2) for p in ps] if done else None,
+                     "leaves": r["leaves"] or 0, "attempt": r["attempt"] or 1, "started": r["started"], "submitted": end,
+                     "seconds": (end - r["started"]) if end and r["started"] else None, "end_by": r["end_by"], "cells": cells})
+    return parts, layout, rows
+
+
+@route("GET", r"/api/sets/(\d+)/scores", "teacher")
+def set_scores(req, sid):
+    s = set_row(req.c, sid)
+    parts, layout, rows = exam_score_rows(req.c, s)
+    return {"parts": parts, "questions": [{"id": L["q"]["id"], "no": L["no"], "roman": L["roman"], "type": L["q"]["type"],
+                                           "key": key_text(L["q"])} for L in layout], "rows": rows}
+
+
+@route("GET", r"/api/sets/(\d+)/export", "teacher")
+def set_export(req, sid):
+    c = req.c
+    s = set_row(c, sid)
+    parts, layout, rows = exam_score_rows(c, s)
+    multi = len(parts) > 1
+    qhead = [(f"Câu {L['no']}" + (f" (P.{L['roman']})" if multi and L["part"] else ""), 1) for L in layout]
+    head = [("Lớp", 1), ("Họ tên", 1)] + [(f"Điểm phần {p['roman']}" if p["label"] != "Điểm" else "Điểm", 1) for p in parts] + \
+        [("Tổng điểm", 1), ("Thang 10", 1), ("Số lần thoát màn hình", 1), ("Giờ bắt đầu", 1), ("Giờ kết thúc", 1),
+         ("Thời gian làm bài", 1), ("Trạng thái", 1)] + qhead
+    fixed = len(head) - len(qhead)
+    out = [head, [("ĐÁP ÁN", 6)] + [("", 6)] * (fixed - 1) + [(key_text(L["q"]), 6) for L in layout]]
+    status_txt = {"graded": "Đã chấm", "pending": "Chờ chấm tự luận", "grading": "Đang chấm", "doing": "Đang làm"}
+    for r in rows:
+        done = r["parts"] is not None
+        st = status_txt.get(r["status"], r["status"])
+        if r["end_by"] == "auto":
+            st += " (tự thu khi hết giờ)"
+        elif r["end_by"] == "teacher":
+            st += " (giáo viên thu bài)"
+        row = [r["class_name"], r["name"]] + (r["parts"] if done else [""] * len(parts)) + [
+            (r["score"], 5) if done else "", round(r["score"] / r["max_score"] * 10, 2) if done and r["max_score"] else "",
+            r["leaves"], fmt_time(r["started"]), fmt_time(r["submitted"]), fmt_dur(r["seconds"]), st]
+        for cl in r["cells"]:
+            f = cl["f"]
+            style = 0 if f is None else 2 if f >= 0.999 else 3 if f <= 0 else 4
+            row.append((cl["a"], style) if style else cl["a"])
+        out.append(row)
+    missing = set_missing(req, sid)["missing"]
+    for m in missing:
+        out.append([m["class_name"], m["name"]] + [""] * (fixed - 3) + ["Chưa làm bài"])
+    widths = [8, 24] + [11] * len(parts) + [10, 9, 12, 19, 19, 16, 22] + [7 if L["q"]["type"] in ("mcq", "tf") else 14 for L in layout]
+    data = build_xlsx(s["title"], out, widths, freeze=(2, 2))
+    name = re.sub(r'[\\/:*?"<>|]+', " ", s["title"]).strip()[:80] or "bang-diem"
+    return FileResp(data, "Bảng điểm - " + name + ".xlsx",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
 # ---------------------------------------------------------------- students
 @route("GET", "/api/students", "teacher")
 def students_list(req):
@@ -1367,24 +2104,44 @@ def student_delete(req, sid):
 def practice_home(req):
     c = req.c
     me = student_info(c, req.uid)
+    # học sinh được chọn khối để ôn (mặc định là khối của lớp mình)
+    try:
+        grade = int(req.query.get("grade") or me["grade"])
+    except ValueError:
+        grade = me["grade"]
+    grade = grade if grade in (10, 11, 12) else me["grade"]
     stats = {r["lesson_id"]: dict(r) for r in c.execute(
         "SELECT lesson_id, COUNT(*) AS n, AVG(score) AS avg FROM attempts WHERE student_id=? GROUP BY lesson_id",
         (req.uid,))}
-    req.query["grade"] = str(me["grade"])
+    # câu sai: lần làm gần nhất của mỗi câu vẫn chưa đúng hết
+    wrong_by_lesson = {r[0]: r[1] for r in c.execute("""SELECT q.lesson_id, COUNT(*) FROM attempts a
+        JOIN questions q ON q.id=a.question_id WHERE a.student_id=? AND a.score<1 AND
+        a.id=(SELECT MAX(id) FROM attempts b WHERE b.student_id=a.student_id AND b.question_id=a.question_id)
+        GROUP BY q.lesson_id""", (req.uid,))}
+    req.query["grade"] = str(grade)
     tree = curriculum_get(req)
     for t in tree:
+        tn = tw = 0
+        tsum = 0.0
         for l in t["lessons"]:
             s = stats.get(l["id"])
             l["done"] = s["n"] if s else 0
             l["avg"] = round(s["avg"], 3) if s else None
+            l["wrong"] = wrong_by_lesson.get(l["id"], 0)
+            if s:
+                tn += s["n"]
+                tsum += s["avg"] * s["n"]
+            tw += l["wrong"]
+        t["qcount"] = sum(l["qcount"] for l in t["lessons"])
+        t["done"] = tn
+        t["avg"] = round(tsum / tn, 3) if tn else None
+        t["wrong"] = tw
     sets = [{"id": r["id"], "title": r["title"], "kind": r["kind"], "count": len(json.loads(r["items"] or "[]"))}
             for r in c.execute("SELECT * FROM sets WHERE practice=1 AND (grade IS NULL OR grade=?) ORDER BY id DESC",
                                (me["grade"],))]
-    wrong = c.execute("""SELECT COUNT(*) FROM (SELECT question_id, score FROM attempts a WHERE student_id=? AND
-        id=(SELECT MAX(id) FROM attempts b WHERE b.student_id=a.student_id AND b.question_id=a.question_id))
-        WHERE score < 1""", (req.uid,)).fetchone()[0]
+    wrong = sum(t["wrong"] for t in tree)
     total = c.execute("SELECT COUNT(*), AVG(score) FROM attempts WHERE student_id=?", (req.uid,)).fetchone()
-    return {"student": me, "topics": tree, "sets": sets, "wrong_count": wrong,
+    return {"student": me, "grade": grade, "topics": tree, "sets": sets, "wrong_count": wrong,
             "total_attempts": total[0], "avg": total[1],
             "ai_enabled": bool(ai_key(c)) and get_setting(c, "student_ai", "1") == "1"}
 
@@ -1395,6 +2152,7 @@ def practice_start(req):
     mode = req.get("mode", "bank")
     count = max(1, min(40, int(req.get("count", 10) or 10)))
     types = [t for t in (req.get("types") or TYPES) if t in TYPES] or TYPES
+    levels = [v for v in (req.get("levels") or LEVELS) if v in LEVELS] or LEVELS
     if mode == "set":
         s = set_row(c, int(req.get("set_id", 0)))
         need(s["practice"], "Bộ đề này chưa được giao luyện tập", 403)
@@ -1405,14 +2163,16 @@ def practice_start(req):
     need(lids, "Phạm vi chưa có bài học")
     marks = ",".join("?" * len(lids))
     tmarks = ",".join("?" * len(types))
+    vmarks = ",".join("?" * len(levels))
     if mode == "wrong":
         rows = c.execute(f"""SELECT q.* FROM questions q JOIN attempts a ON a.question_id=q.id
             WHERE a.student_id=? AND a.id=(SELECT MAX(id) FROM attempts b WHERE b.student_id=a.student_id
-            AND b.question_id=a.question_id) AND a.score<1 AND q.lesson_id IN ({marks})""",
-                         (req.uid, *lids)).fetchall()
+            AND b.question_id=a.question_id) AND a.score<1 AND q.lesson_id IN ({marks})
+            AND q.type IN ({tmarks}) AND q.level IN ({vmarks})""",
+                         (req.uid, *lids, *types, *levels)).fetchall()
         qs = [load_q(r) for r in rows]
         random.shuffle(qs)
-        need(qs, "Bạn chưa có câu sai nào trong phạm vi này. Tuyệt vời!")
+        need(qs, "Em chưa có câu làm sai nào trong phạm vi này. Tuyệt vời!")
         return {"title": "Ôn lại câu làm sai", "questions": [public_question(q) for q in qs[:count]]}
     if mode == "ai":
         need(ai_key(c) and get_setting(c, "student_ai", "1") == "1", "Giáo viên chưa bật luyện tập với AI", 403)
@@ -1433,19 +2193,57 @@ def practice_start(req):
             qs.append(get_question(c, qid))
         return {"title": "Câu hỏi mới do AI tạo – " + lesson_context(c, lid)["lesson"],
                 "questions": [public_question(q) for q in qs]}
-    rows = c.execute(f"SELECT * FROM questions WHERE hidden=0 AND lesson_id IN ({marks}) AND type IN ({tmarks})",
-                     (*lids, *types)).fetchall()
+    rows = c.execute(f"SELECT * FROM questions WHERE hidden=0 AND lesson_id IN ({marks}) AND type IN ({tmarks})"
+                     f" AND level IN ({vmarks})", (*lids, *types, *levels)).fetchall()
     qs = [load_q(r) for r in rows]
-    need(qs, "Phạm vi này chưa có câu hỏi trong ngân hàng." +
-         (" Hãy thử chế độ 'Câu hỏi mới do AI tạo'." if ai_key(c) else ""))
-    # ưu tiên câu chưa làm hoặc làm sai
-    seen = {r[0]: r[1] for r in c.execute(
-        "SELECT question_id, MAX(score) FROM attempts WHERE student_id=? GROUP BY question_id", (req.uid,))}
+    need(qs, "Phạm vi này chưa có câu hỏi phù hợp (thử chọn thêm dạng câu hoặc mức độ)." +
+         (" Hoặc thử chế độ 'Câu hỏi mới do AI tạo'." if ai_key(c) else ""))
+    # ưu tiên câu chưa làm, rồi câu làm sai gần nhất, cuối cùng mới đến câu đã làm đúng
+    last = {r[0]: r[1] for r in c.execute(
+        """SELECT question_id, score FROM attempts a WHERE student_id=? AND
+           id=(SELECT MAX(id) FROM attempts b WHERE b.student_id=a.student_id AND b.question_id=a.question_id)""",
+        (req.uid,))}
     random.shuffle(qs)
-    qs.sort(key=lambda q: seen.get(q["id"], -1))
-    qs = qs[:count]
-    random.shuffle(qs)
-    return {"title": "Luyện tập", "questions": [public_question(q) for q in qs]}
+    level_key = lambda q: LEVELS.index(q["level"]) if q.get("level") in LEVELS else 1
+    # 10 câu trọng tâm SGK của bài được đưa lên đầu cho tới khi học sinh làm đúng hết
+    core = [q for q in qs if q.get("core") and last.get(q["id"], -1) < 1]
+    if len(lids) == 1:
+        core.sort(key=lambda q: q["core"])  # luyện một bài: đúng thứ tự củng cố kiến thức
+    else:
+        core.sort(key=level_key)
+    core = core[:count]
+    ids = {q["id"] for q in core}
+    rest = [q for q in qs if q["id"] not in ids]
+    rest.sort(key=lambda q: -1 if q["id"] not in last else last[q["id"]])
+    rest = rest[:count - len(core)]
+    # phần còn lại trình bày từ dễ đến khó để học sinh “khởi động” trước
+    rest.sort(key=level_key)
+    qs = core + rest
+    out = []
+    for q in qs:
+        p = public_question(q)
+        if q.get("core"):
+            p["core"] = q["core"]  # để hiện nhãn ⭐ Trọng tâm SGK khi luyện tập
+        out.append(p)
+    return {"title": "Luyện tập" if not core else "Luyện tập – câu trọng tâm SGK trước", "questions": out}
+
+
+@route("POST", "/api/practice/available", "student")
+def practice_available(req):
+    """Đếm số câu có sẵn trong phạm vi theo dạng và mức độ (để học sinh chọn trước khi luyện)."""
+    c = req.c
+    lids = lessons_in_scope(c, req.get("scope") or {})
+    if not lids:
+        return {"combos": [], "wrong": [], "total": 0}
+    marks = ",".join("?" * len(lids))
+    combos = [list(r) for r in c.execute(
+        f"SELECT type, level, COUNT(*) FROM questions WHERE hidden=0 AND lesson_id IN ({marks}) GROUP BY type, level",
+        lids)]
+    wrong = [list(r) for r in c.execute(f"""SELECT q.type, q.level, COUNT(*) FROM questions q JOIN attempts a
+        ON a.question_id=q.id WHERE a.student_id=? AND a.score<1 AND q.lesson_id IN ({marks}) AND
+        a.id=(SELECT MAX(id) FROM attempts b WHERE b.student_id=a.student_id AND b.question_id=a.question_id)
+        GROUP BY q.type, q.level""", (req.uid, *lids))]
+    return {"combos": combos, "wrong": wrong, "total": sum(r[2] for r in combos)}
 
 
 @route("POST", "/api/practice/check", "student")
@@ -1769,10 +2567,20 @@ def file_rows(req):
 def serve_static(path):
     if path in ("/", ""):
         path = "/index.html"
+    m = re.fullmatch(r"/uploads/([0-9a-f]{8,40}\.(?:png|jpg|gif|bmp|webp))", path)
+    if m:   # hình trong đề kiểm tra nhập từ file Word
+        full = os.path.join(UPLOAD_DIR, m.group(1))
+        if os.path.isfile(full):
+            with open(full, "rb") as f:
+                return "200 OK", [("Content-Type", mimetypes.guess_type(full)[0] or "image/png"),
+                                  ("Cache-Control", "max-age=86400")], f.read()
+        return "404 Not Found", [("Content-Type", "text/plain")], b"not found"
     full = os.path.normpath(os.path.join(STATIC_DIR, path.lstrip("/")))
     if not full.startswith(STATIC_DIR) or not os.path.isfile(full):
         full = os.path.join(STATIC_DIR, "index.html")
     ctype = mimetypes.guess_type(full)[0] or "application/octet-stream"
+    if full.endswith((".js", ".mjs")):   # registry Windows đôi khi ghi sai kiểu → module pdf.js không chạy
+        ctype = "application/javascript"
     if ctype.startswith("text/") or ctype in ("application/javascript",):
         ctype += "; charset=utf-8"
     with open(full, "rb") as f:
@@ -1848,6 +2656,11 @@ def lan_ip():
         s.close()
         return ip
     except OSError:
+        pass
+    try:  # không có mạng ra ngoài (chỉ có wifi nội bộ): lấy địa chỉ của máy trong mạng LAN
+        ips = [i for i in socket.gethostbyname_ex(socket.gethostname())[2] if not i.startswith("127.")]
+        return next((i for i in ips if i.startswith(("192.168.", "10.", "172."))), ips[0] if ips else "127.0.0.1")
+    except OSError:
         return "127.0.0.1"
 
 
@@ -1855,6 +2668,9 @@ init_db()
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", 8000))
+    if stop_outdated(port):
+        print(f"App đang chạy sẵn (bản mới nhất): http://localhost:{port}")
+        sys.exit(0)
     httpd = make_server("0.0.0.0", port, application, server_class=ThreadingServer, handler_class=QuietHandler)
     print("=" * 60)
     print("  ÔN TẬP TIN HỌC đang chạy")

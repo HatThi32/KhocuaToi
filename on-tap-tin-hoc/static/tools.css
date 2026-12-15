@@ -1,0 +1,103 @@
+/* ===== Gọi tên: bổ sung ===== */
+.wstage .wpointer.flick { animation: wflick .12s ease-out; transform-origin: 50% 10%; }
+@keyframes wflick { 0% { transform: translateX(-50%) rotate(-14deg); } 100% { transform: translateX(-50%) rotate(0); } }
+.wstage .whist { display: flex; flex-direction: column; gap: 6px; }
+.wstage .wchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wstage .wchip { padding: 4px 10px; border-radius: 999px; font-size: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: rgba(245,241,230,.8); }
+.wstage .wchip.new { background: rgba(247,215,116,.16); border-color: rgba(247,215,116,.6); color: #ffe9a8; }
+.wstage .wnone { font-size: 14px; color: rgba(245,241,230,.4); }
+.wstage .wghost { justify-content: center; padding: 13px 22px; border-radius: 999px; background: transparent; color: #f5f1e6; border: 1px solid rgba(247,215,116,.5); font: 600 18px/1 Bahnschrift, "Segoe UI", sans-serif; letter-spacing: .06em; }
+.wstage .wghost:hover { background: rgba(247,215,116,.12); }
+.wstage .wghost.on { background: rgba(247,215,116,.2); border-color: #f7d774; color: #ffe9a8; }
+
+/* Màn công bố người được gọi */
+.wstage .wreveal { position: fixed; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(circle at 50% 50%, rgba(10,14,34,.55), rgba(4,6,16,.92) 70%); }
+.wstage .wreveal.on { opacity: 1; pointer-events: auto; }
+.wstage .wrays { position: absolute; width: 160vmax; height: 160vmax; left: 50%; top: 50%; margin: -80vmax 0 0 -80vmax;
+  background: repeating-conic-gradient(rgba(247,215,116,.16) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 0, transparent 55%); mask: radial-gradient(circle, #000 0, transparent 55%); animation: wspin 24s linear infinite; }
+@keyframes wspin { to { transform: rotate(360deg); } }
+.wstage .wcard { position: relative; text-align: center; padding: clamp(28px, 5vh, 56px) clamp(28px, 6vw, 90px); border-radius: 28px; max-width: 92vw;
+  background: linear-gradient(180deg, rgba(40,22,70,.92), rgba(12,16,40,.95)); border: 2px solid #f7d774;
+  box-shadow: 0 0 0 8px rgba(247,215,116,.12), 0 0 80px rgba(247,215,116,.35), 0 30px 60px rgba(0,0,0,.6); transform: scale(.6); transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
+.wstage .wreveal.on .wcard { transform: scale(1); }
+.wstage .wcard-k { text-transform: uppercase; letter-spacing: .4em; color: #f7d774; font-size: clamp(14px, 2vw, 22px); }
+.wstage .wcard-n { font: 700 clamp(48px, 9vw, 130px)/1.05 Bahnschrift, "Segoe UI", sans-serif; margin: 14px 0 8px; word-break: break-word;
+  background: linear-gradient(180deg, #fffbe8 10%, #f7d774 55%, #d29a17 95%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(247,215,116,.35)); }
+.wstage .wcard-c { color: rgba(245,241,230,.6); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: .1em; min-height: 1em; }
+.wstage .wcard-b { display: flex; gap: 12px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+.wstage .wcard-b .wgo { padding: 14px 34px; margin: 0; }
+
+/* ===== Công cụ lớp học (dùng chung sân khấu .wstage) ===== */
+.wstage .tbody { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 34px clamp(16px, 3vw, 48px) 40px; gap: 18px; }
+.wstage .thead { text-align: center; }
+.wstage .thead .wtitle { margin: 4px 0 0; }
+.wstage .tbar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.wstage .tbar select { width: auto; min-width: 200px; }
+.wstage input[type=number], .wstage input[type=text] { background: rgba(255,255,255,.07); color: #f5f1e6; border: 1px solid rgba(247,215,116,.35); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 17px; }
+.wstage .tbar input[type=number] { width: 90px; }
+.wstage .tbar .wgo { margin: 0; padding: 13px 30px; }
+.wstage .tbar label { color: rgba(245,241,230,.75); }
+
+/* Đồng hồ */
+.wstage .tclock { position: relative; width: min(58vh, 80vw); aspect-ratio: 1; }
+.wstage .tclock svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.wstage .tclock .trk { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 7; }
+.wstage .tclock .arc { fill: none; stroke: #f7d774; stroke-width: 7; stroke-linecap: round; transition: stroke .3s; filter: drop-shadow(0 0 6px rgba(247,215,116,.5)); }
+.wstage .tclock.warn .arc { stroke: #ff6b5a; filter: drop-shadow(0 0 8px rgba(255,107,90,.6)); }
+.wstage .tclock .tnum { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  font: 700 clamp(60px, 15vh, 170px)/1 Bahnschrift, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
+.wstage .tclock.warn .tnum { color: #ffb3a8; }
+.wstage .tclock .tsub { font-size: clamp(14px, 2vh, 20px); letter-spacing: .3em; text-transform: uppercase; color: rgba(245,241,230,.55); margin-top: 10px; }
+.wstage .tclock.done .tnum span:first-child { animation: tblink .5s steps(2) infinite; }
+@keyframes tblink { 50% { opacity: .25; } }
+
+/* Chia nhóm */
+.wstage .tgroups { width: min(1300px, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.wstage .tgroup { border-radius: 16px; padding: 14px 16px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-top: 5px solid var(--gc); animation: tin .45s both; }
+@keyframes tin { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.wstage .tgroup h3 { margin: 0 0 8px; font: 700 22px/1.2 Bahnschrift, "Segoe UI", sans-serif; color: var(--gc); filter: brightness(1.45); }
+.wstage .tgroup ol { margin: 0; padding-left: 24px; font-size: 17px; line-height: 1.55; color: #f5f1e6; }
+.wstage .tgroup li::marker { color: rgba(245,241,230,.4); }
+.wstage .tgroup .tlead { color: #ffe9a8; font-weight: 600; }
+.wstage .tgroup .tlead::after { content: " · nhóm trưởng"; font-weight: 400; font-size: 13px; color: rgba(255,233,168,.6); }
+
+/* Bảng thi đua */
+.wstage .tteams { width: min(1400px, 100%); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding-top: 12px; }
+.wstage .tteam { position: relative; border-radius: 20px; padding: 18px 16px 16px; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.12); border-bottom: 6px solid var(--gc); transition: transform .3s, box-shadow .3s; }
+.wstage .tteam.lead { box-shadow: 0 0 0 2px #f7d774, 0 0 40px rgba(247,215,116,.3); transform: translateY(-6px); }
+.wstage .tteam.lead::before { content: "DẪN ĐẦU"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #f7d774; color: #3b2606;
+  font: 700 12px/1 Bahnschrift, "Segoe UI", sans-serif; letter-spacing: .2em; padding: 6px 12px; border-radius: 999px; }
+.wstage .tteam input.tname { width: 100%; text-align: center; background: transparent; border: none; border-bottom: 1px dashed rgba(255,255,255,.2); border-radius: 0;
+  color: #fff; font: 700 22px/1.2 Bahnschrift, "Segoe UI", sans-serif; padding: 4px; }
+.wstage .tteam .tscore { font: 700 clamp(64px, 11vh, 120px)/1 Bahnschrift, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; margin: 14px 0; color: var(--gc); filter: brightness(1.5); }
+.wstage .tteam .tscore.bump { animation: tbump .4s; }
+@keyframes tbump { 40% { transform: scale(1.25); } }
+.wstage .tteam .tbtns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.wstage .tteam .tbtns button { min-width: 52px; justify-content: center; border-radius: 10px; background: rgba(255,255,255,.08); color: #f5f1e6; border: 1px solid rgba(255,255,255,.15); font: 700 18px/1 Bahnschrift, "Segoe UI", sans-serif; padding: 10px; }
+.wstage .tteam .tbtns button.plus { background: var(--gc); border-color: transparent; color: #fff; }
+.wstage .tteam .tbtns button:hover { filter: brightness(1.15); }
+.wstage .thint { font-size: 14px; color: rgba(245,241,230,.45); text-align: center; }
+
+/* Menu công cụ trên thanh trình chiếu */
+.toolmenu { position: fixed; z-index: 55; background: #101631; border: 1px solid rgba(247,215,116,.35); border-radius: 12px; padding: 6px; min-width: 220px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.toolmenu button { display: flex; width: 100%; background: transparent; border: none; color: #f5f1e6; padding: 10px 12px; border-radius: 8px; font-size: 16px; }
+.toolmenu button:hover { background: rgba(247,215,116,.14); }
+
+/* Trang công cụ của giáo viên */
+.toolcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.toolcard { cursor: pointer; border-radius: 16px; padding: 22px; color: #f5f1e6; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; text-align: left; align-items: flex-start;
+  background: radial-gradient(circle at 85% 15%, rgba(247,215,116,.25), transparent 45%), linear-gradient(160deg, #1c2550, #0d1330); border: 1px solid rgba(247,215,116,.25); transition: transform .2s, box-shadow .2s; }
+.toolcard:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(13,19,48,.35); background: radial-gradient(circle at 85% 15%, rgba(247,215,116,.32), transparent 45%), linear-gradient(160deg, #222c5c, #0d1330); }
+.toolcard b { font: 700 24px/1.1 Bahnschrift, "Segoe UI", sans-serif; color: #f7d774; }
+.toolcard span { font-size: 14px; color: rgba(245,241,230,.7); font-weight: 400; }
+
+/* Mở phòng học trực tiếp */
+.lr-src { display: grid; gap: 8px; }
+.lr-opt { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
+.lr-opt:has(input:checked) { border-color: var(--pri); background: var(--pri-soft); }
+.lr-sub { padding: 2px 4px 6px 30px; }
+.joinhost { font-size: 54px; font-weight: 800; color: #fde047; letter-spacing: .02em; margin: 6px 0 8px; font-family: Bahnschrift, "Segoe UI", sans-serif; }

@@ -111,19 +111,46 @@ function fmt(text, withBlanks = false) {
   s = s.replace(/```[\w-]*\n?([\s\S]*?)```/g, (_, code) => { blocks.push(code.replace(/\n$/, '')); return `\u0000C${blocks.length - 1}\u0000`; });
   let bi = 0;
   if (withBlanks) s = s.replace(/_{3,}/g, () => `\u0000B${bi++}\u0000`);
-  s = esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
-  s = s.replace(/\u0000C(\d+)\u0000/g, (_, i) => {
-    let code = esc(blocks[+i]);
+  // ảnh ![](…) và bảng | a | b | trong đề nhập từ Word/PDF
+  s = s.replace(/!\[[^\]\n]*\]\(((?:\/uploads\/|data:image\/)[^)\s]+)\)/g, (_, u) => { blocks.push({ img: u }); return `\u0000C${blocks.length - 1}\u0000`; });
+  s = s.replace(/(^|\n)((?:[ \t]*\|.*\|[ \t]*(?:\n|$))+)/g, (_, pre, tb) => {
+    const rows = tb.trim().split('\n').map(r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+    blocks.push({ table: rows }); return `${pre}\u0000C${blocks.length - 1}\u0000\n`;
+  });
+  s = esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  s = s.replace(/\u0000C(\d+)\u0000(<br>)?/g, (_, i, br) => {
+    const b = blocks[+i];
+    if (b.img) return `<img class="qimg" src="${esc(b.img)}" alt="">` + (br || '');
+    if (b.table) return `<table class="qtable">${b.table.map(r => `<tr>${r.map(c => `<td>${fmtInline(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    let code = esc(b);
     if (withBlanks) code = code.replace(/_{3,}/g, () => `\u0000B${bi++}\u0000`);
     return `<pre><code>${code}</code></pre>`;
   });
   s = s.replace(/\u0000B(\d+)\u0000/g, (_, i) => `<input class="blank" data-blank="${i}" autocomplete="off" spellcheck="false">`);
   return s;
 }
-const fmtInline = t => esc(t).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+const fmtInline = t => esc(t).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+  .replace(/!\[[^\]\n]*\]\(((?:\/uploads\/|data:image\/)[^)\s]+)\)/g, '<img class="qimg" src="$1" alt="">');
+
+/* Công thức $…$ (đề Toán/Lí nhập từ Word): dùng MathJax nếu máy có Internet, không có thì vẫn hiện dạng chữ */
+let MATHJAX = null;
+function typesetMath(el) {
+  if (!el || !/\$[^$\n]+\$/.test(el.textContent)) return;
+  if (!MATHJAX) {
+    window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, startup: { typeset: false } };
+    MATHJAX = new Promise(res => {
+      const sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+      sc.onload = () => window.MathJax.startup.promise.then(() => res(true)); sc.onerror = () => res(false);
+      document.head.appendChild(sc);
+    });
+  }
+  MATHJAX.then(ok => { if (ok && window.MathJax.typesetPromise) window.MathJax.typesetPromise([el]).catch(() => { }); });
+}
 
 function qBadges(q, extra = '') {
-  return `<div class="qhead"><span class="badge b">${TYPE_NAMES[q.type]}</span><span class="badge">${LEVEL_NAMES[q.level] || q.level || ''}</span>${extra}</div>`;
+  const core = q.core ? `<span class="badge y" title="Câu trọng tâm SGK số ${q.core} của bài">⭐ Trọng tâm SGK</span>` : '';
+  return `<div class="qhead">${core}<span class="badge b">${TYPE_NAMES[q.type]}</span><span class="badge">${LEVEL_NAMES[q.level] || q.level || ''}</span>${extra}</div>`;
 }
 
 /* ---------- Ô trả lời cho học sinh ----------
@@ -277,22 +304,36 @@ function findLesson(curr, id) {
 }
 
 /* ---------- Trang chủ ---------- */
+const ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg>';
+addEventListener('hashchange', () => document.body.classList.toggle('home-bg', /^#?\/?$/.test(location.hash)));
 addRoute(/^\/$/, async () => {
   let st = {};
   try { st = await api('/api/status'); } catch { }
-  app().innerHTML = `<div class="wrap narrow">
-    <div class="hero"><h1>💻 Ôn tập Tin học</h1>
-      <p class="muted">${esc(st.school || 'Ra đề – chấm bài bằng AI – trình chiếu trên lớp – luyện tập ở nhà')}<br>Tin học THPT · Kết nối tri thức · Định hướng Tin học ứng dụng</p></div>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-      <div class="card choice" onclick="go('#/student')"><div class="ic">🎒</div><h2>Học sinh</h2><p class="muted">Luyện tập theo bài, chủ đề, ôn thi giữa kì, cuối kì.</p></div>
-      <div class="card choice" onclick="go('#/teacher')"><div class="ic">👩‍🏫</div><h2>Giáo viên</h2><p class="muted">Ngân hàng câu hỏi, ra đề bằng AI, chấm bài, trình chiếu.</p></div>
+  document.body.classList.add('home-bg');
+  app().innerHTML = `<div class="home">
+    <div class="h-hero"><img class="logo" src="/img/logo.svg" alt="">
+      <div><h1>Ôn tập Tin học</h1>
+        <p class="sub">${esc(st.school || 'Ra đề – chấm bài bằng AI – trình chiếu trên lớp – luyện tập ở nhà')}</p>
+        <div class="h-tags"><span>Tin học THPT</span><span>Kết nối tri thức</span><span>Định hướng Tin học ứng dụng</span></div></div></div>
+    <div class="h-roles">
+      <div class="h-role st" tabindex="0" role="button" data-go="#/student"><div class="pic"><img src="/img/hoc-sinh.png" alt=""></div>
+        <div><h2>Học sinh</h2><p>Luyện tập theo bài, chủ đề, ôn thi giữa kì, cuối kì.</p><span class="go">Vào học ${ARROW}</span></div></div>
+      <div class="h-role tc" tabindex="0" role="button" data-go="#/teacher"><div class="pic"><img src="/img/giao-vien.png" alt=""></div>
+        <div><h2>Giáo viên</h2><p>Ngân hàng câu hỏi, ra đề bằng AI, chấm bài, trình chiếu.</p><span class="go">Vào quản lí ${ARROW}</span></div></div>
     </div>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px">
-      <div class="card"><h3>📺 Vào phòng học trực tiếp</h3><p class="small muted">Nhập mã 6 số thầy cô chiếu trên bảng.</p>
-        <form class="row" id="fLive"><input class="grow" name="code" inputmode="numeric" placeholder="Mã phòng" style="flex:1;min-width:0"><button class="pri">Vào</button></form></div>
-      <div class="card"><h3>📝 Làm bài kiểm tra</h3><p class="small muted">Nhập mã bài kiểm tra thầy cô cung cấp.</p>
-        <form class="row" id="fExam"><input name="code" placeholder="Mã bài" style="flex:1;min-width:0;text-transform:uppercase"><button class="pri">Làm bài</button></form></div>
-    </div></div>`;
+    <div class="h-join">
+      <div class="h-box"><div class="pic"><img src="/img/phong-hoc.png" alt=""></div><div class="body">
+        <h3>Vào phòng học trực tiếp</h3><p class="hint">Nhập mã 6 số thầy cô chiếu trên bảng.</p>
+        <form id="fLive"><input name="code" inputmode="numeric" maxlength="6" placeholder="Mã phòng" autocomplete="off"><button class="pri">Vào</button></form></div></div>
+      <div class="h-box"><div class="pic"><img src="/img/kiem-tra.png" alt=""></div><div class="body">
+        <h3>Làm bài kiểm tra</h3><p class="hint">Nhập mã bài kiểm tra thầy cô cung cấp.</p>
+        <form id="fExam"><input name="code" placeholder="Mã bài" autocomplete="off" style="text-transform:uppercase"><button class="pri">Làm bài</button></form></div></div>
+    </div>
+    <p class="h-foot">Dùng được cả khi không có Internet · Dữ liệu lưu ngay trên máy của thầy cô</p></div>`;
+  app().querySelectorAll('.h-role').forEach(el => {
+    el.onclick = () => go(el.dataset.go);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(el.dataset.go); } };
+  });
   $('#fLive').onsubmit = e => { e.preventDefault(); const c = e.target.code.value.trim(); if (c) go('#/live/' + c); };
   $('#fExam').onsubmit = e => { e.preventDefault(); const c = e.target.code.value.trim().toUpperCase(); if (c) go('#/exam/' + c); };
 });
