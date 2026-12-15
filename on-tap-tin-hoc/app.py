@@ -19,6 +19,7 @@ import sqlite3
 import sys
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -1660,7 +1661,8 @@ def set_submissions(req, sid):
     meta = set_meta(s)
     now = time.time()
     rows = c.execute("SELECT sb.*, st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id "
-                     "WHERE sb.set_id=? ORDER BY st.class_name, st.name", (sid,)).fetchall()
+                     "WHERE sb.set_id=?", (sid,)).fetchall()
+    rows.sort(key=lambda r: student_sort_key(r["class_name"], r["name"]))
     out = []
     for r in rows:
         answers = json.loads(r["answers"] or "{}")
@@ -1700,8 +1702,7 @@ def set_missing(req, sid):
             names.setdefault((norm(r["class_name"]), r["name"].lower()),
                              {"class_name": r["class_name"], "name": r["name"]})["registered"] = True
     missing = [v for k, v in names.items() if k not in done]
-    missing.sort(key=lambda v: (norm(v["class_name"]), v["name"].split()[-1].lower() if v["name"].split() else "",
-                                v["name"].lower()))
+    missing.sort(key=lambda v: student_sort_key(v["class_name"], v["name"]))
     return {"classes": classes, "missing": missing}
 
 
@@ -1813,6 +1814,54 @@ def submission_regrade(req, subid):
 def submission_delete(req, subid):
     req.c.execute("DELETE FROM submissions WHERE id=?", (subid,))
     return {"ok": True}
+
+
+# ---------------------------------------------------------------- sắp xếp tên tiếng Việt
+_VN_ALPHA = "a ă â b c d đ e ê f g h i j k l m n o ô ơ p q r s t u ư v w x y z".split()
+_VN_RANK = {ch: i for i, ch in enumerate(_VN_ALPHA)}
+_VN_MARK = {("a", "\u0306"): "ă", ("a", "\u0302"): "â", ("e", "\u0302"): "ê", ("o", "\u0302"): "ô",
+            ("o", "\u031b"): "ơ", ("u", "\u031b"): "ư"}
+# Thứ tự dấu thanh như từ điển: không dấu, huyền, hỏi, ngã, sắc, nặng
+_VN_TONE = {"\u0300": 1, "\u0309": 2, "\u0303": 3, "\u0301": 4, "\u0323": 5}
+
+
+def _vn_word_key(word):
+    """Khoá so sánh một từ: trước hết theo chữ cái (a ă â b c d đ ...), trùng thì theo dấu thanh."""
+    letters, tones = [], []
+    for ch in unicodedata.normalize("NFD", word.lower()):
+        if not unicodedata.combining(ch):
+            letters.append(ch)
+            tones.append(0)
+        elif letters and ch in _VN_TONE:
+            tones[-1] = _VN_TONE[ch]
+        elif letters:
+            letters[-1] = _VN_MARK.get((letters[-1], ch), letters[-1])
+    return tuple(_VN_RANK.get(ch, 100 + ord(ch)) for ch in letters), tuple(tones)
+
+
+def split_name(full):
+    """Tách họ tên thành (họ đệm, tên) – tên là từ cuối cùng."""
+    w = (full or "").split()
+    return (" ".join(w[:-1]), w[-1]) if w else ("", "")
+
+
+def vn_name_key(full):
+    """Xếp theo tên; trùng tên thì xét chữ đệm gần tên nhất, rồi lần lượt về phía họ, cuối cùng là họ.
+    Người không có chữ đệm đứng trước người cùng tên có chữ đệm."""
+    w = [_vn_word_key(x) for x in (full or "").split()]
+    if not w:
+        return ((), (), ())
+    return (w[-1], tuple(reversed(w[1:-1])), w[0] if len(w) > 1 else ((), ()))
+
+
+def class_key(name):
+    """Xếp lớp tự nhiên: 10A2 trước 10A10."""
+    n = re.sub(r"\s+", "", name or "").upper()
+    return [(0, int(t), "") if t.isdigit() else (1, 0, t) for t in re.findall(r"\d+|\D+", n)]
+
+
+def student_sort_key(class_name, name):
+    return (class_key(class_name), vn_name_key(name))
 
 
 # ---------------------------------------------------------------- bảng điểm Excel (.xlsx, không cần thư viện ngoài)
@@ -1989,8 +2038,10 @@ def exam_score_rows(c, s):
     finalize_expired(c, s)
     parts, layout = exam_layout(c, s)
     rows = []
-    for r in c.execute("SELECT sb.*, st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id "
-                       "WHERE sb.set_id=? ORDER BY st.class_name, st.name", (s["id"],)).fetchall():
+    subs = c.execute("SELECT sb.*, st.name, st.class_name FROM submissions sb JOIN students st ON st.id=sb.student_id "
+                     "WHERE sb.set_id=?", (s["id"],)).fetchall()
+    subs.sort(key=lambda r: (student_sort_key(r["class_name"], r["name"]), r["attempt"] or 1))
+    for r in subs:
         answers = json.loads(r["answers"] or "{}")
         res = {x["qid"]: x for x in json.loads(r["results"] or "[]")}
         ps = [0.0] * len(parts)
@@ -2004,7 +2055,9 @@ def exam_score_rows(c, s):
                           "f": None if not x else (x["points"] / x["max"] if x["max"] else 0)})
         done = r["status"] not in ("doing", "grading")
         end = r["submitted"] if done else None
-        rows.append({"id": r["id"], "name": r["name"], "class_name": r["class_name"], "status": r["status"],
+        last, first = split_name(r["name"])
+        rows.append({"id": r["id"], "name": r["name"], "last": last, "first": first, "class_name": r["class_name"],
+                     "status": r["status"],
                      "score": r["score"], "max_score": r["max_score"], "parts": [round(p, 2) for p in ps] if done else None,
                      "leaves": r["leaves"] or 0, "attempt": r["attempt"] or 1, "started": r["started"], "submitted": end,
                      "seconds": (end - r["started"]) if end and r["started"] else None, "end_by": r["end_by"], "cells": cells})
@@ -2032,7 +2085,14 @@ def set_export(req, sid):
     fixed = len(head) - len(qhead)
     out = [head, [("ĐÁP ÁN", 6)] + [("", 6)] * (fixed - 1) + [(key_text(L["q"]), 6) for L in layout]]
     status_txt = {"graded": "Đã chấm", "pending": "Chờ chấm tự luận", "grading": "Đang chấm", "doing": "Đang làm"}
-    for r in rows:
+    # Gộp cả học sinh chưa làm bài vào đúng vị trí theo lớp, tên, chữ đệm (khớp sổ điểm của giáo viên)
+    items = [(student_sort_key(r["class_name"], r["name"]), 0, r) for r in rows]
+    items += [(student_sort_key(m["class_name"], m["name"]), 1, m) for m in set_missing(req, sid)["missing"]]
+    items.sort(key=lambda t: (t[0], t[1]))
+    for _, is_missing, r in items:
+        if is_missing:
+            out.append([r["class_name"], r["name"]] + [""] * (fixed - 3) + ["Chưa làm bài"])
+            continue
         done = r["parts"] is not None
         st = status_txt.get(r["status"], r["status"])
         if r["end_by"] == "auto":
@@ -2047,9 +2107,6 @@ def set_export(req, sid):
             style = 0 if f is None else 2 if f >= 0.999 else 3 if f <= 0 else 4
             row.append((cl["a"], style) if style else cl["a"])
         out.append(row)
-    missing = set_missing(req, sid)["missing"]
-    for m in missing:
-        out.append([m["class_name"], m["name"]] + [""] * (fixed - 3) + ["Chưa làm bài"])
     widths = [8, 24] + [11] * len(parts) + [10, 9, 12, 19, 19, 16, 22] + [7 if L["q"]["type"] in ("mcq", "tf") else 14 for L in layout]
     data = build_xlsx(s["title"], out, widths, freeze=(2, 2))
     name = re.sub(r'[\\/:*?"<>|]+', " ", s["title"]).strip()[:80] or "bang-diem"
@@ -2064,7 +2121,8 @@ def students_list(req):
         (SELECT AVG(score) FROM attempts a WHERE a.student_id=s.id) AS avg_score,
         (SELECT MAX(created) FROM attempts a WHERE a.student_id=s.id) AS last_practice,
         (SELECT COUNT(*) FROM submissions b WHERE b.student_id=s.id AND b.status!='doing') AS exams
-        FROM students s ORDER BY s.class_name, s.name""").fetchall()
+        FROM students s""").fetchall()
+    rows.sort(key=lambda r: student_sort_key(r["class_name"], r["name"]))
     return [dict(r) for r in rows]
 
 
