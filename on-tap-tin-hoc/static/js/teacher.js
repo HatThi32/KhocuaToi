@@ -551,11 +551,11 @@ addRoute(/^\/teacher\/results\/(\d+)$/, async id => {
     const qLabel = q => `${q.no}${multi && q.roman !== 'I' ? '<sup>' + q.roman + '</sup>' : ''}`;
 
     const doneTable = () => !done.length ? '<p class="center muted">Chưa có bài nộp.</p>' : `<div class="scroll-x"><table class="list res-table">
-      <tr><th>Lớp</th><th>Họ đệm</th><th>Tên</th>${sc.parts.map(p => `<th>${p.label === 'Điểm' ? 'Điểm' : 'Điểm phần ' + p.roman}</th>`).join('')}<th>Tổng</th><th>Thang 10</th>
+      <tr><th>Lớp</th><th>Họ tên</th>${sc.parts.map(p => `<th>${p.label === 'Điểm' ? 'Điểm' : 'Điểm phần ' + p.roman}</th>`).join('')}<th>Tổng</th><th>Thang 10</th>
         <th>Thoát màn hình</th><th>Bắt đầu</th><th>Kết thúc</th><th>Thời gian</th><th>Trạng thái</th>
         ${showCells ? sc.questions.map(q => `<th class="center" title="Đáp án: ${esc(q.key)}">${qLabel(q)}</th>`).join('') : ''}<th></th></tr>
-      ${showCells ? `<tr class="key-row"><td colspan="${sc.parts.length + 10}" class="small"><b>Đáp án đúng</b></td>${sc.questions.map(q => `<td class="center small"><b>${esc(q.key)}</b></td>`).join('')}<td></td></tr>` : ''}
-      ${done.filter(keep).map(x => `<tr><td>${esc(x.class_name)}</td><td>${esc(x.last ?? x.name)}</td><td><b>${esc(x.first ?? '')}</b>${x.attempt > 1 ? `<div class="small muted">lượt ${x.attempt}</div>` : ''}</td>
+      ${showCells ? `<tr class="key-row"><td colspan="${sc.parts.length + 9}" class="small"><b>Đáp án đúng</b></td>${sc.questions.map(q => `<td class="center small"><b>${esc(q.key)}</b></td>`).join('')}<td></td></tr>` : ''}
+      ${done.filter(keep).map(x => `<tr><td>${esc(x.class_name)}</td><td><b>${esc(x.name)}</b>${x.attempt > 1 ? `<div class="small muted">lượt ${x.attempt}</div>` : ''}</td>
         ${x.parts.map(p => `<td>${fmtNum(p)}</td>`).join('')}<td><b>${fmtNum(x.score)}</b><span class="small muted">/${fmtNum(x.max_score)}</span></td>
         <td><b>${x.max_score ? fmtNum(Math.round(x.score / x.max_score * 100) / 10) : ''}</b></td><td class="center">${vio(x.leaves)}</td>
         <td class="small">${tShort(x.started)}</td><td class="small">${tShort(x.submitted)}${endTxt(x)}</td><td class="small">${durTxt(x.seconds)}</td><td>${stBadge(x)}</td>

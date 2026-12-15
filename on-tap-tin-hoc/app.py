@@ -2079,22 +2079,19 @@ def set_export(req, sid):
     parts, layout, rows = exam_score_rows(c, s)
     multi = len(parts) > 1
     qhead = [(f"Câu {L['no']}" + (f" (P.{L['roman']})" if multi and L["part"] else ""), 1) for L in layout]
-    head = [("STT", 1), ("Lớp", 1), ("Họ đệm", 1), ("Tên", 1)] + [(f"Điểm phần {p['roman']}" if p["label"] != "Điểm" else "Điểm", 1) for p in parts] + \
+    head = [("Lớp", 1), ("Họ tên", 1)] + [(f"Điểm phần {p['roman']}" if p["label"] != "Điểm" else "Điểm", 1) for p in parts] + \
         [("Tổng điểm", 1), ("Thang 10", 1), ("Số lần thoát màn hình", 1), ("Giờ bắt đầu", 1), ("Giờ kết thúc", 1),
          ("Thời gian làm bài", 1), ("Trạng thái", 1)] + qhead
     fixed = len(head) - len(qhead)
-    out = [head, [("", 6), ("", 6), ("ĐÁP ÁN", 6)] + [("", 6)] * (fixed - 3) + [(key_text(L["q"]), 6) for L in layout]]
+    out = [head, [("ĐÁP ÁN", 6)] + [("", 6)] * (fixed - 1) + [(key_text(L["q"]), 6) for L in layout]]
     status_txt = {"graded": "Đã chấm", "pending": "Chờ chấm tự luận", "grading": "Đang chấm", "doing": "Đang làm"}
     # Gộp cả học sinh chưa làm bài vào đúng vị trí theo lớp, tên, chữ đệm (khớp sổ điểm của giáo viên)
     items = [(student_sort_key(r["class_name"], r["name"]), 0, r) for r in rows]
     items += [(student_sort_key(m["class_name"], m["name"]), 1, m) for m in set_missing(req, sid)["missing"]]
     items.sort(key=lambda t: (t[0], t[1]))
-    stt = 0
     for _, is_missing, r in items:
-        stt += 1
-        last, first = split_name(r["name"])
         if is_missing:
-            out.append([stt, r["class_name"], last, first] + [""] * (fixed - 5) + ["Chưa làm bài"])
+            out.append([r["class_name"], r["name"]] + [""] * (fixed - 3) + ["Chưa làm bài"])
             continue
         done = r["parts"] is not None
         st = status_txt.get(r["status"], r["status"])
@@ -2102,7 +2099,7 @@ def set_export(req, sid):
             st += " (tự thu khi hết giờ)"
         elif r["end_by"] == "teacher":
             st += " (giáo viên thu bài)"
-        row = [stt, r["class_name"], last, first] + (r["parts"] if done else [""] * len(parts)) + [
+        row = [r["class_name"], r["name"]] + (r["parts"] if done else [""] * len(parts)) + [
             (r["score"], 5) if done else "", round(r["score"] / r["max_score"] * 10, 2) if done and r["max_score"] else "",
             r["leaves"], fmt_time(r["started"]), fmt_time(r["submitted"]), fmt_dur(r["seconds"]), st]
         for cl in r["cells"]:
@@ -2110,8 +2107,8 @@ def set_export(req, sid):
             style = 0 if f is None else 2 if f >= 0.999 else 3 if f <= 0 else 4
             row.append((cl["a"], style) if style else cl["a"])
         out.append(row)
-    widths = [5, 8, 20, 9] + [11] * len(parts) + [10, 9, 12, 19, 19, 16, 22] + [7 if L["q"]["type"] in ("mcq", "tf") else 14 for L in layout]
-    data = build_xlsx(s["title"], out, widths, freeze=(2, 4))
+    widths = [8, 24] + [11] * len(parts) + [10, 9, 12, 19, 19, 16, 22] + [7 if L["q"]["type"] in ("mcq", "tf") else 14 for L in layout]
+    data = build_xlsx(s["title"], out, widths, freeze=(2, 2))
     name = re.sub(r'[\\/:*?"<>|]+', " ", s["title"]).strip()[:80] or "bang-diem"
     return FileResp(data, "Bảng điểm - " + name + ".xlsx",
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
