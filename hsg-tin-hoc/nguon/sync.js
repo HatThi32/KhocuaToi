@@ -44,6 +44,8 @@ if(SY.url){
  window.addEventListener('pagehide',()=>syFlush(true));
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syFlush(true)});
  setInterval(()=>{if(SY.dirty)syFlush(false)},30000);
+ /* Bản thống kê mới có thêm giờ học: mỗi học sinh tự gửi lại thống kê một lần khi mở app bản mới */
+ if(SY.user&&LS.get('hsg.sumv',0)!==3){setTimeout(()=>{SY.dirty=true;syFlush(false);LS.set('hsg.sumv',3)},3000)}
 }
 function syLoadState(s){
  if(s&&s.stat){STAT=s.stat;if(!STAT.exams)STAT.exams=[];if(!STAT.topic)STAT.topic={};if(!STAT.tag)STAT.tag={};if(!STAT.wrong)STAT.wrong=[];migrate();LS.set('hsg.stat',STAT);if(s.learn){LEARN=s.learn;if(!LEARN.tags)LEARN={tags:{},log:[]};LS.set('hsg.learn',LEARN)}if(s.pf){PF=s.pf;LS.set('hsg.pf',PF)}}}
