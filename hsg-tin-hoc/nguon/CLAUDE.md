@@ -66,3 +66,6 @@ Phản hồi của giáo viên: slide cũ quá ngắn, học sinh không tự h�
 
 ## Slide cũ viết lại
 Các d_*.py (trừ cs-*) có khối cuối dùng slides/lib8.py (EXP/EXW/EXQ/after) chèn slide "Ví dụ" có kết quả chạy thật sau slide khái niệm.
+
+## Câu hỏi khó v4 (id `v4-`, src `v4`, level 3)
+`gen/v4/`: py4.py (28 câu theo dõi mã Python: tham số mặc định, closure, tham chiếu danh sách, đệ quy, for-else, try/finally, độ phức tạp… đáp án và đáp án nhiễu lấy bằng chạy thật mã đột biến), sql4.py (truy vấn tương quan, NOT EXISTS, LEFT JOIN + COUNT, CASE trong SUM… chạy sqlite thật), misc4.py (Mạng: mạng con/broadcast/số máy bằng `ipaddress`; AI: F1, k-NN, k-means, dữ liệu lệch; Web: độ ưu tiên CSS, box-model; Đúng/Sai chấm bằng `eval`). `v4_build.py` gộp idempotent vào bank.json (bỏ câu trùng đề cũ). Chạy: `cd gen/v4 && python3 v4_build.py && cd ../.. && python3 build.py`. Test: `tests/t18.js`.
