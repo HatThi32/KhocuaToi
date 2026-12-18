@@ -35,6 +35,9 @@ DATA_DIR = os.environ.get("DATA_DIR", os.path.join(BASE_DIR, "data"))
 DB_PATH = os.path.join(DATA_DIR, "app.db")
 UPLOAD_DIR = os.path.join(DATA_DIR, "uploads")
 STATIC_DIR = os.path.join(BASE_DIR, "static")
+# Bản chạy trên mạng (PythonAnywhere...): đặt ONLINE_MODE=1, xem pythonanywhere_wsgi.py
+ONLINE = os.environ.get("ONLINE_MODE", "") not in ("", "0")
+JOURNAL_MODE = os.environ.get("SQLITE_JOURNAL", "WAL")
 
 TYPES = ["mcq", "tf", "short", "fill", "order", "match", "essay"]
 TYPE_NAMES = {
@@ -94,7 +97,7 @@ def connect():
     os.makedirs(DATA_DIR, exist_ok=True)
     c = sqlite3.connect(DB_PATH, timeout=20)
     c.row_factory = sqlite3.Row
-    c.execute("PRAGMA journal_mode=WAL")
+    c.execute(f"PRAGMA journal_mode={JOURNAL_MODE}")
     return c
 
 
@@ -809,13 +812,14 @@ def need(cond, msg, status=400):
 def status(req):
     c = req.c
     return {"setup_needed": not get_setting(c, "teacher_pw"), "ai_enabled": bool(ai_key(c)),
-            "school": get_setting(c, "school", ""), "role": req.role, "lan_ip": lan_ip(),
-            "version": CODE_VERSION}
+            "school": get_setting(c, "school", ""), "role": req.role, "lan_ip": "" if ONLINE else lan_ip(),
+            "online": ONLINE, "version": CODE_VERSION}
 
 
 @route("POST", "/api/shutdown", "teacher")
 def shutdown(req):
     """Tắt app (dùng khi app chạy ngầm, không có cửa sổ đen để đóng)."""
+    need(not ONLINE, "Bản trên mạng chạy liên tục, không cần tắt")
     threading.Timer(0.6, lambda: os._exit(0)).start()
     return {"ok": True}
 

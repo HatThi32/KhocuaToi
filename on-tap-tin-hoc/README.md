@@ -18,6 +18,10 @@ App không cần cài thêm thư viện nào; chỉ dùng Python có sẵn.
 
 Học sinh dùng chung wifi với máy giáo viên có thể vào bằng địa chỉ IP của máy giáo viên (ví dụ `http://192.168.1.10:8000`); địa chỉ này hiện trên trang chủ của app.
 
+## Cho học sinh làm bài từ bất kỳ mạng nào
+
+Đưa app lên PythonAnywhere (miễn phí) để có link cố định: xem [DUA_LEN_MANG.md](DUA_LEN_MANG.md).
+
 ## Thiết lập lần đầu
 
 1. Trang chủ → **Giáo viên** → tạo mật khẩu.
