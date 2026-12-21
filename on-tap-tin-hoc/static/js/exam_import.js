@@ -28,10 +28,11 @@ const EXAM_ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 const EXAM_DEF_POINTS = { mcq: 0.25, tf: 1, short: 0.5, essay: 1 };
 
 /* ---------- Ô cài đặt dùng chung (tạo mới và sửa) ---------- */
-function examSettingsHTML(m = {}, s = {}) {
+function examSettingsHTML(m = {}, s = {}, withDuration = false) {
   const dt = v => { if (!v) return ''; const d = new Date(v * 1000); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
-  const ck = (id, on, label) => `<label class="row"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${label}</label>`;
+  const ck = (id, on, label) => `<label class="row"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> <span style="flex:1;min-width:0">${label}</span></label>`;
   return `<div class="fields">
+      ${withDuration ? `<div><label class="f">Thời gian làm bài (phút)</label><input type="number" id="eDuration" min="1" max="300" step="1" value="${s.duration || 45}"></div>` : ''}
       <div><label class="f">Mở lúc (tuỳ chọn)</label><input type="datetime-local" id="eOpenAt" value="${dt(m.open_at)}"></div>
       <div><label class="f">Đóng lúc (tuỳ chọn)</label><input type="datetime-local" id="eCloseAt" value="${dt(m.close_at)}"></div>
       <div><label class="f">Số lượt làm</label><select id="eAttempts">${[1, 2, 3, 5, 0].map(n => `<option value="${n}" ${(m.attempts ?? 1) === n ? 'selected' : ''}>${n ? n + ' lượt' : 'Không giới hạn'}</option>`).join('')}</select></div></div>
@@ -423,15 +424,18 @@ async function examQR(el, code) {
 /* ---------- Sửa cài đặt kiểm tra online (trang bộ đề) ---------- */
 function examSettingsDialog(s, onSaved) {
   const meta = typeof s.meta === 'string' ? JSON.parse(s.meta || '{}') || {} : s.meta || {};
-  const m = modal('⚙️ Cài đặt kiểm tra online', examSettingsHTML(meta, s), { buttons: '<button data-c>Huỷ</button><button class="pri" id="esSave">💾 Lưu</button>' });
+  const m = modal('⚙️ Cài đặt kiểm tra online', examSettingsHTML(meta, s, true) +
+    '<div class="small muted" style="margin-top:6px">⏱ Mỗi học sinh có đồng hồ đếm ngược tính từ lúc bắt đầu làm (theo giờ máy chủ, tải lại trang không được thêm giờ). Hết giờ bài tự nộp. Nếu có giờ đóng thì hạn nộp không vượt quá giờ đóng.</div>', { buttons: '<button data-c>Huỷ</button><button class="pri" id="esSave">💾 Lưu</button>' });
   m.querySelector('[data-c]').onclick = closeModal;
   fillExamClasses();
   $('#esSave').onclick = e => busy(e.target, async () => {
     let st;
     try { st = readExamSettings(); } catch (err) { return fail(err); }
+    const duration = Math.round(+$('#eDuration').value);
+    if (!(duration >= 1 && duration <= 300)) return fail(new Error('Thời gian làm bài phải từ 1 đến 300 phút'));
     const nm = { ...meta, ...st.meta, online: true };
-    await T('/api/sets/' + s.id, { method: 'PUT', body: { meta: nm, shuffle: st.shuffle, show_answers: st.show_answers } });
-    Object.assign(s, { meta: JSON.stringify(nm), shuffle: st.shuffle ? 1 : 0, show_answers: st.show_answers ? 1 : 0 });
+    await T('/api/sets/' + s.id, { method: 'PUT', body: { meta: nm, shuffle: st.shuffle, show_answers: st.show_answers, duration } });
+    Object.assign(s, { meta: JSON.stringify(nm), shuffle: st.shuffle ? 1 : 0, show_answers: st.show_answers ? 1 : 0, duration });
     closeModal(); toast('Đã lưu cài đặt'); onSaved && onSaved();
   });
 }

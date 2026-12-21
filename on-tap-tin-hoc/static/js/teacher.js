@@ -842,7 +842,7 @@ function examInfoHTML(s) {
   const m = JSON.parse(s.meta || 'null');
   if (!m) return '';
   const t = v => new Date(v * 1000).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
-  const bits = [m.open_at ? 'mở ' + t(m.open_at) : '', m.close_at ? 'đóng ' + t(m.close_at) : '', m.attempts === 0 ? 'không giới hạn lượt' : (m.attempts || 1) + ' lượt',
+  const bits = [s.duration ? '⏱ ' + s.duration + ' phút làm bài' : '', m.open_at ? 'mở ' + t(m.open_at) : '', m.close_at ? 'đóng ' + t(m.close_at) : '', m.attempts === 0 ? 'không giới hạn lượt' : (m.attempts || 1) + ' lượt',
     m.classes?.length ? 'giao lớp ' + m.classes.join(', ') : '', s.shuffle ? 'đảo câu' : '', m.shuffle_options ? 'đảo phương án' : '', m.show_score ? 'xem điểm' : 'ẩn điểm', s.show_answers ? 'xem đáp án' : '', m.monitor !== false ? 'giám sát toàn màn hình' : (m.warn_leave ? 'đếm rời trang' : ''), m.one_per_page !== false ? 'mỗi lần một câu' : ''].filter(Boolean);
   return `<div class="small muted" style="margin-top:6px">⚙️ ${bits.join(' · ')}</div>`;
 }
