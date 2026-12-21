@@ -292,8 +292,10 @@ addRoute(/^\/exam\/([A-Za-z0-9]+)$/, async code => {
       ${data.set.note ? `<div class="passage" style="margin-bottom:0">📌 ${fmt(data.set.note)}</div>` : ''}</div>
     <div id="paper"></div>
     ${onePage ? `<div class="sticky-foot"><div class="row between" style="flex-wrap:wrap;gap:8px"><div class="row"><button id="pPrev">◀ Câu trước</button><b id="pPos" style="min-width:90px;text-align:center"></b><button class="pri" id="pNext">Câu tiếp theo ▶</button></div>
-        <button class="ok" id="sub">📤 Nộp bài</button></div><div class="qnav" id="nav" style="margin-top:8px"></div></div>`
-    : '<div class="sticky-foot"><div class="row between"><div class="qnav" id="nav"></div><button class="pri big" id="sub">📤 Nộp bài</button></div></div>'}`, me);
+        <div class="row"><button id="pFlag" title="Đánh dấu để nhớ quay lại xem câu này trước khi nộp">🚩 Đánh dấu xem lại</button><button class="ok" id="sub">📤 Nộp bài</button></div></div>
+        <div class="qpanel-foot" id="nav" style="margin-top:8px"></div></div>`
+    : '<div class="sticky-foot"><div class="row between"><div class="qpanel-foot" id="nav"></div><button class="pri big" id="sub">📤 Nộp bài</button></div></div>'}
+    <div class="qside card" id="qside"></div>`, me);
 
   // Thứ tự câu đúng như trên đề (theo phần I, II, III…); mỗi câu kèm tiêu đề phần và đoạn văn dùng chung
   let pages = [], cur = 0;
@@ -318,9 +320,33 @@ addRoute(/^\/exam\/([A-Za-z0-9]+)$/, async code => {
     nav();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  // Bảng câu hỏi: nút số của tất cả các câu (đã làm / chưa làm / đang xem / đánh dấu xem lại), bấm để tới câu đó
+  const flagKey = 'flags-' + code;
+  const flags = new Set(JSON.parse(sessionStorage.getItem(flagKey) || '[]'));
+  const saveFlags = () => sessionStorage.setItem(flagKey, JSON.stringify([...flags]));
+  const qBtn = (p, i, cls = '') => `<button class="${uis[p.id].done() ? 'done' : ''} ${flags.has(p.id) ? 'flag' : ''} ${onePage && i === cur ? 'cur' : ''} ${cls}" data-go="${i}"
+      title="Câu ${i + 1}: ${uis[p.id].done() ? 'đã làm' : 'chưa làm'}${flags.has(p.id) ? ', cần xem lại' : ''}">${i + 1}</button>`;
+  const qGrid = (cls, flat) => {
+    if (flat) return `<div class="qnav">${pages.map((p, i) => qBtn(p, i, cls)).join('')}</div>`;
+    const groups = [];
+    pages.forEach((p, i) => {
+      if (!groups.length || groups[groups.length - 1].head !== p.head) groups.push({ head: p.head, items: [] });
+      groups[groups.length - 1].items.push(qBtn(p, i, cls));
+    });
+    return groups.map(g => `${g.head && groups.length > 1 ? `<div class="qnav-part">${esc(g.head.querySelector('h3')?.textContent || '')}</div>` : ''}<div class="qnav">${g.items.join('')}</div>`).join('');
+  };
+  const legend = '<div class="qlegend"><span><i class="done"></i>Đã làm</span><span><i></i>Chưa làm</span><span><i class="flag"></i>Cần xem lại</span>' + (onePage ? '<span><i class="cur"></i>Đang xem</span>' : '') + '</div>';
   const nav = () => {
-    $('#nav').innerHTML = pages.map((p, i) => `<button class="${uis[p.id].done() ? 'done' : ''} ${onePage && i === cur ? 'cur' : ''}" data-go="${i}" title="Câu ${i + 1}">${i + 1}</button>`).join('');
-    $$('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
+    const nDone = pages.filter(p => uis[p.id].done()).length;
+    const head = `<div class="row between"><b>📋 Bảng câu hỏi</b><span class="small"><b>${nDone}</b>/${pages.length} câu đã làm</span></div>`;
+    $('#qside').innerHTML = head + qGrid() + legend;
+    $('#nav').innerHTML = `<div class="qpanel-head small muted">Bấm số câu để chuyển tới câu đó · đã làm ${nDone}/${pages.length}${flags.size ? ` · 🚩 ${flags.size} câu cần xem lại` : ''}</div>` + qGrid('', true);
+    if (onePage && pages[cur]) {
+      const f = flags.has(pages[cur].id);
+      $('#pFlag').textContent = f ? '🚩 Bỏ đánh dấu' : '🚩 Đánh dấu xem lại';
+      $('#pFlag').classList.toggle('warn', f);
+    }
+    $$('[data-go]').forEach(b => b.onclick = () => { closeModal(); show(+b.dataset.go); });
   };
   const autosave = () => {
     clearTimeout(saveT);
@@ -342,6 +368,7 @@ addRoute(/^\/exam\/([A-Za-z0-9]+)$/, async code => {
   if (onePage) {
     $('#pPrev').onclick = () => show(cur - 1);
     $('#pNext').onclick = () => show(cur + 1);
+    $('#pFlag').onclick = () => { const id = pages[cur].id; flags.has(id) ? flags.delete(id) : flags.add(id); saveFlags(); nav(); };
     show(0);
   } else nav();
 
@@ -384,7 +411,7 @@ addRoute(/^\/exam\/([A-Za-z0-9]+)$/, async code => {
         ${fsOK ? '<li>Bài làm hiện <b>toàn màn hình</b>.</li>' : ''}
         <li>Mỗi lần em <b>chuyển tab, mở cửa sổ/ứng dụng khác${fsOK ? ' hoặc thoát toàn màn hình' : ''}</b> đều bị ghi lại và gửi cho thầy cô.</li>
         <li>Không sao chép được nội dung đề.</li>
-        ${onePage ? '<li>Mỗi lần hiện <b>một câu</b>; bấm <b>Câu tiếp theo</b> để sang câu sau, hoặc bấm số câu ở dưới để quay lại.</li>' : ''}</ul>
+        ${onePage ? '<li>Mỗi lần hiện <b>một câu</b>; bấm <b>Câu tiếp theo</b> để sang câu sau, hoặc bấm số câu trong <b>Bảng câu hỏi</b> để tới câu bất kỳ, xem lại và sửa trước khi nộp.</li>' : ''}</ul>
       <button class="pri big" id="lwOk">▶ Bắt đầu làm bài</button></div></div>`);
     $('#lwOk').onclick = () => { hideWarn(); enterFS(); setTimeout(() => started = true, 800); };
   }
@@ -398,10 +425,23 @@ addRoute(/^\/exam\/([A-Za-z0-9]+)$/, async code => {
     ['copy', 'cut', 'contextmenu'].forEach(ev => document.removeEventListener(ev, noCopy));
     if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
   };
+  // Xem lại toàn bộ bài trước khi nộp: câu chưa làm, câu đã đánh dấu; bấm số câu để quay lại sửa
+  const reviewBox = () => new Promise(res => {
+    const miss = pages.map((p, i) => uis[p.id].done() ? null : i + 1).filter(Boolean);
+    const fl = pages.map((p, i) => flags.has(p.id) ? i + 1 : null).filter(Boolean);
+    const m = modal('📋 Xem lại bài trước khi nộp', `${qGrid('big')}${legend}
+      <p>${miss.length ? `⚠️ Em còn <b>${miss.length}</b> câu chưa làm: <b>${miss.join(', ')}</b>.` : '✅ Em đã làm tất cả các câu.'}</p>
+      ${fl.length ? `<p>🚩 Câu em đánh dấu cần xem lại: <b>${fl.join(', ')}</b>.</p>` : ''}
+      <p class="small muted">Bấm vào số câu để quay lại xem và sửa. Sau khi nộp em không sửa được nữa.</p>`,
+      { buttons: '<button data-no>◀ Quay lại làm bài</button><button class="ok" data-yes>📤 Nộp bài</button>' });
+    $$('#modal [data-go]').forEach(b => b.onclick = () => { closeModal(); res(false); show(+b.dataset.go); });
+    m.querySelector('[data-yes]').onclick = () => { closeModal(); res(true); };
+    m.querySelector('[data-no]').onclick = () => { closeModal(); res(false); };
+    m.querySelector('[data-close]').onclick = () => { closeModal(); res(false); };
+  });
   const submit = async (force = false) => {
     if (submitted) return;
-    const left = data.questions.filter(q => !uis[q.id].done()).length;
-    if (!force && !await confirmBox(left ? `Em còn <b>${left}</b> câu chưa làm. Vẫn nộp bài?` : 'Nộp bài? Sau khi nộp em không sửa được nữa.')) return;
+    if (!force && !await reviewBox()) return;
     submitted = true;
     clearInterval(tm); clearInterval(beat);
     const b = $('#sub');
