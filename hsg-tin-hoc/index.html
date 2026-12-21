@@ -126,7 +126,15 @@ function shuffle(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){cons
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let STAT=LS.get('hsg.stat',{topic:{},tag:{},wrong:[],exams:[]});
 let SKC=null;
-function save(){SKC=null;LS.set('hsg.stat',STAT)}
+function save(){SKC=null;try{logTick()}catch(e){}LS.set('hsg.stat',STAT)}
+/* Nhật ký vào thi thử / luyện tập: [giờ vào, 'e'|'p', nội dung, giờ thoát gần nhất, số câu, số câu đúng, kết quả] */
+function logTable(log){const f=t=>{const d=new Date(t);return d.toLocaleDateString('vi-VN')+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
+ return h('table',{class:'t'},h('thead',null,h('tr',null,['Giờ vào','Hoạt động','Nội dung','Thời gian','Kết quả'].map(c=>h('th',{text:c})))),h('tbody',null,log.slice().reverse().map(r=>h('tr',null,h('td',{text:f(r[0])}),h('td',{text:r[1]==='e'?'Thi thử':'Luyện tập'}),h('td',{text:r[2]}),h('td',{text:syDur(Math.max(0,(r[3]-r[0])/1000))}),h('td',{text:r[1]==='e'?(r[6]||('đã làm '+r[4]+'/'+r[5]+' câu')):(r[4]?r[4]+' câu, đúng '+r[5]:'chưa làm câu nào')})))))}
+function logTick(){if(typeof STAT==='undefined'||!STAT)return;const now=Date.now();STAT.log=STAT.log||[];
+ const add=(k,a)=>{const r=[now,k,String(a).slice(0,40),now,0,0,''];STAT.log.push(r);if(STAT.log.length>80)STAT.log.shift();return r};
+ if(typeof EX!=='undefined'&&EX){if(!EX.lg){EX.lg=add('e','Đề '+EX.seed+(EX.hard?' · nâng cao':''))}EX.lg[3]=now;const a=EX.qs.length,d=EX.qs.filter(q=>answered(q)).length;EX.lg[4]=d;EX.lg[5]=a;
+  if(EX.done){const le=(STAT.exams||[]).slice(-1)[0];if(le&&le.seed===EX.seed)EX.lg[6]=le.score+'/'+le.total+(le.ok!=null?' · '+le.ok+'/'+le.nq+' câu đúng':'')}}
+ if(typeof PR!=='undefined'&&PR){if(!PR.lg){PR.lg=add('p',PR.back==='review'?'Luyện câu sai / theo dạng':(PF.topics||[]).map(k=>TOPIC[k]||k).join(', '))}PR.lg[3]=now;PR.lg[4]=PR.n||0;PR.lg[5]=PR.ok||0}}
 /* Mỗi câu hỏi có một dòng lịch sử: qh[id]=[số lượt, số lượt đúng, 6 kết quả gần nhất ('1' đúng, '0' sai), thời điểm gần nhất, đáp án sai gần nhất]
    Mọi thống kê (tỉ lệ đúng, sổ lỗi, mức vững) đều tính theo TỪNG CÂU KHÁC NHAU, không theo số lần bấm. */
 const dnum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -255,13 +263,14 @@ function renderQ(q,st,o){o=o||{};const reveal=!!o.reveal;const box=h('div');
 const app=document.getElementById('app');
 let view=LS.get('hsg.view','exam');if(['exam','learn','prac','stat','review','bank'].indexOf(view)<0)view='exam';
 const NAV=[['exam','Đề thi thử'],['learn','Học theo chủ đề'],['prac','Luyện theo chủ đề'],['stat','Sổ lỗi & tiến độ'],['review','Ôn tập theo lỗi sai'],['bank','Ngân hàng'],['kt','Bài kiểm tra']];
-let EX=null,PR=null,BK={topic:'all',type:'all',level:'all',s:''};
+let NAVC=!!LS.get('hsg.navc',false);let EX=null,PR=null,BK={topic:'all',type:'all',level:'all',s:''};
 /* Theo dõi thời gian học thật: chỉ cộng khi trang đang mở, đang xem và có thao tác trong 60 giây gần nhất */
 let LASTACT=Date.now(),TMC=0;['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(ev=>addEventListener(ev,()=>{LASTACT=Date.now()},{passive:true}));
-setInterval(()=>{if(document.hidden||Date.now()-LASTACT>60000)return;STAT.tm=STAT.tm||{p:0,e:0};const inEx=EX&&!EX.done&&view==='exam';STAT.tm[inEx?'e':'p']+=5;if(++TMC%6===0){LS.set('hsg.stat',STAT);if(typeof syMark==='function')syMark()}},5000);
+setInterval(()=>{if(document.hidden||Date.now()-LASTACT>60000)return;try{logTick()}catch(e){}STAT.tm=STAT.tm||{p:0,e:0};const inEx=EX&&!EX.done&&view==='exam';STAT.tm[inEx?'e':'p']+=5;if(++TMC%6===0){LS.set('hsg.stat',STAT);if(typeof syMark==='function')syMark()}},5000);
 let RETY=null;const keepY=()=>{RETY=window.scrollY};const restY=()=>{if(RETY!=null){const y=RETY;RETY=null;[0,120,400].forEach(d=>setTimeout(()=>window.scrollTo(0,y),d))}else window.scrollTo(0,0)};
 function go(v){LSN=null;UNI=null;view=v;LS.set('hsg.view',v);draw();window.scrollTo(0,0)}
-function draw(){if(!(typeof EX!=="undefined"&&EX&&!EX.done&&view==="exam"))fsOff();
+function draw(){try{if((EX&&!EX.done&&view==='exam')||(PR&&view==='prac')){logTick();LS.set('hsg.stat',STAT)}}catch(e){}
+if(!(typeof EX!=="undefined"&&EX&&!EX.done&&view==="exam"))fsOff();
  const y=window.scrollY;
  app.replaceChildren(
   h('header',null,h('div',{class:'bar'},h('div',{class:'brand'},h('img',{src:'icons/icon-192.png',alt:'',width:'34',height:'34',style:'border-radius:8px;vertical-align:middle;margin-right:8px'}),'Luyện HSG Tin học',h('small',{text:'THPT · KNTT · KHMT và Tin học ứng dụng'})),h('nav',{'aria-label':'Chức năng'},NAV.map(([k,t])=>h('button',{type:'button','aria-current':view===k?'true':'false',text:t,onclick:()=>go(k)}))))),
@@ -613,7 +622,7 @@ function sySummary(){
  const ex=STAT.exams.map(e=>{const r=examQ(e);return[e.ts?new Date(e.ts).toLocaleDateString('vi-VN'):e.date,e.score,e.total,r?r[0]:null,r?r[1]:null,e.ts&&e.used!=null?e.ts-e.used*1000:null,e.ts||null,e.used==null?null:e.used]});const te=STAT.exams.reduce((a,e)=>a+(e.used||0),0);const qa=examQAll();let ta=0,tc=0;for(const k in(STAT.topic||{})){ta+=STAT.topic[k].n;tc+=STAT.topic[k].c}
  const pcts=ex.map(e=>e[2]?100*e[1]/e[2]:0);const avg=pcts.length?Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length):null;
  const M=SK();const weak=Object.keys(M).map(k=>[k,M[k].done,M[k].corr]).filter(x=>x[1]>=3).sort((a,b)=>a[2]/a[1]-b[2]/b[1]||b[1]-a[1]).slice(0,6);
- return{te,tp:(STAT.tm&&STAT.tm.p)||0,eok:qa[0],enq:qa[1],ta,tc,n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
+ return{log:(STAT.log||[]).slice(-40),te,tp:(STAT.tm&&STAT.tm.p)||0,eok:qa[0],enq:qa[1],ta,tc,n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
 function syState(){
  /* Ô lưu trên Google Sheets giới hạn 50.000 kí tự: nếu dữ liệu quá lớn thì bỏ bớt phần chi tiết cũ của các đề thi, rồi đến các câu đã vững lâu nhất */
  const S=Object.assign({},STAT,{exams:STAT.exams.map(e=>Object.assign({},e)),qh:Object.assign({},STAT.qh||{})});
@@ -641,7 +650,7 @@ if(SY.url){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syFlush(true)});
  setInterval(()=>{if(SY.dirty)syFlush(false)},30000);
  /* Bản thống kê mới có thêm giờ học: mỗi học sinh tự gửi lại thống kê một lần khi mở app bản mới */
- if(SY.user&&LS.get('hsg.sumv',0)!==3){setTimeout(()=>{SY.dirty=true;syFlush(false);LS.set('hsg.sumv',3)},3000)}
+ if(SY.user&&LS.get('hsg.sumv',0)!==4){setTimeout(()=>{SY.dirty=true;syFlush(false);LS.set('hsg.sumv',4)},3000)}
 }
 function syLoadState(s){
  if(s&&s.stat){STAT=s.stat;if(!STAT.exams)STAT.exams=[];if(!STAT.topic)STAT.topic={};if(!STAT.tag)STAT.tag={};if(!STAT.wrong)STAT.wrong=[];migrate();LS.set('hsg.stat',STAT);if(s.learn){LEARN=s.learn;if(!LEARN.tags)LEARN={tags:{},log:[]};LS.set('hsg.learn',LEARN)}if(s.pf){PF=s.pf;LS.set('hsg.pf',PF)}}}
@@ -694,6 +703,7 @@ function syDetail(x){
   const tk=Object.keys(s.topics||{});
   box.append(h('h4',{text:'Tỉ lệ đúng theo chủ đề'}),h('div',{class:'bars'},tk.length?tk.map(k=>{const t=s.topics[k],r=syPct(t[1],t[0]);return h('div',{class:'brow'},h('span',{text:TOPIC[k]||k}),h('div',{class:'tr'},h('div',{class:'fl',style:'width:'+r+'%'})),h('span',{text:r+'% ('+t[1]+'/'+t[0]+')'}))}):h('p',{class:'note',text:'Chưa làm câu nào.'})));
   box.append(h('h4',{text:'Điểm các đề thi thử gần đây'}));
+  box.append(h('h4',{text:'Lịch sử vào thi thử và luyện tập'}),(s.log&&s.log.length)?h('div',{class:'tw'},logTable(s.log)):h('p',{class:'note',text:'Chưa có nhật ký (học sinh cần mở ứng dụng bản mới).'}));
   box.append((s.exams&&s.exams.length)?h('div',{class:'tw'},h('table',{class:'t'},h('thead',null,h('tr',null,['Ngày','Bắt đầu','Nộp bài','Thời gian làm','Điểm','Tối đa','% điểm','Câu đúng hẳn'].map(c=>h('th',{text:c})))),h('tbody',null,s.exams.slice().reverse().map(e=>h('tr',null,h('td',{text:e[0]}),h('td',{text:syClock(e[5])}),h('td',{text:syClock(e[6])}),h('td',{text:e[7]==null?'—':syDur(e[7])}),h('td',{text:String(e[1])}),h('td',{text:String(e[2])}),h('td',{text:e[2]?Math.round(100*e[1]/e[2])+'%':'—'}),h('td',{text:e[3]==null?'—':e[3]+'/'+e[4]})))))):h('p',{class:'note',text:'Chưa thi thử.'}));
   box.append(h('h4',{text:'Dạng bài yếu nhất'}));
   box.append((s.weak&&s.weak.length)?h('ul',null,s.weak.map(w=>{const g=w[0],hasL=(typeof gidOf==='function')&&((typeof DEEP!=='undefined'&&DEEP[gidOf(g)])||(typeof LESSONS!=='undefined'&&LESSONS[g]));const back=()=>{SY.adminView='app'};return h('li',{style:'margin:6px 0'},h('b',{text:tagName(g)}),' – đúng '+w[2]+'/'+w[1]+' ('+syPct(w[2],w[1])+'%) ',hasL?h('button',{class:'btn sec sm',type:'button',text:'Học',onclick:()=>{back();view='review';LS.set('hsg.view','review');openLesson(gidOf(g),'review')}}):null,' ',h('button',{class:'btn sm',type:'button',text:'Luyện tập',onclick:()=>{const ids=drillIds(g);if(!ids.length)return;back();startPractice(ids,'review');go('prac')}}))})):h('p',{class:'note',text:'Chưa đủ dữ liệu.'}));
@@ -808,7 +818,8 @@ function examRun(){
  return h('div',null,
   h('div',{class:'row',style:'justify-content:space-between;margin-bottom:10px'},h('div',null,h('h2',{text:'Đề '+EX.seed+(EX.hard?' · nâng cao':' · chuẩn')}),h('div',{class:'note',text:'Đã trả lời '+cnt+'/'+n}))
    ,h('div',{class:'timer'+(EX.left<300?' low':''),id:'tm',text:fmt(EX.left)})),
-  nav,
+  h('div',{class:'row',style:'margin-bottom:8px'},h('button',{class:'btn sec sm',type:'button','aria-expanded':String(!NAVC),text:NAVC?'▸ Hiện bảng số câu':'▾ Thu gọn bảng số câu',onclick:()=>{NAVC=!NAVC;LS.set('hsg.navc',NAVC);draw()}}),NAVC?h('span',{class:'note',text:'Câu '+(EX.i+1)+'/'+n+' · đã trả lời '+cnt}):null),
+  NAVC?null:nav,
   h('div',{class:'card'},renderQ(q,EX.st[q.id],{n:EX.i+1,onChange:draw})),
   h('div',{class:'row',style:'justify-content:space-between'},h('button',{class:'btn sec',type:'button',disabled:EX.i===0,text:'Câu trước',onclick:()=>{EX.i--;draw()}}),
    EX.i<n-1?h('button',{class:'btn',type:'button',text:'Câu sau',onclick:()=>{EX.i++;draw()}}):cnt>=n?h('button',{class:'btn',type:'button',text:'Nộp bài',onclick:()=>{EX.confirm=true;draw()}}):h('span',{class:'note',text:'Còn '+(n-cnt)+' câu chưa trả lời — làm hết các câu mới nộp được bài.'})),
@@ -876,8 +887,9 @@ function trendSvg(vals){
 function vStat(){
  const T=tally(()=>true);const topics=Object.keys(TOPIC);
  const root=h('div',null,h('h2',{text:'Sổ lỗi và tiến độ'}),h('p',{class:'lead',text:(typeof SY!=='undefined'&&SY.user)?'Kết quả được lưu vào tài khoản của em, đăng nhập ở thiết bị nào cũng thấy; giáo viên theo dõi được quá trình rèn luyện của em.':'Số liệu lưu trong trình duyệt này, chỉ mình bạn thấy. Mở bằng thiết bị hoặc trình duyệt khác sẽ không có.'}));
- if(!T.done&&!STAT.exams.length){root.append(h('div',{class:'card'},'Chưa có dữ liệu. Làm vài câu ở mục Luyện theo chủ đề hoặc một đề thi thử để bắt đầu.'));
+ if(!T.done&&!STAT.exams.length&&!(STAT.log&&STAT.log.length)){root.append(h('div',{class:'card'},'Chưa có dữ liệu. Làm vài câu ở mục Luyện theo chủ đề hoặc một đề thi thử để bắt đầu.'));
   if(STAT.legacy)root.append(h('p',{class:'note',text:'Trước khi nâng cấp bạn đã làm '+STAT.legacy.n+' lượt (đúng '+STAT.legacy.c+'). Phiên bản mới chỉ tính từ các lần làm sau này vì số liệu cũ không ghi lại từng câu.'}));return root}
+ if(STAT.log&&STAT.log.length){root.append(h('div',{class:'card'},h('h3',{text:'Lịch sử vào thi thử và luyện tập'}),h('div',{class:'tw'},logTable(STAT.log))))}
  if(STAT.exams.length){const lx=STAT.exams[STAT.exams.length-1],lr=examQ(lx),ar=examQAll(),pp=(a)=>a&&a[1]?Math.round(100*a[0]/a[1])+'% ('+a[0]+'/'+a[1]+' câu)':'chưa có dữ liệu';
   root.append(h('div',{class:'card'},h('h3',{text:'Kết quả các đề thi thử'}),h('p',{text:'Đề gần nhất: '+f2(lx.score)+'/'+lx.total+' điểm · câu đúng hẳn '+pp(lr)}),h('p',{text:'Tất cả '+STAT.exams.length+' lần thi: câu đúng hẳn '+pp(ar)}),h('p',{text:'Thời gian đã học: luyện tập '+syDur((STAT.tm&&STAT.tm.p)||0)+' · giải đề '+syDur(STAT.exams.reduce((a,e)=>a+(e.used||0),0))}),h('p',{class:'note',text:'Câu đúng/sai chỉ tính là đúng hẳn khi đúng cả 4 ý; điểm đề thi tính theo từng ý nên có thể cao hơn tỉ lệ câu đúng hẳn.'})))}
  /* tổng quan */

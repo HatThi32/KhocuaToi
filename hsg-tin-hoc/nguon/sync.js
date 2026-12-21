@@ -17,7 +17,7 @@ function sySummary(){
  const ex=STAT.exams.map(e=>{const r=examQ(e);return[e.ts?new Date(e.ts).toLocaleDateString('vi-VN'):e.date,e.score,e.total,r?r[0]:null,r?r[1]:null,e.ts&&e.used!=null?e.ts-e.used*1000:null,e.ts||null,e.used==null?null:e.used]});const te=STAT.exams.reduce((a,e)=>a+(e.used||0),0);const qa=examQAll();let ta=0,tc=0;for(const k in(STAT.topic||{})){ta+=STAT.topic[k].n;tc+=STAT.topic[k].c}
  const pcts=ex.map(e=>e[2]?100*e[1]/e[2]:0);const avg=pcts.length?Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length):null;
  const M=SK();const weak=Object.keys(M).map(k=>[k,M[k].done,M[k].corr]).filter(x=>x[1]>=3).sort((a,b)=>a[2]/a[1]-b[2]/b[1]||b[1]-a[1]).slice(0,6);
- return{te,tp:(STAT.tm&&STAT.tm.p)||0,eok:qa[0],enq:qa[1],ta,tc,n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
+ return{log:(STAT.log||[]).slice(-40),te,tp:(STAT.tm&&STAT.tm.p)||0,eok:qa[0],enq:qa[1],ta,tc,n:T.done,c:T.corr,att:T.att,tot:T.tot,master:T.master,ex:ex.length,avg,topics,exams:ex.slice(-12),weak,wrong:STAT.wrong.length,dk:STAT.dk||{},learned:Object.keys(LEARN.tags||{}).length,t:Date.now(),v:2}}
 function syState(){
  /* Ô lưu trên Google Sheets giới hạn 50.000 kí tự: nếu dữ liệu quá lớn thì bỏ bớt phần chi tiết cũ của các đề thi, rồi đến các câu đã vững lâu nhất */
  const S=Object.assign({},STAT,{exams:STAT.exams.map(e=>Object.assign({},e)),qh:Object.assign({},STAT.qh||{})});
@@ -45,7 +45,7 @@ if(SY.url){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syFlush(true)});
  setInterval(()=>{if(SY.dirty)syFlush(false)},30000);
  /* Bản thống kê mới có thêm giờ học: mỗi học sinh tự gửi lại thống kê một lần khi mở app bản mới */
- if(SY.user&&LS.get('hsg.sumv',0)!==3){setTimeout(()=>{SY.dirty=true;syFlush(false);LS.set('hsg.sumv',3)},3000)}
+ if(SY.user&&LS.get('hsg.sumv',0)!==4){setTimeout(()=>{SY.dirty=true;syFlush(false);LS.set('hsg.sumv',4)},3000)}
 }
 function syLoadState(s){
  if(s&&s.stat){STAT=s.stat;if(!STAT.exams)STAT.exams=[];if(!STAT.topic)STAT.topic={};if(!STAT.tag)STAT.tag={};if(!STAT.wrong)STAT.wrong=[];migrate();LS.set('hsg.stat',STAT);if(s.learn){LEARN=s.learn;if(!LEARN.tags)LEARN={tags:{},log:[]};LS.set('hsg.learn',LEARN)}if(s.pf){PF=s.pf;LS.set('hsg.pf',PF)}}}
@@ -98,6 +98,7 @@ function syDetail(x){
   const tk=Object.keys(s.topics||{});
   box.append(h('h4',{text:'Tỉ lệ đúng theo chủ đề'}),h('div',{class:'bars'},tk.length?tk.map(k=>{const t=s.topics[k],r=syPct(t[1],t[0]);return h('div',{class:'brow'},h('span',{text:TOPIC[k]||k}),h('div',{class:'tr'},h('div',{class:'fl',style:'width:'+r+'%'})),h('span',{text:r+'% ('+t[1]+'/'+t[0]+')'}))}):h('p',{class:'note',text:'Chưa làm câu nào.'})));
   box.append(h('h4',{text:'Điểm các đề thi thử gần đây'}));
+  box.append(h('h4',{text:'Lịch sử vào thi thử và luyện tập'}),(s.log&&s.log.length)?h('div',{class:'tw'},logTable(s.log)):h('p',{class:'note',text:'Chưa có nhật ký (học sinh cần mở ứng dụng bản mới).'}));
   box.append((s.exams&&s.exams.length)?h('div',{class:'tw'},h('table',{class:'t'},h('thead',null,h('tr',null,['Ngày','Bắt đầu','Nộp bài','Thời gian làm','Điểm','Tối đa','% điểm','Câu đúng hẳn'].map(c=>h('th',{text:c})))),h('tbody',null,s.exams.slice().reverse().map(e=>h('tr',null,h('td',{text:e[0]}),h('td',{text:syClock(e[5])}),h('td',{text:syClock(e[6])}),h('td',{text:e[7]==null?'—':syDur(e[7])}),h('td',{text:String(e[1])}),h('td',{text:String(e[2])}),h('td',{text:e[2]?Math.round(100*e[1]/e[2])+'%':'—'}),h('td',{text:e[3]==null?'—':e[3]+'/'+e[4]})))))):h('p',{class:'note',text:'Chưa thi thử.'}));
   box.append(h('h4',{text:'Dạng bài yếu nhất'}));
   box.append((s.weak&&s.weak.length)?h('ul',null,s.weak.map(w=>{const g=w[0],hasL=(typeof gidOf==='function')&&((typeof DEEP!=='undefined'&&DEEP[gidOf(g)])||(typeof LESSONS!=='undefined'&&LESSONS[g]));const back=()=>{SY.adminView='app'};return h('li',{style:'margin:6px 0'},h('b',{text:tagName(g)}),' – đúng '+w[2]+'/'+w[1]+' ('+syPct(w[2],w[1])+'%) ',hasL?h('button',{class:'btn sec sm',type:'button',text:'Học',onclick:()=>{back();view='review';LS.set('hsg.view','review');openLesson(gidOf(g),'review')}}):null,' ',h('button',{class:'btn sm',type:'button',text:'Luyện tập',onclick:()=>{const ids=drillIds(g);if(!ids.length)return;back();startPractice(ids,'review');go('prac')}}))})):h('p',{class:'note',text:'Chưa đủ dữ liệu.'}));
