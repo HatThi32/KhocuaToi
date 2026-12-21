@@ -8,6 +8,7 @@ function teacherShell(active, inner) {
     <div class="wrap">${inner}</div>`;
 }
 async function shutdownApp() {
+  try { if ((await api('/api/status')).online) return toast('Bản trên mạng chạy liên tục cho học sinh vào bất cứ lúc nào, không cần tắt.'); } catch { }
   if (!await confirmBox('Tắt app? Học sinh đang làm bài sẽ không gửi được bài nữa. Lần sau mở lại bằng biểu tượng <b>Ôn tập Tin học</b> trên Desktop.')) return;
   try { await T('/api/shutdown', { method: 'POST', body: {} }); } catch { }
   document.body.innerHTML = `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Bahnschrift,'Segoe UI',sans-serif;text-align:center;padding:20px">
