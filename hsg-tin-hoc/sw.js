@@ -1,5 +1,5 @@
 /* Service worker: mở ngay từ bộ nhớ đệm (nhanh, kể cả mạng yếu), cập nhật bản mới ở nền cho lần mở sau */
-const V='hsg-v3';
+const V='hsg-v4';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['./','./index.html','./icons/icon-192.png','./icons/icon-512.png'])).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
