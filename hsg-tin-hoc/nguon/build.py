@@ -6,7 +6,8 @@ import json, os
 D = os.path.dirname(os.path.abspath(__file__))
 P = lambda f: os.path.join(D, f)
 R = lambda f: open(P(f), encoding='utf-8').read()
-bank = json.dumps(json.load(open(P('bank.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+import sys; sys.path.insert(0, P('gen/v5')); import nhom  # gom câu cùng ý -> trường g
+bank = json.dumps(nhom.ap(json.load(open(P('bank.json'), encoding='utf-8'))), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 les = json.dumps(json.load(open(P('lessons.json'), encoding='utf-8')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 sync_url = R('sync_url.txt').strip() if os.path.exists(P('sync_url.txt')) else ''
 extra = '\n'.join([R('deep.js'), R('units.js'), R('cases.js'), R('deepui.js'), R('learnui.js'), R('sync.js').replace('/*SYNCURL*/', sync_url)])

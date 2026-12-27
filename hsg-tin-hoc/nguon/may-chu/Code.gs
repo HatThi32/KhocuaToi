@@ -84,10 +84,19 @@ function handle(r) {
       const u = norm(r.u), f = findRow(hs, u);
       if (!f || r.t !== tokenFor(u, f.vals[4])) return { ok: false, error: 'Phiên hết hạn, hãy đăng nhập lại' };
       const s = r.sum || {};
+      // gộp danh sách câu đã gặp trong đề thi (nhiều thiết bị cùng một tài khoản)
+      const k0 = findRow(kq, u), oldXs = k0 ? xsOf(k0.vals[6]) : '';
+      if (r.state && r.state.stat) r.state.stat.xs = xsMerge(oldXs, r.state.stat.xs || '');
       const row = [u, new Date(), s.n || 0, s.c || 0, s.ex || 0, s.avg || '', JSON.stringify(r.state || {}), JSON.stringify(s)];
-      const k = findRow(kq, u);
+      const k = k0;
       if (k) kq.getRange(k.row, 1, 1, 8).setValues([row]); else kq.appendRow(row);
-      return { ok: true };
+      return { ok: true, xs: r.state && r.state.stat ? r.state.stat.xs : '' };
+    }
+    if (a === 'xs') {
+      const u = norm(r.u), f = findRow(hs, u);
+      if (!f || r.t !== tokenFor(u, f.vals[4])) return { ok: false, error: 'Phiên hết hạn, hãy đăng nhập lại' };
+      const k = findRow(kq, u);
+      return { ok: true, xs: k ? xsOf(k.vals[6]) : '' };
     }
     // ---- các lệnh của giáo viên ----
     if (!isAdmin(r.ap)) return { ok: false, error: 'Mật khẩu giáo viên không đúng' };
@@ -130,4 +139,12 @@ function handle(r) {
     }
     return { ok: false, error: 'Lệnh không hợp lệ' };
   } finally { lock.releaseLock(); }
+}
+
+// Danh sách câu đã gặp trong đề thi thử: chuỗi các mã 4 kí tự, cũ trước mới sau
+function xsOf(json) { try { return String((JSON.parse(json || '{}').stat || {}).xs || ''); } catch (e) { return ''; } }
+function xsMerge(a, b) {
+  a = String(a || '').match(/.{4}/g) || []; b = String(b || '').match(/.{4}/g) || [];
+  const s = {}; b.forEach(function (k) { s[k] = 1; });
+  return a.filter(function (k) { return !s[k]; }).concat(b).join('');
 }

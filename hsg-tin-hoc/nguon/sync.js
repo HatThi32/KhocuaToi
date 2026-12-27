@@ -21,7 +21,7 @@ function sySummary(){
 function syState(){
  /* Ô lưu trên Google Sheets giới hạn 50.000 kí tự: nếu dữ liệu quá lớn thì bỏ bớt phần chi tiết cũ của các đề thi, rồi đến các câu đã vững lâu nhất */
  const S=Object.assign({},STAT,{exams:STAT.exams.map(e=>Object.assign({},e)),qh:Object.assign({},STAT.qh||{})});
- const sz=()=>JSON.stringify({stat:S,learn:LEARN,pf:PF}).length,MAX=46000;
+ const sz=()=>JSON.stringify({stat:S,learn:LEARN,pf:PF}).length,MAX=44500;
  for(let i=0;i<S.exams.length&&sz()>MAX;i++)delete S.exams[i].st;
  for(let i=0;i<S.exams.length&&sz()>MAX;i++)delete S.exams[i].ids;
  if(sz()>MAX){const rk={master:0,once:1,recheck:2,wrong:3};const ids=Object.keys(S.qh).sort((a,b)=>rk[qState(a)]-rk[qState(b)]||S.qh[a][3]-S.qh[b][3]);for(let i=0;i<ids.length&&sz()>MAX;i+=15)ids.slice(i,i+15).forEach(id=>delete S.qh[id])}
@@ -33,7 +33,10 @@ function syFlush(beacon){
  SY.busy=true;SY.status='Đang lưu…';syChip();
  const body={a:'save',u:SY.user.u,t:SY.user.t,state:syState(),sum:sySummary()};
  SY.dirty=false;
- syPost(body,beacon).then(r=>{SY.busy=false;if(r&&r.ok){SY.status='✓ Đã lưu '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}else{SY.dirty=true;SY.status='⚠ '+((r&&r.error)||'Chưa lưu được')}syChip()}).catch(()=>{SY.busy=false;SY.dirty=true;SY.status='⚠ Chưa lưu được, sẽ thử lại';syChip()})}
+ syPost(body,beacon).then(r=>{SY.busy=false;if(r&&r.ok){if(r.xs)syXs(r.xs);SY.status='✓ Đã lưu '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}else{SY.dirty=true;SY.status='⚠ '+((r&&r.error)||'Chưa lưu được')}syChip()}).catch(()=>{SY.busy=false;SY.dirty=true;SY.status='⚠ Chưa lưu được, sẽ thử lại';syChip()})}
+/* gộp danh sách câu đã gặp giữa điện thoại và máy tính của cùng một học sinh */
+function syXs(x){if(typeof x==='string'&&x.length%4===0&&/^[0-9A-Za-z]*$/.test(x)){xsInit();STAT.xs=xsMerge(x,STAT.xs);LS.set('hsg.stat',STAT)}}
+function syPullXs(){if(!SY.url||!SY.user)return;syPost({a:'xs',u:SY.user.u,t:SY.user.t}).then(r=>{if(r&&r.ok&&r.xs)syXs(r.xs)}).catch(()=>{})}
 function syMark(ms){if(!SY.user)return;SY.dirty=true;SY.status='Chưa lưu…';syChip();clearTimeout(SY.timer);SY.timer=setTimeout(()=>syFlush(false),ms==null?1500:ms)}
 if(SY.url){
  const _save=save;save=function(){_save();syMark(800)};
@@ -44,11 +47,12 @@ if(SY.url){
  window.addEventListener('pagehide',()=>syFlush(true));
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syFlush(true)});
  setInterval(()=>{if(SY.dirty)syFlush(false)},30000);
+ setTimeout(syPullXs,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!(EX&&!EX.done))syPullXs()});
  /* Bản thống kê mới có thêm giờ học: mỗi học sinh tự gửi lại thống kê một lần khi mở app bản mới */
  if(SY.user&&LS.get('hsg.sumv',0)!==4){setTimeout(()=>{SY.dirty=true;syFlush(false);LS.set('hsg.sumv',4)},3000)}
 }
 function syLoadState(s){
- if(s&&s.stat){STAT=s.stat;if(!STAT.exams)STAT.exams=[];if(!STAT.topic)STAT.topic={};if(!STAT.tag)STAT.tag={};if(!STAT.wrong)STAT.wrong=[];migrate();LS.set('hsg.stat',STAT);if(s.learn){LEARN=s.learn;if(!LEARN.tags)LEARN={tags:{},log:[]};LS.set('hsg.learn',LEARN)}if(s.pf){PF=s.pf;LS.set('hsg.pf',PF)}}}
+ if(s&&s.stat){const X=(STAT&&STAT.xs)||'';STAT=s.stat;if(!STAT.exams)STAT.exams=[];if(!STAT.topic)STAT.topic={};if(!STAT.tag)STAT.tag={};if(!STAT.wrong)STAT.wrong=[];migrate();xsInit();STAT.xs=xsMerge(X,STAT.xs);LS.set('hsg.stat',STAT);if(s.learn){LEARN=s.learn;if(!LEARN.tags)LEARN={tags:{},log:[]};LS.set('hsg.learn',LEARN)}if(s.pf){PF=s.pf;LS.set('hsg.pf',PF)}}}
 function syClearLocal(){STAT={topic:{},tag:{},wrong:[],exams:[],qh:{},day:{}};SKC=null;LEARN={tags:{},log:[]};PF={topics:['web','python'],level:'all',type:'all'};['hsg.stat','hsg.learn','hsg.pf','hsg.sy'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});EX=null;PR=null}
 function syLogout(){syFlush(true);const u=SY.user;SY.user=null;SY.dirty=false;setTimeout(()=>{syClearLocal();SY.tab='login';SY.err='';draw()},300)}
 function syAuth(kind,f){

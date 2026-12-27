@@ -408,33 +408,38 @@ const FMT={dn:{name:'Đà Nẵng 2026 (90 phút, 10 điểm)',quota:[['web',9],[
  nb:{name:'Ninh Bình 2025-2026 (60 phút, 20 điểm)',quota:[['ai',4],['mang',5],['nghe',4],['web',8],['python',9]],tfT:[['mang'],['csdl'],['web'],['python'],['python']],mc:.4,ds:[0,.3,.6,1,1.6],dsMax:1.6,total:20,dur:60,ntf:5}};
 let CURF=FMT.dn;
 function famOf(id){return id.replace(/-?\d+$/,'')}
-function seenC(q){return(STAT.seenC&&STAT.seenC[q.cl])||0}
-function seenN(id){return(STAT.seen&&STAT.seen[id])||0}
-function examFor(s,hd,fk){const key=s+'|'+(hd?1:0)+'|'+fk;STAT.exSave=STAT.exSave||{};let ids=STAT.exSave[key];let qs=ids&&ids.map(i=>BYID[i]).filter(Boolean);if(!qs||qs.length!==ids.length){qs=buildExam(s,hd,fk);STAT.exSave[key]=qs.map(q=>q.id);const ks=Object.keys(STAT.exSave);if(ks.length>60)delete STAT.exSave[ks[0]];STAT.seen=STAT.seen||{};STAT.seenC=STAT.seenC||{};qs.forEach(q=>{STAT.seen[q.id]=(STAT.seen[q.id]||0)+1;STAT.seenC[q.cl]=(STAT.seenC[q.cl]||0)+1});save()}return qs}
+/* ---- Nhớ câu đã gặp trong các đề thi thử ----
+ STAT.xs: chuỗi mã 4 kí tự của từng câu đã HIỆN RA trong đề, xếp từ gặp lâu nhất đến gần nhất (gọn để đồng bộ lên máy chủ). */
+const XK={},XQ={};
+function xsKey(id){let h=2166136261;for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}h>>>=0;let r='';const A='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';for(let i=0;i<4;i++){r+=A[h%62];h=Math.floor(h/62)}return r}
+Q.forEach(q=>{XK[q.id]=xsKey(q.id);XQ[XK[q.id]]=q});
+function xsList(){return(STAT.xs||'').match(/.{4}/g)||[]}
+function xsMerge(a,b){a=(a||'').match(/.{4}/g)||[];b=(b||'').match(/.{4}/g)||[];const s=new Set(b);return a.filter(k=>!s.has(k)).concat(b).join('')}
+/* chuyển dữ liệu của bản cũ (seen, exSave, xseen, mã câu trong các đề đã nộp) sang STAT.xs */
+function xsInit(){if(STAT.xs==null){const L=[];Object.keys(STAT.seen||{}).forEach(i=>L.push(i));Object.keys(STAT.exSave||{}).forEach(k=>(STAT.exSave[k]||[]).forEach(i=>L.push(i)));(STAT.xseen||[]).forEach(i=>L.push(i));
+  let x='';const u=new Set();L.filter(i=>XK[i]).reverse().forEach(i=>{if(!u.has(i)){u.add(i);x=XK[i]+x}});STAT.xs=x}
+ let y='';(STAT.exams||[]).forEach(e=>(e.ids||[]).forEach(i=>{if(XK[i])y+=XK[i]}));const z=new Set(xsList());STAT.xs=(y.match(/.{4}/g)||[]).filter((k,n,a)=>!z.has(k)&&a.indexOf(k)===n).join('')+(STAT.xs||'');
+ delete STAT.seen;delete STAT.seenC;delete STAT.exSave;delete STAT.xseen}
+/* đánh dấu các câu vừa hiện ra cho học sinh */
+function xsMark(ids){if(!EX)return;EX.mk=EX.mk||{};const n=ids.filter(i=>!EX.mk[i]);if(!n.length)return;n.forEach(i=>{EX.mk[i]=1});STAT.xs=xsMerge(STAT.xs,n.map(i=>XK[i]).join(''));save()}
+/* số đề (theo cấu trúc fk) còn làm được với toàn câu chưa gặp */
+function xsLeft(fk){xsInit();const S=new Set(xsList()),F=FMT[fk];const c=(tps,ty)=>Q.filter(q=>q.type===ty&&!q.ext&&tps.indexOf(q.topic)>=0&&!S.has(XK[q.id])).length;let m=1e9;/* mỗi đề chỉ lấy 1 câu của mỗi nhóm ý */F.quota.forEach(([t,n])=>{const g={};Q.forEach(q=>{if(q.topic===t&&q.type==='mcq'&&!q.ext&&!S.has(XK[q.id]))g[q.g]=(g[q.g]||0)+1});const v=Object.values(g);let E=0;while(E<m&&v.reduce((a,x)=>a+Math.min(x,E+1),0)>=n*(E+1))E++;m=E});const g={};F.tfT.forEach(t=>{const k=t.join();g[k]=(g[k]||0)+1});F.tfT.forEach(t=>{m=Math.min(m,Math.floor(c(t,'tf')/g[t.join()]))});return m}
+function examFor(s,hd,fk){return buildExam(s,hd,fk)}
 /* cùng kiểu hỏi (30 kí tự đầu của đề) bị trừ điểm để đề đa dạng dạng câu như đề thật */
 function stF(q){return 's:'+(/in ra/.test(q.stem)?'inra':(q.topic==='python'?'py:':'')+(q.stem||'').slice(0,30))}
 /* Python: khoảng 4 câu "in ra kết quả" và 5 câu dạng khác trong 9 câu */
 function stP(q,F){const k=stF(q),n=F[k]||0;if(q.topic!=='python')return n*14;if(k==='s:inra')return n>=4?60:0;let o=0;for(const x in F)if(x.indexOf('s:py:')===0)o+=F[x];return n*14+(o>=5?60:0)}
+/* Chọn câu theo thứ tự ưu tiên: (1) không bao giờ lấy hai câu cùng ý (q.g) trong một đề; (2) câu chưa từng gặp trong đề thi; nếu hết thì lấy câu gặp LÂU NHẤT;
+ (3) ý chưa từng gặp; (4) đa dạng dạng câu, đúng mức độ khó, câu chưa luyện tập. */
 function buildExam(seed,hard,fk){
- const QUOTA=FMT[fk||'dn'].quota;
- const FAM={};const rnd=mulberry(seed*7919+(hard?13:5));const used=new Set();const mc=[];
- const myKey=seed+'|'+(hard?1:0)+'|'+(fk||'dn');const PREV=[];
- (STAT.exams||[]).slice(-12).forEach(x=>{if(x.ids)PREV.push(new Set(x.ids))});
- Object.keys(STAT.exSave||{}).forEach(k=>{if(k!==myKey)PREV.push(new Set(STAT.exSave[k]))});
- const OV=PREV.map(()=>0);const XS=new Set(STAT.xseen||[]);(STAT.exams||[]).forEach(x=>(x.ids||[]).forEach(i=>XS.add(i)));const wasX=q=>XS.has(q.id);
- const blocked=q=>PREV.some((p,j)=>p.has(q.id)&&OV[j]>=2);
- const commit=q=>PREV.forEach((p,j)=>{if(p.has(q.id))OV[j]++});
- const lvKey=q=>hard?-q.level:(q.level===3?1:0);
- QUOTA.forEach(([tp,n])=>{
-  const base=Q.filter(q=>q.topic===tp&&q.type==='mcq'&&!q.ext);
-  const take=(arr,k)=>{const pool=shuffle(arr,rnd);const out=[];const nh=hard?k:Math.ceil(k*0.3);let hp=0;
-   while(out.length<k&&pool.length){const wantHi=hard||hp<nh;let bi=-1,bs=1e9;
-    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+(wasX(q)?3000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+stP(q,FAM)+((q.level===3)===wantHi?0:9)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
-    const q=pool.splice(bi,1)[0];commit(q);out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;FAM[stF(q)]=(FAM[stF(q)]||0)+1;if(q.level===3)hp++}
-   return out};
-  take(base,n).forEach(q=>{mc.push(q);used.add(q.id)})});
-const tfT=FMT[fk||'dn'].tfT;const tf=[];
- tfT.forEach(tps=>{let pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&!used.has(q.id)),rnd).sort((x,y)=>seenN(x.id)-seenN(y.id));if(hard)pool.sort((a,b)=>seenN(a.id)-seenN(b.id)||b.level-a.level);pool.sort((x,y)=>((blocked(x)?2:0)+(wasX(x)?1:0))-((blocked(y)?2:0)+(wasX(y)?1:0)));const q=pool[0];if(q){commit(q);tf.push(q);used.add(q.id)}});
+ xsInit();const F=FMT[fk||'dn'];const FAM={},G={},GS={};const rnd=mulberry(seed*7919+(hard?13:5));
+ const pos={};xsList().forEach((k,i)=>{pos[k]=i;const q=XQ[k];if(q)GS[q.g]=(GS[q.g]||0)+1});
+ const cost=(q,wantHi)=>(G[q.g]?1e7:0)+(pos[XK[q.id]]!=null?1e5+pos[XK[q.id]]*50:0)+(GS[q.g]||0)*300+(FAM[famOf(q.id)]||0)*3+stP(q,FAM)+((q.level===3)===wantHi?0:9)+(STAT.qh&&STAT.qh[q.id]?40:0);
+ const pick=(pool,wantHi)=>{let bi=-1,bs=1e12;pool.forEach((q,x)=>{const s=cost(q,wantHi);if(s<bs){bs=s;bi=x}});const q=pool.splice(bi,1)[0];G[q.g]=1;FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[stF(q)]=(FAM[stF(q)]||0)+1;return q};
+ const mc=[],tf=[];
+ F.quota.forEach(([tp,n])=>{const pool=shuffle(Q.filter(q=>q.topic===tp&&q.type==='mcq'&&!q.ext),rnd);const nh=hard?n:Math.ceil(n*0.3);let hp=0;
+  for(let i=0;i<n&&pool.length;i++){const q=pick(pool,hard||hp<nh);mc.push(q);if(q.level===3)hp++}});
+ F.tfT.forEach(tps=>{const pool=shuffle(Q.filter(q=>tps.indexOf(q.topic)>=0&&q.type==='tf'&&!q.ext&&tf.indexOf(q)<0),rnd);if(pool.length)tf.push(pick(pool,!!hard))});
  return mc.concat(tf)}
 function fmt(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 let tick=null;
@@ -467,7 +472,7 @@ function examHome(){
  const fmtSel=h('select',{id:'fmt','aria-label':'Cấu trúc đề',onchange:()=>{min.value=String(FMT[fmtSel.value].dur)}},Object.keys(FMT).map(k=>h('option',{value:k,text:'Cấu trúc '+FMT[k].name})));
  const nM=Q.filter(q=>q.type==='mcq'&&!q.ext).length,nT=Q.filter(q=>q.type==='tf'&&!q.ext).length,nO=Q.filter(q=>q.type==='open').length;
  const summ=h('div',{class:'card'},h('div',{class:'row',style:'justify-content:space-between;gap:10px;flex-wrap:wrap'},h('div',null,h('b',{text:'Ngân hàng: '+Q.filter(q=>!q.ext).length+' câu'}),h('div',{class:'note',text:nM+' trắc nghiệm · '+nT+' đúng/sai · '+nO+' tự luận SQL (luyện theo chủ đề)'})),h('button',{class:'btn sec sm',type:'button',text:'Kết quả các lần thi trước ('+STAT.exams.length+')',onclick:()=>{const e=document.getElementById('histcard');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}})));
- return h('div',null,h('h2',{text:'Đề thi thử'}),summ,h('p',{class:'lead',text:'Chọn cấu trúc đề: Đà Nẵng 2026 (30 câu trắc nghiệm 0,2 điểm và 4 câu đúng/sai, tổng 10 điểm) hoặc Ninh Bình 2025-2026 (30 câu trắc nghiệm 0,4 điểm và 5 câu đúng/sai, tổng 20 điểm). Các câu được rút ngẫu nhiên có hạt giống cố định theo số hiệu đề, nên nhập lại số cũ sẽ ra lại đúng đề đó.'}),
+ return h('div',null,h('h2',{text:'Đề thi thử'}),summ,h('p',{class:'lead',text:'Chọn cấu trúc đề: Đà Nẵng 2026 (30 câu trắc nghiệm 0,2 điểm và 4 câu đúng/sai, tổng 10 điểm) hoặc Ninh Bình 2025-2026 (30 câu trắc nghiệm 0,4 điểm và 5 câu đúng/sai, tổng 20 điểm). Mỗi lần thi, app chọn các câu em CHƯA gặp trong những đề trước, kể cả khi nhập lại số hiệu đề cũ. Muốn xem đề đã làm, bấm "Xem lại bài làm" ở cuối trang.'}),h('p',{class:'note',id:'xsleft',text:(()=>{const n=xsList().length,l=Math.max(0,xsLeft('dn')-2);return 'Em đã gặp '+n+' câu trong các đề thi thử. '+(l>0?'Còn khoảng '+l+' đề Đà Nẵng với toàn bộ câu chưa gặp.':'Kho câu mới sắp hết; chủ đề nào hết câu mới thì app lấy lại những câu em gặp lâu nhất.')})()}),
   h('div',{class:'card'},h('div',{class:'row'},h('label',null,'Số hiệu đề ',seed),fmtSel,mode,min,h('button',{class:'btn',type:'button',text:'Bắt đầu làm bài',onclick:()=>introExam(()=>{const s=+seed.value||1,hd=mode.value==='hard',d=+min.value,fk=fmtSel.value;CURF=FMT[fk];EX={fk:fk,F:FMT[fk],seed:s,hard:hd,qs:examFor(s,hd,fk),st:{},i:0,left:d*60,dur:d*60,done:false};EX.qs.forEach(q=>EX.st[q.id]={});startTick();draw()})})),
    h('p',{class:'note',style:'margin:10px 0 0',text:'Cơ cấu Đà Nẵng 2026 (mã 5001): Web 9, Python 9, CSDL 4, Mạng 3, AI 2, Đạo đức và nghề 3; 4 câu đúng/sai (CSDL, Python, Web, AI). Cơ cấu Ninh Bình (theo công văn 1229/SGDĐT-QLCL): AI 4, Mạng 5, Đạo đức và nghề 4, Web 8, Python 9 câu trắc nghiệm; 5 câu đúng/sai gồm 3 câu chung (mạng, CSDL, web) và 2 câu Khoa học máy tính (Python, thuật toán). Chương trình lớp 12 không học JavaScript nên bộ câu hỏi không có nội dung này.'})),
   h('div',{class:'card'},h('h3',{text:'Thang điểm câu đúng/sai'}),h('p',{class:'note',style:'margin:6px 0 0',text:'Cấu trúc Đà Nẵng: đúng 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1,0 điểm. Cấu trúc Ninh Bình: 0,3 · 0,6 · 1,0 · 1,6 điểm. Điểm ở đây chỉ để tham khảo.'})),
@@ -477,7 +482,7 @@ function startTick(){clearInterval(tick);tick=setInterval(()=>{if(!EX||EX.done||
  EX.left--;const t=document.getElementById('tm');if(t){t.textContent=fmt(EX.left);t.className='timer'+(EX.left<300?' low':'')}if(EX.left<=0)submit()},1000)}
 function answered(q){const s=EX.st[q.id];return q.type==='mcq'?s.sel!=null:(s.tf&&s.tf.some(v=>v!=null))}
 function examRun(){
- const q=EX.qs[EX.i];const n=EX.qs.length;
+ const q=EX.qs[EX.i];const n=EX.qs.length;xsMark([q.id]);
  const nav=h('div',{class:'qnav'},EX.qs.map((x,i)=>h('button',{type:'button',class:(answered(x)?'done ':'')+(i===EX.i?'cur':''),'aria-label':'Câu '+(i+1),text:String(i+1),onclick:()=>{EX.i=i;draw()}})));
  const cnt=EX.qs.filter(answered).length;
  return h('div',null,
@@ -494,7 +499,7 @@ function submit(){if(!EX||EX.done)return;clearInterval(tick);EX.done=true;EX.use
  EX.qs.forEach(q=>{const s=EX.st[q.id];let pts,max,ok;
   if(q.type==='mcq'){ok=mcqOk(q,s);pts=ok?CURF.mc:0;max=CURF.mc;if(hasAns(q,s))record(q,ok,s.sel)}else{const c=tfCount(q,s);pts=dsPoints(c);max=CURF.dsMax;ok=c===q.items.length;if(hasAns(q,s))record(q,ok,tfSel(q,s))}
   if(ok)okN++;sc+=pts;const p=per[q.topic]=per[q.topic]||{pts:0,max:0};p.pts+=pts;p.max+=max});
- EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});STAT.xseen=Array.from(new Set((STAT.xseen||[]).concat(EX.qs.map(q=>q.id)))).slice(-700);if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=true;draw();window.scrollTo(0,0)}
+ EX.score=Math.round(sc*100)/100;EX.per=per;STAT.exams.push({ok:okN,nq:EX.qs.length,seed:EX.seed,hard:EX.hard,total:EX.F.total,score:EX.score,date:new Date().toLocaleDateString('vi-VN'),ts:Date.now(),fk:EX.fk,used:EX.used,per:EX.per,ids:EX.qs.map(q=>q.id),st:EX.st});xsMark(EX.qs.map(q=>q.id));if(STAT.exams.length>30)STAT.exams.shift();save();EX.review=true;draw();window.scrollTo(0,0)}
 function examQ(x){if(x.ok!=null&&x.nq)return[x.ok,x.nq];if(!x.ids||!x.st)return null;let ok=0,n=0;x.ids.forEach(i=>{const q=BYID[i];if(!q)return;n++;const st=x.st[i]||{};if(q.type==='mcq'?mcqOk(q,st):tfCount(q,st)===q.items.length)ok++});return n?[ok,n]:null}
 function examQAll(){let ok=0,n=0;(STAT.exams||[]).forEach(x=>{const r=examQ(x);if(r){ok+=r[0];n+=r[1]}});return[ok,n]}
 function openOld(x){const fk=x.fk||(x.total===20?'nb':'dn');const qs=x.ids.map(i=>BYID[i]).filter(Boolean);CURF=FMT[fk];EX={fk,F:FMT[fk],seed:x.seed,hard:x.hard,qs,st:x.st||{},done:true,used:x.used||0,score:x.score,per:x.per||{},review:false};qs.forEach(q=>{EX.st[q.id]=EX.st[q.id]||{}});draw();window.scrollTo(0,0)}
@@ -598,7 +603,7 @@ function vStat(){
   root.append(c)}
  if(STAT.legacy)root.append(h('p',{class:'note',text:'Trước khi nâng cấp bạn đã làm '+STAT.legacy.n+' lượt (đúng '+STAT.legacy.c+'). Các lượt đó không ghi lại từng câu nên không nằm trong các con số ở trên.'}));
  root.append(h('div',{class:'card'},h('div',{class:'row',style:'justify-content:space-between'},h('span',{text:T.book?T.book+' câu đang trong sổ lỗi':'Sổ lỗi đang trống'}),T.book?h('button',{class:'btn sm',type:'button',text:'Mở sổ lỗi để ôn',onclick:()=>go('review')}):null)));
- root.append(h('div',{class:'row'},resetAsk?h('span',null,'Xoá toàn bộ số liệu? ',h('button',{class:'btn sm',type:'button',text:'Xoá',onclick:()=>{STAT={topic:{},tag:{},wrong:[],exams:[],qh:{},day:{},seen:{},exSave:{}};save();resetAsk=false;draw()}}),' ',h('button',{class:'btn sec sm',type:'button',text:'Giữ lại',onclick:()=>{resetAsk=false;draw()}})):h('button',{class:'btn sec sm',type:'button',text:'Xoá số liệu',onclick:()=>{resetAsk=true;draw()}})));
+ root.append(h('div',{class:'row'},resetAsk?h('span',null,'Xoá toàn bộ số liệu? ',h('button',{class:'btn sm',type:'button',text:'Xoá',onclick:()=>{STAT={topic:{},tag:{},wrong:[],exams:[],qh:{},day:{},xs:STAT.xs||''};save();resetAsk=false;draw()}}),' ',h('button',{class:'btn sec sm',type:'button',text:'Giữ lại',onclick:()=>{resetAsk=false;draw()}})):h('button',{class:'btn sec sm',type:'button',text:'Xoá số liệu',onclick:()=>{resetAsk=true;draw()}})));
  return root}
 /* ---------- NGÂN HÀNG ---------- */
 function vBank(){

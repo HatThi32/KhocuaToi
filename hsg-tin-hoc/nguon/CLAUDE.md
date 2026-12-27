@@ -75,3 +75,9 @@ Các d_*.py (trừ cs-*) có khối cuối dùng slides/lib8.py (EXP/EXW/EXQ/aft
 - `gen/v5/{py5,sql5,web5,soc5}.py`: 124 câu mới (id `v5-…`) bám các dạng của đề Đà Nẵng 2026; Python/SQL được chạy thật khi dựng, CSS kiểm bằng `check_css.js`.
 - Chạy: `cd gen/v5 && python3 v5_build.py && NODE_PATH=$(npm root -g) node check_css.js && cd ../.. && python3 build.py`.
 - Chọn đề: `stP()` trong app_tpl.html giữ khoảng 4 câu "in ra kết quả" + 5 câu dạng khác trong 9 câu Python. Kiểm bằng `tests/t26_de.js`.
+
+## Không lặp câu trong đề thi thử
+- `STAT.xs`: chuỗi mã 4 kí tự của các câu đã HIỆN RA trong đề (cũ → mới), không giới hạn số đề, giữ lại cả khi "Xoá số liệu"; thay cho seen/exSave/xseen cũ (`xsInit` tự chuyển).
+- `gen/v5/nhom.py` gán trường `g` (nhóm câu CÙNG Ý) khi build: một đề không có hai câu cùng `g`; đề sau ưu tiên ý chưa gặp. Thêm câu mới thì chạy `python3 gen/v5/nhom.py` để xem nhóm.
+- Nhiều thiết bị: Code.gs lệnh `xs` và `save` gộp danh sách (cần triển khai lại Apps Script).
+- Kiểm: `tests/t27_khonglap.js`, `tests/t28_haimay.js`.
