@@ -69,3 +69,9 @@ Các d_*.py (trừ cs-*) có khối cuối dùng slides/lib8.py (EXP/EXW/EXQ/aft
 
 ## Câu hỏi khó v4 (id `v4-`, src `v4`, level 3)
 `gen/v4/`: py4.py (28 câu theo dõi mã Python: tham số mặc định, closure, tham chiếu danh sách, đệ quy, for-else, try/finally, độ phức tạp… đáp án và đáp án nhiễu lấy bằng chạy thật mã đột biến), sql4.py (truy vấn tương quan, NOT EXISTS, LEFT JOIN + COUNT, CASE trong SUM… chạy sqlite thật), misc4.py (Mạng: mạng con/broadcast/số máy bằng `ipaddress`; AI: F1, k-NN, k-means, dữ liệu lệch; Web: độ ưu tiên CSS, box-model; Đúng/Sai chấm bằng `eval`). `v4_build.py` gộp idempotent vào bank.json (bỏ câu trùng đề cũ). Chạy: `cd gen/v4 && python3 v4_build.py && cd ../.. && python3 build.py`. Test: `tests/t18.js`.
+
+## Rà soát + câu hỏi v5 (12/2026)
+- `gen/v5/fix5.py`: sửa câu cũ (sai dữ kiện, thiếu ngữ cảnh, nhiễu ngây ngô, lời giải trống); chạy lại được nhiều lần.
+- `gen/v5/{py5,sql5,web5,soc5}.py`: 124 câu mới (id `v5-…`) bám các dạng của đề Đà Nẵng 2026; Python/SQL được chạy thật khi dựng, CSS kiểm bằng `check_css.js`.
+- Chạy: `cd gen/v5 && python3 v5_build.py && NODE_PATH=$(npm root -g) node check_css.js && cd ../.. && python3 build.py`.
+- Chọn đề: `stP()` trong app_tpl.html giữ khoảng 4 câu "in ra kết quả" + 5 câu dạng khác trong 9 câu Python. Kiểm bằng `tests/t26_de.js`.

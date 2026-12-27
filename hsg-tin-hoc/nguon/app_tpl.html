@@ -411,6 +411,10 @@ function famOf(id){return id.replace(/-?\d+$/,'')}
 function seenC(q){return(STAT.seenC&&STAT.seenC[q.cl])||0}
 function seenN(id){return(STAT.seen&&STAT.seen[id])||0}
 function examFor(s,hd,fk){const key=s+'|'+(hd?1:0)+'|'+fk;STAT.exSave=STAT.exSave||{};let ids=STAT.exSave[key];let qs=ids&&ids.map(i=>BYID[i]).filter(Boolean);if(!qs||qs.length!==ids.length){qs=buildExam(s,hd,fk);STAT.exSave[key]=qs.map(q=>q.id);const ks=Object.keys(STAT.exSave);if(ks.length>60)delete STAT.exSave[ks[0]];STAT.seen=STAT.seen||{};STAT.seenC=STAT.seenC||{};qs.forEach(q=>{STAT.seen[q.id]=(STAT.seen[q.id]||0)+1;STAT.seenC[q.cl]=(STAT.seenC[q.cl]||0)+1});save()}return qs}
+/* cùng kiểu hỏi (30 kí tự đầu của đề) bị trừ điểm để đề đa dạng dạng câu như đề thật */
+function stF(q){return 's:'+(/in ra/.test(q.stem)?'inra':(q.topic==='python'?'py:':'')+(q.stem||'').slice(0,30))}
+/* Python: khoảng 4 câu "in ra kết quả" và 5 câu dạng khác trong 9 câu */
+function stP(q,F){const k=stF(q),n=F[k]||0;if(q.topic!=='python')return n*14;if(k==='s:inra')return n>=4?60:0;let o=0;for(const x in F)if(x.indexOf('s:py:')===0)o+=F[x];return n*14+(o>=5?60:0)}
 function buildExam(seed,hard,fk){
  const QUOTA=FMT[fk||'dn'].quota;
  const FAM={};const rnd=mulberry(seed*7919+(hard?13:5));const used=new Set();const mc=[];
@@ -425,8 +429,8 @@ function buildExam(seed,hard,fk){
   const base=Q.filter(q=>q.topic===tp&&q.type==='mcq'&&!q.ext);
   const take=(arr,k)=>{const pool=shuffle(arr,rnd);const out=[];const nh=hard?k:Math.ceil(k*0.3);let hp=0;
    while(out.length<k&&pool.length){const wantHi=hard||hp<nh;let bi=-1,bs=1e9;
-    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+(wasX(q)?3000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+((q.level===3)===wantHi?0:4)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
-    const q=pool.splice(bi,1)[0];commit(q);out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;if(q.level===3)hp++}
+    pool.forEach((q,x)=>{const s=(blocked(q)?5000:0)+(wasX(q)?3000:0)+seenN(q.id)*10+seenC(q)*8+(FAM[q.cl]||0)*40+(FAM[famOf(q.id)]||0)*3+stP(q,FAM)+((q.level===3)===wantHi?0:9)+(q.v2?0:2);if(s<bs){bs=s;bi=x}});
+    const q=pool.splice(bi,1)[0];commit(q);out.push(q);FAM[famOf(q.id)]=(FAM[famOf(q.id)]||0)+1;FAM[q.cl]=(FAM[q.cl]||0)+1;FAM[stF(q)]=(FAM[stF(q)]||0)+1;if(q.level===3)hp++}
    return out};
   take(base,n).forEach(q=>{mc.push(q);used.add(q.id)})});
 const tfT=FMT[fk||'dn'].tfT;const tf=[];
